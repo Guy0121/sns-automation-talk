@@ -1,0 +1,58 @@
+# 「退屈しない猿」channel API test. Uses ONLY SARU_YOUTUBE_* secrets.
+# Independent of the existing channel's workflows/secrets. Manual trigger only.
+name: Saru YouTube API Test
+
+on:
+  push:
+    branches: [claude/relaxed-ramanujan-091d09]
+    paths: [".github/workflows/saru-youtube-test.yml"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "verify = channel check only / upload = also upload a PRIVATE test video"
+        type: choice
+        options: [verify, upload]
+        default: verify
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saru-youtube-test
+  cancel-in-progress: false
+
+jobs:
+  saru-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check google-api-python-client google-auth google-auth-httplib2
+      - name: Mask credentials
+        env:
+          A: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          B: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          C: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          for v in "$A" "$B" "$C"; do [ -n "$v" ] && echo "::add-mask::$v"; done; true
+      - name: Generate 5s test video (no paid generation)
+        if: (inputs.mode || 'upload') == 'upload'
+        run: |
+          ffmpeg -loglevel error -f lavfi -i testsrc=duration=5:size=640x360:rate=24 \
+            -f lavfi -i sine=frequency=440:duration=5 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$RUNNER_TEMP/saru-test.mp4"
+      - name: Verify channel / upload private test video
+        env:
+          SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+          SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: |
+          if [ "${{ inputs.mode || 'upload' }}" = "upload" ]; then
+            python src/youtube_saru/saru_check_and_upload.py upload --video "$RUNNER_TEMP/saru-test.mp4"
+          else
+            python src/youtube_saru/saru_check_and_upload.py verify
+          fi
