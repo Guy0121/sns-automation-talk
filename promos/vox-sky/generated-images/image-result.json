@@ -1,0 +1,87 @@
+{
+  "images": {
+    "paper-bg": {
+      "file": "paper-bg.jpg",
+      "sha256": "80e255d9af60803622bcb274dbb8a712f298b61a0c5e5451bfb5702b3cd6c2e7",
+      "bytes": 699259,
+      "mime_type": "image/jpeg",
+      "width": 768,
+      "height": 1376,
+      "prompt_sha256": "7df853fdec777255bf09db39c8b6867342598331b3c70f2fdc5e9b7a7ce12429",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T19:29:28+09:00"
+    },
+    "sky-photo": {
+      "file": "sky-photo.jpg",
+      "sha256": "6295b5d15dafda097ac0e18f01532247fae02fa5289f0b038805c19f0446f935",
+      "bytes": 659168,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "064ccfd382387513c05e8327811f96a50355fe9b5813e3b4fde615d1110c0130",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T19:29:41+09:00"
+    },
+    "sunset-photo": {
+      "file": "sunset-photo.jpg",
+      "sha256": "e84f028c45d2e9c75b81716d32a96030c35b569762e320f9022ce224a383ab60",
+      "bytes": 685381,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "3c38b5509fe459d239e2654061df622b3872f85246e4bc73d670b479c7ee2c84",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T19:29:54+09:00"
+    },
+    "prism-photo": {
+      "file": "prism-photo.jpg",
+      "sha256": "056053af84f26b50caad7dfe8c29e6e8fe3ad6e0db6558cd91761560e4eaaa28",
+      "bytes": 822733,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "b667a67a56f3236a85df8998c6a2fe6c120dcecd89366404fb09d3e624dc2fed",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T19:30:10+09:00"
+    },
+    "journal": {
+      "file": "journal.jpg",
+      "sha256": "e3aff542499f5d8b3a6c1003f352c2e068bf89c0fb50ab2954c235a1f42f2982",
+      "bytes": 555777,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "0cf831e9840c94882721164afa85a4445dac1350afe609d08ca24257cb00b58b",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T19:30:21+09:00",
+      "cutout_file": "journal.cutout.png",
+      "cutout_sha256": "6e5adad709ed74f672327bd36327d51f4820249ea1a207a05fe0ac7ad3c332fa",
+      "cutout_note": "re-keyed 2026-12-02 from the unchanged .jpg with the border-measured key and border-connected fill (scripts/cutout_chroma.py); no API call"
+    },
+    "globe": {
+      "file": "globe.jpg",
+      "sha256": "938a82921d26c1ec1b727c225a961d12b5b2f5f57eb0d5bd89f0a0eb815d0e17",
+      "bytes": 634684,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "eb517ec65098fd35e16a9112f1108acd2854a1a198c8c6819fc40da9c72639e9",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T19:30:40+09:00",
+      "cutout_file": "globe.cutout.png",
+      "cutout_sha256": "5645947b963c92c08ca99d663c2149ba39948b78e338d2761405ee664c827517",
+      "cutout_note": "re-keyed 2026-12-02 from the unchanged .jpg with the border-measured key and border-connected fill (scripts/cutout_chroma.py); no API call"
+    }
+  },
+  "request_id": "vox-sky-parts-v1",
+  "project": "vox-sky",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

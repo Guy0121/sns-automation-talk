@@ -1,0 +1,41 @@
+{
+  "project": "vox-sky",
+  "request_id": "vox-sky-parts-v1",
+  "artifact_name": "vox-sky-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain, gentle daylight. Absolutely no text, letters, numbers, logos, signatures, watermarks, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "paper-bg",
+      "aspect_ratio": "9:16",
+      "prompt": "A flat, evenly lit scan of a sheet of aged off-white newsprint paper filling the whole frame edge to edge. Subtle paper fibres, faint creases from one old fold, very light warm stains near one corner. Nothing printed on it. Top-down, no shadow, no table visible."
+    },
+    {
+      "id": "sky-photo",
+      "prompt": "A photograph looking straight up into a clear deep blue midday sky, the blue getting lighter toward the bottom edge, with two small thin white clouds. Only sky in the frame: no buildings, trees, sun disc, birds or aircraft."
+    },
+    {
+      "id": "sunset-photo",
+      "prompt": "A photograph of a sunset sky over a low, flat, dark horizon line: deep orange and red near the horizon fading to dusky violet at the top, the sun half below the horizon. Only the sky and a thin dark silhouette of distant flat land, no buildings, trees, people or water."
+    },
+    {
+      "id": "prism-photo",
+      "prompt": "A close-up photograph of a triangular clear glass prism standing on an old dark wooden laboratory bench. A narrow beam of white light enters from the left and leaves on the right spread into a rainbow band projected on the wood. Dim room, the beam and rainbow clearly visible."
+    },
+    {
+      "id": "journal",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A single closed antique leather-bound scientific journal from the 1870s, dark brown cover with worn corners and a plain blank spine, lying flat, photographed from slightly above at a small angle. The cover is completely blank: no title, no lettering, no emblem."
+    },
+    {
+      "id": "globe",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A realistic photographic render of planet Earth as a full sphere, centred, with blue oceans, green-brown continents and white cloud swirls, lit from the right side so the left edge falls into night. The sphere only, no stars, no stand."
+    }
+  ]
+}

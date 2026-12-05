@@ -1,0 +1,41 @@
+{
+  "error_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/sns-automation/sns-automation/scripts/gemini_image_generate.py\", line 316, in <module>\n    main()\n  File \"/home/runner/work/sns-automation/sns-automation/scripts/gemini_image_generate.py\", line 312, in main\n    generate(Path(args.request), Path(args.output_dir), Path(args.ledger_root))\n  File \"/home/runner/work/sns-automation/sns-automation/scripts/gemini_image_generate.py\", line 301, in generate\n    raise RuntimeError(f\"No image for: {', '.join(failures)} (see attempts.json); successful images were kept\")\nRuntimeError: No image for: paper-bg, sky-photo, sunset-photo, prism-photo, journal, globe (see attempts.json); successful images were kept\n",
+  "attempts": [
+    {
+      "image_id": "paper-bg",
+      "attempt": 1,
+      "http_status": 400,
+      "message": "{\"error\":{\"message\":\"The value 'image/png' is not supported for 'response_format.mime_type'. Supported values: 'image/jpeg'.\",\"code\":\"invalid_request\"}}"
+    },
+    {
+      "image_id": "sky-photo",
+      "attempt": 1,
+      "http_status": 400,
+      "message": "{\"error\":{\"message\":\"The value 'image/png' is not supported for 'response_format.mime_type'. Supported values: 'image/jpeg'.\",\"code\":\"invalid_request\"}}"
+    },
+    {
+      "image_id": "sunset-photo",
+      "attempt": 1,
+      "http_status": 400,
+      "message": "{\"error\":{\"message\":\"The value 'image/png' is not supported for 'response_format.mime_type'. Supported values: 'image/jpeg'.\",\"code\":\"invalid_request\"}}"
+    },
+    {
+      "image_id": "prism-photo",
+      "attempt": 1,
+      "http_status": 400,
+      "message": "{\"error\":{\"message\":\"The value 'image/png' is not supported for 'response_format.mime_type'. Supported values: 'image/jpeg'.\",\"code\":\"invalid_request\"}}"
+    },
+    {
+      "image_id": "journal",
+      "attempt": 1,
+      "http_status": 400,
+      "message": "{\"error\":{\"message\":\"The value 'image/png' is not supported for 'response_format.mime_type'. Supported values: 'image/jpeg'.\",\"code\":\"invalid_request\"}}"
+    },
+    {
+      "image_id": "globe",
+      "attempt": 1,
+      "http_status": 400,
+      "message": "{\"error\":{\"message\":\"The value 'image/png' is not supported for 'response_format.mime_type'. Supported values: 'image/jpeg'.\",\"code\":\"invalid_request\"}}"
+    }
+  ]
+}

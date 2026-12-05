@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>vox-sky</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Vox-style document collage, 1080x1920. Deterministic: window.__film.seek(t) draws one frame. */
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EEE9DF;font-family:'Noto Serif JP',serif;color:#1A1A1A}
+.abs{position:absolute}
+#bg{position:absolute;inset:-40px;background-size:cover;background-position:center}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.card{position:absolute;transform-origin:50% 50%;will-change:transform}
+.card svg{display:block;overflow:visible}
+#hd{position:absolute;left:70px;top:205px;width:960px}
+#h1{font-size:60px;font-weight:700;line-height:1.2;white-space:nowrap}
+#h2{font-size:104px;font-weight:900;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.hl{background:linear-gradient(#FFD84A,#FFD84A) no-repeat 0 85%/var(--w,0%) 48%;padding:0 .05em}
+#sub{position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:center}
+#sub span{font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:44px;line-height:1.45;background:#FBFAF6;padding:10px 26px;box-shadow:4px 6px 0 rgba(0,0,0,.18);text-align:center;max-width:900px}
+.marker{font-family:'Noto Sans JP',sans-serif;font-weight:900;color:#E8412C;white-space:nowrap}
+.note{font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:26px;color:#4A4A4A;white-space:nowrap}
+#grain{position:absolute;inset:-64px;opacity:.10;pointer-events:none;mix-blend-mode:multiply}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(60,40,20,.22))}
+</style></head>
+<body><div id="stage">
+<div id="bg"></div>
+<div id="cam"></div>
+<div id="hd"><div id="h1"></div><div id="h2"></div></div>
+<div id="sub"><span id="subt"></span></div>
+<div id="foot" class="abs note" style="left:70px;top:1590px;font-size:24px;line-height:1.5"></div>
+<div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+{
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const EO=x=>1-(1-x)**3, EI=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
+const P=(t,a,d=.5)=>EO(C((t-a)/d));
+const L=(a,b,f)=>a+(b-a)*f;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const IMG=n=>`../generated-images/${n}`;
+const $=id=>document.getElementById(id);
+const SUBS=['空は、なぜ青いのでしょうか。夕焼けは、赤いのに。','この謎に数式で答えを出したのは、1871年の一本の論文でした。','書いたのは、のちのレイリー卿。','光は、空気の粒にぶつかると散らばります。','波の短い青は、波の長い赤より、およそ6倍も散らばりやすい。','だから昼間は、散らばった青い光が空いっぱいに広がります。','ところが夕方、太陽の光は地平線すれすれから届きます。','通り抜ける空気は、真上からの数十倍。青は途中で散りきってしまう。','残った赤だけが目に届く。それが、夕焼けの色です。'];
+const HEADS=[['空はなぜ','<span class="hl">青い</span>のか'],['答えは1871年の','<span class="hl">論文</span>にある'],['青は赤の','<span class="hl">約6倍</span>散らばる'],['だから昼は','<span class="hl">青</span>が空を満たす'],['夕方の光は','<span class="hl">長い道</span>を通る'],['夕焼けは、青が','<span class="hl">散りきった残り</span>']];
+
+function provisional(){let t=.4;const lines=SUBS.map(s=>{const d=Math.max(2.2,s.length/7.2),r=[t,t+d];t+=d+.45;return r});return {lines,D:t+1.4,provisional:true}}
+
+/* torn paper helpers (deterministic) */
+function torn(w,h,inset,j){const pts=[];const step=22;
+ for(let x=inset;x<=w-inset;x+=step)pts.push([x,inset+(rnd()-.5)*j]);
+ for(let y=inset;y<=h-inset;y+=step)pts.push([w-inset+(rnd()-.5)*j,y]);
+ for(let x=w-inset;x>=inset;x-=step)pts.push([x,h-inset+(rnd()-.5)*j]);
+ for(let y=h-inset;y>=inset;y-=step)pts.push([inset+(rnd()-.5)*j,y]);
+ return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}
+let uid=0;
+function photo(src,w,h,extra='',fit='xMidYMid'){const id='p'+(uid++),o=torn(w,h,0,14),i=torn(w,h,16,10);
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><clipPath id="${id}"><path d="${i}"/></clipPath>
+ <pattern id="${id}h" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#fff" opacity=".35"/></pattern>
+ <filter id="${id}s" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="10" stdDeviation="7" flood-opacity=".28"/></filter></defs>
+ <path d="${o}" fill="#FBFAF6" filter="url(#${id}s)"/><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="#9CB8D0"/>
+ <image href="${src}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="${fit} slice"/><rect width="${w}" height="${h}" fill="url(#${id}h)" opacity=".5"/>${extra}</g></svg>`}
+
+const cam=$('cam');const cards=[];
+function card(html,x,y,rot,beat,inAt,opts={}){const el=document.createElement('div');el.className='card';el.style.left=x+'px';el.style.top=y+'px';el.innerHTML=html;cam.appendChild(el);
+ const c={el,rot,beat,inAt,dx:opts.dx??0,dy:opts.dy??700,outAt:opts.outAt,zoom:opts.zoom||0};cards.push(c);return c}
+
+let T,B;
+function build(tim){T=tim;const S=T.lines.map(l=>l[0]),E=T.lines.map(l=>l[1]);
+ B=[[0,S[1]],[S[1],S[3]],[S[3],S[5]],[S[5],S[6]],[S[6],S[8]],[S[8],T.D]];
+ /* B1 */
+ card(photo(IMG('sky-photo.jpg'),700,860),80,480,-3,0,.15);
+ card(photo(IMG('sunset-photo.jpg'),560,620),450,850,4,0,S[0]+1.5,{dx:700,dy:0});
+ card(`<div class="marker" style="font-size:54px;transform:rotate(-3deg)">夕焼けは赤いのに？</div>`,90,1300,0,0,S[0]+2.1,{dy:0,dx:0,pop:1});
+ /* B2 */
+ card(`<img src="${IMG('journal.cutout.png')}" width="900" height="900" style="filter:drop-shadow(10px 16px 14px rgba(0,0,0,.35))">`,90,380,-8,1,S[1]+.1,{dx:-900,dy:0});
+ card(`<svg width="800" height="300" viewBox="0 0 800 300"><defs><filter id="cs" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="5" dy="8" stdDeviation="6" flood-opacity=".3"/></filter></defs>
+  <path d="${torn(800,300,0,10)}" fill="#FBFAF6" filter="url(#cs)"/>
+  <text x="400" y="62" text-anchor="middle" font-size="22" letter-spacing="5" fill="#555" font-family="Noto Serif JP">PHILOSOPHICAL MAGAZINE · 1871</text><path d="M60 80H740" stroke="#333" stroke-width="1.5"/>
+  <rect id="hlr" x="84" y="158" width="0" height="46" fill="#FFD84A" opacity=".9"/>
+  <text x="400" y="142" text-anchor="middle" font-size="44" font-weight="700" font-family="Noto Serif JP">On the Light from the Sky,</text>
+  <text id="t2" x="400" y="196" text-anchor="middle" font-size="44" font-weight="700" font-family="Noto Serif JP">its Polarization and Colour.</text>
+  <text x="400" y="250" text-anchor="middle" font-size="26" font-style="italic" fill="#444" font-family="Noto Serif JP">By the Hon. J. W. Strutt</text>
+  <path id="ring" d="" fill="none" stroke="#E8412C" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`,140,1020,-2,1,S[1]+.6,{dx:900,dy:0});
+ card(`<div style="width:330px;height:250px;background:#FFE97A;box-shadow:6px 10px 14px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans JP';font-weight:900;line-height:1.25"><div style="font-size:58px">1871年</div><div style="font-size:36px;font-weight:700">のちの</div><div style="font-size:52px">レイリー卿</div></div>`,700,560,6,1,S[2]+.05,{dx:0,dy:-900});
+ /* B3 */
+ card(photo(IMG('prism-photo.jpg'),920,560,'','xMidYMax'),80,440,-2,2,S[3]+.1,{dx:0,dy:900});
+ card(graph(),100,880,1.5,2,S[4]+.05,{dx:0,dy:900});
+ /* B4 */
+ card(photo(IMG('sky-photo.jpg'),960,930,`<g id="dots">${Array.from({length:70},()=>`<circle cx="${(rnd()*960).toFixed(0)}" cy="${(rnd()*930).toFixed(0)}" r="${(5+rnd()*7).toFixed(1)}" fill="#BFE3FF" stroke="#1E5BC6" stroke-width="2"/>`).join('')}</g>`),60,450,-1.5,3,S[5]+.1,{dx:-1100,dy:0,zoom:.05});
+ card(`<div class="marker" style="font-size:46px;color:#fff;background:#1E5BC6;padding:8px 22px;transform:rotate(-2deg)">散らばった青い光</div>`,120,1290,0,3,S[5]+1.2,{dx:0,dy:0});
+ /* B5 */
+ card(globeHTML(),90,560,0,4,S[6]+.05,{dx:0,dy:1000});
+ /* B6 */
+ card(photo(IMG('sunset-photo.jpg'),1000,1080),40,470,-1.5,5,S[8]+.05,{dx:0,dy:1100,zoom:.06});
+}
+
+function graph(){const W=880,H=560,x=l=>110+(l-400)/300*680,y=v=>470-v/1.7*400;let d='';for(let l=400;l<=700;l+=4)d+=(l===400?'M':'L')+x(l).toFixed(1)+' '+y((450/l)**4).toFixed(1);
+ const ell=(cx,cy,rx,ry)=>`M${cx+rx} ${cy}A${rx} ${ry} 0 1 1 ${cx-rx} ${cy+3}A${rx} ${ry} 0 1 1 ${cx+rx+8} ${cy-6}`;
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><pattern id="gg" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#9DB7D6" stroke-width="1.2"/></pattern>
+ <linearGradient id="spec" x1="0" x2="1"><stop offset="0" stop-color="#7B4FD6"/><stop offset=".25" stop-color="#2F6FBF"/><stop offset=".45" stop-color="#2BB673"/><stop offset=".62" stop-color="#FFD23F"/><stop offset=".8" stop-color="#FF8C1A"/><stop offset="1" stop-color="#E63946"/></linearGradient>
+ <filter id="gs" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="10" stdDeviation="7" flood-opacity=".25"/></filter></defs>
+ <rect width="${W}" height="${H}" fill="#F7F5EE" filter="url(#gs)"/><rect width="${W}" height="${H}" fill="url(#gg)"/>
+ <path d="M110 60V470H790" fill="none" stroke="#1A1A1A" stroke-width="3"/><rect x="110" y="476" width="680" height="12" fill="url(#spec)"/>
+ ${[400,500,600,700].map(l=>`<text x="${x(l)}" y="518" text-anchor="middle" font-size="24" font-weight="700" font-family="Noto Sans JP">${l}</text>`).join('')}
+ <text x="450" y="550" text-anchor="middle" font-size="24" font-weight="700" font-family="Noto Sans JP">波長（nm）</text>
+ <text x="60" y="270" text-anchor="middle" font-size="24" font-weight="700" font-family="Noto Sans JP" transform="rotate(-90 60 270)">散らばりやすさ</text>
+ <path id="curve" d="${d}" fill="none" stroke="#1A1A1A" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <circle id="db" cx="${x(450)}" cy="${y(1)}" r="13" fill="#2F6FBF" opacity="0"/><circle id="dr" cx="${x(700)}" cy="${y(.171)}" r="13" fill="#E63946" opacity="0"/>
+ <text id="lb" x="${x(450)+26}" y="${y(1)-18}" font-size="30" font-weight="900" fill="#2F6FBF" font-family="Noto Sans JP" opacity="0">青 450nm</text>
+ <text id="lr" x="${x(700)}" y="${y(.171)-26}" text-anchor="end" font-size="30" font-weight="900" fill="#E63946" font-family="Noto Sans JP" opacity="0">赤 700nm</text>
+ <path id="gring" d="${ell(x(450),y(1),42,34)}" fill="none" stroke="#E8412C" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <text id="g6" x="400" y="330" font-size="64" font-weight="900" fill="#E8412C" font-family="Noto Sans JP" transform="rotate(-5 400 330)" opacity="0">約5.9倍</text></svg>`}
+
+let G={cx:450,cy:450,R:380};
+function globeHTML(){return `<div style="position:relative;width:900px;height:900px"><svg id="gsv" width="900" height="900" viewBox="0 0 900 900" style="position:absolute;inset:0;overflow:visible"></svg>
+ <img id="gimg" src="${IMG('globe.cutout.png')}" width="900" height="900" style="position:absolute;inset:0"><svg id="gov" width="900" height="900" viewBox="0 0 900 900" style="position:absolute;inset:0;overflow:visible"></svg></div>`}
+function globeOverlay(){const {cx,cy,R}=G,A=R*1.12,sx=cx+Math.sqrt(A*A-R*R);
+ $('gsv').innerHTML=`<circle cx="${cx}" cy="${cy}" r="${A}" fill="#9ED0FF" opacity=".45"/>`;
+ const dots=(x0,y0,x1,y1,cls)=>{const n=Math.floor(Math.hypot(x1-x0,y1-y0)/22);return Array.from({length:n+1},(_,i)=>`<circle class="${cls}" data-i="${i/n}" cx="${L(x0,x1,i/n).toFixed(1)}" cy="${L(y0,y1,i/n).toFixed(1)}" r="5" fill="#1A1A1A" opacity="0"/>`).join('')};
+ $('gov').innerHTML=`<path d="M${cx+A-6} ${cy-14}H${cx+A+60}" stroke="none"/>${dots(1000,cy,cx+R,cy,'rn')}${dots(1000,cy-R,cx,cy-R,'rs')}
+ ${pin(cx+R,cy,'pn')}${pin(cx,cy-R,'ps')}
+ ${[0,1,2].map(i=>`<circle class="bd" r="7" fill="#2F6FBF" opacity="0" data-x="${L(sx,cx,.15+.3*i)}" data-y="${cy-R}"/>`).join('')}
+ <g id="ln" opacity="0"><rect x="${cx+R-290}" y="${cy+34}" width="250" height="52" fill="#FBFAF6" stroke="#1A1A1A" stroke-width="2"/><text x="${cx+R-276}" y="${cy+70}" font-size="30" font-weight="900" font-family="Noto Sans JP">昼の場所：短い</text></g>
+ <g id="ls" opacity="0"><rect x="${cx-40}" y="${cy-R-118}" width="300" height="52" fill="#FBFAF6" stroke="#1A1A1A" stroke-width="2"/><text x="${cx-26}" y="${cy-R-82}" font-size="30" font-weight="900" font-family="Noto Sans JP">夕方の場所：長い</text></g>
+ <text id="sunl" x="1010" y="${cy-R-150}" text-anchor="end" font-size="30" font-weight="900" fill="#C2410C" font-family="Noto Sans JP" opacity="0">太陽の光 →</text>`;
+ $('gov').querySelector('#sunl').setAttribute('x',960);$('gov').querySelector('#sunl').textContent='← 太陽の光';
+}
+function pin(x,y,id){return `<g id="${id}" opacity="0"><path d="M${x} ${y+2}L${x-14} ${y-26}A16 16 0 1 1 ${x+14} ${y-26}Z" fill="#E8412C" stroke="#FBFAF6" stroke-width="3"/><circle cx="${x}" cy="${y-34}" r="6" fill="#FBFAF6"/></g>`}
+function measureGlobe(img){return new Promise(res=>{const go=()=>{try{const c=document.createElement('canvas'),n=300;c.width=c.height=n;const g=c.getContext('2d');g.drawImage(img,0,0,n,n);const d=g.getImageData(0,0,n,n).data;let x0=n,y0=n,x1=0,y1=0;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(d[(y*n+x)*4+3]>128){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ if(x1>x0){const k=900/n;G={cx:(x0+x1+1)/2*k,cy:(y0+y1+1)/2*k,R:Math.max(x1-x0+1,y1-y0+1)/2*k}}}catch(e){}res()};img.complete?go():(img.onload=go,img.onerror=res)})}
+
+/* grain texture, generated once */
+function grain(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){const v=96+rnd()*160;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`}
+
+function seek(t){
+ const bi=Math.max(0,B.findIndex(([a,b])=>t>=a&&t<b)),[ba,bb]=B[bi===-1?B.length-1:bi];
+ const fr=Math.round(t*30);$('grain').style.transform=`translate(${(fr*37)%64-32}px,${(fr*53)%64-32}px)`;
+ $('bg').style.transform=`scale(${(1+.02*Math.sin(t*.2)).toFixed(4)}) translate(${(Math.sin(t*.15)*8).toFixed(1)}px,0)`;
+ tf(cam,`scale(${(1+.03*C((t-ba)/(bb-ba))).toFixed(4)})`);
+ cards.forEach(c=>{const[a,b]=B[c.beat],vis=t>=Math.min(c.inAt,a)&&t<b+.5;c.el.style.visibility=vis&&t>=c.inAt-.001?'visible':'hidden';
+  const p=EO(C((t-c.inAt)/.55)),o=EI(C((t-b)/.45));const z=1+c.zoom*C((t-c.inAt)/(b-c.inAt));
+  tf(c.el,`translate(${((1-p)*c.dx-o*1300).toFixed(1)}px,${((1-p)*c.dy).toFixed(1)}px) rotate(${(c.rot+(1-p)*4-o*6).toFixed(2)}deg) scale(${z.toFixed(4)})`);
+  if(c.dx===0&&c.dy===0){c.el.style.opacity=C((t-c.inAt)/.2);tf(c.el,`translate(${(-o*1300).toFixed(1)}px,0) scale(${(1.25-.25*EO(C((t-c.inAt)/.25))).toFixed(3)})`)}});
+ const S=T.lines.map(l=>l[0]);
+ /* B2 details */
+ $('hlr').setAttribute('width',(632*P(t,S[1]+1.4,.6)).toFixed(1));
+ const r=$('ring');if(!r.getAttribute('d')){const bb2=$('t2').getBBox();const cx=bb2.x+bb2.width-78,cy=bb2.y+bb2.height/2+2;r.setAttribute('d',`M${cx+92} ${cy}A92 30 0 1 1 ${cx-92} ${cy+3}A92 30 0 1 1 ${cx+100} ${cy-6}`)}
+ r.style.strokeDashoffset=1-P(t,S[1]+2.3,.6);
+ /* B3 details */
+ $('curve').style.strokeDashoffset=1-C((t-S[4]-.5)/1.4);
+ [['db',S[4]+1.6],['lb',S[4]+1.7],['dr',S[4]+2.1],['lr',S[4]+2.2],['g6',S[4]+2.8]].forEach(([id,a])=>$(id).setAttribute('opacity',C((t-a)/.25)));
+ $('gring').style.strokeDashoffset=1-P(t,S[4]+2.4,.5);
+ /* B4 details */
+ const dots=document.getElementById('dots');if(dots){[...dots.children].forEach((d,i)=>{const a=S[5]+.4+(i%35)*.05;d.setAttribute('opacity',C((t-a)/.3)*(.55+.45*Math.sin(t*3+i)));d.setAttribute('transform',`translate(${(Math.sin(t*.9+i)*10).toFixed(1)} ${(Math.cos(t*.7+i)*10).toFixed(1)})`)})}
+ /* B5 details */
+ if($('gov').firstChild){const g=$('gov');
+  g.querySelectorAll('.rn').forEach(d=>d.setAttribute('opacity',t>S[6]+.6+(+d.dataset.i)*1?1:0));
+  g.querySelectorAll('.rs').forEach(d=>d.setAttribute('opacity',t>S[7]+.1+(+d.dataset.i)*1.6?1:0));
+  $('pn').setAttribute('opacity',C((t-S[6]-.4)/.2));$('ps').setAttribute('opacity',C((t-S[6]-.9)/.2));
+  $('ln').setAttribute('opacity',C((t-S[6]-1.7)/.25));$('ls').setAttribute('opacity',C((t-S[7]-1.6)/.25));$('sunl').setAttribute('opacity',C((t-S[6]-.2)/.3));
+  g.querySelectorAll('.bd').forEach((d,i)=>{const s=S[7]+1.9+i*.35,p=t>s?((t-s)%1.4)/1.4:0;d.setAttribute('cx',(+d.dataset.x+30*p).toFixed(1));d.setAttribute('cy',(+d.dataset.y-70*p).toFixed(1));d.setAttribute('opacity',t>s&&t<B[4][1]?Math.sin(Math.PI*p).toFixed(2):0)})}
+ /* headline */
+ const H=HEADS[bi];if($('h1').dataset.b!=bi){$('h1').dataset.b=bi;$('h1').textContent=H[0];$('h2').innerHTML=H[1]}
+ [$('h1'),$('h2')].forEach((e,i)=>{const p=P(t,ba+.1+i*.15,.45),o=t>bb-.25?C((bb-t)/.25):1;e.style.opacity=(p*o).toFixed(3);tf(e,`translateX(${((1-p)*-40).toFixed(1)}px)`)});
+ $('h2').style.setProperty('--w',(P(t,ba+.7,.5)*100).toFixed(1)+'%');
+ /* subtitle */
+ const li=T.lines.findIndex(([a,b],i)=>t>=a-.05&&t<(T.lines[i+1]?T.lines[i+1][0]-.05:T.D));
+ const st=li>=0&&t<T.lines[li][1]+.6?SUBS[li]:'';if($('subt').textContent!==st)$('subt').textContent=st;$('sub').style.visibility=st?'visible':'hidden';
+ /* footnote at the end */
+ const fo=C((t-S[8]-.6)/.4);$('foot').style.opacity=fo;
+}
+function tf(e,s){e.style.transform=s}
+
+async function init(){
+ let tim;try{const r=await fetch('timing.json',{cache:'no-store'});tim=r.ok?await r.json():provisional()}catch(e){tim=provisional()}
+ $('bg').style.backgroundImage=`url(${IMG('paper-bg.jpg')})`;
+ $('foot').innerHTML='出典：J. W. Strutt, Phil. Mag. 41 (1871)<br>写真・地球・本・紙の素材はAI生成（Gemini）';
+ build(tim);grain();
+ await document.fonts.ready;
+ await Promise.all([...document.images].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+ await measureGlobe($('gimg'));globeOverlay();
+ window.__film={seek,D:T.D,provisional:!!T.provisional,missing:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)};
+}
+init().catch(e=>{window.__initError=String(e)});
+}
+</script></body></html>
