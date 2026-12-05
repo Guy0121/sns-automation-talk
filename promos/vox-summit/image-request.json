@@ -1,0 +1,26 @@
+{
+  "project": "vox-summit",
+  "request_id": "vox-summit-parts-v1",
+  "artifact_name": "vox-summit-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "chimborazo",
+      "prompt": "A huge snow-capped dormant volcano with a broad glaciated summit rising above high-altitude Andean grassland, clear morning light, seen from a distance. No people, no buildings."
+    },
+    {
+      "id": "everest",
+      "aspect_ratio": "16:9",
+      "prompt": "The pyramid-shaped highest summit of the Himalaya with a long plume of snow blowing from its top, deep blue sky, seen from a distance. No people."
+    },
+    {
+      "id": "earth-limb",
+      "aspect_ratio": "16:9",
+      "prompt": "Photograph of the curved horizon of the Earth seen from orbit, thin blue atmosphere glowing above clouds and ocean, black space above. No spacecraft parts, no text."
+    }
+  ]
+}

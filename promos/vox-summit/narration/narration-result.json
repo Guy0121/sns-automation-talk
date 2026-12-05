@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-summit-v1",
+  "project": "vox-summit",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "107c55893d691657440ac71e955595ebe23cb997991385c0b466179cadf612eb",
+  "narration_sha256": "8776c11f074718ac8d10f8df22d08cae4c6fb4c2fdb36b683b7e718aea8e06ab",
+  "generated_audio_seconds": 56.06,
+  "wav_seconds": 56.06,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 60,
+  "monthly_reserved_after_request": 3516.0,
+  "monthly_hard_limit_seconds": 3650,
+  "generated_at_jst": "2026-12-03T23:02:23+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}

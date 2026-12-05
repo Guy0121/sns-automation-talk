@@ -1,0 +1,45 @@
+{
+  "images": {
+    "chimborazo": {
+      "file": "chimborazo.jpg",
+      "sha256": "5b0e7babc3c68594f6617bd3ab5c0598c4c3bd497abed809ca757ecc5816a8e2",
+      "bytes": 1129462,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "2ed2be08f13ae1cea2bb588fb6a9f9638c1f97e904d8f44ee2e99a77b1c80b48",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T10:32:42+09:00"
+    },
+    "everest": {
+      "file": "everest.jpg",
+      "sha256": "fa95eabdb20c4047b308b8609fd8297ebb5ba4fd87eef9d7ed657101b50d1720",
+      "bytes": 1078337,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "85d811444189ee09c3a786e8f0986b11d751b909568c0bc2916afaae59367e3d",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T10:32:54+09:00"
+    },
+    "earth-limb": {
+      "file": "earth-limb.jpg",
+      "sha256": "c118c55ac673f453e3b0d1a8283eee4383ddfaf58705d0143e624b4ba0d3737c",
+      "bytes": 749824,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "920e596f1e901d31c425bc9a9751dc2ccf8966af0c92d617ad132d0c3c23f28c",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T23:05:21+09:00"
+    }
+  },
+  "request_id": "vox-summit-parts-v2",
+  "project": "vox-summit",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

@@ -1,0 +1,5 @@
+[
+  {"src": "generated-images/chimborazo.jpg", "out": "chimborazo.jpg", "mode": "duotone", "args": ["--tint", "#2F5D7C", "--tint-strength", "0.7", "--cell", "6.5"]},
+  {"src": "generated-images/everest.jpg", "out": "everest.jpg", "mode": "duotone", "args": ["--tint", "#2F5D7C", "--tint-strength", "0.7", "--cell", "6.5"]},
+  {"src": "generated-images/earth-limb.jpg", "out": "earth-limb.jpg", "mode": "duotone", "args": ["--tint", "#15233A", "--tint-strength", "0.85", "--cell", "6", "--crop", ".16,.10,.84,.90"]}
+]
