@@ -1,0 +1,61 @@
+{
+  "images": {
+    "signal-green": {
+      "file": "signal-green.jpg",
+      "sha256": "743d61ebc4cf4d5efffde67f1e087abf905810a4fb2b464b406f0807f5b3a431",
+      "bytes": 686772,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "44830a9c5708ed05c02f34558fab5924f39d6cc48f1c9c5471bfe2a5bf0c248d",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T22:53:23+09:00"
+    },
+    "signal-1930": {
+      "file": "signal-1930.jpg",
+      "sha256": "121830e6cfe2e89b2ed62fa23ac193a1fb59a6848c780cd705b81f806fb8bc9f",
+      "bytes": 554848,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "62b909dfa34c843e0a1ebe4d51cbfb15b9b6ed5194019806c951bb9880ff7325",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T22:53:37+09:00",
+      "cutout_file": "signal-1930.cutout.png",
+      "cutout_sha256": "fb0cde8b89f840c97e227ffe0fa26df156748669ccfc70154e34afd2fa3431a6"
+    },
+    "aoringo": {
+      "file": "aoringo.jpg",
+      "sha256": "44f3fc190f42486094c555784c17b41f904b72b0fe816a85863f8c94e70c0d5b",
+      "bytes": 474344,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "482853fd33e0c4d0e782e8b08dea252d239416c2bbf3248ae217b267ae4f3351",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T22:53:55+09:00",
+      "cutout_file": "aoringo.cutout.png",
+      "cutout_sha256": "6f73a33916530cd2cd8baed4f9d191d104e188e4b0bea5973e0b39100e748444"
+    },
+    "leaves": {
+      "file": "leaves.jpg",
+      "sha256": "5226aaffebc3fbe61ce23c3af6c2a4875b685d063f8fb5462b69823349a97dee",
+      "bytes": 751384,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "b57347caad0ebb338dcdb0bd4fc5e4ec4f97abd54268a872aa965896e369cd48",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T22:54:16+09:00"
+    }
+  },
+  "request_id": "vox-signal-parts-v1",
+  "project": "vox-signal",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

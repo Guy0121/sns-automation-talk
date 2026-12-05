@@ -1,0 +1,35 @@
+{
+  "project": "vox-signal",
+  "request_id": "vox-signal-parts-v1",
+  "artifact_name": "vox-signal-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "signal-green",
+      "prompt": "Close-up photograph of a modern horizontal three-lamp road traffic signal at dusk with only the left lamp lit in a cool bluish green, the other two lamps dark, soft bokeh city lights behind. No signs, no text."
+    },
+    {
+      "id": "signal-1930",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "An antique 1930s American cast-iron traffic signal head with three round lenses stacked vertically (red, amber, green), painted dark olive, seen straight on, whole object visible. No text, no markings.",
+      "key": "#FF00FF"
+    },
+    {
+      "id": "aoringo",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "One fresh green apple with a short stem and a single green leaf, studio photograph, whole object visible.",
+      "key": "#FF00FF"
+    },
+    {
+      "id": "leaves",
+      "aspect_ratio": "16:9",
+      "prompt": "Fresh young green maple leaves backlit by spring sunlight, shallow depth of field, close-up."
+    }
+  ]
+}

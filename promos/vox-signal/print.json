@@ -1,0 +1,6 @@
+[
+  {"src": "generated-images/signal-green.jpg", "out": "signal-green.jpg", "mode": "duotone", "args": ["--tint", "#5C6B73", "--tint-strength", "0.55", "--cell", "6", "--spot-hue", "140,200", "--spot-ink", "#1FA58C"]},
+  {"src": "generated-images/leaves.jpg", "out": "leaves.jpg", "mode": "duotone", "args": ["--tint", "#3E7F4A", "--tint-strength", "0.6", "--cell", "6", "--crop", ".17,.11,.83,.87"]},
+  {"src": "generated-images/signal-1930.cutout.png", "out": "signal-1930-sticker.png", "mode": "sticker", "args": ["--border", "16"]},
+  {"src": "generated-images/aoringo.cutout.png", "out": "aoringo-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+]
