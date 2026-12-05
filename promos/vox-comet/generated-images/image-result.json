@@ -1,0 +1,71 @@
+{
+  "images": {
+    "airliner": {
+      "file": "airliner.jpg",
+      "sha256": "66d1215f762ec181cb4bbfcd3036e08e4b12041c8dfcd2e5044f8c3e038a2a4d",
+      "bytes": 875245,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "a79944abad8dc3c06061efc4ed1613fa6d24a789eabe840a88e810ef4576eefa",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:56:25+09:00"
+    },
+    "square-window": {
+      "file": "square-window.jpg",
+      "sha256": "a8d4c588878dddacd380db2cd78505fd18cdef574eaf38790df2059eed8b9399",
+      "bytes": 595873,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "416168ba491685516f21fdbb464fcbefb4215df842bcad017a95734181e54dc8",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:56:41+09:00",
+      "cutout_file": "square-window.cutout.png",
+      "cutout_sha256": "90baf5daae3dea4067f860c4b0c7dcdcb0a26c0e20a062cff31a053727171170"
+    },
+    "oval-window": {
+      "file": "oval-window.jpg",
+      "sha256": "65ef3262796a3206c087c01df28e5e7888ed9a2d35de0b291c13bc4cb0b9d798",
+      "bytes": 698246,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "b73f0ef57da181559d108d1e4183c261828596b5ab802f2baf2e4894698ae9ee",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:56:55+09:00"
+    },
+    "crack": {
+      "file": "crack.jpg",
+      "sha256": "e32c2b82910af021ba0fa945ce5abf123b0d9bae7caa521026fa6f99cb6446ed",
+      "bytes": 735944,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "0d38dc6799830f2e64bc59a0202dd68a133cc016c0b9d3c771dda7f5c7ea81bd",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:57:07+09:00"
+    },
+    "sea": {
+      "file": "sea.jpg",
+      "sha256": "60a816893ed64399fd64ab29b58b66682f32b89d1a262e1ff8c06f66499686f7",
+      "bytes": 915710,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "70f6a8d7cb2f6fee2afc647b2d1437a84cb6e41312119fa62b3a1f030540ab77",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:57:22+09:00"
+    }
+  },
+  "request_id": "vox-comet-parts-v1",
+  "project": "vox-comet",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

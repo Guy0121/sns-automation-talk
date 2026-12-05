@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-comet-v1",
+  "project": "vox-comet",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "5f52bb0e5875edbb37078285886f5ffc3a4048d9b3cc5c91d7c31b599902486e",
+  "narration_sha256": "e4731bf75085809d99597924fa34f1ca864f67dc17543673ab28ec3bf999bd71",
+  "generated_audio_seconds": 51.12,
+  "wav_seconds": 51.12,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 56,
+  "monthly_reserved_after_request": 1570.0,
+  "monthly_hard_limit_seconds": 3000,
+  "generated_at_jst": "2026-12-02T23:01:58+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}

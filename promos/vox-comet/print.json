@@ -1,0 +1,6 @@
+[
+  {"src": "generated-images/airliner.jpg", "out": "airliner.jpg", "mode": "duotone", "args": ["--tint", "#5C6B73", "--tint-strength", ".5", "--cell", "6.5"]},
+  {"src": "generated-images/oval-window.jpg", "out": "oval.jpg", "mode": "duotone", "args": ["--tint", "#2F5D7C", "--cell", "6.5"]},
+  {"src": "generated-images/crack.jpg", "out": "crack.jpg", "mode": "duotone", "args": ["--tint", "#8A6A45", "--tint-strength", ".6", "--cell", "6"]},
+  {"src": "generated-images/square-window.cutout.png", "out": "window-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+]

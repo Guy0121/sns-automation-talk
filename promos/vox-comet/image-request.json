@@ -1,0 +1,36 @@
+{
+  "project": "vox-comet",
+  "request_id": "vox-comet-parts-v1",
+  "artifact_name": "vox-comet-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "airliner",
+      "aspect_ratio": "16:9",
+      "prompt": "Black-and-white photograph style image of an early 1950s jet airliner with four engines buried in the wing roots and a rounded nose, parked on an airfield, seen from the side. Plain unpainted fuselage: no airline livery, no registration letters, no text."
+    },
+    {
+      "id": "square-window",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A single rectangular panel of silver aluminium aircraft fuselage skin with rows of rivets, containing one squarish cabin window with only slightly rounded corners, seen straight on from outside. Only the panel."
+    },
+    {
+      "id": "oval-window",
+      "prompt": "View through a modern oval airplane cabin window from inside the cabin, white clouds and blue sky outside, soft daylight, the curved plastic window frame filling the image."
+    },
+    {
+      "id": "crack",
+      "prompt": "Macro photograph of a brushed aluminium sheet with a thin dark fatigue crack running from the sharp corner of a square cut-out, strong raking side light showing the metal texture."
+    },
+    {
+      "id": "sea",
+      "aspect_ratio": "16:9",
+      "prompt": "A calm sea seen from very high above in hazy light, black-and-white photograph style, soft sun glitter, no ships, no land, no clouds."
+    }
+  ]
+}
