@@ -1,0 +1,9 @@
+{
+  "title": "動画タイトル（100文字以内）",
+  "description": "説明文",
+  "tags": ["タグ1", "タグ2"],
+  "categoryId": "22",
+  "language": "ja",
+  "madeForKids": false,
+  "syntheticMedia": false
+}

@@ -20,3 +20,9 @@ otherwise the refresh token expires after 7 days.
 Actions → "Saru YouTube API Test" → Run workflow: `verify` (channel name/ID), then `upload`
 (5 s synthetic video, `private`). Optionally set repo variable `SARU_EXPECTED_CHANNEL_ID` (value printed by step 2/verify)
 to pin the channel ID. Delete the test video in YouTube Studio afterwards (scopes are upload+readonly only).
+
+## 本番: キュー投稿 (`saru-youtube-publish.yml`)
+`queue/<id>/{video.mp4,meta.json}` を push → 毎日 JST 18:03 に先頭の未投稿1本を **private** で投稿 → `state/<id>.json` を記録。
+公開は YouTube Studio で手動。手動実行は `dry_run`（既定 true）を false にすると実投稿。ワークフロー自体の push は常に dry-run（チャンネル確認のみ）。
+投稿が途中失敗すると state が `started` のまま残り、二重投稿防止のため次回以降は停止する → Studio で確認し `state/<id>.json` を手で修正。
+注: schedule は既定ブランチ(main)でのみ動作する。
