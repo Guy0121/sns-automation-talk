@@ -39,20 +39,24 @@ jobs:
           C: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
         run: |
           for v in "$A" "$B" "$C"; do [ -n "$v" ] && echo "::add-mask::$v"; done; true
-      - name: Generate 5s test video (no paid generation)
-        if: (inputs.mode || 'upload') == 'upload'
-        run: |
-          ffmpeg -loglevel error -f lavfi -i testsrc=duration=5:size=640x360:rate=24 \
-            -f lavfi -i sine=frequency=440:duration=5 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$RUNNER_TEMP/saru-test.mp4"
-      - name: Verify channel / upload private test video
+      - name: "Step 1: verify channel (退屈しない猿)"
         env:
           SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
           SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
           SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
           SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: python src/youtube_saru/saru_check_and_upload.py verify
+      - name: Step 2a - install ffmpeg and generate 5s test video
+        if: (inputs.mode || 'upload') == 'upload'
         run: |
-          if [ "${{ inputs.mode || 'upload' }}" = "upload" ]; then
-            python src/youtube_saru/saru_check_and_upload.py upload --video "$RUNNER_TEMP/saru-test.mp4"
-          else
-            python src/youtube_saru/saru_check_and_upload.py verify
-          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -loglevel error -f lavfi -i testsrc=duration=5:size=640x360:rate=24 \
+            -f lavfi -i sine=frequency=440:duration=5 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$RUNNER_TEMP/saru-test.mp4"
+      - name: Step 2b - upload PRIVATE test video
+        if: (inputs.mode || 'upload') == 'upload'
+        env:
+          SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+          SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: python src/youtube_saru/saru_check_and_upload.py upload --video "$RUNNER_TEMP/saru-test.mp4"
