@@ -1,0 +1,72 @@
+{
+  "images": {
+    "compass-chart": {
+      "file": "compass-chart.jpg",
+      "sha256": "4ec633f236f0222f5a255d640163790a7c6db9f2eae9e536bc2899113f7d982d",
+      "bytes": 877893,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "b0fc63f63f00a381d0fdfff810c11598e42ceff68ee5653bc9f497046c54ff49",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:48:43+09:00"
+    },
+    "ship": {
+      "file": "ship.jpg",
+      "sha256": "a2884fee2ec64297406ca1cfd780593527d06e47cb2d4f2ad8e32c8ee494bffd",
+      "bytes": 1065640,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "eb25c0bfc55df8da277cd264c9374025fc016b427230d498525cba12453297b4",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:48:59+09:00"
+    },
+    "ice": {
+      "file": "ice.jpg",
+      "sha256": "9d02943200f57847519739800b12f57978fc18aacc397441828d993011f26eaf",
+      "bytes": 1007550,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "84adf86c94a75245a840abd0d3efda726cdc92500bbd73a0cfeb35f18f522ddd",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:49:16+09:00"
+    },
+    "savanna": {
+      "file": "savanna.jpg",
+      "sha256": "1110ee10c95a15ff2376cd8477623121addf8f63d638ab26a53f05619015dee7",
+      "bytes": 992937,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "94ea5026687e553ea723a942f79c3ad292d8643001049e8fdf3b693e57d429db",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:49:28+09:00"
+    },
+    "orange-peel": {
+      "file": "orange-peel.jpg",
+      "sha256": "9c7d7576c28e98ddb2739dbc7cafeefdaab953ae75131e6b309053c3ee47d615",
+      "bytes": 578557,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "6d54f0d23e91538a0de0756d7f836379215a478e81765cc15c4625432a993cc3",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T22:49:53+09:00",
+      "cutout_file": "orange-peel.cutout.png",
+      "cutout_sha256": "c97560feadc5e3733291f54072446c25e743f8862bfe19658b60276de7779aa6",
+      "cutout_note": "re-keyed locally 2026-12-02 (enclosed backdrop pockets); no API call"
+    }
+  },
+  "request_id": "vox-greenland-parts-v1",
+  "project": "vox-greenland",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

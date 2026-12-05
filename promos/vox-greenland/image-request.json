@@ -1,0 +1,35 @@
+{
+  "project": "vox-greenland",
+  "request_id": "vox-greenland-parts-v1",
+  "artifact_name": "vox-greenland-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "compass-chart",
+      "prompt": "An antique brass navigation compass resting on an old hand-drawn sea chart with faint crossing rhumb lines and a compass rose; the chart has no readable text, letters or numbers. Warm window light from the left."
+    },
+    {
+      "id": "ship",
+      "aspect_ratio": "16:9",
+      "prompt": "A 16th-century three-masted sailing ship on rough grey-green sea under a cloudy sky, in the style of an old oil painting with visible brush texture. Plain sails, no flags, no emblems."
+    },
+    {
+      "id": "ice",
+      "prompt": "Aerial photograph of a vast white ice sheet with bright blue meltwater channels meeting a dark rocky coastline and the sea. No people, no buildings."
+    },
+    {
+      "id": "savanna",
+      "prompt": "Aerial photograph of a wide African savanna with scattered acacia trees and a winding river at golden hour, seen from high above. No people, no vehicles."
+    },
+    {
+      "id": "orange-peel",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "The peel of one orange removed and pressed flat on a surface, split into several connected petal-shaped segments with torn gaps between them, seen straight from above. Only the flattened peel."
+    }
+  ]
+}
