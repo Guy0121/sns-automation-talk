@@ -1,0 +1,7 @@
+[
+  {"src": "generated-images/night-sky.jpg", "out": "night.jpg", "mode": "duotone", "args": ["--tint", "#15233A", "--tint-strength", ".85", "--cell", "6"]},
+  {"src": "generated-images/forest.jpg", "out": "forest.jpg", "mode": "duotone", "args": ["--tint", "#6B5A3A", "--tint-strength", ".6", "--cell", "6.5"]},
+  {"src": "generated-images/deep-field.jpg", "out": "deep.jpg", "mode": "duotone", "args": ["--tint", "#2F5D7C", "--tint-strength", ".75", "--cell", "6"]},
+  {"src": "archival/poe-1848.png", "out": "poe.jpg", "mode": "duotone", "args": ["--tint", "#8A6A45", "--tint-strength", ".5", "--cell", "5.5"]},
+  {"src": "generated-images/telescope.cutout.png", "out": "telescope-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+]

@@ -1,0 +1,60 @@
+{
+  "images": {
+    "night-sky": {
+      "file": "night-sky.jpg",
+      "sha256": "5cbc4a449377f2a95ad155ec35123d62c60e0155f7e4a9e310973b73e5989354",
+      "bytes": 879788,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "8e3f0a63aed3f3409485ba24bff6ec0c2797a8413713e83b07151ec64a07101e",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T23:02:20+09:00"
+    },
+    "forest": {
+      "file": "forest.jpg",
+      "sha256": "7094ec7e516146b690e56bb0575bab1e1d48a98c8ab576a53ee92ffc1d4ae76c",
+      "bytes": 973775,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "0bc1a32eccd6273bb03f082b6db21db2078108edbc1894f66c00c799da2f4a8f",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T23:02:33+09:00"
+    },
+    "telescope": {
+      "file": "telescope.jpg",
+      "sha256": "3d0ba59a49c1a2a7c93f405ee468cd37b5549713b636444abea038cd1608a007",
+      "bytes": 456852,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "d38eae8bc88eab783cc3136424af23f2fd9c4f984eea26bb99d5f47094af5bf3",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T23:02:51+09:00",
+      "cutout_file": "telescope.cutout.png",
+      "cutout_sha256": "74508d946599fe43a595fd9c97a8b07341a0f91070d895f06c933338fd032cf9",
+      "cutout_note": "re-keyed locally 2026-12-02 (enclosed backdrop pockets); no API call"
+    },
+    "deep-field": {
+      "file": "deep-field.jpg",
+      "sha256": "308a4d855c1e0556e01db26da9055cf9e62b5c0a53d5d936c38f24db7977bfb5",
+      "bytes": 776339,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "2e34f6733e3681e0c31c936be845874c937131c20afb21750eee715e6329e7a9",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-02T23:03:05+09:00"
+    }
+  },
+  "request_id": "vox-night-parts-v1",
+  "project": "vox-night",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

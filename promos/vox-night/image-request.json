@@ -1,0 +1,30 @@
+{
+  "project": "vox-night",
+  "request_id": "vox-night-parts-v1",
+  "artifact_name": "vox-night-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "night-sky",
+      "prompt": "A photograph of a dark night sky full of stars with the Milky Way rising above the silhouette of a low hill. Deep blue-black sky. No people, no buildings, no lights on the ground."
+    },
+    {
+      "id": "forest",
+      "prompt": "Standing inside a dense forest of thin straight tree trunks that recede into the distance in every direction until the gaps are completely filled by more distant trunks; soft mist, muted colours, eye level."
+    },
+    {
+      "id": "telescope",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A 19th-century brass refracting telescope on a wooden tripod, side view, the whole instrument visible."
+    },
+    {
+      "id": "deep-field",
+      "prompt": "An astronomical deep-field style image: countless faint distant galaxies of many shapes and colours, spirals and ellipses, scattered on black space, photographic."
+    }
+  ]
+}

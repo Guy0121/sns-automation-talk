@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-night-v1",
+  "project": "vox-night",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "40077e980664908cfd732aa887452c22515387fae48bde23e23189482cbe232e",
+  "narration_sha256": "221449a5a9ef5186e6a37fabcd43967d56a6ac88abbcfad343a1af78a5131c4a",
+  "generated_audio_seconds": 56.65,
+  "wav_seconds": 56.65,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 64,
+  "monthly_reserved_after_request": 1634.0,
+  "monthly_hard_limit_seconds": 3000,
+  "generated_at_jst": "2026-12-02T23:12:21+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
