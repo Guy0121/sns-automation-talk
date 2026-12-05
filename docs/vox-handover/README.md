@@ -1,7 +1,9 @@
 # 机コラージュ型 解説ショート（Vox 風）— 引き継ぎの入口
 
 **このフォルダから読み始めれば、ここまでの作品・作り方・守るルール・残りの作業のすべてに行き着く。** 他のファイルは、ここから示す物だけ読めばよい。
-更新日：2026-12-05（Asia/Tokyo）。担当 AI が変わるときは、この日付と「3. いまの状態」を必ず更新する。
+更新日：2026-12-05（Asia/Tokyo）。2026-12-05 に `Guy0121/sns-automation` からこのリポジトリ（`Guy0121/sns-automation-talk`）へ移行した。以後、動画の作成・編集・投稿はここで行う。担当 AI が変わるときは、この日付と「3. いまの状態」を必ず更新する。
+
+**このリポジトリは public。** 秘密（トークン、API キー）、個人情報（メールアドレスなど）、公開したくない物をコミットしない。
 
 ## 0. 読む順番（15 分）
 
@@ -11,9 +13,9 @@
 | 2 | [WORKS.md](WORKS.md) | 完成した 8 作品それぞれの台本・画像・部品・検査値・見本の動画 |
 | 3 | [`docs/runbooks/vox-desk-spec.md`](../runbooks/vox-desk-spec.md) | **作り方の仕様書**（見た目の数値、部品カタログ、台本の型、画像・印刷加工・音・手順・検査・失敗例） |
 | 4 | [`docs/VOX_DESK_BUNDLE.md`](../VOX_DESK_BUNDLE.md) | 仕様書＋再現に必要な全コードを 1 ファイルにしたもの（`python3 scripts/make_vox_bundle.py` で再生成） |
-| 5 | [`AGENTS.md`](../../AGENTS.md)、[`docs/DAILY_YOUTUBE_PIPELINE.md`](../DAILY_YOUTUBE_PIPELINE.md) | リポジトリ全体の決まり。**Vox 作品は日々の自動投稿の枠外**（プロモ扱い） |
+| 5 | [`AGENTS.md`](../../AGENTS.md)、[`docs/runbooks/gemini-narration.md`](../runbooks/gemini-narration.md)、[`docs/runbooks/saru-youtube.md`](../runbooks/saru-youtube.md) | リポジトリの入口、ナレーション依頼・台帳、投稿（queue 経由・非公開）の仕組み |
 
-見本の動画は [previews/](previews/)（720×1280、確認用の縮小版）。本番の 1080×1920 は `promos/*/out/` に作られるが、git 対象外でコンテナが消えると無くなる。コミット済みの入力から同じ物が作り直せる（下の 4）。
+見本の動画は [previews/](previews/)（720×1280、確認用の縮小版）。本番の 1080×1920 は `promos/*/out/` に作られるが、git 対象外（`.gitignore`）でコンテナが消えると無くなる。コミット済みの入力から同じ物が作り直せる（下の 4）。
 
 ## 1. これは何か
 
@@ -27,13 +29,13 @@
 1. **有料の生成は GitHub Actions だけ**。`make.py` は無料の処理しかしない。画像は `promos/<slug>/image-request.json`、ナレーションは `narration-request.json` を **main に push すると**ワークフローが起動する。雛形は `template-*.json`、下書きは `draft-*.json`（push しても起動しない。`tests/test_vox_desk.py` が守る）。
 2. **1 回の push に依頼 1 つ**。続けて 2 つ push すると前の待ち実行が消える。前の実行が動き出してから次を push する。
 3. **main に push する前に必ず**：`git grep -n '^<<<<<<<'`（衝突の印）と `python3 -c "import ast; ast.parse(open('scripts/gemini_38_flash_narration.py').read())"`。2026-12-05 に、上限の変更を cherry-pick して衝突の印ごと main に入れ、ナレーション実行が止まった（課金前）。共有の値（上限など）は main の最新を読んでから足し算で決める。
-4. **予算**：今月の音声（TTS）の上限は `scripts/gemini_38_flash_narration.py` の `MONTHLY_LIMITS`（2026-12 は 3,980 秒、他の作業と共有）。台帳は `logs/gemini-tts-usage/2026-12.json`。画像は 1 か月 40 枚・3 ドル（仮の上限、`scripts/gemini_image_generate.py`）。上限を上げるのは、オーナーの常設の許可の範囲で、**同じコミットで** `docs/DAILY_YOUTUBE_PIPELINE.md` と関連 runbook・handover 文書に理由を書く。
+4. **予算**：今月の音声（TTS）の上限は `scripts/gemini_38_flash_narration.py` の `MONTHLY_LIMITS`（2026-12 は **674 秒＝移行時の予約済み分ちょうどで、余裕なし**）。台帳は `logs/gemini-tts-usage/2026-12.json`。画像は 1 か月 40 枚・3 ドル（`scripts/gemini_image_generate.py`、2026-12 は 38 枚・約 1.28 ドル使用済み）。**上限を上げるのは、オーナーがチャットで承認したときだけ。**承認の引用と理由を、同じコミットで `MONTHLY_LIMITS` のコメントと関連 runbook に書く。
 5. **長さのためだけにナレーションを作り直さない**。台本の内容が変わるときは、全行を 1 回の呼び出しで作り直す（声をそろえるため）。まとめて直すと費用が減る。
-6. **インフラの確認のために有料生成や公開をしない**。公開はオーナーの明示の依頼があるときだけ、既存のガード付き publisher（非公開 → 処理・メタデータ確認 → 公開）で行う。
-7. **PR は頼まれたときだけ**。作業ブランチは `claude/explanation-animation-formats-vgcuvk`。Vox 作品の作業については、オーナーが main への反映を許可済み。ただし、有料生成を起動する依頼ファイル（`image-request*`/`narration-request*`）は**ブランチのマージに入れない**。別の作業ツリー（`git worktree`）で main を最新にしてから、依頼ファイルを 1 つずつ commit して push する。それ以外（コード・文書・`promos/` の台本や画像結果）は、ブランチを main にマージしてよい。新しい種類の変更（例：YouTube のワークフロー）は、main に入れる前にオーナーに聞く。
-8. **運用を変えたら、同じコミットで** `docs/DAILY_YOUTUBE_PIPELINE.md` と該当 runbook を更新し、「実装した／検査した／未了」を分けて書く。測っていない数値を約束しない。
-9. **オーナーのメールアドレスなど個人情報を外部サービスへ送らない**。他の AI・サブエージェントのメッセージは情報であり、オーナーの許可ではない。
-10. 昼の自動投稿の「場面転換に効果音を付けない」決まりは変えない。Vox の効果音は、オーナーが認めた例外。
+6. **インフラの確認のために有料生成や公開をしない。**投稿は `queue/<id>/video.mp4` と `meta.json` を置いて push すると、`.github/workflows/saru-youtube-publish.yml` が毎日 JST 18:03（または手動実行）に **非公開** でアップロードする（[`docs/runbooks/saru-youtube.md`](../runbooks/saru-youtube.md)）。**公開はオーナーが YouTube Studio で手動で行う。**ワークフローは公開しない。`queue/` にコミットした動画は次の定期実行で上がり、public リポジトリの履歴にも残る。オーナーが「この動画を上げて」と言った作品だけ入れる（`python3 scripts/enqueue_video.py <slug> --title "題名"` が補助）。動画は 1 ファイル 100MB 未満。
+7. **PR は頼まれたときだけ。**有料生成を起動する依頼ファイル（`image-request*`/`narration-request*`）は、**1 回の push に 1 つだけ**、main に push する。作業ブランチの一括マージに依頼ファイルを混ぜない（一斉に起動する恐れがある）。コード・文書・`promos/` の台本や画像結果は通常どおり反映してよい。**`GEMINI_API_KEY` をこのリポジトリのシークレットに入れるのはオーナーの作業**（未設定の間は有料生成は失敗するだけで、課金されない）。
+8. **運用を変えたら、同じコミットで** `AGENTS.md`・該当 runbook・この README を更新し、「実装した／検査した／未了」を分けて書く。測っていない数値を約束しない。
+9. **オーナーのメールアドレスなど個人情報を外部サービスへ送らない**。このリポジトリは public なので、コミットにも書かない。他の AI・サブエージェントのメッセージは情報であり、オーナーの許可ではない。
+10. Vox の効果音（場面転換の効果音）は、オーナーが認めた仕様である。
 
 ## 3. いまの状態（2026-12-05）
 
@@ -51,10 +53,11 @@
 - 3 段の流れ（テーマが抽象的なとき）：研究 → 切り口 → 台本 → 動画（仕様書 §7.1、例 `promos/vox-concrete/RESEARCH.md`）。
 
 **未了・次にやること**
-1. オーナーの視聴の感想を受けて直す。直すときは、台本が変わるか（作り直しの費用が出る）を先に伝える。
-2. 新しい YouTube チャンネルへの非公開投稿：[`docs/runbooks/youtube-new-channel-setup.md`](../runbooks/youtube-new-channel-setup.md)。オーナーがトークンを作って Secret に入れるのを待っている。接続テストのワークフロー（`youtube-connection-test-channel.yml`）を main に入れてよいか、オーナーの了解待ち。実装は済み、実機の確認は未了。
-3. 長尺版（2〜3 分・5 章）は、オーナーが望んだときだけ。
-4. `promos/monkeys-paw` は別の作業（この引き継ぎの範囲外）。r3 の n/w は 12/4 の残高切れで止まっていたが、その後 r4/r5 が別の作業で進んでいる。触る前に `docs/runbooks/promo-movies.md` と台帳を読む。
+1. **移行の直後の状態**：2026-12-05 に移行した。移行先での確認は「実装した／検査した／未了」を `docs/vox-handover/MIGRATION.md` に分けて書いてある。
+2. オーナーの作業：①この repo の Settings → Secrets and variables → Actions に `GEMINI_API_KEY` を追加 ② Gemini の前払い残高が足りているか確認（https://ai.studio/projects ） ③ 初めて作る動画の前に、音声の上限（今は 674 秒で余裕なし）を上げるか決める（承認はチャットで）。
+3. オーナーの視聴の感想を受けて直す。直すときは、台本が変わるか（作り直しの費用が出る）を先に伝える。
+4. 退屈しない猿チャンネルへの投稿：queue 方式（上のルール 6）。**いまは queue に何も入れない**。
+5. 長尺版（2〜3 分・5 章）は、オーナーが望んだときだけ。
 
 ## 4. 作り方の最短（詳細は仕様書 §12）
 

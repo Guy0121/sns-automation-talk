@@ -54,7 +54,7 @@ class PromoNarrationTest(unittest.TestCase):
             promo.validate(request(lines=[{"id": "a", "text": "x"}, {"id": "a", "text": "y"}, {"id": "b", "text": "z"}]))
 
     def test_checked_in_request_is_valid(self):
-        path = Path(__file__).resolve().parents[1] / "promos" / "banner-studio" / "narration-request.json"
+        path = Path(__file__).resolve().parents[1] / "promos" / "vox-hertz" / "narration-request.json"
         promo.validate(json.loads(path.read_text(encoding="utf-8")))
 
     def test_single_speaker_shapes_use_one_narrator_and_never_other_models(self):
