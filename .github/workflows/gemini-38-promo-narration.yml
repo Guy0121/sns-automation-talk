@@ -1,0 +1,136 @@
+name: Generate Gemini 3.8 Flash promo narration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'promos/**/narration-request*.json'
+      - 'promos/**/narration/recover.json'
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: Repository path to promos/<name>/narration-request*.json
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: gemini-38-promo-narration-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synthesize:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      DISPATCH_PATH: ${{ inputs.request_path }}
+      OUTPUT_DIR: promo-narration-output
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Resolve request
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            request="$DISPATCH_PATH"
+          else
+            changed="$(git diff --name-only '${{ github.event.before }}' "$GITHUB_SHA" -- 'promos/**/narration-request*.json' 'promos/**/narration/recover.json' | head -n 1)"
+            if [[ "$changed" == */narration/recover.json ]]; then
+              request="${changed%/narration/recover.json}/narration-request.json"
+              echo "RECOVERY_MODE=true" >> "$GITHUB_ENV"
+              echo "RECOVER_RUN_ID=$(python3 -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["run_id"]))' "$changed")" >> "$GITHUB_ENV"
+            else
+              request="$changed"
+            fi
+          fi
+          [[ "$request" == promos/*/narration-request*.json && -f "$request" ]]
+          echo "REQUEST_PATH=$request" >> "$GITHUB_ENV"
+          echo "ARTIFACT_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["artifact_name"])' "$request")" >> "$GITHUB_ENV"
+      - name: Move to latest main before reserving (serialized runs start on older commits)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A queued run would otherwise reserve against a stale ledger and conflict on persist.
+          git fetch --no-tags --depth=2 origin main
+          git reset -q --hard FETCH_HEAD
+          # The request bytes must be exactly those of the triggering commit.
+          cmp <(git show "$GITHUB_SHA:$REQUEST_PATH") "$REQUEST_PATH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'requests>=2.32,<3'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        if: env.RECOVERY_MODE != 'true'
+      - name: Download the paid run's artifact (no API call)
+        if: env.RECOVERY_MODE == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}-promo-narration
+          run-id: ${{ env.RECOVER_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: recovered-artifact
+      - name: Recover existing paid audio without another API call
+        if: env.RECOVERY_MODE == 'true'
+        run: python scripts/recover_promo_narration.py --request "$REQUEST_PATH" --artifact-dir recovered-artifact --run-id "$RECOVER_RUN_ID"
+      - name: Generate single-narrator audio (one continuous call)
+        if: env.RECOVERY_MODE != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUTPUT_DIR"
+          python scripts/gemini_38_promo_narration.py --request "$REQUEST_PATH" --output-dir "$OUTPUT_DIR" 2>&1 | tee "$OUTPUT_DIR/generation.log"
+      - name: Upload audio candidate for listening/timing QA
+        if: always() && env.RECOVERY_MODE != 'true'
+        continue-on-error: true   # the audio is persisted by commit below; a full artifact quota must not fail the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}-promo-narration
+          path: |
+            ${{ env.OUTPUT_DIR }}/narration.wav
+            ${{ env.OUTPUT_DIR }}/candidate.wav
+            ${{ env.OUTPUT_DIR }}/narration-result.json
+            ${{ env.OUTPUT_DIR }}/attempts.json
+            ${{ env.OUTPUT_DIR }}/generation.log
+            logs/gemini-tts-usage/*.json
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Persist ledger, result and checkpoint
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add logs/gemini-tts-usage
+          dir="$(dirname "$REQUEST_PATH")"
+          if [[ -f "$dir/narration/narration-result.json" ]]; then
+            git add "$dir/narration/narration-result.json" "$dir/narration/narration.wav"
+          elif [[ -f "$OUTPUT_DIR/generation.log" ]]; then
+            mkdir -p "$dir/narration"
+            python3 - "$OUTPUT_DIR/generation.log" "$OUTPUT_DIR/attempts.json" "$dir/narration/narration-error.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          log = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          att = Path(sys.argv[2])
+          out = {"error_tail": log[-2000:]}
+          if att.exists():
+              out["attempts"] = json.loads(att.read_text(encoding="utf-8"))
+          Path(sys.argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+            git add "$dir/narration/narration-error.json"
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Gemini 3.8 Flash promo narration outcome for $ARTIFACT_NAME"
+            # main moves while a run synthesizes (other sessions push); a single pull+push lost paid audio twice on 2026-10-22, so retry
+            ok=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push; then ok=1; break; fi
+              sleep $((i * 5))
+            done
+            [[ "$ok" == 1 ]]
+          fi

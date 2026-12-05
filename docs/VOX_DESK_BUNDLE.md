@@ -11,7 +11,7 @@
 - **お手本の実装**：`promos/vox-greenland/film2/scenes.js`（共通部品だけで組んだ完成品）
 - **雛形**：`promos/vox-shorts/template/`（`make.py new` が複製する）
 - **全コード入りの1ファイル**：`docs/VOX_DESK_BUNDLE.md`（`python3 scripts/make_vox_bundle.py` で再生成）
-- **位置づけ**：日々の自動投稿の枠外（プロモ扱い）。公開はオーナーの明示の承認があるときだけ、既存のガード付き publisher で行う。効果音はこの型ではオーナー指示による例外で、日々の動画の「場面転換の効果音なし」ルールは変えない。
+- **位置づけ**：`sns-automation-talk` で作る解説ショートの制作仕様。投稿は `queue/<id>/video.mp4` ＋ `meta.json` を置いて **非公開** でアップロードし（`docs/runbooks/saru-youtube.md`）、**公開はオーナーが YouTube Studio で手動で行う**。効果音はこの型ではオーナー指示による仕様。
 
 ---
 

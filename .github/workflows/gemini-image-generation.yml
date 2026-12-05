@@ -1,0 +1,113 @@
+name: Generate Gemini images (video parts)
+
+# Same shape as gemini-38-promo-narration.yml: a committed request file (or a manual dispatch) triggers ONE ledger-guarded run.
+# Paid calls: one per image, reserved in logs/gemini-image-usage/YYYY-MM.json before the call. See docs/runbooks/gemini-images.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'promos/**/image-request*.json'
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: Repository path to promos/<name>/image-request*.json
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-image-generation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      DISPATCH_PATH: ${{ inputs.request_path }}
+      OUTPUT_DIR: image-output
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Resolve request
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            request="$DISPATCH_PATH"
+          else
+            request="$(git diff --name-only '${{ github.event.before }}' "$GITHUB_SHA" -- 'promos/**/image-request*.json' | head -n 1)"
+          fi
+          [[ "$request" == promos/*/image-request*.json && -f "$request" ]]
+          echo "REQUEST_PATH=$request" >> "$GITHUB_ENV"
+          echo "ARTIFACT_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["artifact_name"])' "$request")" >> "$GITHUB_ENV"
+      - name: Move to latest main before reserving (serialized runs start on older commits)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=2 origin main
+          git reset -q --hard FETCH_HEAD
+          # The request bytes must be exactly those of the triggering commit (dispatch runs on main already).
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            cmp <(git show "$GITHUB_SHA:$REQUEST_PATH") "$REQUEST_PATH"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'requests>=2.32,<3' 'Pillow>=10,<14' 'numpy>=1.26,<3'
+      - name: Generate images (one paid call per image, ledger reserved first)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUTPUT_DIR"
+          python scripts/gemini_image_generate.py --request "$REQUEST_PATH" --output-dir "$OUTPUT_DIR" 2>&1 | tee "$OUTPUT_DIR/generation.log"
+      - name: Upload images for review
+        if: always()
+        continue-on-error: true   # images are persisted by the commit below; a full artifact quota must not fail the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}-gemini-images
+          path: |
+            ${{ env.OUTPUT_DIR }}/*
+            logs/gemini-image-usage/*.json
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Persist ledger, images and result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          [[ -d logs/gemini-image-usage ]] && git add logs/gemini-image-usage
+          dir="$(dirname "$REQUEST_PATH")"
+          if [[ -d "$dir/generated-images" ]]; then
+            git add "$dir/generated-images"
+          fi
+          if [[ -f "$OUTPUT_DIR/generation.log" ]] && ! grep -q '^Generated/verified' "$OUTPUT_DIR/generation.log"; then
+            mkdir -p "$dir/generated-images"
+            python3 - "$OUTPUT_DIR/generation.log" "$OUTPUT_DIR/attempts.json" "$dir/generated-images/image-error.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          log = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          att = Path(sys.argv[2])
+          out = {"error_tail": log[-2000:]}
+          if att.exists():
+              out["attempts"] = json.loads(att.read_text(encoding="utf-8"))
+          Path(sys.argv[3]).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+            git add "$dir/generated-images/image-error.json"
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Gemini image generation outcome for $ARTIFACT_NAME"
+            # main moves while a run generates (other sessions push), so retry like the narration workflow
+            ok=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((i * 5))
+            done
+            [[ "$ok" == 1 ]]
+          fi
