@@ -1,0 +1,73 @@
+{
+  "images": {
+    "road": {
+      "file": "road.jpg",
+      "sha256": "a41e9c9498ace66cfcc0acda6cf943a94080f483aceb4c522c51abbc49154ae0",
+      "bytes": 875682,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "1cdcb6220470e541d54373f4a90321bee3160094b26566a273c80d20f3cdfcfc",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T13:33:37+09:00"
+    },
+    "cinnamon": {
+      "file": "cinnamon.jpg",
+      "sha256": "0227100a9893d320e0e8f993f61cc4f7ee103d390eba63adc8e34dc453fbe729",
+      "bytes": 677297,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "d194db8319b13c2776fca372ef5d1b315cfbd581ec0191d8eaf340c4f1caf0f1",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T13:33:52+09:00",
+      "cutout_file": "cinnamon.cutout.png",
+      "cutout_sha256": "ba2130cabad8cf7c4dff62b3b225cd0ba4917b99846e35b0b442b66b6ed3a120"
+    },
+    "pond": {
+      "file": "pond.jpg",
+      "sha256": "5a4a6308f220a10255ccf5dbd2e144085f8ed76317fd2a3f1316493b510b6d59",
+      "bytes": 1069833,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "c44d40cb8588f2e36672ddd98ca2a7ce681145ad6e18cd886364a0528628fb6e",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T13:34:10+09:00"
+    },
+    "prom": {
+      "file": "prom.jpg",
+      "sha256": "a4c76f91e55c9643eaf63f0f2a190f301357ba7a46ad02538f9e308df72379e7",
+      "bytes": 922217,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "7aaeaf18136ab9f9a3ef40a674a7bba81717ab8fbc428ed2390d20eb2700a69f",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T16:51:58+09:00"
+    },
+    "mic": {
+      "file": "mic.jpg",
+      "sha256": "56a0fd7060a5a156dcf013025b799c56368461800c6457d7566079040796cef5",
+      "bytes": 610647,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "6d1a1604101fa36b8777d3a400d41db993ca46c59041b6a5a5ee82956789bf5b",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T16:52:13+09:00",
+      "cutout_file": "mic.cutout.png",
+      "cutout_sha256": "e7294623fc6d4d36adbe8f068eaa9328f7474dab21b902d4c2d546cade2ecc95"
+    }
+  },
+  "request_id": "vox-concrete-parts-v2",
+  "project": "vox-concrete",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

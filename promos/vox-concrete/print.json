@@ -1,0 +1,6 @@
+[
+  {"src": "generated-images/prom.jpg", "out": "prom.jpg", "mode": "duotone", "args": ["--tint", "#C0533E", "--tint-strength", "0.55", "--cell", "6"]},
+  {"src": "generated-images/prom.jpg", "out": "prom-mosaic.jpg", "mode": "duotone", "args": ["--tint", "#C0533E", "--tint-strength", "0.55", "--cell", "6", "--mosaic", "16"]},
+  {"src": "generated-images/mic.cutout.png", "out": "mic-sticker.png", "mode": "sticker", "args": ["--border", "16"]},
+  {"src": "asset/cinnamon.rekey.png", "out": "cinnamon-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+]
