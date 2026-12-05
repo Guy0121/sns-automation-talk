@@ -1,0 +1,20 @@
+{
+  "project": "__SLUG__",
+  "request_id": "__SLUG__-v1",
+  "artifact_name": "__SLUG__-v1",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "duration_seconds": 60,
+  "lines": [
+    {"id": "n01", "text": "__HOOK: the surprising question or claim, 25-32 characters__"},
+    {"id": "n02", "text": "__THE TWIST: the surprising fact with a number__"},
+    {"id": "n03", "text": "__THE SOURCE: who / when / where (a document, a person, an event)__"},
+    {"id": "n04", "text": "__MECHANISM 1__"},
+    {"id": "n05", "text": "__MECHANISM 2__"},
+    {"id": "n06", "text": "__EVIDENCE: numbers / comparison__"},
+    {"id": "n07", "text": "__CONSEQUENCE__"},
+    {"id": "n08", "text": "__PRINCIPLE: the general rule behind it__"},
+    {"id": "n09", "text": "__TAKEAWAY: one quiet sentence that reframes the hook__"}
+  ]
+}

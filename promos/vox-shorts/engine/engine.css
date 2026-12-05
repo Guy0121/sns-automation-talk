@@ -1,0 +1,20 @@
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EEE9DF;font-family:'Noto Serif JP',serif;color:#1A1A1A}
+#bg{position:absolute;inset:-40px;background-size:cover;background-position:center}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.card{position:absolute;transform-origin:50% 50%;will-change:transform}
+.card svg{display:block;overflow:visible}
+#hd{position:absolute;left:70px;top:205px;width:960px;z-index:2}
+#h1{font-size:60px;font-weight:700;line-height:1.2;white-space:nowrap}
+#h2{font-size:100px;font-weight:900;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.hl{background:linear-gradient(#FFD84A,#FFD84A) no-repeat 0 85%/var(--w,0%) 48%;padding:0 .05em}
+#sub{position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:center;z-index:3}
+#sub span{font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:44px;line-height:1.45;background:#FBFAF6;padding:10px 26px;box-shadow:4px 6px 0 rgba(0,0,0,.18);text-align:center;max-width:900px}
+#foot{position:absolute;left:70px;top:1590px;font-size:24px;line-height:1.5;z-index:3}
+.marker{font-family:'Noto Sans JP',sans-serif;font-weight:900;white-space:nowrap}
+.note,.credit{font-family:'Noto Sans JP',sans-serif;font-weight:700;color:#4A4A4A;white-space:nowrap}
+.credit{font-size:20px}
+.sticky{background:#FFE97A;box-shadow:6px 10px 14px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Sans JP';line-height:1.25;text-align:center}
+#grain{position:absolute;inset:-64px;opacity:.10;pointer-events:none;mix-blend-mode:multiply;z-index:4}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(60,40,20,.22));z-index:4}
+svg text{font-family:'Noto Sans JP',sans-serif}

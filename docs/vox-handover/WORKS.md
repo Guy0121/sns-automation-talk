@@ -1,0 +1,229 @@
+# 作品一覧（自動生成）
+
+`python3 scripts/make_vox_handover.py` が、各 `promos/vox-*/` のファイルから作る。手で編集しない。手書きの説明は README.md。
+見本の動画は確認用の縮小版。本番の書き出し（1080×1920）は、コミット済みの入力から `make.py render <slug>` で同じものが作れる（約 3 分）。
+
+## vox-sky — 空はなぜ青いのか（夕焼けは赤いのに）
+
+最初の Vox 風。机版ではなく平らなコラージュ版。ここで作った机の紙 `generated-images/paper-bg.jpg` を全作品が使う。QA の記録ファイルなし。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-sky/film/`（`make.py render vox-sky` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-sky/narration-request.json`（vox-sky-v1）、`promos/vox-sky/image-request.json`（vox-sky-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-sky/narration/narration.wav`、`promos/vox-sky/generated-images/` |
+| 検査 | 記録なし |
+| 音声の実測 | 46.45 秒（声 Charon） |
+| 画像 | 6 枚、約 0.20 ドル（paper-bg, sky-photo, sunset-photo, prism-photo, journal, globe） |
+| 見本 | [previews/vox-sky.mp4](previews/vox-sky.mp4)（720×1280、確認用の縮小版） |
+| 使った部品 | — |
+
+台本（ナレーションの全文）:
+
+1. 空は、なぜ青いのでしょうか。夕焼けは、赤いのに。
+2. この謎に、数式で答えを出したのは、千八百七十一年の、一本の論文でした。
+3. 書いたのは、のちのレイリーきょう。
+4. 光は、空気の粒にぶつかると、散らばります。
+5. 波の短い青は、波の長い赤より、およそ六倍も、散らばりやすい。
+6. だから昼間は、散らばった青い光が、空いっぱいに広がります。
+7. ところが夕方、太陽の光は、地平線すれすれから届きます。
+8. 通り抜ける空気は、真上からの、数十倍。青は、途中で散りきってしまう。
+9. 残った赤だけが、目に届く。それが、夕焼けの色です。
+
+## vox-greenland — 地図でグリーンランドがアフリカと同じ大きさに見えるのはなぜか（メルカトル図法）
+
+机版の基準作（お手本）。`film` は平らな初版。地図は Natural Earth をモーフ、ティソーの指示円。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-greenland/film2/`（`make.py render vox-greenland` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-greenland/narration-request.json`（vox-greenland-v1）、`promos/vox-greenland/image-request.json`（vox-greenland-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-greenland/narration/narration.wav`、`promos/vox-greenland/generated-images/` |
+| 検査（`make.py qa`） | 46.5 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.3 dBFS、合格 |
+| 音声の実測 | 50.33 秒（声 Charon） |
+| 画像 | 5 枚、約 0.17 ドル（compass-chart, ship, ice, savanna, orange-peel） |
+| 見本 | [previews/vox-greenland.mp4](previews/vox-greenland.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-greenland-contact.jpg) |
+| 使った部品 | `arrow`, `clipping`, `cover`, `hand`, `leader`, `loop`, `map`, `mono`, `numeral`, `print`, `ring`, `serif`, `sheet`, `squares`, `tab`, `table`, `tape` |
+| 画面の出典 | 地図データ：Natural Earth（PD）　面積：アフリカ3037万km²／グリーンランド216万km² ／ 写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 地図で見ると、グリーンランドは、アフリカとほぼ同じ大きさです。
+2. でも実際の面積は、アフリカのほうが、およそ十四倍も大きい。
+3. 犯人は、千五百六十九年に作られた、メルカトル図法。
+4. 船乗りのための地図でした。コンパスの角度を変えずに進む航路が、まっすぐの線になる。
+5. その代わりに、北や南へ行くほど、陸地を大きく引き伸ばします。
+6. 北緯六十度では、面積がおよそ四倍。北緯八十度では、三十倍を超えます。
+7. だから、北の果てのグリーンランドは、実物よりずっと大きく描かれるのです。
+8. 丸い地球を平らな紙にすると、どこかが必ず、ゆがみます。
+9. 地図は、何かを正しく見せるために、何かを、ゆがめているのです。
+
+## vox-comet — 飛行機の窓はなぜ丸いのか（コメット機の事故）
+
+`film` は初版。写真に ring、亀裂の写真の上に描く線、応力の流れの図。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-comet/film2/`（`make.py render vox-comet` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-comet/narration-request.json`（vox-comet-v1）、`promos/vox-comet/image-request.json`（vox-comet-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-comet/narration/narration.wav`、`promos/vox-comet/generated-images/` |
+| 検査（`make.py qa`） | 47.1 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 51.12 秒（声 Charon） |
+| 画像 | 5 枚、約 0.17 ドル（airliner, square-window, oval-window, crack, sea） |
+| 見本 | [previews/vox-comet.mp4](previews/vox-comet.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-comet-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `map`, `mapDefs`, `mono`, `numeral`, `pin`, `print`, `ring`, `rule`, `sans`, `serif`, `sheet`, `stamp`, `sticky`, `timeline` |
+| 画面の出典 | 出典：FAA Lessons Learned（Comet 1）、英国の事故調査報告（HMSO, 1955） ／ 写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 飛行機の窓は、なぜ丸いのか。
+2. その理由は、七十年あまり前の、二つの墜落事故にあります。
+3. 千九百五十四年。世界初のジェット旅客機コメットが、三か月のうちに二機、空の上で、ばらばらになりました。
+4. 原因を探るため、イギリスの研究所は、機体を丸ごと、水槽に沈めました。
+5. 水の圧力で、離陸と着陸を、何千回もくり返す。飛行を、まねしたのです。
+6. すると、四角い窓の角から、ひびが走りました。
+7. 角があると、そこに力が集まる。くり返されるうちに金属が疲れて、裂けるのです。
+8. それ以来、旅客機の窓は、角のない、丸い形になりました。
+9. あの丸い窓は、事故から学んだ形なのです。
+
+## vox-night — 夜空はなぜ暗いのか（オルバースのパラドックス）
+
+パブリックドメインの肖像（ポー 1848）を `archival/` に。星・光が満ちる `s.anim`、赤方偏移の波。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-night/film2/`（`make.py render vox-night` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-night/narration-request.json`（vox-night-v1）、`promos/vox-night/image-request.json`（vox-night-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-night/narration/narration.wav`、`promos/vox-night/generated-images/` |
+| 検査（`make.py qa`） | 52.2 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 56.65 秒（声 Charon） |
+| 画像 | 4 枚、約 0.13 ドル（night-sky, forest, telescope, deep-field） |
+| 見本 | [previews/vox-night.mp4](previews/vox-night.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-night-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `loop`, `mono`, `numeral`, `plate`, `print`, `sticky`, `tab`, `tape` |
+| 画面の出典 | 出典：E. A. Poe『Eureka』(1848)、H. W. M. Olbers (1823)、Planck 2018 ／ ポーの写真：1848年（PD）　その他の写真：AI生成イメージ（Gemini）を網点加工 |
+
+台本（ナレーションの全文）:
+
+1. 宇宙に星が無数にあるなら、夜空は、なぜ暗いのでしょうか。
+2. どの方向を見ても、視線の先には、いつか必ず星があるはず。
+3. それなら夜空は、太陽の表面のように、まぶしく光っていても、おかしくない。
+4. この矛盾は、オルバースのパラドックスと呼ばれ、長く天文学者を悩ませました。
+5. 千八百四十八年。答えに近づいたのは、作家の、エドガー・アラン・ポーでした。
+6. 遠すぎる星の光は、まだ、ここに届いていないのではないか。
+7. いまの答えも、その方向です。宇宙には、およそ百三十八億年前という、始まりがある。
+8. それより遠くの光は、まだ届かない。しかも宇宙が膨らむせいで、遠い光ほど、弱く引き伸ばされる。
+9. 夜空の暗さは、宇宙に始まりがあったことを、静かに物語っているのです。
+
+## vox-signal — 緑なのに、なぜ青信号か（色名と法令）
+
+信号の緑だけ 3 色目のインク（`--spot-hue/--spot-ink`）。色名の範囲の帯は模式図。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-signal/film/`（`make.py render vox-signal` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-signal/narration-request.json`（vox-signal-v1）、`promos/vox-signal/image-request.json`（vox-signal-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-signal/narration/narration.wav`、`promos/vox-signal/generated-images/` |
+| 検査（`make.py qa`） | 56.2 秒、1080×1920、30/1 fps、-14.2 LUFS、ピーク -1.3 dBFS、合格 |
+| 音声の実測 | 60.96 秒（声 Charon） |
+| 画像 | 4 枚、約 0.13 ドル（signal-green, signal-1930, aoringo, leaves） |
+| 見本 | [previews/vox-signal.mp4](previews/vox-signal.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-signal-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `map`, `mono`, `numeral`, `pin`, `print`, `rule`, `sans`, `serif`, `sheet`, `stamp`, `sticky`, `tab`, `tape`, `wobble` |
+| 画面の出典 | 出典：道路交通法施行令（青色の灯火）、各県警察・交通安全団体の信号機の歴史の解説 ／ 色の帯は模式図　写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 信号の「青」は、どう見ても緑色です。なのに、なぜ青と呼ぶのでしょうか。
+2. 日本で最初の電気式の信号機は、千九百三十年、東京の日比谷の交差点に置かれました。
+3. アメリカ製で、色は赤、黄、そして緑。当時の決まりでも「緑信号」と書かれていました。
+4. ところが人々は、その緑の光を、青信号と呼びました。
+5. 日本語の「青」は、もともと緑まで含む言葉です。青葉、青りんご、青虫。どれも緑色です。
+6. 千九百四十七年。呼び名に合わせて、法令のほうが「青色」に書き換えられました。
+7. 色は変えずに、言葉のほうを変えたのです。
+8. さらに千九百七十三年。国際的に緑と認められる範囲で、できるだけ青に近い色にすると決めました。
+9. 青信号は、日本語の「青」の広さが、交差点に残した色なのです。
+
+## vox-summit — 宇宙にいちばん近い山頂（チンボラソ対エベレスト、WGS84 で距離を計算）
+
+写真を作り直した v2（`image-request-v2.json`）で再書き出し。v1 の 2 枚はコラージュ風の絵で採用しなかった。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-summit/film/`（`make.py render vox-summit` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-summit/narration-request.json`（vox-summit-v1）、`promos/vox-summit/image-request.json`（vox-summit-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-summit/narration/narration.wav`、`promos/vox-summit/generated-images/` |
+| 検査（`make.py qa`） | 52.0 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 56.06 秒（声 Charon） |
+| 画像 | 3 枚、約 0.10 ドル（chimborazo, everest, earth-limb） |
+| 見本 | [previews/vox-summit.mp4](previews/vox-summit.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-summit-contact.jpg) |
+| 使った部品 | `cover`, `hand`, `leader`, `map`, `mono`, `numeral`, `pin`, `print`, `sans`, `serif`, `sheet`, `stamp`, `sticky`, `table`, `tape` |
+| 画面の出典 | 出典：NOAA「Earth\ |
+
+台本（ナレーションの全文）:
+
+1. 地球でいちばん宇宙に近い山頂は、どこでしょう。エベレストではありません。
+2. エベレストは、海面からの高さなら世界一。八千八百四十八メートルです。
+3. でも、地球の中心から測ると、もっと遠い山頂があります。
+4. 南米エクアドルの火山、チンボラソ。高さは、六千二百六十三メートルしかありません。
+5. 秘密は、地球の形です。地球は回っているので、赤道のあたりが少し、ふくらんでいます。
+6. 赤道までの半径は、北極までより、およそ二十一キロも長いのです。
+7. チンボラソは、赤道のすぐ近く。ふくらみの、てっぺんに立っています。
+8. その山頂は、地球の中心から六千三百八十四キロ。エベレストより、およそ二キロ遠いのです。
+9. どの物差しで測るかで、世界一は入れ替わるのです。
+
+## vox-hertz — 日本の電気はなぜ東西で周波数が違うのか（50/60 Hz）
+
+日本を東西に塗り分けた地図、波の図。12/3 に残高切れ（HTTP 402）で止まり、12/5 にチャージ後に再実行して完成。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-hertz/film/`（`make.py render vox-hertz` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-hertz/narration-request.json`（vox-hertz-v1）、`promos/vox-hertz/image-request.json`（vox-hertz-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-hertz/narration/narration.wav`、`promos/vox-hertz/generated-images/` |
+| 検査（`make.py qa`） | 56.5 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.2 dBFS、合格 |
+| 音声の実測 | 61.0 秒（声 Charon） |
+| 画像 | 4 枚、約 0.13 ドル（dynamo, pylons, bulb, converter） |
+| 見本 | [previews/vox-hertz.mp4](previews/vox-hertz.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-hertz-contact.jpg) |
+| 使った部品 | `bars`, `clipping`, `cover`, `hand`, `leader`, `map`, `mono`, `numeral`, `print`, `sans`, `serif`, `sheet`, `stamp`, `sticky`, `tab`, `tape` |
+| 画面の出典 | 出典：電気学会『電気技術史』第83号（2020）「日本に50Hzと60Hzとが並存する理由」、資源エネルギー庁・電力広域的運営推進機関の資料 ／ 境界線はおおよそ　地図データ：Natural Earth（PD）　写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 日本の電気は、東と西で違います。東は五十ヘルツ、西は六十ヘルツ。
+2. 一つの国の中で、電気の周波数が二つに分かれている。世界でも珍しい国です。
+3. 始まりは明治。千八百九十五年、東京電灯が、ドイツ製の発電機で送電を始めます。五十ヘルツでした。
+4. いっぽう大阪電灯は、千八百九十七年、アメリカ製の発電機を入れます。こちらは六十ヘルツでした。
+5. 町ごとに電気が広がるほど、機械が増えて、もう揃えられなくなりました。
+6. その重さが見えたのは、二千十一年。東日本大震災のときです。
+7. 西から東へ送れる電気は、周波数を変える設備を通る、およそ百万キロワットまででした。
+8. いまは設備を増やし、二百十万キロワットまで送れるようになっています。
+9. 百三十年前の、発電機の買い物が、いまも日本の電気を、二つに分けているのです。
+
+## vox-concrete — 「何かを残したいんだよね」はなぜ浅く聞こえるのか（話の解像度）
+
+研究→切り口→台本の 3 段で作った最初の作品（`RESEARCH.md`）。v1（遠い・解釈レベル理論）→ v2（解像度、実験の手順、島田紳助の趣旨）→ v3（共感の例を戻す、付箋の再設計、机 3×3）。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-concrete/film/`（`make.py render vox-concrete` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-concrete/narration-request.json`（vox-concrete-v3）、`promos/vox-concrete/image-request.json`（vox-concrete-parts-v2） |
+| 生成物（コミット済み） | `promos/vox-concrete/narration/narration.wav`、`promos/vox-concrete/generated-images/` |
+| 検査（`make.py qa`） | 79.7 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.3 dBFS、合格 |
+| 音声の実測 | 85.64 秒（声 Charon） |
+| 画像 | 5 枚、約 0.17 ドル（road, cinnamon, pond, prom, mic） |
+| 見本 | [previews/vox-concrete.mp4](previews/vox-concrete.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-concrete-contact.jpg) |
+| 使った部品 | `clipping`, `hand`, `mono`, `plate`, `print`, `rule`, `sans`, `serif`, `sheet`, `stamp`, `sticky`, `tab` |
+| 画面の出典 | 出典：Stephens, Silbert & Hasson (2010, PNAS)、González et al. (2006, NeuroImage)、Rozenblit & Keil (2002, Cognitive Science)、島田紳助『自己プロデュース力』(2009) の趣旨（要約） ／ 図は模式図、例文と一部の単語は例　写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 「死ぬまでに、何かを残したいんだよね」。そう言われると、なぜか浅く感じる。なぜでしょうか。
+2. 話の解像度が、低いからです。「何か」には、何も映っていません。
+3. 島田紳助さんも、うまい話は、聞き手の頭の中に映像を作る、という趣旨のことを語っています。
+4. これは、脳でも確かめられています。プリンストン大学で、ある女性が、高校のプロムの思い出を、台本なしで語り、その脳を測りました。
+5. その録音を十一人に聞かせると、聞き手の脳は、少し遅れて、話し手と同じように動いたのです。
+6. しかも、話をよく理解できた人ほど、その重なりは大きかった。体験の話は、聞き手の脳を、話し手の脳に重ねていきます。
+7. 単語ひとつでも、脳は動きます。スペインの研究チームの実験では、「シナモン」という文字を読むだけで、においを扱う場所が働きました。
+8. 「嫌いなところがある」「具体的には？」。説明させると、わかったつもりは崩れます。
+9. これは、実験でも確かめられています。ファスナーの仕組みを「わかる」と答えた人も、説明を書かせると、自信を下げました。
+10. だから、「何かを残したい」ではなく、「いつ、どこで、何を見て、そう思ったか」を話す。それが、相手の頭に、映像を作ります。
+

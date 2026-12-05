@@ -1,0 +1,324 @@
+/* "Desk" collage engine (1080x1920): one large desk of paper pieces, a camera that travels from area to area, and a
+   final pull-back over the whole desk. Pieces are placed by hand: lifted (long soft shadow), carried in stepped
+   stop-motion (12 fps), set down (shadow tightens, tiny settle). Typography: serif headline with a hand-drawn underline,
+   subtitles as ink on paper. Same contract as engine.js: window.__film.seek(t), .events (SFX), .grid (beats). */
+(function () {
+  const C = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const EO = x => 1 - (1 - x) ** 3, EI = x => x < .5 ? 4 * x * x * x : 1 - ((-2 * x + 2) ** 3) / 2;
+  const L = (a, b, f) => a + (b - a) * f;
+  let seed = 23; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const $ = id => document.getElementById(id);
+  const tf = (e, s) => { e.style.transform = s; };
+  const AW = 1080, AH = 1920, BEAT = 60 / 100, STEP = 1 / 12;
+  const INK = '#1B1B1B', PAPER = '#EFE8D8', RED = '#C8402A', TEAL = '#2F5D7C';
+  let uid = 0;
+
+  function deckle(w, h, j = 6, st = 16) {   /* torn / deckled outline */
+    const p = [];
+    for (let x = 0; x <= w; x += st) p.push([x, (rnd() - .5) * j]);
+    for (let y = 0; y <= h; y += st) p.push([w + (rnd() - .5) * j, y]);
+    for (let x = w; x >= 0; x -= st) p.push([x, h + (rnd() - .5) * j]);
+    for (let y = h; y >= 0; y -= st) p.push([(rnd() - .5) * j, y]);
+    return 'M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
+  }
+  function wobble(x0, y0, x1, y1, amp = 2.2, n = 9) {   /* hand-drawn stroke */
+    let d = `M${x0.toFixed(1)} ${y0.toFixed(1)}`;
+    for (let i = 1; i <= n; i++) { const f = i / n; d += `L${L(x0, x1, f).toFixed(1)} ${(L(y0, y1, f) + (rnd() - .5) * amp + Math.sin(f * 3.1) * amp * .6).toFixed(1)}`; }
+    return d;
+  }
+  function loop(cx, cy, rx, ry) {   /* hand-drawn ellipse that overshoots its start */
+    let d = '';
+    for (let i = 0; i <= 40; i++) { const a = -0.4 + i / 40 * (Math.PI * 2 + .55), w = 1 + (rnd() - .5) * .05; d += (i ? 'L' : 'M') + (cx + rx * w * Math.cos(a)).toFixed(1) + ' ' + (cy + ry * w * Math.sin(a) + i * .18).toFixed(1); }
+    return d;
+  }
+  const H = {
+    INK, PAPER, RED, TEAL, deckle, wobble, loop,
+    print(src, w, h, o = {}) {   /* a printed photo on paper with a deckled edge */
+      const id = 'dk' + (uid++), b = o.border ?? 14;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><defs><clipPath id="${id}"><rect x="${b}" y="${b}" width="${w - 2 * b}" height="${h - 2 * b}"/></clipPath></defs>
+        <path d="${deckle(w, h, 5)}" fill="#F6F1E4"/><g clip-path="url(#${id})"><image href="${src}" x="${b}" y="${b}" width="${w - 2 * b}" height="${h - 2 * b}" preserveAspectRatio="${o.fit || 'xMidYMid'} slice"/></g>
+        ${o.caption ? `<text x="${b}" y="${h + 30}" font-family="IBM Plex Mono" font-size="19" letter-spacing="1.5" fill="#4A4A4A">${o.caption}</text>` : ''}</svg>`;
+    },
+    sheet(inner, w, h, o = {}) {   /* a sheet of paper carrying vector content */
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><path d="${deckle(w, h, o.j ?? 4)}" fill="${o.fill || '#F6F1E4'}"/>${inner}</svg>`;
+    },
+    tape(w = 150, h = 44) {
+      const id = 'tp' + (uid++);
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${uid}"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .89  0 0 0 0 .78  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+        <path d="M6 2 L${w - 4} 0 L${w - 9} ${h * .3} L${w} ${h * .55} L${w - 6} ${h} L4 ${h - 2} L9 ${h * .6} L0 ${h * .35}Z" fill="rgba(236,228,205,.78)"/>
+        <path d="M6 2 L${w - 4} 0 L${w - 9} ${h * .3} L${w} ${h * .55} L${w - 6} ${h} L4 ${h - 2} L9 ${h * .6} L0 ${h * .35}Z" fill="#fff" filter="url(#${id})"/></svg>`;
+    },
+    hand(text, size = 44, color = RED, rot = -3) { return `<div class="hand" style="font-size:${size}px;color:${color};transform:rotate(${rot}deg)">${text}</div>`; },
+    /* ocean hatching, land paper, red-brown graticule, double-rule frame with ticks: an engraved atlas look */
+    mapDefs(id) {
+      return `<pattern id="${id}h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 4.5H9" stroke="${TEAL}" stroke-width="1" opacity=".42"/></pattern>
+        <pattern id="${id}d" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.6" fill="#7A1E10" opacity=".35"/></pattern>
+        <pattern id="${id}t" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 3.5H7" stroke="${TEAL}" stroke-width="1.6" opacity=".75"/></pattern>`;
+    },
+    map(w, h, proj, G, o = {}) {
+      const path = d3.geoPath(proj), id = o.id || ('mp' + (uid++)), m = 26;
+      let ticks = '';
+      for (let x = m; x <= w - m; x += 24) ticks += `<rect x="${x}" y="${m - 10}" width="12" height="6" fill="${(x / 24) % 2 ? INK : 'none'}" stroke="${INK}" stroke-width=".8"/><rect x="${x}" y="${h - m + 4}" width="12" height="6" fill="${(x / 24) % 2 ? INK : 'none'}" stroke="${INK}" stroke-width=".8"/>`;
+      return `<defs>${H.mapDefs(id)}<clipPath id="${id}c"><rect x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}"/></clipPath></defs>
+        <path d="${deckle(w, h, 4)}" fill="#F3EDDF"/>
+        <g clip-path="url(#${id}c)"><rect width="${w}" height="${h}" fill="#E6E6DA"/><rect width="${w}" height="${h}" fill="url(#${id}h)"/>
+        <path d="${path(d3.geoGraticule10())}" fill="none" stroke="#A4543A" stroke-width=".7" stroke-dasharray="2 4" opacity=".8"/>
+        <path d="${path(G.noAntarctica())}" fill="#F2EAD3" stroke="#3A3328" stroke-width=".9" stroke-linejoin="round"/>${o.inner || ''}</g>
+        <rect x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}" fill="none" stroke="${INK}" stroke-width="2.2"/><rect x="${m - 6}" y="${m - 6}" width="${w - 2 * m + 12}" height="${h - 2 * m + 12}" fill="none" stroke="${INK}" stroke-width=".8"/>${ticks}`;
+    },
+    leader(x0, y0, x1, y1, title, sub, o = {}) {   /* dot, thin rule, label: no boxes */
+      const al = o.align || (x1 >= x0 ? 'start' : 'end'), dx = al === 'start' ? 10 : -10;
+      return `<g id="${o.id || ''}" opacity="0"><circle cx="${x0}" cy="${y0}" r="5" fill="${INK}"/><path d="M${x0} ${y0}L${x1} ${y1}" stroke="${INK}" stroke-width="1.4"/>
+        <text x="${x1 + dx}" y="${y1 - 6}" text-anchor="${al}" font-family="IBM Plex Mono" font-weight="600" font-size="20" letter-spacing="2" fill="${o.color || INK}" style="paint-order:stroke;stroke:#F2EAD3;stroke-width:5px">${title}</text>
+        ${sub ? `<text x="${x1 + dx}" y="${y1 + 26}" text-anchor="${al}" font-family="Noto Sans JP" font-weight="700" font-size="28" fill="${INK}" style="paint-order:stroke;stroke:#F2EAD3;stroke-width:6px">${sub}</text>` : ''}</g>`;
+    },
+
+    /* ---------- generic components (any theme). Each returns markup for s.piece(); ids are for s.show/s.draw ---------- */
+    mono(x, y, text, o = {}) { return `<text ${o.id ? `id="${o.id}" ` : ''}x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" font-family="IBM Plex Mono" font-weight="${o.weight || 600}" font-size="${o.size || 19}" letter-spacing="${o.ls ?? 3}" fill="${o.color || INK}">${text}</text>`; },
+    serif(x, y, text, o = {}) { return `<text ${o.id ? `id="${o.id}" ` : ''}x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" font-family="Shippori Mincho B1" font-weight="${o.weight || 800}" font-size="${o.size || 48}" letter-spacing="${o.ls ?? 0}" fill="${o.color || INK}">${text}</text>`; },
+    sans(x, y, text, o = {}) { return `<text ${o.id ? `id="${o.id}" ` : ''}x="${x}" y="${y}" text-anchor="${o.anchor || 'start'}" font-family="Noto Sans JP" font-weight="${o.weight || 700}" font-size="${o.size || 26}" fill="${o.color || INK}">${text}</text>`; },
+    rule(x0, x1, y, double = false) { return `<path d="M${x0} ${y}H${x1}${double ? `M${x0} ${y + 5}H${x1}` : ''}" stroke="${INK}" stroke-width="1.1"/>`; },
+    /* one big number with a label above and a computation note below, e.g. 14 倍 */
+    numeral({ label, value, unit = '', note = '', w = 380, h = 320, color = INK, id = '' }) {
+      /* value and unit share one <text>: the unit always sits right after the number, whatever its width; s.count targets the value tspan */
+      /* fit value + unit into the card: digits ~.6em (tight tracking), unit at .34 of the value size (CJK 1em, Latin .6em) */
+      const em = str => [...String(str)].reduce((a, ch) => a + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .6), 0);
+      const fit = (w - 70) / (em(value) + (unit ? .34 * em(unit) + .06 : 0));
+      const big = Math.min(210, (w - 60) / Math.max(1, String(value).length) * 1.55, fit);
+      return H.sheet(`${H.sans(34, 62, label)}<text x="30" y="${(70 + big * .85).toFixed(1)}" font-family="Shippori Mincho B1" font-weight="800" fill="${color}">
+        <tspan ${id ? `id="${id}"` : ''} font-size="${big.toFixed(1)}" letter-spacing="-6">${value}</tspan>${unit ? `<tspan font-size="${(big * .34).toFixed(1)}" dx="10" fill="${INK}">${unit}</tspan>` : ''}</text>
+        ${H.rule(30, w - 30, h - 50)}${note ? H.mono(32, h - 22, note, { size: 17, ls: 1, weight: 500 }) : ''}`, w, h);
+    },
+    /* data column: header, rows (label | value), optional row y positions (to align with a map), foot formula */
+    table({ id = 'tb', head = ['', ''], rows, w = 262, h = 720, ys = null, foot = '', valueSize = 48, emph = [] }) {
+      const y0 = 130, step = (h - 200) / Math.max(1, rows.length - 1);
+      const body = rows.map((r, i) => { const y = ys ? ys[i] : y0 + i * step; return `<g id="${id}-r${i}" opacity="0">${H.mono(26, y + 10, r[0], { size: 22, ls: 1 })}
+        ${H.serif(w - 26, y + 16, r[1], { anchor: 'end', size: valueSize, color: emph.includes(i) ? RED : INK })}<path d="M26 ${y + 30}H${w - 26}" stroke="${INK}" stroke-width=".8"/></g>`; }).join('');
+      return H.sheet(`${H.mono(26, 58, head[0], { size: 17 })}${H.sans(w - 26, 58, head[1], { anchor: 'end', size: 20 })}${H.rule(26, w - 26, 72, true)}${body}${foot ? H.mono(26, h - 30, foot, { size: 16, ls: 0, weight: 500, color: '#555' }) : ''}`, w, h);
+    },
+    /* two areas as squares whose sides are in the ratio sqrt(a/b): exact visual of a size ratio */
+    squares({ title, a, b, w = 760, h = 330, side = 230 }) {
+      const g = side / Math.sqrt(a.value / b.value), base = h - 30;
+      return H.sheet(`<defs>${H.mapDefs('sq' + (uid++))}</defs>${H.sans(40, 54, title, { size: 24 })}
+        <rect x="40" y="${base - side}" width="${side}" height="${side}" fill="${a.fill || `url(#sq${uid - 1}t)`}" stroke="${a.color || TEAL}" stroke-width="2.5"/>
+        <rect x="${80 + side}" y="${base - g}" width="${g}" height="${g}" fill="${b.color || RED}"/>
+        ${H.mono(100 + side + g, base - 40, b.label, { size: 18, ls: 2 })}${H.serif(100 + side + g, base - 8, b.ja, { size: 34, color: b.color || RED })}
+        ${H.mono(60 + side + 160, base - side + 24, a.label, { size: 18, ls: 2 })}${H.serif(60 + side + 160, base - side + 64, a.ja, { size: 34, color: a.color || TEAL })}`, w, h);
+    },
+    /* horizontal bars with direct labels; ids <id>-b<i> are scaleX-able rects (use s.grow) */
+    bars({ id = 'br', title = '', items, w = 860, h = 460, max = null, unit = '' }) {
+      const m = max ?? Math.max(...items.map(i => i.value)), x0 = 230, bw = w - x0 - 150, rh = (h - 110) / items.length;
+      return H.sheet(`${title ? H.sans(40, 56, title, { size: 24 }) : ''}${items.map((it, i) => { const y = 90 + i * rh, len = bw * it.value / m;
+        return `${H.sans(x0 - 18, y + rh * .5 + 9, it.label, { anchor: 'end', size: 26 })}<rect id="${id}-b${i}" x="${x0}" y="${y + rh * .18}" width="${len.toFixed(1)}" height="${(rh * .64).toFixed(1)}" fill="${it.color || (i === 0 ? RED : INK)}" style="transform-box:fill-box;transform-origin:left center;transform:scaleX(0)"/>
+          ${H.serif(x0 + len + 14, y + rh * .5 + 14, it.text || (it.value + unit), { size: 36, color: it.color || (i === 0 ? RED : INK) })}`; }).join('')}`, w, h);
+    },
+    /* vertical timeline; ids <id>-e<i> */
+    timeline({ id = 'tl', title = '', events, w = 560, h = 900 }) {
+      const y0 = title ? 120 : 70, step = (h - y0 - 60) / Math.max(1, events.length - 1);
+      return H.sheet(`${title ? H.sans(40, 64, title, { size: 24 }) : ''}<path d="M86 ${y0}V${y0 + step * (events.length - 1)}" stroke="${INK}" stroke-width="2"/>
+        ${events.map((e, i) => { const y = y0 + i * step; return `<g id="${id}-e${i}" opacity="0"><circle cx="86" cy="${y}" r="${e.key ? 13 : 9}" fill="${e.key ? RED : INK}"/>
+          ${H.mono(120, y - 10, e.date, { size: 20, ls: 2, color: e.key ? RED : INK })}${H.sans(120, y + 26, e.label, { size: 28 })}${e.sub ? H.sans(120, y + 60, e.sub, { size: 21, weight: 500, color: '#555' }) : ''}</g>`; }).join('')}`, w, h);
+    },
+    /* a document clipping: kicker, serif lines, optional note; underline a span with s.draw on '<id>-u' */
+    clipping({ id = 'cl', kicker, lines, note = '', w = 880, h = 320, size = 39, underline = null }) {
+      const ys = lines.map((_, i) => 160 + i * (size * 1.42));
+      const u = underline ? `<path id="${id}-u" class="boil" d="${wobble(underline[0], ys[underline[2] || 0] + 14, underline[1], ys[underline[2] || 0] + 12, 3, 10)}" fill="none" stroke="${RED}" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>` : '';
+      return H.sheet(`${H.mono(50, 66, kicker, { size: 19, ls: 5, color: '#555' })}${H.rule(50, w - 50, 86, true)}${lines.map((l, i) => H.serif(50, ys[i], l, { size, weight: 600 })).join('')}${u}${note ? H.mono(50, h - 26, note, { size: 16, ls: 1, weight: 500, color: '#555' }) : ''}`, w, h);
+    },
+    /* a dark printed plate (night sky, blueprint, X-ray): paper border, deep ink-blue field; draw on it in PAPER / light colours */
+    plate(inner, w, h, o = {}) {
+      const id = 'pl' + (uid++), b = o.border ?? 14;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><defs><clipPath id="${id}"><rect x="${b}" y="${b}" width="${w - 2 * b}" height="${h - 2 * b}"/></clipPath>
+        <pattern id="${id}n" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r=".9" fill="#fff" opacity=".05"/></pattern></defs>
+        <path d="${deckle(w, h, 5)}" fill="#F6F1E4"/><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="${o.fill || '#15233A'}"/><rect width="${w}" height="${h}" fill="url(#${id}n)"/>${inner}</g></svg>`;
+    },
+    /* a map pin with a dot-and-rule label; id for s.show */
+    pin(x, y, { id = '', title = '', sub = '', side = 'right', len = 60 } = {}) {
+      const dx = side === 'right' ? len : -len;
+      return `<g id="${id}" opacity="0"><path d="M${x} ${y}L${x - 11} ${y - 22}A13 13 0 1 1 ${x + 11} ${y - 22}Z" fill="${RED}" stroke="#F6F1E4" stroke-width="2.5"/><circle cx="${x}" cy="${y - 29}" r="4.5" fill="#F6F1E4"/>
+        <path d="M${x + (side === 'right' ? 14 : -14)} ${y - 29}H${x + dx}" stroke="${INK}" stroke-width="1.4"/>
+        <text x="${x + dx + (side === 'right' ? 10 : -10)}" y="${y - 34}" text-anchor="${side === 'right' ? 'start' : 'end'}" font-family="IBM Plex Mono" font-weight="600" font-size="19" letter-spacing="2" fill="${RED}" style="paint-order:stroke;stroke:#F2EAD3;stroke-width:5px">${title}</text>
+        ${sub ? `<text x="${x + dx + (side === 'right' ? 10 : -10)}" y="${y - 4}" text-anchor="${side === 'right' ? 'start' : 'end'}" font-family="Noto Sans JP" font-weight="700" font-size="26" fill="${INK}" style="paint-order:stroke;stroke:#F2EAD3;stroke-width:6px">${sub}</text>` : ''}</g>`;
+    },
+    tab(en, ja, w = 300) { return H.sheet(`${H.mono(22, 34, en, { size: 17 })}${H.sans(22, 66, ja, { size: 24 })}`, w, 84); },
+    sticky(lines, w = 330, h = 250) { return `<div class="sticky" style="width:${w}px;height:${h}px">${lines.map(([t, s, wt]) => `<div style="font-size:${s}px;font-weight:${wt || 900}">${t}</div>`).join('')}</div>`; },
+    stamp(text, color = RED, size = 54) { return `<div class="stamp" style="color:${color};border-color:${color};font-size:${size}px">${text}</div>`; },
+    arrow(x0, y0, x1, y1, color = RED) {
+      const a = Math.atan2(y1 - y0, x1 - x0), hx = (d) => [x1 - 18 * Math.cos(a + d), y1 - 18 * Math.sin(a + d)];
+      const mx = (x0 + x1) / 2 - (y1 - y0) * .18, my = (y0 + y1) / 2 + (x1 - x0) * .18, [ax, ay] = hx(.5), [bx, by] = hx(-.5);
+      return `<svg width="1" height="1" style="overflow:visible;position:absolute;left:0;top:0"><path class="boil" d="M${x0} ${y0}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x1} ${y1}M${ax.toFixed(1)} ${ay.toFixed(1)}L${x1} ${y1}L${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    },
+    ring(w, h, color = RED) { return `<svg width="${w}" height="${h}" style="overflow:visible"><path class="boil" d="${loop(w / 2, h / 2, w / 2 - 6, h / 2 - 6)}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/></svg>`; },
+    cover({ kicker, lines, note = '', w = 860, h = 980 }) {   /* h 980 at y 420 keeps the note above the subtitle band */
+      const ys = lines.map((_, i) => 330 + i * 170);
+      return H.sheet(`${H.mono(70, 110, kicker, { size: 22, ls: 5 })}${H.rule(70, w - 70, 132)}${lines.map((l, i) => H.serif(64, ys[i], l, { size: 150 })).join('')}
+        <path d="${wobble(70, ys[ys.length - 1] + 30, 520, ys[ys.length - 1] + 26, 4, 12)}" fill="none" stroke="#FFD84A" stroke-width="40" opacity=".9" style="mix-blend-mode:multiply"/>
+        ${note ? H.mono(70, h - 60, note, { size: 20, ls: 1, weight: 500, color: '#555' }) : ''}`, w, h);
+    },
+  };
+
+  const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [] };
+  function sceneTimes() {
+    const lines = S.T.lines, defs = S.def.scenes;
+    const t0s = defs.map((d, i) => i === 0 ? 0 : Math.max(0, lines[d.line][0] - .12));
+    return defs.map((d, i) => {
+      const t0 = t0s[i], t1 = i < defs.length - 1 ? t0s[i + 1] : S.T.D;
+      const beats = Math.max(4, Math.round((t1 - t0) / BEAT)), beat = (t1 - t0) / beats;
+      return { t0, t1, bars: beats / 4, beats, beat, idx: i, area: d.area };
+    });
+  }
+  const sceneAt = t => S.scenes.find(s => t >= s.t0 && t < s.t1) || S.scenes[S.scenes.length - 1];
+  function snap(t, tol = .16) { const s = sceneAt(t), q = s.beat / 2, k = Math.round((t - s.t0) / q), ts = s.t0 + k * q; return Math.abs(ts - t) <= tol ? ts : t; }
+  function ev(type, t, o = {}) { S.events.push({ type, t: +t.toFixed(3), gain: o.gain ?? 1, pan: o.pan ?? 0, dur: o.dur ?? 0 }); }
+  const panOf = x => C((x - 540) / 540, -1, 1) * .55;
+
+  function makeScene(sc) {
+    const ox = sc.area[0] * AW, oy = sc.area[1] * AH;
+    return {
+      t0: sc.t0, t1: sc.t1, beat: sc.beat, ox, oy, snap,
+      line: (i, off = 0) => S.T.lines[i][0] + off,
+      lineEnd: (i, off = 0) => S.T.lines[i][1] + off,
+      piece(html, o = {}) {
+        const el = document.createElement('div'); el.className = 'piece'; el.innerHTML = html;
+        const bx = o.area ? o.area[0] * AW : ox, by = o.area ? o.area[1] * AH : oy;
+        el.style.left = (bx + (o.x || 0)) + 'px'; el.style.top = (by + (o.y || 0)) + 'px';
+        $('desk').appendChild(el);
+        const t = snap(o.at ?? sc.t0 + .2);
+        const p = { el, t, rot: o.rot || 0, mode: o.mode || 'place', from: o.from || [70, -110], z: o.z || 0, shadow: o.shadow !== false };
+        if (o.z) el.style.zIndex = o.z;
+        S.pieces.push(p);
+        if (t > sc.t1 - .3) console.error(`late piece at ${t.toFixed(2)} s, scene ends ${sc.t1.toFixed(2)} s`);
+        const pan = panOf((o.x || 0) + (o.w || 400) / 2);
+        if (o.sfx !== false) {
+          if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
+          else if (p.mode === 'tape') ev('slap', t, { pan, gain: .55 });
+          else if (p.mode === 'write') ev('pen', t, { pan, dur: o.dur || .6, gain: .8 });
+          else ev('pin', t, { pan, gain: .7 });
+        }
+        return el;
+      },
+      tape(x, y, rot, at, w = 150) { return this.piece(H.tape(w), { x, y, rot, at, mode: 'tape', shadow: false, z: 5 }); },
+      draw(el, at, dur, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late draw at ${t.toFixed(2)}`); S.draws.push({ el, t, dur }); if (o.sfx !== false) ev(o.sfx || 'pen', t, { dur, gain: o.gain ?? .9 }); return t; },
+      show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx) ev(o.sfx, t, { gain: o.gain ?? .8 }); return t; },
+      sfx(type, at, o = {}) { ev(type, o.raw ? at : snap(at), o); },
+      anim(fn) { S.anims.push(fn); },
+      /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
+      count(el, { from = 0, to, at, dur = 2.5, suffix = '', fmt = null, ticks = 12 }) {
+        const t = snap(at); if (t > sc.t1 - .3) console.error(`late count at ${t.toFixed(2)}`);
+        for (let k = 0; k < ticks; k++) ev('tick', t + dur * (1 - (1 - k / ticks) ** 1.6), { gain: .8 });
+        S.anims.push(tt => { const p = C((tt - t) / dur), v = L(from, to, 1 - (1 - p) ** 1.6), txt = fmt ? fmt(v) : Math.round(v).toLocaleString('en-US') + suffix; if (el.textContent !== txt) el.textContent = txt; });
+        return t;
+      },
+      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (o.sfx !== false) ev(o.sfx || 'slide', t, { gain: o.gain ?? .5 }); S.anims.push(tt => { el.style.transform = `scaleX(${EO(C((tt - t) / dur)).toFixed(4)})`; }); return t; },
+    };
+  }
+
+  function camAt(t) {
+    const i = S.scenes.indexOf(sceneAt(t)), sc = S.scenes[i];
+    const pos = s => [s.area[0] * AW, s.area[1] * AH];
+    let [x, y] = pos(sc), s = 1, r = 0;
+    if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after */
+      const a = sc.t0 - .45, b = sc.t0 + .3;
+      if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
+    }
+    if (i < S.scenes.length - 1) {
+      const nx = S.scenes[i + 1], a = nx.t0 - .45;
+      if (t >= a) { const f = EI(C((t - a) / .75)), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+    }
+    const o = S.def.outro;
+    if (o) {   /* pull back over the whole desk */
+      const f = EI(C((t - S.outroAt) / o.dur));
+      const cols = S.def.desk[0], rows = S.def.desk[1], fs = Math.min(1080 / (cols * AW), 1920 / (rows * AH)) * (o.fit || .94);
+      const cx = cols * AW / 2 - AW / 2, cy = rows * AH / 2 - AH / 2;
+      x = L(x, cx, f); y = L(y, cy, f); s = L(s, fs, f); r = L(r, 0, f);
+    }
+    return { x, y, s, r };
+  }
+
+  function seek(t) {
+    const sc = sceneAt(t), def = S.def.scenes[S.scenes.indexOf(sc)];
+    const cam = camAt(t);
+    tf($('desk'), `translate(540px,960px) rotate(${cam.r.toFixed(3)}deg) scale(${cam.s.toFixed(4)}) translate(${(-cam.x - 540).toFixed(1)}px,${(-cam.y - 960).toFixed(1)}px)`);
+    const fr = Math.round(t * 30);
+    tf($('grain'), `translate(${(fr * 37) % 64 - 32}px,${(fr * 53) % 64 - 32}px)`);
+    const ts = Math.floor(t / STEP) * STEP;   /* stop-motion clock for hand-placed paper */
+    for (const p of S.pieces) {
+      const vis = t >= p.t - .001; p.el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) continue;
+      if (p.mode === 'place') {
+        const u = C((ts - p.t) / .5), f = EO(u), lift = 1 - EO(C((ts - p.t - .3) / .25));
+        const settle = u >= 1 ? 0 : Math.sin(u * Math.PI * 2) * (1 - u) * .8;
+        tf(p.el, `translate(${((1 - f) * p.from[0]).toFixed(1)}px,${((1 - f) * p.from[1]).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 5 + settle).toFixed(2)}deg) scale(${(1 + .035 * lift).toFixed(4)})`);
+        if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
+      } else {
+        const u = C((t - p.t) / .22);
+        p.el.style.opacity = u.toFixed(3);
+        tf(p.el, `rotate(${p.rot}deg) scale(${(1.06 - .06 * EO(u)).toFixed(4)})`);
+        if (p.shadow && p.mode !== 'tape') p.el.style.filter = 'drop-shadow(2px 3px 3px rgba(40,30,15,.25))';
+      }
+    }
+    for (const d of S.draws) { const p = C((t - d.t) / d.dur); d.el.style.strokeDashoffset = (1 - EO(p)).toFixed(4); d.el.style.visibility = p > 0 ? 'inherit' : 'hidden'; }
+    for (const s of S.shows) s.el.style.opacity = C((t - s.t) / s.d).toFixed(3);
+    const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
+    S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
+    for (const fn of S.anims) fn(t, ts);
+    /* headline */
+    const hd = def.head || ['', ''], key = S.scenes.indexOf(sc) + (t >= S.outroAt && S.def.outroHead ? 'o' : '');
+    const H2 = t >= S.outroAt && S.def.outroHead ? S.def.outroHead : hd;
+    if ($('h1').dataset.k !== key) {
+      $('h1').dataset.k = key; $('h1').textContent = H2[0]; $('h2').innerHTML = H2[1];
+      const u = $('h2').querySelector('u'), svg = $('ul');
+      if (u) {   /* highlighter on the lower half of the keyword, laid under the ink (multiply) */
+        const r = u.getBoundingClientRect(), b = $('hd').getBoundingClientRect(), hh = r.height, y = r.bottom - b.top - hh * .3;
+        svg.innerHTML = `<path id="ulp" d="${wobble(r.left - b.left - 4, y + 2, r.right - b.left + 6, y - 2, 2.5, 14)}" fill="none" stroke="#FFD84A" stroke-width="${(hh * .42).toFixed(1)}" stroke-linecap="butt" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity=".95"/>`;
+      }
+      else svg.innerHTML = '';
+      $('hd').dataset.t0 = t >= S.outroAt && S.def.outroHead ? S.outroAt : sc.t0;
+    }
+    const h0 = +$('hd').dataset.t0, hend = t >= S.outroAt && S.def.outroHead ? S.T.D + 1 : sc.t1;
+    [$('h1'), $('h2')].forEach((e, i) => { const p = EO(C((t - h0 - .12 - i * .14) / .45)), o = t > hend - .3 ? C((hend - t) / .3) : 1; e.style.opacity = (p * o).toFixed(3); tf(e, `translateY(${((1 - p) * 18).toFixed(1)}px)`); });
+    const up = $('ulp'); if (up) { up.style.strokeDashoffset = (1 - EO(C((t - h0 - .65) / .45))).toFixed(3); up.style.opacity = (t > hend - .3 ? C((hend - t) / .3) : 1).toFixed(3); }
+    /* subtitle */
+    const ls = S.T.lines, li = ls.findIndex((l, i) => t >= l[0] - .05 && t < (ls[i + 1] ? ls[i + 1][0] - .05 : S.T.D));
+    const st = li >= 0 && t < ls[li][1] + .5 ? S.def.subs[li] : '';
+    if ($('subt').textContent !== st) $('subt').textContent = st;
+    $('sub').style.opacity = st ? 1 : 0;
+    $('foot').style.opacity = C((t - S.footAt) / .4);
+  }
+
+  function grain() {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 96 + rnd() * 160; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('grain').style.backgroundImage = `url(${c.toDataURL()})`;
+  }
+
+  async function boot() {
+    const def = S.def;
+    $('stage').innerHTML = `<div id="desk" style="width:${def.desk[0] * AW}px;height:${def.desk[1] * AH}px"></div>
+      <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
+      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="grain"></div><div id="vig"></div>`;
+    $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
+    $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;
+    S.T = await (await fetch(def.timing || 'timing.json', { cache: 'no-store' })).json();
+    if (S.T.lines.length !== def.subs.length) throw new Error('timing/subs mismatch');
+    S.scenes = sceneTimes();
+    if (def.prepare) await def.prepare(H);
+    S.outroAt = def.outro ? S.T.lines[S.T.lines.length - 1][1] + def.outro.after : 1e9;
+    S.scenes.forEach((sc, i) => {
+      if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
+      if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + .65), { dur: .45, gain: .55 });
+      def.scenes[i].build(makeScene(sc), H);
+    });
+    if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
+    if (def.hook != null) ev('boom', .2, { gain: .9 });
+    $('foot').innerHTML = def.foot || '';
+    S.footAt = def.outro ? S.outroAt + .3 : S.T.lines[S.T.lines.length - 1][0] + .6;
+    S.boil = [...document.querySelectorAll('#desk .boil')];
+    grain();
+    await document.fonts.ready;
+    await Promise.all([...document.images, ...document.querySelectorAll('image')].map(im => (im.complete || im.tagName === 'image') ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    if (def.ready) await def.ready(H);
+    S.events.sort((a, b) => a.t - b.t);
+    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
+  }
+  window.DESK = { define(def) { S.def = def; boot().catch(e => { window.__initError = String(e.stack || e); }); }, H, C, EO, EI, L, rnd, $ };
+})();

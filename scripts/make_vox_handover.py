@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Regenerate the facts part of docs/vox-handover/: WORKS.md (one section per finished film, read from the repo files) and,
+when the local renders exist (promos/*/out is git-ignored), the preview copies in docs/vox-handover/previews/.
+docs/vox-handover/README.md is hand-written. Run after rendering or changing a film:  python3 scripts/make_vox_handover.py
+No network, no paid call."""
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/vox-handover"
+PREV = OUT / "previews"
+
+# slug -> (film dir that produced the committed render, one-line theme, notes that no file records)
+WORKS = [
+    ("vox-sky", "film", "空はなぜ青いのか（夕焼けは赤いのに）",
+     "最初の Vox 風。机版ではなく平らなコラージュ版。ここで作った机の紙 `generated-images/paper-bg.jpg` を全作品が使う。QA の記録ファイルなし。"),
+    ("vox-greenland", "film2", "地図でグリーンランドがアフリカと同じ大きさに見えるのはなぜか（メルカトル図法）",
+     "机版の基準作（お手本）。`film` は平らな初版。地図は Natural Earth をモーフ、ティソーの指示円。"),
+    ("vox-comet", "film2", "飛行機の窓はなぜ丸いのか（コメット機の事故）",
+     "`film` は初版。写真に ring、亀裂の写真の上に描く線、応力の流れの図。"),
+    ("vox-night", "film2", "夜空はなぜ暗いのか（オルバースのパラドックス）",
+     "パブリックドメインの肖像（ポー 1848）を `archival/` に。星・光が満ちる `s.anim`、赤方偏移の波。"),
+    ("vox-signal", "film", "緑なのに、なぜ青信号か（色名と法令）",
+     "信号の緑だけ 3 色目のインク（`--spot-hue/--spot-ink`）。色名の範囲の帯は模式図。"),
+    ("vox-summit", "film", "宇宙にいちばん近い山頂（チンボラソ対エベレスト、WGS84 で距離を計算）",
+     "写真を作り直した v2（`image-request-v2.json`）で再書き出し。v1 の 2 枚はコラージュ風の絵で採用しなかった。"),
+    ("vox-hertz", "film", "日本の電気はなぜ東西で周波数が違うのか（50/60 Hz）",
+     "日本を東西に塗り分けた地図、波の図。12/3 に残高切れ（HTTP 402）で止まり、12/5 にチャージ後に再実行して完成。"),
+    ("vox-concrete", "film", "「何かを残したいんだよね」はなぜ浅く聞こえるのか（話の解像度）",
+     "研究→切り口→台本の 3 段で作った最初の作品（`RESEARCH.md`）。v1（遠い・解釈レベル理論）→ v2（解像度、実験の手順、島田紳助の趣旨）→ v3（共感の例を戻す、付箋の再設計、机 3×3）。"),
+]
+
+
+def load(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def sh(cmd):
+    return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
+
+
+def make_preview(slug):
+    src = ROOT / f"promos/{slug}/out/{slug}.mp4"
+    if not src.exists():
+        return False
+    dst = PREV / f"{slug}.mp4"
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:   # already up to date: do not re-encode
+        return True
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-ar", "44100", "-movflags", "+faststart", str(dst)], check=True)
+    contact = ROOT / f"promos/{slug}/build/qa_contact.png"
+    if contact.exists():
+        from PIL import Image
+        Image.open(contact).convert("RGB").save(PREV / f"{slug}-contact.jpg", quality=82)
+    return True
+
+
+def section(slug, film, theme, notes):
+    base = ROOT / f"promos/{slug}"
+    nr = load(base / "narration-request.json") or {}
+    nres = load(base / "narration/narration-result.json") or {}
+    ir = load(base / "image-request.json") or {}
+    ires = load(base / "generated-images/image-result.json") or {}
+    qa = load(base / "build/qa.json")
+    scenes = (base / film / "scenes.js").read_text(encoding="utf-8") if (base / film / "scenes.js").exists() else ""
+    foot = re.search(r"foot:\s*'([^']*)'", scenes)
+    comps = sorted(set(re.findall(r"\bH\.(\w+)\(", scenes)) | ({"sticky"} if "H.sticky" in scenes else set()))
+    img = ires.get("images", {}) if isinstance(ires, dict) else {}
+    usd = sum(v.get("estimated_usd", 0) for v in img.values())
+    lines = nr.get("lines", [])
+    L = [f"## {slug} — {theme}", "", notes, ""]
+    L += ["| 項目 | 値 |", "|---|---|"]
+    L += [f"| 書き出しに使った film | `promos/{slug}/{film}/`（`make.py render {slug}` は既定 `film`。机版は `--film film2`） |",
+          f"| 台本・画像の依頼 | `promos/{slug}/narration-request.json`（{nr.get('request_id')}）、`promos/{slug}/image-request.json`（{ir.get('request_id')}） |",
+          f"| 生成物（コミット済み） | `promos/{slug}/narration/narration.wav`、`promos/{slug}/generated-images/` |"]
+    if qa:
+        L.append(f"| 検査（`make.py qa`） | {qa['duration']:.1f} 秒、{qa['width']}×{qa['height']}、{qa['fps']} fps、{qa['loudness_lufs']} LUFS、ピーク {qa['true_peak_dbfs']} dBFS、{'合格' if qa.get('pass') else '不合格'} |")
+    else:
+        L.append("| 検査 | 記録なし |")
+    if nres.get("wav_seconds"):
+        L.append(f"| 音声の実測 | {nres.get('wav_seconds')} 秒（声 {nr.get('voice')}） |")
+    L.append(f"| 画像 | {len(img)} 枚、約 {usd:.2f} ドル（{', '.join(img) or 'なし'}） |")
+    if (PREV / f"{slug}.mp4").exists():
+        L.append(f"| 見本 | [previews/{slug}.mp4](previews/{slug}.mp4)（720×1280、確認用の縮小版）" + (f"、[一覧画像](previews/{slug}-contact.jpg)" if (PREV / f"{slug}-contact.jpg").exists() else "") + " |")
+    L.append(f"| 使った部品 | {', '.join('`' + c + '`' for c in comps) or '—'} |")
+    if foot:
+        L.append("| 画面の出典 | " + re.sub(r"<br>", " ／ ", foot.group(1)) + " |")
+    L += ["", "台本（ナレーションの全文）:", ""]
+    L += [f"{i + 1}. {ln['text']}" for i, ln in enumerate(lines)]
+    L += [""]
+    return "\n".join(L)
+
+
+def main():
+    PREV.mkdir(parents=True, exist_ok=True)
+    made = [s for s, *_ in WORKS if make_preview(s)]
+    out = ["# 作品一覧（自動生成）", "",
+           "`python3 scripts/make_vox_handover.py` が、各 `promos/vox-*/` のファイルから作る。手で編集しない。手書きの説明は README.md。",
+           "見本の動画は確認用の縮小版。本番の書き出し（1080×1920）は、コミット済みの入力から `make.py render <slug>` で同じものが作れる（約 3 分）。", ""]
+    out += [section(*w) for w in WORKS]
+    (OUT / "WORKS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("wrote WORKS.md; previews rebuilt for:", ", ".join(made) or "none (no local renders)")
+
+
+if __name__ == "__main__":
+    main()
