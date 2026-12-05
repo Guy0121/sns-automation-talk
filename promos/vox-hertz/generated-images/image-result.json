@@ -1,0 +1,59 @@
+{
+  "images": {
+    "dynamo": {
+      "file": "dynamo.jpg",
+      "sha256": "3f5b08fe9554c3b7d6cd54ec73ea2a07c3c1f48d1c0b0d83316ed0111a407449",
+      "bytes": 1051272,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "d63ecc94b1bc130647bafd6029bd13206d5518e773c253c78025c840fdb35721",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T23:11:24+09:00"
+    },
+    "pylons": {
+      "file": "pylons.jpg",
+      "sha256": "e00ca053dede39f860d21f892a5e89e81875c825b8b69c92a585c1f3b0f9f654",
+      "bytes": 858924,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "6355678959757c8714f63ca5ea2a4ef63f00fcc3e0815bd9eb4bd55356237cfc",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-03T23:11:42+09:00"
+    },
+    "bulb": {
+      "file": "bulb.jpg",
+      "sha256": "3e4a54c2fda2a51c5418e6c777b4ad347d8b738579016e991a85946bebc61757",
+      "bytes": 484666,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "7a9716735dc93772a52c06eb73c287d68ae3afebdbc624f6145f334efe972a5c",
+      "attempt": 2,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T10:22:47+09:00",
+      "cutout_file": "bulb.cutout.png",
+      "cutout_sha256": "48218fda926bca44317339b29bd148d139a4f82b52ec17787e028977e0cc542f"
+    },
+    "converter": {
+      "file": "converter.jpg",
+      "sha256": "5a070e8ecf40570cc6a2c47a51131e2255efa5919cd11ce346cc0ef662665aee",
+      "bytes": 1060954,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "5aa188d732cbe61a0bfb5828fe6edccb9215543b7f43c12510b84a7785a1747a",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-05T10:23:06+09:00"
+    }
+  },
+  "request_id": "vox-hertz-parts-v1",
+  "project": "vox-hertz",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

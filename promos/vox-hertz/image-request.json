@@ -1,0 +1,31 @@
+{
+  "project": "vox-hertz",
+  "request_id": "vox-hertz-parts-v1",
+  "artifact_name": "vox-hertz-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "Asset for an editorial mixed-media collage explainer video. Realistic photographic look, natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "dynamo",
+      "prompt": "Sepia late-19th-century photograph style image of a large antique alternating-current generator with a big flywheel, brass and cast iron, in a brick power station hall. No people, no nameplates, no text."
+    },
+    {
+      "id": "pylons",
+      "aspect_ratio": "16:9",
+      "prompt": "A line of tall steel high-voltage transmission towers crossing green mountains at dusk, cables catching the last light. No text."
+    },
+    {
+      "id": "bulb",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "One antique carbon-filament incandescent light bulb, glowing warmly, whole object visible, upright."
+    },
+    {
+      "id": "converter",
+      "prompt": "Aerial photograph of a large electrical converter station with rows of grey transformers and valve halls next to a river among hills, overcast light. No text, no logos."
+    }
+  ]
+}

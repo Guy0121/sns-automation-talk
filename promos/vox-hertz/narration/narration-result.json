@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-hertz-v1",
+  "project": "vox-hertz",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "18e67989dce8b598e9acc6809cd5b03057752d032505ddd8fb9f1bf5e91ba79e",
+  "narration_sha256": "0bd87c5d20d9ba541f62108d6540312507dbdffdf4033c5154bc16df47c71402",
+  "generated_audio_seconds": 61.0,
+  "wav_seconds": 61.0,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 66,
+  "monthly_reserved_after_request": 3582.0,
+  "monthly_hard_limit_seconds": 3650,
+  "generated_at_jst": "2026-12-05T10:26:47+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}

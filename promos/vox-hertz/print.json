@@ -1,0 +1,6 @@
+[
+  {"src": "generated-images/dynamo.jpg", "out": "dynamo.jpg", "mode": "duotone", "args": ["--tint", "#8A6A45", "--tint-strength", "0.55", "--cell", "6"]},
+  {"src": "generated-images/pylons.jpg", "out": "pylons.jpg", "mode": "duotone", "args": ["--tint", "#B07A3C", "--tint-strength", "0.55", "--cell", "6.5", "--crop", ".11,.12,.90,.88"]},
+  {"src": "generated-images/converter.jpg", "out": "converter.jpg", "mode": "duotone", "args": ["--tint", "#5C6B73", "--tint-strength", "0.5", "--cell", "6.5"]},
+  {"src": "generated-images/bulb.cutout.png", "out": "bulb-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+]
