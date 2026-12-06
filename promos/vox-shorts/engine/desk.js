@@ -141,7 +141,7 @@
         ${sub ? `<text x="${x + dx + (side === 'right' ? 10 : -10)}" y="${y - 4}" text-anchor="${side === 'right' ? 'start' : 'end'}" font-family="Noto Sans JP" font-weight="700" font-size="26" fill="${INK}" style="paint-order:stroke;stroke:#F2EAD3;stroke-width:6px">${sub}</text>` : ''}</g>`;
     },
     tab(en, ja, w = 300) { return H.sheet(`${H.mono(22, 34, en, { size: 17 })}${H.sans(22, 66, ja, { size: 24 })}`, w, 84); },
-    sticky(lines, w = 330, h = 250) { return `<div class="sticky" style="width:${w}px;height:${h}px">${lines.map(([t, s, wt]) => `<div style="font-size:${s}px;font-weight:${wt || 900}">${t}</div>`).join('')}</div>`; },
+    sticky(lines, w = 330, h = 250, color = '') { return `<div class="sticky ${color}" style="width:${w}px;height:${h}px"><i></i>${lines.map(([t, s, wt]) => `<div style="font-size:${s}px;font-weight:${wt || 900}">${t}</div>`).join('')}</div>`; },
     stamp(text, color = RED, size = 54) { return `<div class="stamp" style="color:${color};border-color:${color};font-size:${size}px">${text}</div>`; },
     arrow(x0, y0, x1, y1, color = RED) {
       const a = Math.atan2(y1 - y0, x1 - x0), hx = (d) => [x1 - 18 * Math.cos(a + d), y1 - 18 * Math.sin(a + d)];

@@ -157,7 +157,7 @@ y=1920  └───────────────────────
 | timeline | `H.timeline({id, title, events:[{date,label,sub,key}]})` | 縦の年表、`key` は朱。行 id `<id>-e<i>` | 経緯・順番 |
 | clipping | `H.clipping({id, kicker, lines, underline:[x0,x1,行], note})` | 文書の切り抜き（等幅の書誌＋明朝の題）。下線 id `<id>-u` | 論文・法律・新聞の題 |
 | tab | `H.tab(en, ja, w=300)` | 小さな見出し札 | 図の名前 |
-| sticky | `H.sticky([[text,size,weight]…], w, h)` | 黄色い付箋 | 年・場所の一言 |
+| sticky | `H.sticky([[text,size,weight]…], w, h, color)` | 紙の付箋（2026-12-06 オーナー承認の標準）。`color` は 空（黄）/`'pink'`/`'blue'`/`'green'`/`'orange'`。めくれ・折れ角は付けない。**文字は糊の帯（上 19%）と下の浮き（下 22%）を避けて中央に置く** | 年・場所の一言。色は内容で使い分ける |
 | stamp | `H.stamp(text, color, size)` | 二重線のゴム印（乗算） | 判定・結論の一語 |
 | plate | `H.plate(innerSvg, w, h, {fill:'#15233A', border:14})` | 紙のフチ付きの暗い刷り版（紺の地＋細かい網点）。中の図は PAPER `#F2EAD3`・黄 `#FFD84A`・淡い青 `#9FC4DC`・朱で描く | 夜空、宇宙、設計図、X 線、回路など「暗い所で光る」図 |
 | pin | `H.pin(x, y, {id, title, sub, side:'right'\|'left', len:60})` | 朱の地図ピン＋点と細線の引き出し（英字小見出し＋日本語）。最初は透明、`s.show(id)` で出す | 地図上の事件・場所 |
@@ -391,7 +391,7 @@ python3 promos/vox-shorts/make.py qa <slug>         # build/qa.json と build/qa
 | 依頼を main に入れていないのに有料生成のワークフローが 2 つ走り、失敗した | スクリプト（`scripts/gemini_*`）の変更が main に入ると、両方のワークフローが起動する | 依頼ファイルを探す最初の段階（Resolve request）で止まるので課金はない。依頼の push はその実行が終わってから |
 | 切り抜きの中に緑の影が残った（シナモン） | 背景の影が暗い緑で、外周から測った背景色との距離が閾値を超えた | 色相で「緑が優勢（g が r・b より 12 以上大きい）」かつ外周につながる部分だけを背景にして切り直す。生成物は書き換えず `asset/<id>.rekey.png` に出し、`print.json` の `src` をそちらに向ける |
 | main に入れた台本の依頼に、上限の変更を cherry-pick したら衝突の印（`<<<<<<<`）ごと push してしまい、ナレーションが SyntaxError で止まった（2026-12-05、課金なし） | 同じ日に別の作業が main の上限を先に変えていた。`cherry-pick -n` は衝突しても止まらず、続く `git add` が印を入れた | main への push 前に `git grep -n '^<<<<<<<'` と `python3 -c 'import ast'` を必ず通す。共有の値（上限など）は main の最新を読んでから足し算で決める |
-| 黄色い背景の文字が、付箋でなく幾何図形に見えた（2026-12-05、オーナー） | `.sticky` が単色の長方形だった | 紙らしい縦のグラデーション、上の糊の帯の影、右下の折れ角（clip-path＋折り返しの三角）、手書き体（Klee One）に（実装済み、`desk.css`）。付箋の台詞は短く、行ごとに大きさを変える |
+| 黄色い背景の文字が、付箋でなく幾何図形に見えた（2026-12-05、オーナー） | `.sticky` が単色の長方形だった | 紙らしさ（平らな単色に近い色＋紙の繊維・色むら、上の糊の帯の境目、少し浮いた下端と接地影、手書き体 Klee One）に作り直した（2026-12-06、実装済み、`desk.css`）。グラデーションの光沢と折れ角は、図形やアイコンに見えるので付けない（右下をめくる案も試し、不採用）。付箋の台詞は短く、行ごとに大きさを変える |
 | 場面が 9 になり 4×2 の机に入らない | 机の区画は列×行 | `desk:[3,3]` にして、終わりの引きは `outro:{fit:.72}` で縮める（区画に空白が多いと既定の .94 では見出しと脚注に重なる） |
 | 字幕が「と呼\nばれ」で折り返した | 1 行が帯の幅を超えた | 字幕は 1 行 20 字前後で自分で `\n` を入れる。「」付きの長い語は独立した行にする |
 
@@ -595,7 +595,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         ${sub ? `<text x="${x + dx + (side === 'right' ? 10 : -10)}" y="${y - 4}" text-anchor="${side === 'right' ? 'start' : 'end'}" font-family="Noto Sans JP" font-weight="700" font-size="26" fill="${INK}" style="paint-order:stroke;stroke:#F2EAD3;stroke-width:6px">${sub}</text>` : ''}</g>`;
     },
     tab(en, ja, w = 300) { return H.sheet(`${H.mono(22, 34, en, { size: 17 })}${H.sans(22, 66, ja, { size: 24 })}`, w, 84); },
-    sticky(lines, w = 330, h = 250) { return `<div class="sticky" style="width:${w}px;height:${h}px">${lines.map(([t, s, wt]) => `<div style="font-size:${s}px;font-weight:${wt || 900}">${t}</div>`).join('')}</div>`; },
+    sticky(lines, w = 330, h = 250, color = '') { return `<div class="sticky ${color}" style="width:${w}px;height:${h}px"><i></i>${lines.map(([t, s, wt]) => `<div style="font-size:${s}px;font-weight:${wt || 900}">${t}</div>`).join('')}</div>`; },
     stamp(text, color = RED, size = 54) { return `<div class="stamp" style="color:${color};border-color:${color};font-size:${size}px">${text}</div>`; },
     arrow(x0, y0, x1, y1, color = RED) {
       const a = Math.atan2(y1 - y0, x1 - x0), hx = (d) => [x1 - 18 * Math.cos(a + d), y1 - 18 * Math.sin(a + d)];
@@ -799,12 +799,20 @@ html,body{margin:0;background:#000}
 .hand{font-family:'Klee One',cursive;font-weight:600;white-space:nowrap;line-height:1.2}
 #grain{position:absolute;inset:-64px;opacity:.09;pointer-events:none;mix-blend-mode:multiply;z-index:8}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 45%,transparent 58%,rgba(70,50,25,.24));z-index:8}
-.sticky{position:relative;box-sizing:border-box;padding:26px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Klee One','Noto Sans JP',sans-serif;line-height:1.3;text-align:center;color:#26221A;
-  background:linear-gradient(176deg,#FFF3A0 0%,#FFE978 46%,#F6D649 100%);
-  box-shadow:inset 0 22px 14px -16px rgba(150,110,0,.34),inset 0 -26px 22px -22px rgba(170,120,0,.30),inset 10px 0 16px -14px rgba(255,255,255,.55);
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
-.sticky::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
-.sticky::after{content:"";position:absolute;right:0;bottom:0;width:44px;height:44px;background:linear-gradient(135deg,#FFF6B8 0%,#EAC93E 46%,#C99C14 50%,rgba(0,0,0,0) 51%)}
+/* Sticky note (paper): near-flat colour, paper fibre + mottle, glue strip at the top, slightly lifted bottom, soft cast shadow.
+   No gradient sheen, no folded corner. Colours: add class y (default) / pink / blue / green / orange via H.sticky(..., color). */
+.sticky{position:relative;box-sizing:border-box;padding:40px 18px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Klee One','Noto Sans JP',sans-serif;line-height:1.32;text-align:center;color:#2B2822;--c:#FBE87F;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .2  0 0 0 .30 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --mottle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='3' seed='9'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.25'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  background:var(--noise),var(--mottle),linear-gradient(180deg,rgba(255,255,255,.10) 0,rgba(255,255,255,0) 30%,rgba(120,90,0,.05) 100%),var(--c);
+  background-blend-mode:multiply,soft-light,normal,normal;border-radius:1px 1px 2px 2px;
+  box-shadow:0 .5px 0 rgba(255,255,255,.5) inset,0 1px 1.5px rgba(50,35,8,.35),0 9px 11px -5px rgba(50,35,8,.38),0 20px 24px -12px rgba(50,35,8,.30)}
+.sticky.pink{--c:#F7BFC6}.sticky.blue{--c:#B0DAEE}.sticky.green{--c:#C6E2A6}.sticky.orange{--c:#FACB85}
+.sticky::before{content:"";position:absolute;left:0;right:0;top:0;height:19%;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-bottom:1px solid rgba(110,80,0,.13);box-shadow:0 1px 0 rgba(255,255,255,.22)}
+.sticky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(90,60,0,0),rgba(90,60,0,.07) 70%,rgba(255,255,255,.10))}
+.sticky i{position:absolute;left:5%;right:5%;bottom:-7px;height:16px;z-index:-1;background:radial-gradient(ellipse at 50% 0,rgba(40,28,8,.45),rgba(40,28,8,0) 70%);filter:blur(2.5px)}
+.sticky div{position:relative;z-index:1;text-shadow:0 0 .6px rgba(43,40,34,.7);opacity:.94}
 .stamp{font-family:'Shippori Mincho B1',serif;font-weight:800;border:6px double;padding:6px 26px;letter-spacing:.06em;white-space:nowrap;opacity:.88;mix-blend-mode:multiply}
 ```
 
