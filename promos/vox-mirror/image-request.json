@@ -1,0 +1,28 @@
+{
+  "project": "vox-mirror",
+  "request_id": "vox-mirror-parts-v1",
+  "artifact_name": "vox-mirror-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "hero-photo",
+      "prompt": "A wall mirror above a white bathroom sink, seen straight on from a short distance; the mirror reflects only a plain tiled wall and a towel, soft morning light from a window. No people, no faces, no hands."
+    },
+    {
+      "id": "phone",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A modern smartphone held upright, seen straight from the back, plain dark case with a single camera lens. Only the smartphone, whole object visible, no hand, no screen content."
+    },
+    {
+      "id": "handmirror",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A round hand mirror with a simple wooden handle, lying flat and seen straight from above; the mirror surface reflects only a plain white ceiling. Only the hand mirror, whole object visible."
+    }
+  ]
+}
