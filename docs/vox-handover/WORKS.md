@@ -227,3 +227,31 @@
 9. これは、実験でも確かめられています。ファスナーの仕組みを「わかる」と答えた人も、説明を書かせると、自信を下げました。
 10. だから、「何かを残したい」ではなく、「いつ、どこで、何を見て、そう思ったか」を話す。それが、相手の頭に、映像を作ります。
 
+## vox-mirror — 鏡の自分はなぜ写真より盛れて見えるのか（向き・盛り・距離）
+
+オーナーのテスト依頼（2026-12-06）で作った、定期実行（`docs/runbooks/daily-vox.md`）の型の最初の 1 本。3 つの原因を研究の手順つきで。図は模式図、数値は出典の測定値のみ。投稿は非公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-mirror/film/`（`make.py render vox-mirror` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-mirror/narration-request.json`（vox-mirror-v1）、`promos/vox-mirror/image-request.json`（vox-mirror-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-mirror/narration/narration.wav`、`promos/vox-mirror/generated-images/` |
+| 検査（`make.py qa`） | 65.0 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.1 dBFS、合格 |
+| 音声の実測 | 70.51 秒（声 Charon） |
+| 画像 | 3 枚、約 0.10 ドル（hero-photo, phone, handmirror） |
+| 見本 | [previews/vox-mirror.mp4](previews/vox-mirror.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-mirror-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `leader`, `mono`, `numeral`, `print`, `rule`, `sans`, `serif`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：Mita, Dermer & Knight (1977, J. Personality and Social Psychology)、Epley & Whitchurch (2008, Personality and Social Psychology Bulletin)、Amirlak ら (2022, Plastic and Reconstructive Surgery：30人を約30cm・約46cm・約150cmで撮影し比較) ／ 図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 鏡の中の自分は、イケている。なのに写真だと、なぜか残念です。
+2. 原因は、目のせいではありません。犯人は、三つあります。
+3. 一つ目は、向き。鏡の顔は左右が逆で、ほかの人が見るのは、写真と同じ向きです。
+4. 千九百七十七年、ミタらは、自分の顔写真を二枚、見せました。正しい向きと、反転です。
+5. 好んだのは、本人が反転、親しい人は正しい向き。人は、見慣れた顔が好きなのです。
+6. 二つ目は、盛り。二千八年の実験で、人は、少し魅力的に加工した自分の顔を、自分だと選びがちでした。
+7. 三つ目は、距離。三十センチで撮ると、百五十センチより、鼻が平均六・四パーセント長く、あごが約十二パーセント短く写りました。
+8. つまり鏡は、見慣れた向きで、少し盛った顔を見せています。写真は、そのどちらもしません。
+9. 写真が残念なのではありません。鏡の中のあなたに、慣れすぎているだけです。
+
