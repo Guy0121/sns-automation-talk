@@ -4,7 +4,7 @@
 予算（オーナー承認、チャットの引用は `scripts/gemini_*` のコメント）：2026-12 は画像 420 枚・15 ドル、音声 5,600 秒。1 日の目安は 3 本で、画像 ≤15 枚、音声 ≤225 秒（1 本あたり 画像 ≤5、音声 ≤75 秒）。**上限はこの手順では絶対に上げない。**足りなければ止めて報告する。
 
 ## 手順（上から順に。1 本ずつ）
-0. `git pull origin main`。`docs/vox-handover/README.md`（ルール）、`docs/runbooks/vox-desk-spec.md`（作り方）、`docs/runbooks/gemini-images.md`、`docs/runbooks/gemini-narration.md`、`docs/vox-handover/TOPICS.md` を読む。
+0. `git pull origin main`。道具をそろえる（コンテナが作り直されると消えるので毎回）：`python3 -m pip install -q scipy`、`bash promos/vox-shorts/fetch_fonts.sh`（`fonts/` は git 対象外）。`docs/vox-handover/README.md`（ルール）、`docs/runbooks/vox-desk-spec.md`（作り方）、`docs/runbooks/gemini-images.md`、`docs/runbooks/gemini-narration.md`、`docs/vox-handover/TOPICS.md` を読む。
 1. **テーマ選び（3 本、分野をばらす）**：「なぜ〜？」型の、聞いた人が答えを知りたくなる問い。出典を確認できる事実だけ。`TOPICS.md` と `promos/vox-*/` と `queue/`・`state/` の題と被らない。医療・投資の助言、政治的主張、特定の個人・団体への中傷、確認できない数字・発言は使わない。WebSearch 等で一次資料に近い出典を確認し、誰が・何を・いつ・どう測ったかを台本に入れる。確認できなかった話は使わないか「という趣旨」と書く。
 2. **制作**：`make.py new <slug> --title ...`（slug は `vox-<短い英語>`、request_id は一意）。台本は 9〜10 行の型（仕様書 §5）。写真が要る場面だけ画像を作り（≤5 枚）、図は計算で描く。`make.py check <slug>` で見積もり・検査。
 3. **有料生成は GitHub Actions だけ**：`draft-image-request.json` → `image-request.json` を **1 push（main）に 1 依頼**。実行が終わるまで待つ（`gh api repos/Guy0121/sns-automation-talk/actions/runs`、check-runs で結論を見る）。成功したら `git pull`、画像を全部目で見る。次に `narration-request.json` を同様に push して待つ。**失敗しても同じ request_id で再請求しない**（原因を読み、台帳を確認。402 は残高切れ→その日の残りを中止して報告）。
@@ -21,4 +21,4 @@
 - 動画が 3 本できなくても、できた分を投稿し、できなかった理由を報告する。
 
 ## 検査の状態（2026-12-06）
-実装した：公開指定（`meta.json` の `privacy`）、17:00 JST の定期実行（最大 3 本）、本手順。検査した：`publish_queue.py` のドライラン（非公開）。**未了：公開での実投稿（YouTube が審査前のプロジェクトを非公開に固定する場合がある）、毎日の自動作成の実機**。
+実装した：公開指定（`meta.json` の `privacy`）、17:00 JST の定期実行（最大 3 本）、本手順。定期実行は、リポジトリ付きの専用セッション（受け口）へ毎日メッセージを送る方式（2026-12-06：新規セッション方式では push 権限が付かず失敗したため変更）。検査した：`publish_queue.py` のドライラン（非公開）。**未了：公開での実投稿（YouTube が審査前のプロジェクトを非公開に固定する場合がある）、毎日の自動作成の実機**。
