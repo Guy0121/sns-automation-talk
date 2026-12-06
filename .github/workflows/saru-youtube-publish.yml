@@ -10,6 +10,10 @@ on:
         description: "true = チャンネル確認と対象選択のみ（投稿しない）"
         type: boolean
         default: true
+      max_items:
+        description: "一度に投稿する本数（定期実行は常に1本）"
+        type: string
+        default: "1"
   push:
     branches: [claude/relaxed-ramanujan-091d09]
     paths: [".github/workflows/saru-youtube-publish.yml"]   # pushは常にdry-run
@@ -44,10 +48,11 @@ jobs:
           SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
           SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
           SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+          MAX_ITEMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_items || '1' }}
           DRY: ${{ github.event_name == 'push' && 'true' || (inputs.dry_run == false && 'false' || (github.event_name == 'schedule' && 'false' || 'true')) }}
         run: |
-          if [ "$DRY" = "true" ]; then python src/youtube_saru/publish_queue.py --dry-run
-          else python src/youtube_saru/publish_queue.py; fi
+          if [ "$DRY" = "true" ]; then python src/youtube_saru/publish_queue.py --dry-run --max "$MAX_ITEMS"
+          else python src/youtube_saru/publish_queue.py --max "$MAX_ITEMS"; fi
       - name: Record state
         if: always()
         run: |

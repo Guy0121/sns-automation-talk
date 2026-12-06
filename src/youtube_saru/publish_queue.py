@@ -46,26 +46,69 @@ def validate(d):
     return meta, video
 
 
+def publish_one(yt, job, meta, video):
+    from googleapiclient.http import MediaFileUpload
+    marker = f"automation-job: {job.name}"
+    # guard against a lost state: look for an existing upload carrying our marker
+    uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    for it in yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute().get("items", []):
+        if marker in it["snippet"].get("description", ""):
+            save_state(job.name, {"status": "uploaded", "video_id": it["snippet"]["resourceId"]["videoId"], "recovered": True})
+            print(f"{job.name}: already on channel; state recovered. No upload.")
+            return
+    save_state(job.name, {"status": "started"})
+    body = {
+        "snippet": {"title": meta["title"], "description": f"{meta.get('description', '')}\n\n{marker}",
+                    "tags": meta.get("tags", []), "categoryId": str(meta.get("categoryId", "22")),
+                    "defaultLanguage": meta.get("language", "ja")},
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
+                   "containsSyntheticMedia": bool(meta.get("syntheticMedia", False))},
+    }
+    req = yt.videos().insert(part="snippet,status", body=body, notifySubscribers=False,
+                             media_body=MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))
+    resp = None
+    try:
+        while resp is None:
+            _, resp = req.next_chunk()
+    except Exception as e:
+        # A 4xx rejection (e.g. daily quota exceeded) means no video was created: clear the 'started' marker so a later run can retry.
+        if getattr(getattr(e, "resp", None), "status", 0) in (400, 401, 403):
+            (STATE / f"{job.name}.json").unlink(missing_ok=True)
+        raise
+    vid = resp["id"]
+    priv = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
+    save_state(job.name, {"status": "uploaded", "video_id": vid, "privacy": priv})
+    print(f"Uploaded {job.name}: video ID {vid}, privacy={priv}")
+    print(f"Studio: https://studio.youtube.com/video/{vid}/edit")
+    if priv != "private":
+        sys.exit("ERROR: video is not private!")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true", help="verify channel and pick item, upload nothing")
+    ap.add_argument("--dry-run", action="store_true", help="verify channel and pick items, upload nothing")
+    ap.add_argument("--max", type=int, default=1, help="how many queued items to publish in this run (default 1)")
     args = ap.parse_args()
 
-    job = next((d for d in pending() if not (load_state(d.name) or {}).get("video_id")), None)
-    if job is None and not args.dry_run:
+    jobs = []
+    for d in pending():
+        st = load_state(d.name) or {}
+        if st.get("video_id"):
+            continue
+        if st.get("status") == "started":
+            sys.exit(f"ERROR: {d.name}: previous insert outcome uncertain. Check Studio, then fix state/{d.name}.json by hand.")
+        jobs.append(d)
+    jobs = jobs[:max(args.max, 1)]
+    if not jobs and not args.dry_run:
         print("Queue empty: nothing to publish.")
         return
-    if job is not None:
-        st = load_state(job.name)
-        if st and st.get("status") == "started":
-            sys.exit(f"ERROR: {job.name}: previous insert outcome uncertain. Check Studio, then fix state/{job.name}.json by hand.")
-        meta, video = validate(job)
-        print(f"Next item: {job.name} (title: {meta['title']})")
-    else:
+    items = [(d, *validate(d)) for d in jobs]
+    for d, meta, _ in items:
+        print(f"Next item: {d.name} (title: {meta['title']})")
+    if not items:
         print("Queue empty (dry run: verifying channel only).")
 
     from googleapiclient.errors import HttpError
-    from googleapiclient.http import MediaFileUpload
     sys.path.insert(0, str(Path(__file__).parent))
     from saru_common import build_youtube, verify_channel
 
@@ -73,37 +116,11 @@ def main():
         yt = build_youtube()
         cid, ch_title = verify_channel(yt)
         print(f"Channel verified: {ch_title} ({cid})")
-        if args.dry_run or job is None:
+        if args.dry_run or not items:
             print("Dry run: no upload.")
             return
-        marker = f"automation-job: {job.name}"
-        # guard against a lost state: look for an existing upload carrying our marker
-        uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        for it in yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute().get("items", []):
-            if marker in it["snippet"].get("description", ""):
-                save_state(job.name, {"status": "uploaded", "video_id": it["snippet"]["resourceId"]["videoId"], "recovered": True})
-                print("Already on channel; state recovered. No upload.")
-                return
-        save_state(job.name, {"status": "started"})
-        body = {
-            "snippet": {"title": meta["title"], "description": f"{meta.get('description', '')}\n\n{marker}",
-                        "tags": meta.get("tags", []), "categoryId": str(meta.get("categoryId", "22")),
-                        "defaultLanguage": meta.get("language", "ja")},
-            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
-                       "containsSyntheticMedia": bool(meta.get("syntheticMedia", False))},
-        }
-        req = yt.videos().insert(part="snippet,status", body=body, notifySubscribers=False,
-                                 media_body=MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))
-        resp = None
-        while resp is None:
-            _, resp = req.next_chunk()
-        vid = resp["id"]
-        priv = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
-        save_state(job.name, {"status": "uploaded", "video_id": vid, "privacy": priv})
-        print(f"Uploaded {job.name}: video ID {vid}, privacy={priv}")
-        print(f"Studio: https://studio.youtube.com/video/{vid}/edit")
-        if priv != "private":
-            sys.exit("ERROR: video is not private!")
+        for d, meta, video in items:
+            publish_one(yt, d, meta, video)
     except HttpError as e:
         sys.exit(f"YouTube API error: HTTP {e.resp.status} {e._get_reason()}")
 

@@ -13,3 +13,9 @@
 
 ## 未了（オーナーの作業を含む）
 `GEMINI_API_KEY` の登録、Gemini 残高の確認、音声上限（674 秒）を上げるかの判断、有料生成の実機確認（このリポジトリでは未実行）。
+
+## 2026-12-06 追記
+- `main` を作成（`adb3875` → 有料ワークフローは別の push で `f5c7f51`）。Gemini の実行は 0 件。
+- 8 作品を `make.py` で書き出した（1080×1920、30 fps、47〜80 秒、QA 合格、-14 LUFS 前後）。有料生成なし。
+  - `vox-greenland` は `print.json` が移行元に無かったため、`promos/vox-greenland/print.json` を **復元した（網点の色などは推定値）**。元の承認済みの見た目と完全に同じとは限らない。
+  - `vox-sky` は旧方式（`render.cjs` / `finish.py`）で、`scripts/generate_calm_bgm.py` を移行元から追加コピーした。

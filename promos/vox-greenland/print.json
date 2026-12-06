@@ -1,0 +1,7 @@
+[
+  {"src": "generated-images/compass-chart.jpg", "out": "compass.jpg", "mode": "duotone", "args": ["--tint", "#5C6B73", "--tint-strength", ".5", "--cell", "6.5"]},
+  {"src": "generated-images/ship.jpg", "out": "ship.jpg", "mode": "duotone", "args": ["--tint", "#7A6A55", "--tint-strength", ".5", "--cell", "6.5"]},
+  {"src": "generated-images/ice.jpg", "out": "ice.jpg", "mode": "duotone", "args": ["--tint", "#2F4B66", "--tint-strength", ".6", "--cell", "6.5"]},
+  {"src": "generated-images/savanna.jpg", "out": "savanna.jpg", "mode": "duotone", "args": ["--tint", "#8A6A45", "--tint-strength", ".6", "--cell", "6.5"]},
+  {"src": "generated-images/orange-peel.cutout.png", "out": "peel-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+]

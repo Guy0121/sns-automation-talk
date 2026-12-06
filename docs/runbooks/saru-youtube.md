@@ -26,3 +26,7 @@ to pin the channel ID. Delete the test video in YouTube Studio afterwards (scope
 公開は YouTube Studio で手動。手動実行は `dry_run`（既定 true）を false にすると実投稿。ワークフロー自体の push は常に dry-run（チャンネル確認のみ）。
 投稿が途中失敗すると state が `started` のまま残り、二重投稿防止のため次回以降は停止する → Studio で確認し `state/<id>.json` を手で修正。
 注: schedule は既定ブランチ(main)でのみ動作する。
+
+### 一度に複数本を投稿する（2026-12-06 追加）
+手動実行の `max_items`（既定 1）で本数を指定できる。**定期実行は常に 1 本**。YouTube Data API の `videos.insert` は 1 本 1,600 ユニットで、既定の 1 日の割り当ては 10,000 ユニット → **1 日に 6 本まで**（超えると 403。この場合は状態ファイルを自動で消すので、翌日そのまま再実行できる）。
+実装した：`--max` と割り当て超過時の状態の巻き戻し。検査した：構文・ドライラン。投稿の実機は下の記録を参照。

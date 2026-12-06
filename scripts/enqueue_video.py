@@ -4,7 +4,7 @@
   python3 scripts/enqueue_video.py <slug> --title "題名"
 
 Reads promos/<slug>/out/<slug>.mp4, checks 1080x1920 and < 100 MB, writes
-queue/<YYYY-MM-DD>-<slug>/{video.mp4,meta.json}. It does NOT commit or push:
+queue/<YYYY-MM-DD>-<slug>/{video.mp4,meta.json} (re-encoded with x264 crf 26 when the source is over 30 MB). It does NOT commit or push:
 a committed queue item is uploaded (private) on the next scheduled run and stays in this
 public repository's history, so only enqueue what the owner asked to upload.
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 100 * 1000 * 1000
+COMPRESS_OVER = 30 * 1000 * 1000
 
 
 def probe(path):
@@ -31,16 +32,16 @@ def probe(path):
 def foot_credit(slug):
     """Source line from the film's `foot` text, if the film defines one."""
     for f in sorted((ROOT / "promos" / slug).glob("film*/scenes.js")):
-        m = re.search(r"foot\s*:\s*([\"'`])(.+?)\1", f.read_text(encoding="utf-8"))
+        m = re.search(r"foot\s*:\s*([\"'`])((?:\\.|(?!\1).)*)\1", f.read_text(encoding="utf-8"))
         if m:
-            text = re.sub(r"<br\s*/?>", "\n", m.group(2))
+            text = re.sub(r"\\(.)", r"\1", re.sub(r"<br\s*/?>", "\n", m.group(2)))
             return re.sub(r"<[^>]+>", "", text).strip()
     return ""
 
 
 def build_meta(slug, title):
     credit = foot_credit(slug)
-    desc = "\n".join(x for x in (credit, "画像と音声は AI で生成しています。") if x)
+    desc = "\n".join(x for x in (credit, "画像と音声は AI で生成しています。", "#Shorts") if x)
     return {"title": title, "description": desc, "tags": ["解説", "ショート", "雑学"], "categoryId": "27",
             "language": "ja", "madeForKids": False, "syntheticMedia": True}
 
@@ -67,7 +68,12 @@ def main(argv=None):
     if dest.exists():
         sys.exit(f"ERROR: {dest} already exists")
     dest.mkdir(parents=True)
-    shutil.copyfile(src, dest / "video.mp4")
+    if src.stat().st_size > COMPRESS_OVER:
+        # keep the repo small: visually transparent re-encode (YouTube re-encodes anyway); audio is copied untouched
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "libx264", "-crf", "26", "-preset", "medium",
+                        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(dest / "video.mp4")], check=True)
+    else:
+        shutil.copyfile(src, dest / "video.mp4")
     meta = build_meta(a.slug, a.title)
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Queued (not committed): {dest.relative_to(root)}")
