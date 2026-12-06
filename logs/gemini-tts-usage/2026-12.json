@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "hard_limit_audio_seconds": 674,
+  "hard_limit_audio_seconds": 5600,
   "reserved_audio_seconds": 674,
   "requests": [
     {

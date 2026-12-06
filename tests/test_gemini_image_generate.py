@@ -115,8 +115,12 @@ class GenerateTest(unittest.TestCase):
         self.out, self.ledger = self.root / "out", self.root / "ledger"
         self.env = mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"})
         self.env.start()
+        # tests exercise the default caps; ignore the owner-approved per-month overrides
+        self.limits = mock.patch.object(gi, "MONTHLY_LIMITS", {})
+        self.limits.start()
 
     def tearDown(self):
+        self.limits.stop()
         self.env.stop()
         self.tmp.cleanup()
 

@@ -31,7 +31,10 @@ LIMIT = 3000
 # Migrated from Guy0121/sns-automation on 2026-12-05 JST. The ceiling is exactly the 674 s already reserved by the ten vox-* requests
 # in logs/gemini-tts-usage/2026-12.json (no headroom). Raise it ONLY when the owner approves in chat; quote the approval and the reason here
 # in the same commit. Older 2026-10/2026-11 ceilings were intentionally not carried over.
-MONTHLY_LIMITS = {"2026-12": 674}
+# 2026-12-06: owner approved, in chat (answer to "12月の生成の上限を、毎日3本に必要な分まで上げてよいですか？"):
+#   「画像420枚・約15ドル／音声5,600秒に上げる」 -> 2026-12 audio 674 -> 5600 s (daily 3 Vox shorts, 12/7-12/31, ~65 s each).
+#   Do not raise again without a new owner approval quoted here.
+MONTHLY_LIMITS = {"2026-12": 5600}
 JST = timezone(timedelta(hours=9))
 
 

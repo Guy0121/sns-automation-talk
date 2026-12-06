@@ -47,7 +47,10 @@ REF_MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".
 # PROVISIONAL ceilings chosen by the implementer, not by the owner: change here (and note why) once the owner decides.
 LIMIT_IMAGES = 40
 LIMIT_USD = 3.0
-MONTHLY_LIMITS = {}  # YYYY-MM -> (images, usd) owner-approved overrides
+# 2026-12-06: owner approved, in chat (answer to "12月の生成の上限を、毎日3本に必要な分まで上げてよいですか？"):
+#   「画像420枚・約15ドル／音声5,600秒に上げる」 -> 2026-12 images 40 -> 420, USD 3.0 -> 15.0 (daily 3 Vox shorts, 12/7-12/31, ~5 images each).
+#   Do not raise again without a new owner approval quoted here.
+MONTHLY_LIMITS = {"2026-12": (420, 15.0)}  # YYYY-MM -> (images, usd) owner-approved overrides
 MAX_IMAGES_PER_REQUEST = 8
 MAX_ATTEMPTS_PER_IMAGE = 3
 MAX_PROMPT_CHARS = 2000

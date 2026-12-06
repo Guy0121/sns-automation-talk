@@ -696,6 +696,6 @@
       "output_sha256": "56a0fd7060a5a156dcf013025b799c56368461800c6457d7566079040796cef5"
     }
   ],
-  "hard_limit_images": 40,
-  "hard_limit_usd": 3.0
+  "hard_limit_images": 420,
+  "hard_limit_usd": 15.0
 }

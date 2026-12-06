@@ -51,6 +51,7 @@ def main(argv=None):
     ap.add_argument("slug")
     ap.add_argument("--title", required=True)
     ap.add_argument("--date", help="YYYY-MM-DD (default: today, JST)")
+    ap.add_argument("--privacy", choices=["private", "public"], default="private", help="written to meta.json (default private)")
     ap.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     root = Path(a.root)
@@ -75,6 +76,7 @@ def main(argv=None):
     else:
         shutil.copyfile(src, dest / "video.mp4")
     meta = build_meta(a.slug, a.title)
+    meta["privacy"] = a.privacy
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Queued (not committed): {dest.relative_to(root)}")
     print("Reminder: committing + pushing this uploads it (private) on the next run.")

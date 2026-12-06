@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Publish the next queued video to 退屈しない猿 as PRIVATE (owner publishes manually).
+"""Publish queued videos to 退屈しない猿 (private unless meta.json says "privacy": "public").
 
 queue/<id>/video.mp4 + queue/<id>/meta.json   (dirs starting with _ or . are ignored; sorted by name)
 state/<id>.json                                (written by this script; committed by the workflow)
 
-Safety: always uploads as private (never public); verifies the channel first; writes a
+Safety: private by default; public only when meta.json says "privacy": "public" (owner approved 2026-12-06 for the daily shorts); verifies the channel first; writes a
 'started' state before inserting, and refuses to retry an item whose outcome is uncertain.
 """
 import argparse
@@ -61,7 +61,7 @@ def publish_one(yt, job, meta, video):
         "snippet": {"title": meta["title"], "description": f"{meta.get('description', '')}\n\n{marker}",
                     "tags": meta.get("tags", []), "categoryId": str(meta.get("categoryId", "22")),
                     "defaultLanguage": meta.get("language", "ja")},
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
+        "status": {"privacyStatus": meta.get("privacy", "private") if meta.get("privacy") in ("private", "public") else "private", "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
                    "containsSyntheticMedia": bool(meta.get("syntheticMedia", False))},
     }
     req = yt.videos().insert(part="snippet,status", body=body, notifySubscribers=False,
@@ -80,8 +80,11 @@ def publish_one(yt, job, meta, video):
     save_state(job.name, {"status": "uploaded", "video_id": vid, "privacy": priv})
     print(f"Uploaded {job.name}: video ID {vid}, privacy={priv}")
     print(f"Studio: https://studio.youtube.com/video/{vid}/edit")
-    if priv != "private":
+    want = meta.get("privacy", "private")
+    if want == "private" and priv != "private":
         sys.exit("ERROR: video is not private!")
+    if want == "public" and priv != "public":
+        print(f"WARNING: {job.name} was requested public but YouTube set it to {priv} (an unaudited API project can be locked to private; the owner can change it in Studio).")
 
 
 def main():

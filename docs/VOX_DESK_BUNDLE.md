@@ -11,7 +11,7 @@
 - **お手本の実装**：`promos/vox-greenland/film2/scenes.js`（共通部品だけで組んだ完成品）
 - **雛形**：`promos/vox-shorts/template/`（`make.py new` が複製する）
 - **全コード入りの1ファイル**：`docs/VOX_DESK_BUNDLE.md`（`python3 scripts/make_vox_bundle.py` で再生成）
-- **位置づけ**：`sns-automation-talk` で作る解説ショートの制作仕様。投稿は `queue/<id>/video.mp4` ＋ `meta.json` を置いて **非公開** でアップロードし（`docs/runbooks/saru-youtube.md`）、**公開はオーナーが YouTube Studio で手動で行う**。効果音はこの型ではオーナー指示による仕様。
+- **位置づけ**：`sns-automation-talk` で作る解説ショートの制作仕様。投稿は `queue/<id>/video.mp4` ＋ `meta.json` を置いて **非公開** でアップロードし（`docs/runbooks/saru-youtube.md`）、公開するかは `meta.json` の `privacy`（毎日の 3 本は承認済みで public、他は既定の非公開）。効果音はこの型ではオーナー指示による仕様。
 
 ---
 
@@ -2090,7 +2090,10 @@ REF_MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".
 # PROVISIONAL ceilings chosen by the implementer, not by the owner: change here (and note why) once the owner decides.
 LIMIT_IMAGES = 40
 LIMIT_USD = 3.0
-MONTHLY_LIMITS = {}  # YYYY-MM -> (images, usd) owner-approved overrides
+# 2026-12-06: owner approved, in chat (answer to "12月の生成の上限を、毎日3本に必要な分まで上げてよいですか？"):
+#   「画像420枚・約15ドル／音声5,600秒に上げる」 -> 2026-12 images 40 -> 420, USD 3.0 -> 15.0 (daily 3 Vox shorts, 12/7-12/31, ~5 images each).
+#   Do not raise again without a new owner approval quoted here.
+MONTHLY_LIMITS = {"2026-12": (420, 15.0)}  # YYYY-MM -> (images, usd) owner-approved overrides
 MAX_IMAGES_PER_REQUEST = 8
 MAX_ATTEMPTS_PER_IMAGE = 3
 MAX_PROMPT_CHARS = 2000

@@ -1,9 +1,9 @@
-# 本番: 退屈しない猿 — キューの先頭1本を「非公開」で投稿（公開は手動）
+# 本番: 退屈しない猿 — キューの先頭から最大3本を投稿（meta.json の privacy が public なら公開、既定は非公開）
 name: Saru YouTube Publish (private)
 
 on:
   schedule:
-    - cron: "3 9 * * *"   # 毎日 18:03 JST
+    - cron: "0 8 * * *"   # 毎日 17:00 JST（1回に最大3本）
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,7 +11,7 @@ on:
         type: boolean
         default: true
       max_items:
-        description: "一度に投稿する本数（定期実行は常に1本）"
+        description: "一度に投稿する本数（定期実行は常に3本）"
         type: string
         default: "1"
   push:
@@ -48,7 +48,7 @@ jobs:
           SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
           SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
           SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
-          MAX_ITEMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_items || '1' }}
+          MAX_ITEMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_items || '3' }}
           DRY: ${{ github.event_name == 'push' && 'true' || (inputs.dry_run == false && 'false' || (github.event_name == 'schedule' && 'false' || 'true')) }}
         run: |
           if [ "$DRY" = "true" ]; then python src/youtube_saru/publish_queue.py --dry-run --max "$MAX_ITEMS"

@@ -30,3 +30,6 @@ to pin the channel ID. Delete the test video in YouTube Studio afterwards (scope
 ### 一度に複数本を投稿する（2026-12-06 追加）
 手動実行の `max_items`（既定 1）で本数を指定できる。**定期実行は常に 1 本**。YouTube Data API の `videos.insert` は 1 本 1,600 ユニットで、既定の 1 日の割り当ては 10,000 ユニット → **1 日に 6 本まで**（超えると 403。この場合は状態ファイルを自動で消すので、翌日そのまま再実行できる）。
 実装した：`--max` と割り当て超過時の状態の巻き戻し。検査した：構文・ドライラン。投稿の実機は下の記録を参照。
+
+### 公開と毎日の定期実行（2026-12-06）
+`meta.json` の `"privacy": "public"` で公開、省略か `"private"` で非公開。定期実行は **毎日 JST 17:00、最大 3 本**。公開を要求しても YouTube が非公開に固定した場合は、警告を出して続行する（審査前の API プロジェクトで起こりうる。Studio で変更可否を確認）。毎日の制作は `docs/runbooks/daily-vox.md`。
