@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 38,
-  "reserved_usd": 1.2768,
+  "reserved_images": 41,
+  "reserved_usd": 1.3776,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -694,6 +694,51 @@
       "status": "generated",
       "generated_at_jst": "2026-12-05T16:51:58+09:00",
       "output_sha256": "56a0fd7060a5a156dcf013025b799c56368461800c6457d7566079040796cef5"
+    },
+    {
+      "key": "vox-mirror-parts-v1/hero-photo",
+      "request_id": "vox-mirror-parts-v1",
+      "image_id": "hero-photo",
+      "attempt": 1,
+      "run_key": "promo:vox-mirror",
+      "prompt_sha256": "49487e9e7b9b0d9cb54650fe408d71968c4fd946ef2224828febed36bc6f833b",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-06T23:23:54+09:00",
+      "output_sha256": "8f271c3fac7675a32cac7a61a9fcef9b48abe9205bfa6532a7290b5ccb8fdca3"
+    },
+    {
+      "key": "vox-mirror-parts-v1/phone",
+      "request_id": "vox-mirror-parts-v1",
+      "image_id": "phone",
+      "attempt": 1,
+      "run_key": "promo:vox-mirror",
+      "prompt_sha256": "518bcba67a0f87914b4c1108919f95ac36f0aa47a70192283aa09ccf9eaf058e",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-06T23:24:08+09:00",
+      "output_sha256": "d1f2d9e937d388a2766677d6c2354af02165bbc24ab93863d3dc086483cdcfc8"
+    },
+    {
+      "key": "vox-mirror-parts-v1/handmirror",
+      "request_id": "vox-mirror-parts-v1",
+      "image_id": "handmirror",
+      "attempt": 1,
+      "run_key": "promo:vox-mirror",
+      "prompt_sha256": "eda309bc6bf64da56fd57c86d867fc0084f29a06f1d27226f0992c18fa5f90ef",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-06T23:24:25+09:00",
+      "output_sha256": "8f589a01ff24ee19e3a857c586d9eee61722cff09b093a82f440b75d2c363b44"
     }
   ],
   "hard_limit_images": 420,

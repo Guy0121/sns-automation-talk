@@ -1,0 +1,49 @@
+{
+  "images": {
+    "hero-photo": {
+      "file": "hero-photo.jpg",
+      "sha256": "8f271c3fac7675a32cac7a61a9fcef9b48abe9205bfa6532a7290b5ccb8fdca3",
+      "bytes": 735813,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "49487e9e7b9b0d9cb54650fe408d71968c4fd946ef2224828febed36bc6f833b",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-06T23:24:08+09:00"
+    },
+    "phone": {
+      "file": "phone.jpg",
+      "sha256": "d1f2d9e937d388a2766677d6c2354af02165bbc24ab93863d3dc086483cdcfc8",
+      "bytes": 684410,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "518bcba67a0f87914b4c1108919f95ac36f0aa47a70192283aa09ccf9eaf058e",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-06T23:24:22+09:00",
+      "cutout_file": "phone.cutout.png",
+      "cutout_sha256": "b5c9aad211d2d6c09f7b9abd9bd7c4d3b9292a52ab0acc43844de407e42d89c1"
+    },
+    "handmirror": {
+      "file": "handmirror.jpg",
+      "sha256": "8f589a01ff24ee19e3a857c586d9eee61722cff09b093a82f440b75d2c363b44",
+      "bytes": 660023,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "eda309bc6bf64da56fd57c86d867fc0084f29a06f1d27226f0992c18fa5f90ef",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-06T23:24:39+09:00",
+      "cutout_file": "handmirror.cutout.png",
+      "cutout_sha256": "25923437d3bb0aceb8206c1d6ee41888a20a84783ee16b347eb20ca2655e81eb"
+    }
+  },
+  "request_id": "vox-mirror-parts-v1",
+  "project": "vox-mirror",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
