@@ -1,0 +1,15 @@
+{
+  "title": "芸人はなぜ結論を隠し、コンサルはなぜ結論から話すのか？",
+  "description": "芸人とコンサルタント、結論の置き方が正反対な二つの話し方を比べる解説アニメです。\n画像・絵は Canvas で描画、音声は Gemini TTS と合成音で作成しています。\n画像と音声は AI で生成しています。",
+  "tags": [
+    "解説",
+    "お笑い",
+    "コンサル",
+    "話し方"
+  ],
+  "categoryId": "27",
+  "language": "ja",
+  "madeForKids": false,
+  "syntheticMedia": true,
+  "privacy": "private"
+}
