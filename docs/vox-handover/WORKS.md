@@ -255,3 +255,31 @@
 8. つまり鏡は、見慣れた向きで、少し盛った顔を見せています。写真は、そのどちらもしません。
 9. 写真が残念なのではありません。鏡の中のあなたに、慣れすぎているだけです。
 
+## vox-frozen — 写真だけ残念に見えるのはなぜか（動き・写真ごとのばらつき・自撮りの距離・鏡の凝視）
+
+オーナーの指摘（2026-12-07：左右反転は決め手でなく、動きが大事）を受けて、vox-mirror を作り直した版。研究 4 本（Post 2012、Todorov & Porter 2014、Amirlak 2022、Caputo 2010）を手順つきで。投稿は公開（オーナー指示）。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-frozen/film/`（`make.py render vox-frozen` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-frozen/narration-request.json`（vox-frozen-v1）、`promos/vox-frozen/image-request.json`（vox-frozen-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-frozen/narration/narration.wav`、`promos/vox-frozen/generated-images/` |
+| 検査（`make.py qa`） | 59.5 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.3 dBFS、合格 |
+| 音声の実測 | 64.29 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（camera, strip） |
+| 見本 | [previews/vox-frozen.mp4](previews/vox-frozen.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-frozen-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `leader`, `mono`, `numeral`, `print`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Post ら (2012, Frontiers in Psychology)、Todorov & Porter (2014, Psychological Science)、Amirlak ら (2022, Plastic and Reconstructive Surgery：30人を約30cm・約46cm・約150cmで撮影し比較)、Caputo (2010, Perception) ／ 図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 実物は普通なのに、写真だと、なぜか残念に見える。気のせいではありません。
+2. 二千十二年の実験で、人は、動画のほうを、切り出した静止画より、好印象だと評価しました。
+3. コマを並べ替えて動きを壊すと、効果は弱まりました。
+4. 写真は、動くあなたの、たまたま半目になった一コマかもしれません。
+5. しかも、同じ人の写真どうしでも、印象のばらつきは、別の人との差と、同じくらい大きいことがあります。
+6. 自撮りは近すぎます。三十センチで撮ると、百五十センチより、鼻は平均六・四パーセント長く、あごは約十二パーセント短く写りました。
+7. では、鏡を長く見つめて歪んで見えるのは、真実でしょうか。
+8. 薄暗い部屋で十分間見つめると、六十六パーセントが、顔が大きく変わって見えたと答えました。
+9. 写真も、見つめた鏡も、あなたのすべてではありません。動くあなたが、実物です。
+

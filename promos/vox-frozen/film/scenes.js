@@ -52,22 +52,22 @@ DESK.define({
     { line: 0, area: [0, 0], head: ['実物はふつう、', '写真は<u>なぜ</u>残念？'], build(s) {
       s.piece(H.print(PR('camera.jpg'), 940, 900, { caption: '写真　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
       s.tape(420, 430, -6, .5, 170);
-      s.piece(H.sticky([['実物は', 40, 700], ['ふつう', 66]], 360, 270), { x: 600, y: 1010, rot: 5, at: s.line(0, 1.2), mode: 'pop', w: 360 });
-      s.piece(H.sticky([['写真だと', 40, 700], ['…残念', 66]], 360, 270, 'pink'), { x: 90, y: 1090, rot: -5, at: s.line(0, 2.6), mode: 'pop', w: 360 });
+      s.piece(H.sticky([['実物は', 40, 700], ['ふつう', 66]], 360, 270), { x: 600, y: 1010, rot: 5, at: s.line(0, 1.6), mode: 'pop', w: 360 });
+      s.piece(H.sticky([['写真だと', 40, 700], ['…残念', 66]], 360, 270, 'pink'), { x: 90, y: 1090, rot: -5, at: s.line(0, 3.2), mode: 'pop', w: 360 });
     } },
     /* 2 — Post et al. 2012 */
     { line: 1, area: [1, 0], head: ['動画は写真より、', '<u>好印象</u>に見える'], build(s) {
       s.piece(H.clipping({ id: 'pst', kicker: 'POST · HABERMAN · IWAKI · WHITNEY · 2012', lines: ['The Frozen Face Effect:', 'Why Static Photographs May', 'Not Do You Justice'], underline: [50, 330, 0], note: 'Frontiers in Psychology', h: 330, size: 36 }), { x: 100, y: 450, rot: 1.2, at: s.line(1, .05), w: 880 });
       s.tape(80, 430, -10, s.line(1, .4));
-      s.draw($('pst-u'), s.line(1, 1.0), .55);
+      s.draw($('pst-u'), s.line(1, 1.4), .55);
       const W = 880, Hh = 400;
       const inner = `${H.mono(40, 50, 'HOW FLATTERING? · RATED BY VIEWERS', { size: 17, ls: 4 })}${H.sans(W - 40, 50, '模式図', { anchor: 'end', size: 20, weight: 500 })}
-        <path d="M120 330H780" stroke="${H.INK}" stroke-width="3"/>
-        <rect id="pb1" x="190" y="110" width="150" height="220" fill="${H.TEAL}" opacity="0"/><rect id="pb2" x="540" y="190" width="150" height="140" fill="${H.RED}" opacity="0"/>
-        ${H.sans(265, 372, '動画', { size: 32, anchor: 'middle' })}${H.sans(615, 372, '静止画（その1コマ）', { size: 28, anchor: 'middle' })}
-        <g id="pbt" opacity="0">${H.sans(265, 98, '好印象', { size: 30, anchor: 'middle', color: H.TEAL })}</g>`;
-      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 810, rot: -1, at: s.line(1, 2.4), w: W });
-      s.grow($('pb1'), s.line(1, 3.6), .5); s.grow($('pb2'), s.line(1, 4.6), .5); s.show($('pbt'), s.line(1, 4.2));
+        <path d="M250 90V340" stroke="${H.INK}" stroke-width="3"/>
+        ${H.sans(230, 168, '動画', { size: 34, anchor: 'end' })}<rect id="pb1" x="256" y="120" width="520" height="70" fill="${H.TEAL}"/>
+        ${H.sans(230, 288, '静止画', { size: 34, anchor: 'end' })}<rect id="pb2" x="256" y="240" width="340" height="70" fill="${H.RED}"/>
+        <g id="pbt" opacity="0">${H.sans(250, 372, '右ほど好印象（動画のコマの1枚が静止画）', { size: 26 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 810, rot: -1, at: s.line(1, 2.0), w: W });
+      s.grow($('pb1'), s.line(1, 3.4), .5); s.grow($('pb2'), s.line(1, 4.6), .5); s.show($('pbt'), s.line(1, 5.2));
     } },
     /* 3 — scrambling the frames weakens it */
     { line: 2, area: [2, 0], head: ['順番を壊すと、', '<u>効果</u>が弱まる'], build(s) {
@@ -78,7 +78,7 @@ DESK.define({
         <g id="ss" opacity="0">${row(90, 490, [4, 2, 6, 0, 3, 1, 5], 120)}${H.sans(60, 400, 'コマをばらばらに並べ替える', { size: 30, color: H.RED })}${H.sans(W - 60, 585, '→ 効果は弱まる', { size: 30, anchor: 'end', color: H.RED })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 90, y: 500, rot: -1, at: s.line(2, .05), w: W });
       s.tape(60, 482, -12, s.line(2, .4)); s.tape(830, 490, 14, s.line(2, .5));
-      s.show($('so'), s.line(2, .8), { sfx: 'pin' }); s.show($('ss'), s.line(2, 2.2), { sfx: 'pin' });
+      s.show($('so'), s.line(2, .5), { sfx: 'pin' }); s.show($('ss'), s.line(2, 1.5), { sfx: 'pin' });
     } },
     /* 4 — a photo is one frame */
     { line: 3, area: [3, 0], head: ['写真は、', '<u>1コマ</u>だけ'], build(s) {
@@ -87,7 +87,7 @@ DESK.define({
       const W = 900, Hh = 330;
       const inner = `${H.mono(40, 50, 'ONE FRAME', { size: 17, ls: 4 })}${H.sans(W - 40, 50, '模式図', { anchor: 'end', size: 20, weight: 500 })}${row(90, 180, [0, 1, 2, 3, 4, 5, 6], 120)}
         <ellipse id="pf" cx="570" cy="180" rx="56" ry="56" fill="none" stroke="${H.RED}" stroke-width="5" opacity="0"/>${H.sans(450, 290, '写真になる1コマ（半目）', { size: 30, anchor: 'middle', color: H.RED })}`;
-      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 1010, rot: -1, at: s.line(3, 1.2), w: W });
+      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 1010, rot: -1, at: s.line(3, 1.0), w: W });
       s.show($('pf'), s.line(3, 3.0), { sfx: 'stamp' });
     } },
     /* 5 — Todorov & Porter 2014 */
@@ -100,8 +100,8 @@ DESK.define({
         <path d="M60 340H${W - 60}" stroke="${H.INK}" stroke-width="3"/>${H.sans(60, 385, '低い', { size: 24 })}${H.sans(W - 60, 385, '高い', { size: 24, anchor: 'end' })}
         <g id="ta" opacity="0">${[170, 240, 380, 470, 600].map(x => `<circle cx="${x}" cy="150" r="13" fill="${H.TEAL}"/>`).join('')}<path d="M157 190H613" stroke="${H.TEAL}" stroke-width="4"/>${H.sans(650, 160, 'Aさんの写真', { size: 28, color: H.TEAL })}</g>
         <g id="tb" opacity="0">${[260, 330, 450, 570, 700].map(x => `<circle cx="${x}" cy="262" r="13" fill="${H.RED}"/>`).join('')}<path d="M247 300H713" stroke="${H.RED}" stroke-width="4"/>${H.sans(730, 272, 'Bさんの写真', { size: 28, color: H.RED })}</g>`;
-      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 830, rot: 1, at: s.line(4, 1.8), w: W });
-      s.show($('ta'), s.line(4, 3.2), { sfx: 'pin' }); s.show($('tb'), s.line(4, 4.6), { sfx: 'pin' });
+      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 830, rot: 1, at: s.line(4, 2.0), w: W });
+      s.show($('ta'), s.line(4, 3.0), { sfx: 'pin' }); s.show($('tb'), s.line(4, 4.8), { sfx: 'pin' });
     } },
     /* 6 — selfie distance */
     { line: 5, area: [2, 1], head: ['自撮りは、', '<u>近すぎる</u>'], build(s) {
@@ -110,10 +110,10 @@ DESK.define({
       s.piece(H.sheet(topView(W), W, Hh), { x: 400, y: 470, rot: 1.5, at: s.line(5, .9), w: W });
       s.tape(380, 450, -8, s.line(5, 1.3));
       s.show($('fz-nose'), s.line(5, 3.4), { sfx: 'pin' });
-      s.piece(H.numeral({ label: '鼻の長さ（長く写る）', value: '0.0', unit: '％', note: '30cm・30人の平均 / 150cm比', w: 440, h: 330, color: H.RED, id: 'fz64' }), { x: 50, y: 1040, rot: -2, at: s.line(5, 5.5), w: 440 });
-      s.piece(H.numeral({ label: 'あごの長さ（短く写る）', value: '0', unit: '％', note: '同じ実験の測定', w: 400, h: 330, color: H.TEAL, id: 'fz12' }), { x: 580, y: 1060, rot: 2.5, at: s.line(5, 7.8), w: 400 });
-      s.count($('fz64'), { from: 0, to: 6.4, at: s.line(5, 5.7), dur: 1.4, fmt: v => v.toFixed(1) });
-      s.count($('fz12'), { from: 0, to: 12, at: s.line(5, 8.0), dur: 1.4 });
+      s.piece(H.numeral({ label: '鼻の長さ（長く写る）', value: '0.0', unit: '％', note: '30cm・30人の平均 / 150cm比', w: 440, h: 330, color: H.RED, id: 'fz64' }), { x: 50, y: 1040, rot: -2, at: s.line(5, 6.0), w: 440 });
+      s.piece(H.numeral({ label: 'あごの長さ（短く写る）', value: '0', unit: '％', note: '同じ実験の測定', w: 400, h: 330, color: H.TEAL, id: 'fz12' }), { x: 580, y: 1060, rot: 2.5, at: s.line(5, 8.4), w: 400 });
+      s.count($('fz64'), { from: 0, to: 6.4, at: s.line(5, 6.2), dur: 1.4, fmt: v => v.toFixed(1) });
+      s.count($('fz12'), { from: 0, to: 12, at: s.line(5, 8.6), dur: 1.2 });
     } },
     /* 7 — staring at a mirror (n07 and n08) */
     { line: 6, area: [1, 1], head: ['鏡を見つめると、', '<u>歪んで</u>見える'], build(s) {
@@ -121,9 +121,9 @@ DESK.define({
       s.tape(80, 430, -10, s.line(6, .4));
       s.draw($('cap-u'), s.line(6, 1.6), .55);
       s.piece(`<img src="${PR('handmirror-sticker.png')}" width="420">`, { x: 90, y: 790, rot: -4, at: s.line(6, 2.2), w: 420 });
-      s.piece(H.numeral({ label: '10分見つめた人のうち', value: '0', unit: '％', note: '顔が大きく変形と回答', w: 440, h: 340, color: H.RED, id: 'cp66' }), { x: 560, y: 840, rot: 3, at: s.line(7, 1.6), w: 440 });
-      s.count($('cp66'), { from: 0, to: 66, at: s.line(7, 1.8), dur: 1.6 });
-      s.piece(H.hand('見つめると、誰でも', 40), { x: 150, y: 1330, rot: -3, at: s.line(7, 4.4), mode: 'write', dur: .8, shadow: false });
+      s.piece(H.numeral({ label: '10分見つめた人のうち', value: '0', unit: '％', note: '顔が大きく変形と回答', w: 440, h: 340, color: H.RED, id: 'cp66' }), { x: 560, y: 840, rot: 3, at: s.line(7, 3.2), w: 440 });
+      s.count($('cp66'), { from: 0, to: 66, at: s.line(7, 3.4), dur: 1.4 });
+      s.piece(H.hand('見つめると、錯視が起きる', 38), { x: 520, y: 1250, rot: -3, at: s.line(7, 5.0), mode: 'write', dur: .8, shadow: false });
     } },
     /* 8 — takeaway */
     { line: 8, area: [0, 1], head: ['結論、', '<u>写真は</u>1コマ'], build(s) {
