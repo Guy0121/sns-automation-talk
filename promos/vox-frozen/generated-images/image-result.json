@@ -1,0 +1,33 @@
+{
+  "images": {
+    "camera": {
+      "file": "camera.jpg",
+      "sha256": "48905538c26711d3a8df4206c0bb0fa2191ee809e0cf2049e76bdb6465da8d3c",
+      "bytes": 712270,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "d6921480e096a493681d83396764cf7f570614df3e622231bef43b08eded2757",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T11:24:27+09:00"
+    },
+    "strip": {
+      "file": "strip.jpg",
+      "sha256": "a9fc7dec928b68a8ff6356dfaaced7b104c666fd05768de11584a249cb269bf1",
+      "bytes": 700078,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "5520830b0b0acfa79692a443cbd5aef79d830f7d92cd04247828d4e1f82e2364",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T11:24:44+09:00"
+    }
+  },
+  "request_id": "vox-frozen-parts-v1",
+  "project": "vox-frozen",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

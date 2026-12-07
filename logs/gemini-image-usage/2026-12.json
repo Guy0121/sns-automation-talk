@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 41,
-  "reserved_usd": 1.3776,
+  "reserved_images": 43,
+  "reserved_usd": 1.4448,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -739,6 +739,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-06T23:24:25+09:00",
       "output_sha256": "8f589a01ff24ee19e3a857c586d9eee61722cff09b093a82f440b75d2c363b44"
+    },
+    {
+      "key": "vox-frozen-parts-v1/camera",
+      "request_id": "vox-frozen-parts-v1",
+      "image_id": "camera",
+      "attempt": 1,
+      "run_key": "promo:vox-frozen",
+      "prompt_sha256": "d6921480e096a493681d83396764cf7f570614df3e622231bef43b08eded2757",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-07T11:24:14+09:00",
+      "output_sha256": "48905538c26711d3a8df4206c0bb0fa2191ee809e0cf2049e76bdb6465da8d3c"
+    },
+    {
+      "key": "vox-frozen-parts-v1/strip",
+      "request_id": "vox-frozen-parts-v1",
+      "image_id": "strip",
+      "attempt": 1,
+      "run_key": "promo:vox-frozen",
+      "prompt_sha256": "5520830b0b0acfa79692a443cbd5aef79d830f7d92cd04247828d4e1f82e2364",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "16:9",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-07T11:24:27+09:00",
+      "output_sha256": "a9fc7dec928b68a8ff6356dfaaced7b104c666fd05768de11584a249cb269bf1"
     }
   ],
   "hard_limit_images": 420,
