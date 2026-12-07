@@ -32,4 +32,4 @@ to pin the channel ID. Delete the test video in YouTube Studio afterwards (scope
 実装した：`--max` と割り当て超過時の状態の巻き戻し。検査した：構文・ドライラン。投稿の実機は下の記録を参照。
 
 ### 公開と毎日の定期実行（2026-12-06）
-`meta.json` の `"privacy": "public"` で公開、省略か `"private"` で非公開。定期実行は **毎日 JST 17:00、最大 3 本**。公開を要求しても YouTube が非公開に固定した場合は、警告を出して続行する（審査前の API プロジェクトで起こりうる。Studio で変更可否を確認）。毎日の制作は `docs/runbooks/daily-vox.md`。
+`meta.json` の `"privacy": "public"` で公開、省略か `"private"` で非公開。定期実行は **毎日 JST 07:00・12:00・19:00、各最大 1 本**（2026-12-08 から。以前は 17:00 に最大 3 本）。手動実行の既定は 1 本。公開を要求しても YouTube が非公開に固定した場合は、警告を出して続行する（審査前の API プロジェクトで起こりうる。Studio で変更可否を確認）。毎日の制作は `docs/runbooks/daily-vox.md`。

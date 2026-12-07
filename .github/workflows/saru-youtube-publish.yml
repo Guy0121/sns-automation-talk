@@ -3,7 +3,7 @@ name: Saru YouTube Publish (private)
 
 on:
   schedule:
-    - cron: "0 8 * * *"   # 毎日 17:00 JST（1回に最大3本）
+    - cron: "0 22,3,10 * * *"   # 毎日 JST 07:00・12:00・19:00（1回に最大1本。朝昼夜の投稿の取りこぼしを拾う）
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,7 +11,7 @@ on:
         type: boolean
         default: true
       max_items:
-        description: "一度に投稿する本数（定期実行は常に3本）"
+        description: "一度に投稿する本数（定期実行は常に1本）"
         type: string
         default: "1"
   push:
@@ -48,7 +48,7 @@ jobs:
           SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
           SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
           SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
-          MAX_ITEMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_items || '3' }}
+          MAX_ITEMS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_items || '1' }}
           DRY: ${{ github.event_name == 'push' && 'true' || (inputs.dry_run == false && 'false' || (github.event_name == 'schedule' && 'false' || 'true')) }}
         run: |
           if [ "$DRY" = "true" ]; then python src/youtube_saru/publish_queue.py --dry-run --max "$MAX_ITEMS"
