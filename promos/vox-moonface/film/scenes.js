@@ -1,71 +1,103 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-moonface, desk edition (docs/runbooks/vox-desk-spec.md). Theme: why the Moon always shows the same face.
+   Facts: sidereal rotation and orbital period both about 27.3 days (synchronous rotation, tidal locking); most of the far side
+   is never seen from Earth (libration shows about 59 % in total, so "大部分"). Apollo 11 placed the first laser ranging
+   retroreflector in 1969; lunar laser ranging shows the Moon receding about 3.8 cm per year (NASA GSFC / JPL releases).
+   Diagrams are schematic and say so; the reflector photo is an AI-made recreation and says so. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
+const P = '#F2EAD3', Y = '#FFD84A', B = '#9FC4DC';
+
+/* orbit seen from above: Earth in the middle, the Moon at four places, the same side (red) always toward Earth */
+function orbit(W, Hh) {
+  const cx = W / 2, cy = Hh / 2 + 20, R = 200;
+  const moons = [0, 90, 180, 270].map((d, i) => { const a = d * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    const fx = x - 30 * Math.cos(a), fy = y - 30 * Math.sin(a);
+    return `<g id="om${i}" opacity="0"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="38" fill="${P}"/><circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="11" fill="${H.RED}"/></g>`; }).join('');
+  return `${H.mono(36, 50, 'ORBIT · TOP VIEW', { size: 16, ls: 3, color: P })}${H.sans(W - 36, 50, '模式図（縮尺なし）', { anchor: 'end', size: 19, weight: 500, color: P })}
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${B}" stroke-width="2.5" stroke-dasharray="6 8"/>
+    <circle cx="${cx}" cy="${cy}" r="62" fill="${B}"/>${H.sans(cx, cy + 12, '地球', { size: 32, anchor: 'middle', color: '#15233A' })}
+    ${moons}<g id="oml" opacity="0">${H.sans(cx, Hh - 24, '赤い面が、いつも地球を向く', { size: 30, anchor: 'middle', color: Y })}</g>`;
+}
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  hook: true,
+  outro: { after: .25, dur: 1.9 },
+  subs: ['月は、いつも同じ顔を地球に向けています。\n裏側の大部分は、\n地上からは見えません。',
+    'でも月は、回っていないわけでは\nありません。約27日で一回、\n自転しています。',
+    '地球の周りを回る公転も、同じ約27日。\n二つの周期が、\nぴったりそろっているのです。',
+    '原因は、地球の引力です。\n月は、地球側と反対側に、\nわずかに引き伸ばされています。',
+    'その膨らみに引力がブレーキをかけ、\n月の自転は、長い時間をかけて\n遅くなりました。',
+    '自転と公転がそろったところで、\n落ち着きます。\nこれを、潮汐固定と呼びます。',
+    '1969年、アポロ11号は\n月面に反射板を置きました。\n地球からレーザーを当て、\n往復の時間で距離を測ります。',
+    'わかったのは、月が1年に約3.8cmずつ、\n地球から遠ざかっていることでした。',
+    '月がいつも同じ顔なのは、\n偶然ではありません。引力が、\n長い時間をかけて作った形なのです。'],
+  foot: '出典：NASA Goddard / JPL（月レーザー測距、アポロ11号の反射板 1969年、後退は年約3.8cm）。自転・公転の周期は約27.3日<br>図は模式図。写真：AI生成イメージ（Gemini、反射板は再現）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
+    { line: 0, area: [0, 0], head: ['月はいつも、', '<u>同じ顔</u>？'], build(s) {
+      s.piece(H.print(PR('moon.jpg'), 940, 900, { caption: '満月　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
       s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+      s.piece(H.sticky([['裏側は', 40, 700], ['見えない', 64]], 380, 270, 'pink'), { x: 600, y: 1100, rot: 5, at: s.line(0, 3.6), mode: 'pop', w: 380 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['でも月は、', '<u>自転</u>している'], build(s) {
+      s.piece(H.numeral({ label: '月の自転（1回）', value: '0', unit: '日', note: '約27.3日', w: 560, h: 400, color: H.RED, id: 'rot27' }), { x: 260, y: 540, rot: -2, at: s.line(1, 2.4), w: 560 });
+      s.count($('rot27'), { from: 0, to: 27, at: s.line(1, 2.6), dur: 1.4 });
+      s.piece(H.hand('回っていないわけではない', 42), { x: 120, y: 1080, rot: -3, at: s.line(1, .6), mode: 'write', dur: .8, shadow: false });
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 2, area: [2, 0], head: ['公転も、', '<u>約27日</u>'], build(s) {
+      const W = 900, Hh = 640;
+      s.piece(H.plate(orbit(W, Hh), W, Hh), { x: 90, y: 470, rot: 1, at: s.line(2, .05), w: W });
+      s.tape(80, 452, -8, s.line(2, .4));
+      [0, 1, 2, 3].forEach(i => s.show($('om' + i), s.line(2, .8 + i * .7), { sfx: 'pin' }));
+      s.show($('oml'), s.line(2, 4.0));
+      s.piece(H.sticky([['自転 ＝ 公転', 40, 700], ['約27日', 58]], 400, 280), { x: 560, y: 1140, rot: 5, at: s.line(2, 4.6), mode: 'pop', w: 400 });
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 3, area: [3, 0], head: ['地球の引力が、', '月を<u>伸ばす</u>'], build(s) {
+      const W = 920, Hh = 620;
+      const inner = `${H.mono(40, 54, 'TIDAL BULGE', { size: 18, ls: 4 })}${H.sans(W - 40, 54, '模式図（誇張）', { anchor: 'end', size: 20, weight: 500 })}
+        <circle cx="170" cy="320" r="110" fill="${H.TEAL}"/>${H.sans(170, 332, '地球', { size: 34, anchor: 'middle', color: '#EFE8D8' })}
+        ${H.rule ? '' : ''}<path d="M300 320H520" stroke="${H.INK}" stroke-width="3" stroke-dasharray="6 8"/>
+        <ellipse cx="660" cy="320" rx="150" ry="100" fill="#E6E0CF" stroke="${H.INK}" stroke-width="5"/>
+        ${H.sans(660, 334, '月', { size: 40, anchor: 'middle' })}
+        <g id="bl" opacity="0">${H.sans(520, 470, '地球側', { size: 28, anchor: 'middle', color: H.RED })}${H.sans(800, 470, '反対側', { size: 28, anchor: 'middle', color: H.RED })}
+        <path d="M512 320l-24 -14v28z M808 320l24 -14v28z" fill="${H.RED}"/></g>
+        <g id="brk" opacity="0"><path d="M610 170A150 150 0 0 1 790 210" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round"/><path d="M790 210l-28 -2 12 -22z" fill="${H.RED}"/>
+        ${H.sans(700, 140, 'ブレーキ → 自転が遅くなる', { size: 30, anchor: 'middle', color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 520, rot: -1, at: s.line(3, .05), w: W });
+      s.tape(70, 502, -10, s.line(3, .4)); s.tape(850, 510, 12, s.line(3, .5));
+      s.show($('bl'), s.line(3, 3.4), { sfx: 'pin' });
+      s.show($('brk'), s.line(4, .9), { sfx: 'pin' });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 5, area: [3, 1], head: ['そろって落ち着く、', '<u>潮汐固定</u>'], build(s) {
+      const W = 900, Hh = 420;
+      const inner = `${H.mono(40, 54, 'TIDAL LOCKING', { size: 18, ls: 4 })}
+        ${H.sans(W / 2, 200, '自転の周期 ＝ 公転の周期', { size: 46, anchor: 'middle' })}
+        ${H.sans(W / 2, 300, '約27.3日　　　約27.3日', { size: 40, anchor: 'middle', color: H.RED })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 520, rot: 1, at: s.line(5, .05), w: W });
+      s.tape(80, 502, -8, s.line(5, .4));
+      s.piece(H.stamp('潮汐固定', H.RED, 110), { x: 280, y: 1010, rot: -6, at: s.line(5, 3.2), mode: 'pop', w: 520 });
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 6, area: [2, 1], head: ['1969年、', '<u>反射板</u>を置いた'], build(s) {
+      s.piece(H.print(PR('reflector.jpg'), 940, 540, { caption: '月面の反射板　再現イメージ（AI生成）' }), { x: 70, y: 450, rot: 1.2, at: s.line(6, .05), w: 940 });
+      s.tape(420, 430, 5, s.line(6, .4));
+      s.piece(H.sticky([['1969年', 62], ['アポロ11号', 34, 700]], 380, 280, 'blue'), { x: 80, y: 1060, rot: -5, at: s.line(6, 1.6), mode: 'pop', w: 380 });
+      const W = 520, Hh = 320;
+      const inner = `${H.mono(30, 44, 'LASER RANGING', { size: 15, ls: 3 })}${H.sans(W - 30, 44, '模式図', { anchor: 'end', size: 18, weight: 500 })}
+        <circle cx="70" cy="190" r="40" fill="${H.TEAL}"/><circle cx="450" cy="190" r="26" fill="#BDB6A4"/>
+        <path id="lz" d="M110 170L424 170M424 210L110 210" stroke="${H.RED}" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        ${H.sans(W / 2, 280, '往復の時間 → 距離', { size: 26, anchor: 'middle' })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 500, y: 1050, rot: 2, at: s.line(6, 3.6), w: W });
+      s.draw($('lz'), s.line(6, 4.6), 1.2);
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 7, area: [1, 1], head: ['月は、', '<u>遠ざかって</u>いる'], build(s) {
+      s.piece(H.numeral({ label: '1年に遠ざかる距離', value: '0.0', unit: 'cm', note: '月レーザー測距（NASA）', w: 620, h: 420, color: H.RED, id: 'rc38' }), { x: 230, y: 520, rot: 2, at: s.line(7, .05), w: 620 });
+      s.count($('rc38'), { from: 0, to: 3.8, at: s.line(7, 1.2), dur: 1.6, fmt: v => v.toFixed(1) });
+      s.piece(H.hand('今も、少しずつ', 44), { x: 150, y: 1100, rot: -3, at: s.line(7, 3.0), mode: 'write', dur: .8, shadow: false });
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
+    { line: 8, area: [0, 1], head: ['結論、', '<u>引力</u>が作った顔'], build(s) {
+      s.piece(H.cover({ kicker: 'TIDAL LOCKING', lines: ['同じ顔は、', '引力が', '作った形。'], note: 'ROTATION · ORBIT · 27.3 DAYS · 3.8 CM / YEAR' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
       s.tape(450, 395, 4, s.line(8, .45), 170);
     } },
   ],

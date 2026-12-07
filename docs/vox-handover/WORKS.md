@@ -39,7 +39,7 @@
 | 書き出しに使った film | `promos/vox-greenland/film2/`（`make.py render vox-greenland` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-greenland/narration-request.json`（vox-greenland-v1）、`promos/vox-greenland/image-request.json`（vox-greenland-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-greenland/narration/narration.wav`、`promos/vox-greenland/generated-images/` |
-| 検査（`make.py qa`） | 46.5 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.3 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 50.33 秒（声 Charon） |
 | 画像 | 5 枚、約 0.17 ドル（compass-chart, ship, ice, savanna, orange-peel） |
 | 見本 | [previews/vox-greenland.mp4](previews/vox-greenland.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-greenland-contact.jpg) |
@@ -67,7 +67,7 @@
 | 書き出しに使った film | `promos/vox-comet/film2/`（`make.py render vox-comet` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-comet/narration-request.json`（vox-comet-v1）、`promos/vox-comet/image-request.json`（vox-comet-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-comet/narration/narration.wav`、`promos/vox-comet/generated-images/` |
-| 検査（`make.py qa`） | 47.1 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 51.12 秒（声 Charon） |
 | 画像 | 5 枚、約 0.17 ドル（airliner, square-window, oval-window, crack, sea） |
 | 見本 | [previews/vox-comet.mp4](previews/vox-comet.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-comet-contact.jpg) |
@@ -95,7 +95,7 @@
 | 書き出しに使った film | `promos/vox-night/film2/`（`make.py render vox-night` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-night/narration-request.json`（vox-night-v1）、`promos/vox-night/image-request.json`（vox-night-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-night/narration/narration.wav`、`promos/vox-night/generated-images/` |
-| 検査（`make.py qa`） | 52.2 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.4 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 56.65 秒（声 Charon） |
 | 画像 | 4 枚、約 0.13 ドル（night-sky, forest, telescope, deep-field） |
 | 見本 | [previews/vox-night.mp4](previews/vox-night.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-night-contact.jpg) |
@@ -123,7 +123,7 @@
 | 書き出しに使った film | `promos/vox-signal/film/`（`make.py render vox-signal` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-signal/narration-request.json`（vox-signal-v1）、`promos/vox-signal/image-request.json`（vox-signal-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-signal/narration/narration.wav`、`promos/vox-signal/generated-images/` |
-| 検査（`make.py qa`） | 56.2 秒、1080×1920、30/1 fps、-14.2 LUFS、ピーク -1.3 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 60.96 秒（声 Charon） |
 | 画像 | 4 枚、約 0.13 ドル（signal-green, signal-1930, aoringo, leaves） |
 | 見本 | [previews/vox-signal.mp4](previews/vox-signal.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-signal-contact.jpg) |
@@ -151,7 +151,7 @@
 | 書き出しに使った film | `promos/vox-summit/film/`（`make.py render vox-summit` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-summit/narration-request.json`（vox-summit-v1）、`promos/vox-summit/image-request.json`（vox-summit-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-summit/narration/narration.wav`、`promos/vox-summit/generated-images/` |
-| 検査（`make.py qa`） | 52.0 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 56.06 秒（声 Charon） |
 | 画像 | 3 枚、約 0.10 ドル（chimborazo, everest, earth-limb） |
 | 見本 | [previews/vox-summit.mp4](previews/vox-summit.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-summit-contact.jpg) |
@@ -179,7 +179,7 @@
 | 書き出しに使った film | `promos/vox-hertz/film/`（`make.py render vox-hertz` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-hertz/narration-request.json`（vox-hertz-v1）、`promos/vox-hertz/image-request.json`（vox-hertz-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-hertz/narration/narration.wav`、`promos/vox-hertz/generated-images/` |
-| 検査（`make.py qa`） | 56.5 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.2 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 61.0 秒（声 Charon） |
 | 画像 | 4 枚、約 0.13 ドル（dynamo, pylons, bulb, converter） |
 | 見本 | [previews/vox-hertz.mp4](previews/vox-hertz.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-hertz-contact.jpg) |
@@ -207,7 +207,7 @@
 | 書き出しに使った film | `promos/vox-concrete/film/`（`make.py render vox-concrete` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-concrete/narration-request.json`（vox-concrete-v3）、`promos/vox-concrete/image-request.json`（vox-concrete-parts-v2） |
 | 生成物（コミット済み） | `promos/vox-concrete/narration/narration.wav`、`promos/vox-concrete/generated-images/` |
-| 検査（`make.py qa`） | 79.7 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.3 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 85.64 秒（声 Charon） |
 | 画像 | 5 枚、約 0.17 ドル（road, cinnamon, pond, prom, mic） |
 | 見本 | [previews/vox-concrete.mp4](previews/vox-concrete.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-concrete-contact.jpg) |
@@ -236,7 +236,7 @@
 | 書き出しに使った film | `promos/vox-mirror/film/`（`make.py render vox-mirror` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-mirror/narration-request.json`（vox-mirror-v1）、`promos/vox-mirror/image-request.json`（vox-mirror-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-mirror/narration/narration.wav`、`promos/vox-mirror/generated-images/` |
-| 検査（`make.py qa`） | 65.0 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.1 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 70.51 秒（声 Charon） |
 | 画像 | 3 枚、約 0.10 ドル（hero-photo, phone, handmirror） |
 | 見本 | [previews/vox-mirror.mp4](previews/vox-mirror.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-mirror-contact.jpg) |
@@ -264,7 +264,7 @@
 | 書き出しに使った film | `promos/vox-frozen/film/`（`make.py render vox-frozen` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-frozen/narration-request.json`（vox-frozen-v1）、`promos/vox-frozen/image-request.json`（vox-frozen-parts-v1） |
 | 生成物（コミット済み） | `promos/vox-frozen/narration/narration.wav`、`promos/vox-frozen/generated-images/` |
-| 検査（`make.py qa`） | 59.5 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.3 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 64.29 秒（声 Charon） |
 | 画像 | 2 枚、約 0.07 ドル（camera, strip） |
 | 見本 | [previews/vox-frozen.mp4](previews/vox-frozen.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-frozen-contact.jpg) |
@@ -282,4 +282,88 @@
 7. では、鏡を長く見つめて歪んで見えるのは、真実でしょうか。
 8. 薄暗い部屋で十分間見つめると、六十六パーセントが、顔が大きく変わって見えたと答えました。
 9. 写真も、見つめた鏡も、あなたのすべてではありません。動くあなたが、実物です。
+
+## vox-onion — 玉ねぎを切ると、なぜ涙が出るのか（専用の酵素と二段階の反応）
+
+毎日の定期実行（2026-12-07）の 1 本目。Imai ら 2002（Nature）と Eady ら 2008（Plant Physiology）。細胞の図・二段階の図・涙の図は模式図。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-onion/film/`（`make.py render vox-onion` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-onion/narration-request.json`（vox-onion-v1）、`promos/vox-onion/image-request.json`（vox-onion-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-onion/narration/narration.wav`、`promos/vox-onion/generated-images/` |
+| 検査（`make.py qa`） | 54.2 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.2 dBFS、合格 |
+| 音声の実測 | 58.68 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（onion, whole） |
+| 見本 | [previews/vox-onion.mp4](previews/vox-onion.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-onion-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `mono`, `print`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Imai ら (2002, Nature 419:685)、Eady ら (2008, Plant Physiology) ／ 図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 玉ねぎを切ると、なぜ涙が出るのでしょう。辛いものを食べても、泣かないのに。
+2. 実は玉ねぎは、切られた瞬間に、目を刺激する気体を作り出しています。
+3. 二千二年、日本の研究チームが、その仕組みを科学誌ネイチャーに報告しました。
+4. 細胞の中で、材料と、それを分解する酵素は、別々の場所にしまわれています。
+5. 包丁で細胞が壊れると、両者が混ざり、まず不安定な物質ができます。
+6. ここまでは知られていました。新しかったのは、その先に、涙の素だけを作る専用の酵素があったことです。
+7. できた気体が目に届くと、刺激を受けた目は、涙を出します。
+8. 二千八年には、この酵素の働きを抑えた玉ねぎで、涙の素が大きく減ったと報告されました。
+9. 玉ねぎの涙は、切られた瞬間に始まる、二段階の化学反応だったのです。
+
+## vox-moonface — 月はなぜ、いつも同じ顔を向けるのか（潮汐固定）
+
+毎日の定期実行（2026-12-07）の 2 本目。公転の図（plate）、潮汐の膨らみ（誇張した模式図）、アポロ 11 号の反射板（AI 生成の再現イメージと明記）と年約 3.8 cm の後退。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-moonface/film/`（`make.py render vox-moonface` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-moonface/narration-request.json`（vox-moonface-v1）、`promos/vox-moonface/image-request.json`（vox-moonface-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-moonface/narration/narration.wav`、`promos/vox-moonface/generated-images/` |
+| 検査（`make.py qa`） | 63.1 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 68.05 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（moon, reflector） |
+| 見本 | [previews/vox-moonface.mp4](previews/vox-moonface.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-moonface-contact.jpg) |
+| 使った部品 | `cover`, `hand`, `mono`, `numeral`, `plate`, `print`, `sans`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：NASA Goddard / JPL（月レーザー測距、アポロ11号の反射板 1969年、後退は年約3.8cm）。自転・公転の周期は約27.3日 ／ 図は模式図。写真：AI生成イメージ（Gemini、反射板は再現）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 月は、いつも同じ顔を地球に向けています。裏側の大部分は、地上からは見えません。
+2. でも月は、回っていないわけではありません。約二十七日で一回、自転しています。
+3. 地球の周りを回る公転も、同じ約二十七日。二つの周期が、ぴったりそろっているのです。
+4. 原因は、地球の引力です。月は、地球側と反対側に、わずかに引き伸ばされています。
+5. その膨らみに引力がブレーキをかけ、月の自転は、長い時間をかけて遅くなりました。
+6. 自転と公転がそろったところで、落ち着きます。これを、潮汐固定と呼びます。
+7. 千九百六十九年、アポロ十一号は月面に反射板を置きました。地球からレーザーを当て、往復の時間で距離を測ります。
+8. わかったのは、月が一年に約三・八センチずつ、地球から遠ざかっていることでした。
+9. 月がいつも同じ顔なのは、偶然ではありません。引力が、長い時間をかけて作った形なのです。
+
+## vox-sixty — 1時間はなぜ60分なのか（60進法とプトレマイオス）
+
+毎日の定期実行（2026-12-07）の 3 本目。約数は計算して描く。60 が選ばれた理由は確定していないので「理由の一つとされる」と言い分けた。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-sixty/film/`（`make.py render vox-sixty` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-sixty/narration-request.json`（vox-sixty-v1）、`promos/vox-sixty/image-request.json`（vox-sixty-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-sixty/narration/narration.wav`、`promos/vox-sixty/generated-images/` |
+| 検査（`make.py qa`） | 54.6 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.3 dBFS、合格 |
+| 音声の実測 | 58.93 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（astrolabe, watch） |
+| 見本 | [previews/vox-sixty.mp4](previews/vox-sixty.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-sixty-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `mono`, `print`, `sans`, `serif`, `sheet`, `stamp`, `sticky`, `timeline` |
+| 画面の出典 | 出典：NIST（時間の単位の歴史）、Scientific American、Live Science。60が選ばれた理由は確定していない（割り切りやすさは有力な説明） ／ 約数は計算。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 一日は二十四時間、一時間は六十分。なぜ、十や百ではないのでしょう。
+2. 理由の一つとされるのが、割り切りやすさ。六十は、二でも、三でも、四でも、五でも、六でも割り切れます。
+3. 六十をひとまとまりに数えたのは、古代メソポタミア。四千年ほど前の、六十進法です。
+4. この数え方は、古代ギリシャの天文学に受け継がれました。
+5. 二世紀の天文学者プトレマイオスは、角度の一度を六十に分け、それをさらに六十に分けました。
+6. のちのラテン語訳で、最初の小さな部分はミヌタ・プリマ、二番目はセクンダと呼ばれます。
+7. これが、ミニットとセカンド。英語で分と秒を表す言葉の語源です。
+8. ただ、時計が分を刻むようになったのは、ずっと後。十六世紀の終わりごろです。
+9. 毎日見る時計の目盛りは、四千年前から続く、割り算の工夫なのです。
 
