@@ -1,0 +1,35 @@
+{
+  "images": {
+    "onion": {
+      "file": "onion.jpg",
+      "sha256": "8269138f84a82d6df955f31aa610c2d9e010bdc40affd09cd099635e07eb1d49",
+      "bytes": 821958,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "769228254fb850415437dee2e527e6902616f4d63dff4a7d0b0dc0f61758e237",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T17:17:24+09:00"
+    },
+    "whole": {
+      "file": "whole.jpg",
+      "sha256": "e63c49d06d36b9a38f52fd047d2ce308503147a587a9f145c0a3aecdcb62d231",
+      "bytes": 604195,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "b8a0e45fc9c77f62f19aae1b7e6fbc3d12306efa87c6b8391702b7009c3a2d15",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T17:17:37+09:00",
+      "cutout_file": "whole.cutout.png",
+      "cutout_sha256": "1e4008c235a3fbfec75ce5c9ac9616a78eb2f31ee0c632c17b5be0bd0a79db4e"
+    }
+  },
+  "request_id": "vox-onion-parts-v1",
+  "project": "vox-onion",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
