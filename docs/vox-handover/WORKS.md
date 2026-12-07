@@ -367,3 +367,31 @@
 8. ただ、時計が分を刻むようになったのは、ずっと後。十六世紀の終わりごろです。
 9. 毎日見る時計の目盛りは、四千年前から続く、割り算の工夫なのです。
 
+## vox-index — プロより「何もしない」が勝つのはなぜか（インデックス投資）
+
+朝昼夜の運用の初回（2026-12-08 朝）。オーナー指定の候補から。SPIVA 2024、Sharpe 1991、Samuelson 1974、ボーグル 1976。「必勝法ではない」「投資の助言ではない」を台本・画面・説明文に入れた。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-index/film/`（`make.py render vox-index` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-index/narration-request.json`（vox-index-v1）、`promos/vox-index/image-request.json`（vox-index-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-index/narration/narration.wav`、`promos/vox-index/generated-images/` |
+| 検査（`make.py qa`） | 63.7 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.1 dBFS、合格 |
+| 音声の実測 | 68.97 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（city, coins） |
+| 見本 | [previews/vox-index.mp4](previews/vox-index.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-index-contact.jpg) |
+| 使った部品 | `bars`, `clipping`, `cover`, `hand`, `mono`, `numeral`, `print`, `sans`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：S&P Dow Jones Indices「SPIVA U.S. Year-End 2024」、Sharpe (1991, Financial Analysts Journal)、Samuelson (1974, Journal of Portfolio Management)、Morningstar (2026) ／ 投資の助言ではありません。元本割れのおそれがあります。図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. プロが選んだ株より、何も選ばず、市場を丸ごと買うほうが、成績が良い。本当でしょうか。
+2. 二千二十四年、アメリカの大型株の投資信託の、六十五パーセントが、指数のエスアンドピー五百に負けました。
+3. 十五年で見ても、どの分類でも、指数に勝てたのは半分未満です。
+4. 理由は、算数です。参加者全員の成績を平均すると、市場の平均そのものになります。
+5. 選んで売り買いする人も、平均すれば市場と同じ。そこから手数料を引かれる分、平均では負けるのです。
+6. 千九百七十四年、経済学者のサミュエルソンは、指数をなぞる運用を作るべきだと書きました。
+7. 二年後、ボーグルが、個人向けの最初のインデックスファンドを始めます。集まったのは目標の一割にも届かず、ボーグルの愚行と笑われました。
+8. ただし、必勝法ではありません。市場が下がれば、一緒に下がります。勝つのではなく、平均に負けないだけです。
+9. プロに勝とうとしないことが、多くのプロに勝つ方法だったのです。
+
