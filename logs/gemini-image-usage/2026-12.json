@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 47,
-  "reserved_usd": 1.5792,
+  "reserved_images": 49,
+  "reserved_usd": 1.6464,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -829,6 +829,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-07T17:19:46+09:00",
       "output_sha256": "4275014e46b9c4a77eea130146b5a95507102c56d780a28c88cee26bcd2473c4"
+    },
+    {
+      "key": "vox-sixty-parts-v1/astrolabe",
+      "request_id": "vox-sixty-parts-v1",
+      "image_id": "astrolabe",
+      "attempt": 1,
+      "run_key": "promo:vox-sixty",
+      "prompt_sha256": "750ce1c8af0e88c5e21d6654c3898ebc4423f4e2bfddfd8e2cbff57e7e190f35",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-07T17:21:51+09:00",
+      "output_sha256": "8f6d1b0c5d2a98feab718d9773640f4bf01a348366417439a8eb706f6b9421e5"
+    },
+    {
+      "key": "vox-sixty-parts-v1/watch",
+      "request_id": "vox-sixty-parts-v1",
+      "image_id": "watch",
+      "attempt": 1,
+      "run_key": "promo:vox-sixty",
+      "prompt_sha256": "6b5b042923bf02e6b5ebb46b886f496ceff6726cc10a6ff5cdd18ebeda50d2e9",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-07T17:22:05+09:00",
+      "output_sha256": "df53d7e2c3866ffb8017cc8cb033400ada8b0515be3111d531681faf0deaffe7"
     }
   ],
   "hard_limit_images": 420,

@@ -1,0 +1,35 @@
+{
+  "images": {
+    "astrolabe": {
+      "file": "astrolabe.jpg",
+      "sha256": "8f6d1b0c5d2a98feab718d9773640f4bf01a348366417439a8eb706f6b9421e5",
+      "bytes": 910110,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "750ce1c8af0e88c5e21d6654c3898ebc4423f4e2bfddfd8e2cbff57e7e190f35",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T17:22:05+09:00"
+    },
+    "watch": {
+      "file": "watch.jpg",
+      "sha256": "df53d7e2c3866ffb8017cc8cb033400ada8b0515be3111d531681faf0deaffe7",
+      "bytes": 665321,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "6b5b042923bf02e6b5ebb46b886f496ceff6726cc10a6ff5cdd18ebeda50d2e9",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T17:22:16+09:00",
+      "cutout_file": "watch.cutout.png",
+      "cutout_sha256": "094d5a925ea1ff52004bd4d9b0ccb7ad999f338960c904f9197f8ce327d646a3"
+    }
+  },
+  "request_id": "vox-sixty-parts-v1",
+  "project": "vox-sixty",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
