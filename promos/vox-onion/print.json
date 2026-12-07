@@ -1,0 +1,24 @@
+[
+ {
+  "src": "generated-images/onion.jpg",
+  "out": "onion.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#8A6A45",
+   "--tint-strength",
+   ".6",
+   "--cell",
+   "6"
+  ]
+ },
+ {
+  "src": "generated-images/whole.cutout.png",
+  "out": "whole-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]

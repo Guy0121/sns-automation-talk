@@ -1,0 +1,26 @@
+[
+ {
+  "src": "generated-images/moon.jpg",
+  "out": "moon.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#15233A",
+   "--tint-strength",
+   ".85",
+   "--cell",
+   "6"
+  ]
+ },
+ {
+  "src": "generated-images/reflector.jpg",
+  "out": "reflector.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#2F5D7C",
+   "--cell",
+   "6.5"
+  ]
+ }
+]
