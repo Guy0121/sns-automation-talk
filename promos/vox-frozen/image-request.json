@@ -1,0 +1,21 @@
+{
+  "project": "vox-frozen",
+  "request_id": "vox-frozen-parts-v1",
+  "artifact_name": "vox-frozen-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "camera",
+      "prompt": "A vintage film camera on a plain wooden desk, seen from the front at a slight angle, soft window light, shallow depth of field. No people, no hands, no faces."
+    },
+    {
+      "id": "strip",
+      "aspect_ratio": "16:9",
+      "prompt": "A long strip of developed 35mm film negative laid flat on a light table, a row of small empty frames glowing softly, sprocket holes visible, seen from directly above. No people, no faces, no readable images inside the frames."
+    }
+  ]
+}
