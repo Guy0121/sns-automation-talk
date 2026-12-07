@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 45,
-  "reserved_usd": 1.512,
+  "reserved_images": 47,
+  "reserved_usd": 1.5792,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -799,6 +799,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-07T17:17:24+09:00",
       "output_sha256": "e63c49d06d36b9a38f52fd047d2ce308503147a587a9f145c0a3aecdcb62d231"
+    },
+    {
+      "key": "vox-moonface-parts-v1/moon",
+      "request_id": "vox-moonface-parts-v1",
+      "image_id": "moon",
+      "attempt": 1,
+      "run_key": "promo:vox-moonface",
+      "prompt_sha256": "0e917472d2223cffd816905ec9f432d996af2f131745619d78dae444b67133a0",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-07T17:19:32+09:00",
+      "output_sha256": "9b57e8bec9ed06a25a2dcacd94276f0a053d3be98625508724e9c3b6b62e8a00"
+    },
+    {
+      "key": "vox-moonface-parts-v1/reflector",
+      "request_id": "vox-moonface-parts-v1",
+      "image_id": "reflector",
+      "attempt": 1,
+      "run_key": "promo:vox-moonface",
+      "prompt_sha256": "35e3a1548bddd4739e9e2d36fc14a7c19d1bae056322a6a402dabb5092817466",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "16:9",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-07T17:19:46+09:00",
+      "output_sha256": "4275014e46b9c4a77eea130146b5a95507102c56d780a28c88cee26bcd2473c4"
     }
   ],
   "hard_limit_images": 420,

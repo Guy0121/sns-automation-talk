@@ -1,0 +1,33 @@
+{
+  "images": {
+    "moon": {
+      "file": "moon.jpg",
+      "sha256": "9b57e8bec9ed06a25a2dcacd94276f0a053d3be98625508724e9c3b6b62e8a00",
+      "bytes": 495026,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "0e917472d2223cffd816905ec9f432d996af2f131745619d78dae444b67133a0",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T17:19:46+09:00"
+    },
+    "reflector": {
+      "file": "reflector.jpg",
+      "sha256": "4275014e46b9c4a77eea130146b5a95507102c56d780a28c88cee26bcd2473c4",
+      "bytes": 985950,
+      "mime_type": "image/jpeg",
+      "width": 1376,
+      "height": 768,
+      "prompt_sha256": "35e3a1548bddd4739e9e2d36fc14a7c19d1bae056322a6a402dabb5092817466",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-07T17:20:03+09:00"
+    }
+  },
+  "request_id": "vox-moonface-parts-v1",
+  "project": "vox-moonface",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
