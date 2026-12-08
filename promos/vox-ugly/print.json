@@ -13,7 +13,7 @@
   ]
  },
  {
-  "src": "generated-images/pears.cutout.png",
+  "src": "asset/pears.rekey.png",
   "out": "pears-sticker.png",
   "mode": "sticker",
   "args": [
