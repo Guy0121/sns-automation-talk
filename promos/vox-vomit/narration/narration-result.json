@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-vomit-v1",
+  "project": "vox-vomit",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "09f30b0ad8caa622dfed2aca75ed7852bb513f44984c86cacde1655dd0e5070c",
+  "narration_sha256": "999d039d63c8776d6cfc5f60cb3e427d41de1e1a646226c32a51257025caadfd",
+  "generated_audio_seconds": 63.01,
+  "wav_seconds": 63.01,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 75,
+  "monthly_reserved_after_request": 1250.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-08T18:12:03+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
