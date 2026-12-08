@@ -1,71 +1,99 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-vomit, desk edition (docs/runbooks/vox-desk-spec.md). Theme: why drinking makes you throw up. NOT medical advice.
+   Sources: e-ヘルスネット（厚生労働省）「アルコールの吸収と分解」と用語集（ADH → acetaldehyde → ALDH → acetate; acetaldehyde causes
+   flushing and hangover; ALDH2 weak/absent types are common in East Asians; flushing with nausea after about one glass of beer;
+   drinking strong liquor on an empty stomach gives a much higher blood alcohol concentration); NIH StatPearls / LiverTox on
+   disulfiram (blocks aldehyde dehydrogenase, acetaldehyde rises, flushing, nausea, vomiting). Japanese percentages were not
+   verified and are not used. Diagrams are schematic and say so. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
+const arr = (x0, y0, x1, y1, c = H.INK) => { const a = Math.atan2(y1 - y0, x1 - x0), h = 16;
+  return `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${x1} ${y1}L${(x1 - h * Math.cos(a - .45)).toFixed(1)} ${(y1 - h * Math.sin(a - .45)).toFixed(1)}M${x1} ${y1}L${(x1 - h * Math.cos(a + .45)).toFixed(1)} ${(y1 - h * Math.sin(a + .45)).toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; };
+const pill = (x, y, w, text, fill, color = '#EFE8D8') => `<rect x="${x}" y="${y}" width="${w}" height="78" rx="6" fill="${fill}"/>${H.sans(x + w / 2, y + 52, text, { size: 34, anchor: 'middle', color })}`;
+const face = (cx, cy, red) => `<g transform="translate(${cx} ${cy})"><circle r="70" fill="${red ? '#E39A86' : '#EADBB8'}" stroke="${H.INK}" stroke-width="4"/><circle cx="-24" cy="-12" r="6" fill="${H.INK}"/><circle cx="24" cy="-12" r="6" fill="${H.INK}"/>${red ? `<path d="M-26 34Q0 20 26 34" fill="none" stroke="${H.INK}" stroke-width="4"/><ellipse cx="-38" cy="14" rx="14" ry="8" fill="${H.RED}" opacity=".7"/><ellipse cx="38" cy="14" rx="14" ry="8" fill="${H.RED}" opacity=".7"/>` : `<path d="M-26 24Q0 42 26 24" fill="none" stroke="${H.INK}" stroke-width="4"/>`}</g>`;
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  hook: true,
+  outro: { after: .25, dur: 1.9 },
+  subs: ['お酒を飲みすぎると、吐く。\nでも、主な犯人とされるのは、\nお酒そのものではありません。',
+    '体の中で、アルコールは、\n二段階で分解されます。',
+    'まず肝臓で、アセトアルデヒドという\n有害な物質に変わり、次に別の酵素で、\n無害な酢酸に変わります。',
+    'この途中の物質、アセトアルデヒドが、\n顔の赤みや吐き気、\n二日酔いの原因とされています。',
+    '二段目の酵素、ALDH2の働きが、\n弱い人やない人は、\n東アジアに多いことが知られています。',
+    'こうした人は、ビールをコップ1杯ほど\n飲んだだけで、顔が赤くなったり、\n吐き気が出たりします。',
+    'お酒をやめる治療に使われてきた薬は、\nこの二段目を止めます。服用中に飲むと、\n吐き気や嘔吐が起きます。',
+    'もう一つは、飲み方です。\n空腹で強いお酒を飲むと、血液中の\nアルコールの濃さが、ぐっと高くなります。',
+    '吐き気は、分解が追いついていないことを\n知らせる、体の反応だと\n考えられています。'],
+  foot: '出典：e-ヘルスネット（厚生労働省）「アルコールの吸収と分解」ほか、NIH（ジスルフィラム）<br>医療の助言ではありません。20歳未満の飲酒は法律で禁止されています。図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
+    { line: 0, area: [0, 0], head: ['お酒で吐くのは、', '<u>なぜ</u>？'], build(s) {
+      s.piece(H.print(PR('beer.jpg'), 940, 900, { caption: '写真　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
       s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+      s.piece(H.sticky([['犯人は', 38, 700], ['お酒じゃない？', 48]], 420, 270, 'pink'), { x: 560, y: 1110, rot: 5, at: s.line(0, 2.4), mode: 'pop', w: 420 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['アルコールは、', '<u>二段階</u>で分解'], build(s) {
+      const W = 940, Hh = 700;
+      const inner = `${H.mono(40, 54, 'IN THE LIVER', { size: 18, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${pill(270, 100, 400, 'アルコール', H.INK)}
+        <g id="st1" opacity="0">${arr(470, 190, 470, 290)}${H.sans(500, 250, '1段目の酵素', { size: 26 })}${pill(220, 300, 500, 'アセトアルデヒド', H.RED)}${H.sans(470, 420, '有害', { size: 30, anchor: 'middle', color: H.RED })}</g>
+        <g id="st2" opacity="0">${arr(470, 440, 470, 530)}${H.sans(500, 495, '2段目の酵素（ALDH2）', { size: 26 })}${pill(320, 540, 300, '酢酸', H.TEAL)}${H.sans(470, 660, '無害', { size: 30, anchor: 'middle', color: H.TEAL })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 70, y: 470, rot: -1, at: s.line(1, .05), w: W });
+      s.tape(60, 452, -8, s.line(1, .4)); s.tape(880, 460, 12, s.line(1, .5));
+      s.show($('st1'), s.line(2, .4), { sfx: 'pin' }); s.show($('st2'), s.line(2, 3.4), { sfx: 'pin' });
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 3, area: [2, 0], head: ['途中の物質が、', '<u>吐き気</u>の元'], build(s) {
+      const W = 900, Hh = 560;
+      const inner = `${H.mono(40, 54, 'ACETALDEHYDE', { size: 18, ls: 4 })}
+        ${pill(200, 110, 500, 'アセトアルデヒド', H.RED)}
+        ${['顔の赤み', '吐き気', '二日酔い'].map((t, i) => `<g id="sy${i}" opacity="0">${arr(450, 200, 170 + i * 280, 330, H.RED)}${H.sans(170 + i * 280, 400, t, { size: 40, anchor: 'middle' })}</g>`).join('')}
+        ${H.sans(W / 2, 510, 'の原因とされる', { size: 30, anchor: 'middle' })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 560, rot: 1, at: s.line(3, .05), w: W });
+      s.tape(80, 542, -8, s.line(3, .4));
+      [0, 1, 2].forEach(i => s.show($('sy' + i), s.line(3, 2.2 + i * .9), { sfx: 'pin' }));
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 4, area: [3, 0], head: ['分解が弱い人は、', '<u>東アジア</u>に多い'], build(s) {
+      s.piece(H.clipping({ id: 'ehn', kicker: 'E-HEALTHNET · 厚生労働省', lines: ['アルコールの吸収と分解'], underline: [50, 560, 0], note: 'ALDH2 の働きが弱い・ない人は、東アジア人に多い', h: 250, size: 44 }), { x: 100, y: 470, rot: -1.2, at: s.line(4, .05), w: 880 });
+      s.tape(870, 450, 12, s.line(4, .4));
+      s.draw($('ehn-u'), s.line(4, 1.6), .55);
+      s.piece(`<img src="${PR('bottle-sticker.png')}" width="230">`, { x: 120, y: 800, rot: -5, at: s.line(4, 2.4), w: 230 });
+      s.piece(H.sticky([['2段目の酵素が', 32, 700], ['弱い・ない', 52]], 420, 280, 'blue'), { x: 480, y: 880, rot: 5, at: s.line(4, 3.6), mode: 'pop', w: 420 });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 5, area: [3, 1], head: ['コップ1杯で、', '<u>顔が赤く</u>なる'], build(s) {
+      const W = 900, Hh = 520;
+      const inner = `${H.mono(40, 54, 'FLUSHING', { size: 18, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${face(220, 260, false)}${arr(340, 260, 540, 260)}${H.sans(440, 230, 'コップ1杯', { size: 30, anchor: 'middle' })}<g id="rf" opacity="0">${face(680, 260, true)}</g>
+        <g id="rft" opacity="0">${H.sans(680, 420, '赤くなる・吐き気', { size: 34, anchor: 'middle', color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 560, rot: -1, at: s.line(5, .05), w: W });
+      s.tape(80, 542, -8, s.line(5, .4));
+      s.show($('rf'), s.line(5, 2.6), { sfx: 'pin' }); s.show($('rft'), s.line(5, 3.6));
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 6, area: [2, 1], head: ['二段目を止めると、', '<u>吐き気</u>が出る'], build(s) {
+      const W = 920, Hh = 640;
+      const inner = `${H.mono(40, 54, 'BLOCK THE 2ND STEP', { size: 18, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${pill(230, 100, 460, 'アセトアルデヒド', H.RED)}${arr(460, 190, 460, 300)}${pill(310, 310, 300, '酢酸', H.TEAL)}
+        <g id="bx" opacity="0"><path d="M380 215L540 285M540 215L380 285" stroke="${H.RED}" stroke-width="10" stroke-linecap="round"/>${H.sans(600, 262, '薬が止める', { size: 32, color: H.RED })}</g>
+        <g id="pile" opacity="0">${Array.from({ length: 12 }, (_, i) => `<circle cx="${250 + (i % 6) * 84}" cy="${470 + Math.floor(i / 6) * 60}" r="24" fill="${H.RED}" opacity=".85"/>`).join('')}${H.sans(W / 2, 610, 'たまる → 吐き気・嘔吐', { size: 34, anchor: 'middle', color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: 1, at: s.line(6, .05), w: W });
+      s.tape(70, 482, -8, s.line(6, .4));
+      s.show($('bx'), s.line(6, 2.6), { sfx: 'stamp' }); s.show($('pile'), s.line(6, 5.0), { sfx: 'pin' });
+      s.piece(H.sticky([['お酒をやめる', 30, 700], ['治療の薬', 46]], 360, 260), { x: 600, y: 1160, rot: 5, at: s.line(6, 1.2), mode: 'pop', w: 360 });
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 7, area: [1, 1], head: ['空腹で強い酒は、', '<u>濃さ</u>が上がる'], build(s) {
+      const W = 920, Hh = 580;
+      const curve = (pk, c, id) => `<path id="${id}" d="M80 480 C 200 ${480 - pk} 300 ${480 - pk} 420 ${480 - pk * .7} S 700 440 860 460" fill="none" stroke="${c}" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
+      const inner = `${H.mono(40, 54, 'BLOOD ALCOHOL', { size: 18, ls: 4 })}${H.sans(W - 40, 54, '模式図（数値なし）', { anchor: 'end', size: 20, weight: 500 })}
+        <path d="M80 100V480H860" fill="none" stroke="${H.INK}" stroke-width="3"/>${H.sans(860, 520, '時間', { size: 24, anchor: 'end' })}
+        ${curve(330, H.RED, 'c1')}${curve(150, H.TEAL, 'c2')}
+        <g id="c1t" opacity="0">${H.sans(440, 130, '空腹で、強いお酒', { size: 32, color: H.RED })}</g><g id="c2t" opacity="0">${H.sans(520, 330, '食べながら、薄めて', { size: 30, color: H.TEAL })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 520, rot: -1, at: s.line(7, .05), w: W });
+      s.tape(70, 502, -8, s.line(7, .4));
+      s.draw($('c2'), s.line(7, 1.4), 1); s.show($('c2t'), s.line(7, 2.2));
+      s.draw($('c1'), s.line(7, 3.0), 1); s.show($('c1t'), s.line(7, 3.8));
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
+    { line: 8, area: [0, 1], head: ['結論、', '吐き気は<u>合図</u>'], build(s) {
+      s.piece(H.cover({ kicker: 'ACETALDEHYDE', lines: ['分解が', '遅れている', 'しるし。'], note: 'ALCOHOL → ACETALDEHYDE → ACETATE' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
       s.tape(450, 395, 4, s.line(8, .45), 170);
     } },
   ],

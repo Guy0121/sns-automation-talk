@@ -11,7 +11,7 @@
   ]
  },
  {
-  "src": "generated-images/bottle.cutout.png",
+  "src": "asset/bottle.rekey.png",
   "out": "bottle-sticker.png",
   "mode": "sticker",
   "args": [
