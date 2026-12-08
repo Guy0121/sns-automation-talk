@@ -1,0 +1,22 @@
+[
+ {
+  "src": "generated-images/rose.jpg",
+  "out": "rose.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#2F5D7C",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "generated-images/heart.cutout.png",
+  "out": "heart-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]
