@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 55,
-  "reserved_usd": 1.848,
+  "reserved_images": 57,
+  "reserved_usd": 1.9152,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -949,6 +949,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-08T18:10:22+09:00",
       "output_sha256": "b8ccb0a8cb392d4dc8aba88360dafab4513d6b8696cd4a03bb721f122eb9d1e5"
+    },
+    {
+      "key": "vox-heartbreak-parts-v1/rose",
+      "request_id": "vox-heartbreak-parts-v1",
+      "image_id": "rose",
+      "attempt": 1,
+      "run_key": "promo:vox-heartbreak",
+      "prompt_sha256": "c8ed9e2bba8e0c88258780e03c98daf3b111a58a43c5d08d0c776f73c1a8b28c",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-09T06:09:46+09:00",
+      "output_sha256": "b0f36c1031c1d7dd4641c1fd1d96a8766ae18f7524a8a5247ce3618c294cfd1d"
+    },
+    {
+      "key": "vox-heartbreak-parts-v1/heart",
+      "request_id": "vox-heartbreak-parts-v1",
+      "image_id": "heart",
+      "attempt": 1,
+      "run_key": "promo:vox-heartbreak",
+      "prompt_sha256": "31c54af5abcb6c78741a2e783bca0acbdf0a5f46e7a42033ad91d4c94dd13537",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-09T06:09:59+09:00",
+      "output_sha256": "dd27e624a7bd359be5f30dde7a139623915a8a35ed68d43b830d3534485adc16"
     }
   ],
   "hard_limit_images": 420,

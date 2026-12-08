@@ -1,0 +1,35 @@
+{
+  "images": {
+    "rose": {
+      "file": "rose.jpg",
+      "sha256": "b0f36c1031c1d7dd4641c1fd1d96a8766ae18f7524a8a5247ce3618c294cfd1d",
+      "bytes": 910503,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "c8ed9e2bba8e0c88258780e03c98daf3b111a58a43c5d08d0c776f73c1a8b28c",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-09T06:09:59+09:00"
+    },
+    "heart": {
+      "file": "heart.jpg",
+      "sha256": "dd27e624a7bd359be5f30dde7a139623915a8a35ed68d43b830d3534485adc16",
+      "bytes": 655214,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "31c54af5abcb6c78741a2e783bca0acbdf0a5f46e7a42033ad91d4c94dd13537",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-09T06:10:16+09:00",
+      "cutout_file": "heart.cutout.png",
+      "cutout_sha256": "6d320eebe461ab63ddf31daf0f2b15d5024ac68ede1104404e3426b78f1ecb6c"
+    }
+  },
+  "request_id": "vox-heartbreak-parts-v1",
+  "project": "vox-heartbreak",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
