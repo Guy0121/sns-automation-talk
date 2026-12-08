@@ -1,0 +1,35 @@
+{
+  "images": {
+    "beer": {
+      "file": "beer.jpg",
+      "sha256": "dd879e22e109ea4c4f5962525c39e097c5add9d6596b6512e0a22f44d33ad1bf",
+      "bytes": 704122,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "6d353298b119c7840cd8b21084de97a2bd04459a7ab9f62d0e996c558ee60b7d",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-08T18:10:22+09:00"
+    },
+    "bottle": {
+      "file": "bottle.jpg",
+      "sha256": "b8ccb0a8cb392d4dc8aba88360dafab4513d6b8696cd4a03bb721f122eb9d1e5",
+      "bytes": 626058,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "c0ce6cc105202c37c8e37a79fa3f7284b69c42726d244135e55cdbad98e57e1b",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-08T18:10:38+09:00",
+      "cutout_file": "bottle.cutout.png",
+      "cutout_sha256": "6a7a54d1b2c5decae552f780b0f1194955149e96c53d7f2fac2303dd2841a014"
+    }
+  },
+  "request_id": "vox-vomit-parts-v1",
+  "project": "vox-vomit",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

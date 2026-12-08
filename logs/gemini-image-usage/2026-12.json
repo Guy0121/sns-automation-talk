@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 53,
-  "reserved_usd": 1.7808,
+  "reserved_images": 55,
+  "reserved_usd": 1.848,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -919,6 +919,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-08T11:09:54+09:00",
       "output_sha256": "c1ea08264bc961a54f64d42591f0cd82874985fe30059bb4aca9230e9df13478"
+    },
+    {
+      "key": "vox-vomit-parts-v1/beer",
+      "request_id": "vox-vomit-parts-v1",
+      "image_id": "beer",
+      "attempt": 1,
+      "run_key": "promo:vox-vomit",
+      "prompt_sha256": "6d353298b119c7840cd8b21084de97a2bd04459a7ab9f62d0e996c558ee60b7d",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-08T18:10:10+09:00",
+      "output_sha256": "dd879e22e109ea4c4f5962525c39e097c5add9d6596b6512e0a22f44d33ad1bf"
+    },
+    {
+      "key": "vox-vomit-parts-v1/bottle",
+      "request_id": "vox-vomit-parts-v1",
+      "image_id": "bottle",
+      "attempt": 1,
+      "run_key": "promo:vox-vomit",
+      "prompt_sha256": "c0ce6cc105202c37c8e37a79fa3f7284b69c42726d244135e55cdbad98e57e1b",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-08T18:10:22+09:00",
+      "output_sha256": "b8ccb0a8cb392d4dc8aba88360dafab4513d6b8696cd4a03bb721f122eb9d1e5"
     }
   ],
   "hard_limit_images": 420,
