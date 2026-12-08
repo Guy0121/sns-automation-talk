@@ -1,0 +1,38 @@
+{
+  "request_id": "vox-bsen-v1",
+  "project": "vox-bsen",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "299dd7036d45f2f09d0fb178c1b1331f0de02d218e3868676a64291ac99702d5",
+  "narration_sha256": "9fce62f4eb079f918e7838a312a55c3a382a62d20f1edd32b6fc34a44e169935",
+  "generated_audio_seconds": 89.3,
+  "wav_seconds": 89.3,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09",
+    "n10"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 90,
+  "monthly_reserved_after_request": 1340.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-08T18:25:08+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
