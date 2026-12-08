@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-ugly-v1",
+  "project": "vox-ugly",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "e35a7ca9e3634d791f94b88438b09661639a8d4cb2c7d78625b21de7ae49308f",
+  "narration_sha256": "d079df769c692829b6b0daa3518b0ba2d2f90ee529db60be7c4eb559233131d4",
+  "generated_audio_seconds": 73.63,
+  "wav_seconds": 73.63,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 75,
+  "monthly_reserved_after_request": 1175.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-08T11:11:36+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
