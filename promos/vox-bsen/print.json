@@ -1,0 +1,15 @@
+[
+ {
+  "src": "../vox-ugly/generated-images/prints.jpg",
+  "out": "prints.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#8A6A45",
+   "--tint-strength",
+   ".6",
+   "--cell",
+   "6"
+  ]
+ }
+]
