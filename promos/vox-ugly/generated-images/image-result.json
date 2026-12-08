@@ -1,0 +1,35 @@
+{
+  "images": {
+    "prints": {
+      "file": "prints.jpg",
+      "sha256": "d07a9db0297a3593f4b58d5749a65aa962157900e87fb4461f382ebf005eb9ca",
+      "bytes": 849904,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "d62596805962a8af5fac28dd02e9ebbb55b9a154bda401b8aa94c5e7ba54c765",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-08T11:09:54+09:00"
+    },
+    "pears": {
+      "file": "pears.jpg",
+      "sha256": "c1ea08264bc961a54f64d42591f0cd82874985fe30059bb4aca9230e9df13478",
+      "bytes": 628417,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "07a32c04980c3e034b0a2eff9871dce10616b2a722bd99c8e111ad7cc147fb2c",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-08T11:10:07+09:00",
+      "cutout_file": "pears.cutout.png",
+      "cutout_sha256": "9ce895e2b32591871c5bf2649f3730358bfe0bc96779228bd67056e895b4100f"
+    }
+  },
+  "request_id": "vox-ugly-parts-v1",
+  "project": "vox-ugly",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
