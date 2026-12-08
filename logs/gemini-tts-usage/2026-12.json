@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 5600,
-  "reserved_audio_seconds": 1340.0,
+  "reserved_audio_seconds": 1425.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -268,6 +268,20 @@
       "generated_at_jst": "2026-12-08T18:25:08+09:00",
       "generated_audio_seconds": 89.3,
       "narration_sha256": "9fce62f4eb079f918e7838a312a55c3a382a62d20f1edd32b6fc34a44e169935"
+    },
+    {
+      "request_id": "vox-heartbreak-v1",
+      "run_key": "promo:vox-heartbreak",
+      "request_sha256": "9b5a4b1848a30866ab0914b3580574d17d2007bcfd27120e991e4f1ffb68ef36",
+      "reserved_audio_seconds": 85,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-09T06:11:34+09:00",
+      "generated_audio_seconds": 79.3,
+      "narration_sha256": "ecb91ee19ee021452034fdfdb86fe06e899690ea4ae88ba17b515bdb64c005e0"
     }
   ]
 }

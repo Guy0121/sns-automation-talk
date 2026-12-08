@@ -1,0 +1,38 @@
+{
+  "request_id": "vox-heartbreak-v1",
+  "project": "vox-heartbreak",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "9b5a4b1848a30866ab0914b3580574d17d2007bcfd27120e991e4f1ffb68ef36",
+  "narration_sha256": "ecb91ee19ee021452034fdfdb86fe06e899690ea4ae88ba17b515bdb64c005e0",
+  "generated_audio_seconds": 79.3,
+  "wav_seconds": 79.3,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09",
+    "n10"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 85,
+  "monthly_reserved_after_request": 1425.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-09T06:11:34+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
