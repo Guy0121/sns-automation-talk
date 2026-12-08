@@ -1,0 +1,22 @@
+{
+  "project": "vox-vomit",
+  "request_id": "vox-vomit-parts-v1",
+  "artifact_name": "vox-vomit-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "beer",
+      "prompt": "A tall glass of golden beer with a thick foam head and condensation droplets on a dark wooden bar counter at night, warm low light, blurred empty bar behind. No people, no hands, no labels, no signs."
+    },
+    {
+      "id": "bottle",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "One plain unlabeled clear glass bottle half filled with amber liquid, standing upright, seen from the front. Only the bottle, no label, no cap markings."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "src": "generated-images/beer.jpg",
+  "out": "beer.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#C0783A",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "generated-images/bottle.cutout.png",
+  "out": "bottle-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]
