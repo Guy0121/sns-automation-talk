@@ -480,3 +480,32 @@
 9. 自分を魅力的だと思う女性ほど、男らしく左右対称な顔を好む、という報告もあります。
 10. 好みを決めるのは、遺伝より、経験と、その時の状態と、自分の立ち位置。あなたが惹かれる顔は、あなたが生きてきた跡なのです。
 
+## vox-heartbreak — 失恋すると、なぜ胸が痛いのか（痛み・渇望・偽薬・男女差）
+
+朝昼夜の運用（2026-12-09 朝）。深掘りの型（何か→どれくらい→なぜ→刺さる一言）の最初の回。Kross 2011、Fisher 2010、Koban 2017、Morris 2015。「11 週間で立ち直る」は資料ごとに人数が食い違うので使わない。割れたハートの切り抜きは緑の影が抜けず不採用。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-heartbreak/film/`（`make.py render vox-heartbreak` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-heartbreak/narration-request.json`（vox-heartbreak-v1）、`promos/vox-heartbreak/image-request.json`（vox-heartbreak-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-heartbreak/narration/narration.wav`、`promos/vox-heartbreak/generated-images/` |
+| 検査（`make.py qa`） | 73.2 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 79.3 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（rose, heart） |
+| 見本 | [previews/vox-heartbreak.mp4](previews/vox-heartbreak.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-heartbreak-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `mono`, `numeral`, `print`, `sans`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：Kross ら (2011, PNAS)、Fisher ら (2010, J Neurophysiol)、Koban ら (2017, J Neurosci)、Morris・Reiber・Roman (2015, Evolutionary Behavioral Sciences。96か国は報道による) ／ 図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 失恋すると、なぜ胸が痛いのか。比喩ではありません。脳は、本当に痛がっています。
+2. 二千十一年、アメリカの研究チームは、望まない別れを経験した四十人に、元恋人の写真を見せ、脳を測りました。
+3. 反応したのは、腕に熱い刺激を受けたときと同じ、体の痛みを感じる場所でした。
+4. さらに、振られても、まだ好きな十五人の脳では、コカインを欲しがるときと同じ、報酬と渇望の回路が動いていました。
+5. 失恋は、痛みであり、禁断症状に近いのです。
+6. では、忘れられるのか。二千十七年の実験では、失恋した人に、痛み止めだと言って、ただの鼻スプレーを使わせると、心の痛みまで軽くなりました。
+7. 効くと信じることが、痛みを和らげたのです。
+8. 男女差はあるのか。九十六か国の調査では、別れた直後の心と体の痛みは、女性のほうが強かった。
+9. ただし、より立ち直るのも女性。男性は、痛みは小さくても、長く引きずることがあると、研究者は述べています。
+10. 失恋の痛みは、相手が、それだけ深く、自分の脳の一部になっていた、というしるしなのかもしれません。
+

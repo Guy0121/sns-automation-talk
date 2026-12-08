@@ -9,14 +9,5 @@
    "--cell",
    "6.5"
   ]
- },
- {
-  "src": "generated-images/heart.cutout.png",
-  "out": "heart-sticker.png",
-  "mode": "sticker",
-  "args": [
-   "--border",
-   "16"
-  ]
  }
 ]

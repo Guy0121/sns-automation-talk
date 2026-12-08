@@ -1,72 +1,100 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-heartbreak, desk edition (docs/runbooks/vox-desk-spec.md). Theme: why heartbreak hurts, can you forget, is there a sex difference.
+   Sources: Kross, Berman, Mischel, Smith & Wager (2011) PNAS "Social rejection shares somatosensory representations with physical pain"
+   (40 people after an unwanted break-up; ex-partner photo vs heat on the forearm); Fisher, Brown, Aron, Strong & Mashek (2010)
+   J Neurophysiol (15 rejected people still in love; VTA / ventral striatum, regions tied to cocaine craving); Koban, Kross, Woo, Ruzic &
+   Wager (2017) J Neurosci (placebo nasal spray described as a painkiller reduced the pain of rejection); Morris, Reiber & Roman (2015)
+   Evolutionary Behavioral Sciences (women reported more emotional and physical pain after a breakup and recovered more fully; 96 countries
+   per press coverage). Not used: the "11 weeks" claim (sample size conflicts across sources). Diagrams are schematic. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
+const arr = (x0, y0, x1, y1, c = H.INK) => { const a = Math.atan2(y1 - y0, x1 - x0), h = 16;
+  return `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${x1} ${y1}L${(x1 - h * Math.cos(a - .45)).toFixed(1)} ${(y1 - h * Math.sin(a - .45)).toFixed(1)}M${x1} ${y1}L${(x1 - h * Math.cos(a + .45)).toFixed(1)} ${(y1 - h * Math.sin(a + .45)).toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; };
+const brain = (cx, cy, s, spot, id) => `<g transform="translate(${cx} ${cy}) scale(${s})"><path d="M-120 20C-130-60-60-110 0-100C70-115 135-60 125 10C140 60 90 100 40 95C10 120-50 115-70 90C-115 95-140 60-120 20Z" fill="#EADBB8" stroke="${H.INK}" stroke-width="5"/>
+  <path d="M-60-60C-40-30-70 0-40 20M20-80C10-40 50-20 30 20M70-40C60 0 90 20 70 50" fill="none" stroke="${H.INK}" stroke-width="3" opacity=".5"/>
+  <g id="${id}" opacity="0"><circle cx="${spot[0]}" cy="${spot[1]}" r="30" fill="${H.RED}" opacity=".85"/><circle cx="${spot[0]}" cy="${spot[1]}" r="48" fill="none" stroke="${H.RED}" stroke-width="4"/></g></g>`;
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  hook: true,
+  outro: { after: .25, dur: 1.9 },
+  subs: ['失恋すると、なぜ胸が痛いのか。\n比喩ではありません。\n脳は、本当に痛がっています。',
+    '2011年、アメリカの研究チームは、\n望まない別れを経験した40人に、\n元恋人の写真を見せ、脳を測りました。',
+    '反応したのは、腕に熱い刺激を\n受けたときと同じ、\n体の痛みを感じる場所でした。',
+    'さらに、振られても、\nまだ好きな15人の脳では、\nコカインを欲しがるときと同じ、\n報酬と渇望の回路が動いていました。',
+    '失恋は、痛みであり、\n禁断症状に近いのです。',
+    'では、忘れられるのか。2017年の実験では、\n失恋した人に、痛み止めだと言って\nただの鼻スプレーを使わせると、\n心の痛みまで軽くなりました。',
+    '効くと信じることが、\n痛みを和らげたのです。',
+    '男女差はあるのか。96か国の調査では、\n別れた直後の心と体の痛みは、\n女性のほうが強かった。',
+    'ただし、より立ち直るのも女性。\n男性は、痛みは小さくても、\n長く引きずることがあると、\n研究者は述べています。',
+    '失恋の痛みは、相手が、それだけ深く、\n自分の脳の一部になっていた、\nというしるしなのかもしれません。'],
+  foot: '出典：Kross ら (2011, PNAS)、Fisher ら (2010, J Neurophysiol)、Koban ら (2017, J Neurosci)、Morris・Reiber・Roman (2015, Evolutionary Behavioral Sciences。96か国は報道による)<br>図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
+    { line: 0, area: [0, 0], head: ['失恋すると、', 'なぜ<u>胸が痛い</u>？'], build(s) {
+      s.piece(H.print(PR('rose.jpg'), 940, 900, { caption: '写真　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
       s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+      s.piece(H.sticky([['比喩じゃない', 44, 700]], 420, 220, 'pink'), { x: 570, y: 1140, rot: 5, at: s.line(0, 2.6), mode: 'pop', w: 420 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['脳は、', '<u>本当に痛がる</u>'], build(s) {
+      s.piece(H.clipping({ id: 'krs', kicker: 'KROSS ET AL. · 2011', lines: ['Social rejection shares somatosensory', 'representations with physical pain'], underline: [50, 520, 1], note: 'PNAS · 望まない別れを経験した40人', h: 280, size: 32 }), { x: 100, y: 450, rot: 1.2, at: s.line(1, .05), w: 880 });
+      s.tape(80, 430, -10, s.line(1, .4));
+      const W = 900, Hh = 520;
+      const inner = `${H.mono(40, 54, 'EX-PARTNER PHOTO vs HEAT ON THE ARM', { size: 16, ls: 3 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${H.sans(140, 170, '元恋人の写真', { size: 32, anchor: 'middle', color: H.RED })}${H.sans(140, 380, '腕への熱い刺激', { size: 32, anchor: 'middle', color: H.TEAL })}
+        ${arr(270, 170, 430, 240, H.RED)}${arr(270, 370, 430, 300, H.TEAL)}${brain(640, 270, 1.3, [-20, -40], 'kspot')}
+        <g id="kt" opacity="0">${H.sans(640, 480, '同じ「体の痛み」の場所', { size: 32, anchor: 'middle', color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 90, y: 790, rot: -1, at: s.line(1, 3.0), w: W });
+      s.show($('kspot'), s.line(2, .8), { sfx: 'pin' }); s.show($('kt'), s.line(2, 2.4));
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 3, area: [2, 0], head: ['振られた脳は、', '<u>コカイン</u>と同じ'], build(s) {
+      s.piece(H.clipping({ id: 'fsh', kicker: 'FISHER ET AL. · 2010', lines: ['Reward, addiction, and emotion', 'regulation systems associated', 'with rejection in love'], underline: [50, 330, 0], note: 'J Neurophysiol · 振られてもまだ好きな15人', h: 330, size: 32 }), { x: 100, y: 450, rot: -1.2, at: s.line(3, .05), w: 880 });
+      s.tape(870, 430, 12, s.line(3, .4));
+      s.draw($('fsh-u'), s.line(3, 2.4), .55);
+      const W = 880, Hh = 440;
+      const inner = `${H.mono(40, 50, 'REWARD & CRAVING', { size: 17, ls: 4 })}${H.sans(W - 40, 50, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${brain(300, 250, 1.1, [10, 30], 'fspot')}<g id="ft" opacity="0">${H.sans(560, 230, '報酬と渇望の回路', { size: 34, color: H.RED })}${H.sans(560, 290, '＝ コカインを欲しがる', { size: 30 })}${H.sans(560, 336, '　 ときと同じ', { size: 30 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 860, rot: 1, at: s.line(3, 1.4), w: W });
+      s.show($('fspot'), s.line(3, 4.2), { sfx: 'pin' }); s.show($('ft'), s.line(3, 5.0));
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 4, area: [3, 0], head: ['失恋は、', '<u>禁断症状</u>'], build(s) {
+      s.piece(H.stamp('禁断症状', H.RED, 130), { x: 160, y: 640, rot: -6, at: s.line(4, .3), mode: 'pop', w: 760 });
+      s.piece(H.sticky([['痛み', 60], ['＋', 40, 700], ['渇望', 60]], 360, 360, 'pink'), { x: 360, y: 1000, rot: 4, at: s.line(4, 1.2), mode: 'pop', w: 360 });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 5, area: [3, 1], head: ['信じるだけで、', '<u>痛みが減る</u>'], build(s) {
+      s.piece(H.clipping({ id: 'kbn', kicker: 'KOBAN ET AL. · 2017', lines: ['Frontal-brainstem pathways', 'mediating placebo effects', 'on social rejection'], underline: [50, 470, 1], note: 'J Neurosci · 失恋した40人', h: 330, size: 32 }), { x: 100, y: 450, rot: 1.2, at: s.line(5, .05), w: 880 });
+      s.tape(80, 430, -10, s.line(5, .4));
+      const W = 880, Hh = 400;
+      const inner = `${H.mono(40, 50, 'PAIN OF REJECTION', { size: 17, ls: 4 })}${H.sans(W - 40, 50, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${H.sans(330, 160, '「食塩水」と聞いた', { size: 28, anchor: 'end' })}<rect id="pb1" x="350" y="120" width="460" height="60" fill="${H.TEAL}"/>
+        ${H.sans(330, 280, '「痛み止め」と聞いた', { size: 28, anchor: 'end', color: H.RED })}<rect id="pb2" x="350" y="240" width="300" height="60" fill="${H.RED}"/>
+        ${H.sans(350, 360, '中身は、どちらも同じスプレー', { size: 28 })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 840, rot: -1, at: s.line(5, 3.0), w: W });
+      s.grow($('pb1'), s.line(5, 5.4), .5); s.grow($('pb2'), s.line(5, 7.4), .5);
+      s.piece(H.hand('効くと信じた分だけ', 42), { x: 300, y: 1290, rot: -3, at: s.line(6, .3), mode: 'write', dur: .7, shadow: false });
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 7, area: [2, 1], head: ['別れた直後は、', '<u>女性</u>のほうが痛い'], build(s) {
+      s.piece(H.clipping({ id: 'mrs', kicker: 'MORRIS · REIBER · ROMAN · 2015', lines: ['Quantitative Sex Differences', 'in Response to the Dissolution', 'of a Romantic Relationship'], underline: [50, 470, 0], note: 'Evolutionary Behavioral Sciences', h: 330, size: 32 }), { x: 100, y: 450, rot: -1.2, at: s.line(7, .05), w: 880 });
+      s.tape(870, 430, 12, s.line(7, .4));
+      s.piece(H.numeral({ label: '調査した国と地域', value: '0', unit: 'か国', note: '報道による', w: 460, h: 330, color: H.TEAL, id: 'mr96' }), { x: 90, y: 860, rot: -2, at: s.line(7, 1.6), w: 460 });
+      s.count($('mr96'), { from: 0, to: 96, at: s.line(7, 1.8), dur: 1.2 });
+      s.piece(H.sticky([['心も体も', 34, 700], ['女性 ＞ 男性', 46]], 380, 280), { x: 590, y: 900, rot: 5, at: s.line(7, 4.2), mode: 'pop', w: 380 });
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 8, area: [1, 1], head: ['でも、長く引きずるのは', '<u>男性</u>'], build(s) {
+      const W = 920, Hh = 600;
+      const inner = `${H.mono(40, 54, 'PAIN OVER TIME', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図（数値なし）', { anchor: 'end', size: 20, weight: 500 })}
+        <path d="M80 100V500H860" fill="none" stroke="${H.INK}" stroke-width="3"/>${H.sans(860, 540, '別れてからの時間', { size: 24, anchor: 'end' })}${H.sans(70, 90, '痛み', { size: 24 })}
+        <path id="wf" d="M90 130C250 130 330 420 520 470S780 490 850 492" fill="none" stroke="${H.RED}" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path id="mf" d="M90 290C300 300 500 330 650 350S800 370 850 375" fill="none" stroke="${H.TEAL}" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <g id="wt" opacity="0">${H.sans(230, 175, '女性：強く痛み、より立ち直る', { size: 28, color: H.RED })}</g><g id="mt" opacity="0">${H.sans(520, 320, '男性：弱くても長く残る', { size: 28, color: H.TEAL })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 520, rot: 1, at: s.line(8, .05), w: W });
+      s.tape(70, 502, -8, s.line(8, .4));
+      s.draw($('wf'), s.line(8, .6), 1.1); s.show($('wt'), s.line(8, 1.4));
+      s.draw($('mf'), s.line(8, 2.8), 1.1); s.show($('mt'), s.line(8, 3.6));
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
-      s.tape(450, 395, 4, s.line(8, .45), 170);
+    { line: 9, area: [0, 1], head: ['結論、', '相手は<u>脳の一部</u>'], build(s) {
+      s.piece(H.cover({ kicker: 'HEARTBREAK', lines: ['痛いのは、', '脳の一部を', '失ったから'], note: 'PAIN · CRAVING · PLACEBO · SEX DIFFERENCE' }), { x: 110, y: 420, rot: -2, at: s.line(9, .05), w: 860 });
+      s.tape(450, 395, 4, s.line(9, .45), 170);
     } },
   ],
 });
