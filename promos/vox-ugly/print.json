@@ -1,0 +1,24 @@
+[
+ {
+  "src": "generated-images/prints.jpg",
+  "out": "prints.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#8A6A45",
+   "--tint-strength",
+   ".6",
+   "--cell",
+   "6"
+  ]
+ },
+ {
+  "src": "generated-images/pears.cutout.png",
+  "out": "pears-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]
