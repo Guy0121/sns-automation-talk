@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 57,
-  "reserved_usd": 1.9152,
+  "reserved_images": 58,
+  "reserved_usd": 1.9488,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -979,6 +979,21 @@
       "status": "generated",
       "generated_at_jst": "2026-12-09T06:09:59+09:00",
       "output_sha256": "dd27e624a7bd359be5f30dde7a139623915a8a35ed68d43b830d3534485adc16"
+    },
+    {
+      "key": "vox-crash-parts-v1/floor",
+      "request_id": "vox-crash-parts-v1",
+      "image_id": "floor",
+      "attempt": 1,
+      "run_key": "promo:vox-crash",
+      "prompt_sha256": "3758fc5e48eb8c7756683d1ca0eca0496e4518923ac8c9de6cac4bbd71e647ff",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-09T11:10:14+09:00",
+      "output_sha256": "c223cd71274e859fff4c582e23a66e0f9d21fbf22a0c69a548d062d52a0d7035"
     }
   ],
   "hard_limit_images": 420,

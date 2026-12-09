@@ -1,0 +1,21 @@
+{
+  "images": {
+    "floor": {
+      "file": "floor.jpg",
+      "sha256": "c223cd71274e859fff4c582e23a66e0f9d21fbf22a0c69a548d062d52a0d7035",
+      "bytes": 816532,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "3758fc5e48eb8c7756683d1ca0eca0496e4518923ac8c9de6cac4bbd71e647ff",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-09T11:10:28+09:00"
+    }
+  },
+  "request_id": "vox-crash-parts-v1",
+  "project": "vox-crash",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
