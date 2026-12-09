@@ -1,0 +1,38 @@
+{
+  "request_id": "vox-crash-v1",
+  "project": "vox-crash",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "96b80ed79599ef18a3eeb6035ec3439499f5f2fba6cc701a0b5db6bdf2636cc4",
+  "narration_sha256": "449acecdf49d626c6d819f3a175e277005582d8d1b6824583ff8f570e05af0c2",
+  "generated_audio_seconds": 84.27,
+  "wav_seconds": 84.27,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09",
+    "n10"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 85,
+  "monthly_reserved_after_request": 1510.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-09T11:11:45+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
