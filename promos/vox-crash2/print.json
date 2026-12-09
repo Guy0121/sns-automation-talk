@@ -1,0 +1,13 @@
+[
+ {
+  "src": "../vox-crash/generated-images/floor.jpg",
+  "out": "floor.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#2F5D7C",
+   "--cell",
+   "6.5"
+  ]
+ }
+]
