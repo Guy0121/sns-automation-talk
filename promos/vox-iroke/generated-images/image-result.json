@@ -1,0 +1,35 @@
+{
+  "images": {
+    "glass": {
+      "file": "glass.jpg",
+      "sha256": "2d606a1e1edcbd8d8f6d18d2d78f57ac4261b9d9d8d7059e3baad51a5b220cd2",
+      "bytes": 676633,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "ea7a222e5575e35914ed98db3873fafb5a9c84abcb600adab66dff747cbaf5cc",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-10T06:10:29+09:00"
+    },
+    "scarf": {
+      "file": "scarf.jpg",
+      "sha256": "1bc7a10cc7b094e23f03b4e22799fc5ff08c56e88130534aa9df31535903ae1a",
+      "bytes": 660437,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "a921399b005f52e7216b77e8774adc70404296990d6a6a7233cd1d5007331870",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-10T06:10:43+09:00",
+      "cutout_file": "scarf.cutout.png",
+      "cutout_sha256": "48ecfceba920e18e25c07ff9551bf1090b4b18b092218799707c69014d4a0805"
+    }
+  },
+  "request_id": "vox-iroke-parts-v1",
+  "project": "vox-iroke",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
