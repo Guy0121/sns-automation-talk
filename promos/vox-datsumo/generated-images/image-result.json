@@ -1,0 +1,35 @@
+{
+  "images": {
+    "salon": {
+      "file": "salon.jpg",
+      "sha256": "fe328859ee6a6db00509c1b77b62e457c9c2054143e9c67526104864df14f8c1",
+      "bytes": 686170,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "af1dd1feaec552557b598c8de94a7c5080ef99b1326b11573cd2c4a7dbcf7350",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-09T18:10:54+09:00"
+    },
+    "device": {
+      "file": "device.jpg",
+      "sha256": "cb12b171a2fff5b7c6ae7a612745e3eed9a00fd8182f8fd65dad609c9eb073dc",
+      "bytes": 651747,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "472091a4dcdaebcfc4011312d60723f0b56bf6bbee2c70cbe204727f042fc3c9",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-09T18:11:08+09:00",
+      "cutout_file": "device.cutout.png",
+      "cutout_sha256": "b9e1855df0e701401b91149e065717a790d85877f0fcad918280ff30842ba140"
+    }
+  },
+  "request_id": "vox-datsumo-parts-v1",
+  "project": "vox-datsumo",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
