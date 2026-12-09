@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-datsumo-v1",
+  "project": "vox-datsumo",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "5d4ddc35bc18a442e6f7a6a17ccbfd4329769c01bfa2dab9a13856c592c7e029",
+  "narration_sha256": "f1964f6533fe1161be511725fcce9ce037cec7f54dcdff2d788b7b271a810376",
+  "generated_audio_seconds": 76.22,
+  "wav_seconds": 76.22,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 85,
+  "monthly_reserved_after_request": 1595.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-09T18:12:39+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
