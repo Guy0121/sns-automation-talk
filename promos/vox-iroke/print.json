@@ -1,0 +1,24 @@
+[
+ {
+  "src": "generated-images/glass.jpg",
+  "out": "glass.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#C8402A",
+   "--tint-strength",
+   ".55",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "generated-images/scarf.cutout.png",
+  "out": "scarf-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]
