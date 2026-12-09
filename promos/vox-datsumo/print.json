@@ -1,0 +1,22 @@
+[
+ {
+  "src": "generated-images/salon.jpg",
+  "out": "salon.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#C0783A",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "generated-images/device.cutout.png",
+  "out": "device-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]
