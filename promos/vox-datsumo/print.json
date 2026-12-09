@@ -11,7 +11,7 @@
   ]
  },
  {
-  "src": "generated-images/device.cutout.png",
+  "src": "asset/device.rekey.png",
   "out": "device-sticker.png",
   "mode": "sticker",
   "args": [

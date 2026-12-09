@@ -1,71 +1,86 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-datsumo, desk edition. Plan: promos/vox-datsumo/PLAN.md. Theme: why hair-removal salons advertise so hard and go bust so often.
+   Sources: Tokyo Shoko Research (TSR) on esthetic-salon bankruptcies incl. hair removal (2019: 73, 2021: 42, 2023: 88 = record,
+   2024 Jan-Oct: 87; prepaid fees not refunded for a cumulative ~300,000 users since FY2022; heavy ad spending and expansion funded by
+   prepayments); MHLW notice 医政医発第105号 (2001-11-08: destroying the hair papilla with laser/strong light by non-physicians violates
+   the Medical Practitioners Act art. 17); prepaid-fee guarantee scheme started in 2025, participation depends on the business
+   (ozmall / DIME). No company is named. The water-tank figure is schematic. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  hook: true,
+  outro: { after: .25, dur: 1.9 },
+  subs: ['脱毛サロンに、30万円を前払いした。\nその店が潰れたら、お金は、\nまず戻ってきません。',
+    '脱毛サロンなど、エステの倒産は、\n2023年に88件で過去最多。翌年は、\n10月までで87件に達しました。',
+    '2022年度以降、前払いのお金が\n返ってこなかった人は、\n延べ約30万人とされます。',
+    'なぜ、こんなに潰れるのか。\nそして、なぜ、あんなに広告を出すのか。\n答えは、同じ仕組みにあります。',
+    '前払いでは、お金は、契約した日に\n一気に入ります。でも、施術の費用は、\n何年もかけて、少しずつ出ていく。',
+    '新しいお客さんの前払いが入り続けるかぎり、\n店は回る。でも契約が止まった瞬間、\n残るのは、まだやっていない施術の約束だけ。\nだから、広告を止めにくいのです。',
+    'もう一つ。毛を作る根っこを、\n光で壊していいのは、医師だけ。\n厚生労働省の通知です。',
+    '2025年からは、倒産に備える、\n前払いの保証制度も始まりました。\nただし、入るかどうかは、店しだいです。',
+    '安い前払いは、あなたのお金が、\n店の明日を支えている、\nということでもあるのです。'],
+  foot: '出典：東京商工リサーチ（エステ業の倒産件数、前払金の被害、2024年11月）、厚生労働省 医政医発第105号（2001年）、前払金保証制度（2025年〜）の報道<br>図は模式図。特定の店舗を指すものではありません。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
+    { line: 0, area: [0, 0], head: ['前払いした店が、', '<u>潰れたら</u>？'], build(s) {
+      s.piece(H.print(PR('salon.jpg'), 940, 900, { caption: '閉店後の施術室（イメージ）　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
       s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+      s.piece(H.sticky([['前払い', 38, 700], ['30万円', 64]], 380, 280, 'pink'), { x: 600, y: 1090, rot: 5, at: s.line(0, 1.2), mode: 'pop', w: 380 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['エステの倒産、', '<u>過去最多</u>'], build(s) {
+      s.piece(H.bars({ id: 'tb', title: '脱毛サロンなどエステ業の倒産件数（東京商工リサーチ）', items: [{ label: '2019年', value: 73, text: '73件', color: H.TEAL }, { label: '2021年', value: 42, text: '42件', color: H.TEAL }, { label: '2023年', value: 88, text: '88件 過去最多', color: H.RED }, { label: '2024年(〜10月)', value: 87, text: '87件', color: H.RED }], max: 120, unit: '', w: 900 }), { x: 90, y: 520, rot: -1, at: s.line(1, .05), w: 900 });
+      [0, 1, 2, 3].forEach(i => s.grow($('tb-b' + i), s.line(1, 1.0 + i * (i < 2 ? .5 : 1.6)), .5));
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 2, area: [2, 0], head: ['お金が戻らなかった人、', '<u>約30万人</u>'], build(s) {
+      s.piece(H.numeral({ label: '前払金が返らなかった人（延べ・2022年度以降）', value: '00', unit: '万人', note: '東京商工リサーチ', w: 760, h: 440, color: H.RED, id: 'v30' }), { x: 160, y: 540, rot: 2, at: s.line(2, .05), w: 760 });
+      s.count($('v30'), { from: 0, to: 30, at: s.line(2, 1.6), dur: 1.4, fmt: v => '約' + Math.round(v) });
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 3, area: [3, 0], head: ['潰れる理由と、広告の理由は', '<u>同じ</u>'], build(s) {
+      s.piece(H.sticky([['なぜ', 34, 700], ['潰れる？', 56]], 380, 280, 'pink'), { x: 90, y: 520, rot: -5, at: s.line(3, .2), mode: 'pop', w: 380 });
+      s.piece(H.sticky([['なぜ', 34, 700], ['広告を出す？', 50]], 420, 280), { x: 560, y: 560, rot: 5, at: s.line(3, 2.2), mode: 'pop', w: 420 });
+      s.piece(H.stamp('同じ仕組み', H.RED, 110), { x: 210, y: 980, rot: -6, at: s.line(3, 4.0), mode: 'pop', w: 660 });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 4, area: [3, 1], head: ['お金は先に入り、', '施術は<u>あとから</u>'], build(s) {
+      const W = 940, Hh = 760, tx = 120, tw = 360, ty = 170, th = 440, cx = 600, cw = 200;
+      const inner = `${H.mono(40, 54, 'PREPAID MONEY · SCHEMATIC', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        <path d="M${tx} ${ty}V${ty + th}H${tx + tw}V${ty}" fill="none" stroke="${H.INK}" stroke-width="6"/>
+        <rect id="water" x="${tx + 3}" y="${ty + th}" width="${tw - 6}" height="0" fill="${H.TEAL}" opacity=".8"/>
+        ${H.sans(tx + tw / 2, ty + th + 50, '店の手元のお金', { size: 30, anchor: 'middle', color: H.TEAL })}
+        <g id="inlab" opacity="0"><path d="M${tx + tw / 2} 80V${ty - 10}" stroke="${H.INK}" stroke-width="5"/><path d="M${tx + tw / 2 - 14} ${ty - 30}l14 22l14 -22" fill="none" stroke="${H.INK}" stroke-width="5"/>${H.sans(tx + tw / 2 + 24, 120, '契約の日に、前払いが一気に入る', { size: 26 })}</g>
+        <g id="outlab" opacity="0"><path d="M${tx + tw} ${ty + th - 20}h60" stroke="${H.RED}" stroke-width="4" stroke-dasharray="4 8"/>${H.sans(tx + tw + 70, ty + th - 10, '施術の費用', { size: 26, color: H.RED })}${H.sans(tx + tw + 70, ty + th + 22, '何年もかけて少しずつ', { size: 22, color: H.RED })}</g>
+        <g id="stop" opacity="0"><path d="M${tx + tw / 2 - 40} 70L${tx + tw / 2 + 40} 150M${tx + tw / 2 + 40} 70L${tx + tw / 2 - 40} 150" stroke="${H.RED}" stroke-width="10" stroke-linecap="round"/>${H.sans(tx + tw / 2 + 60, 160, '新しい契約が止まる', { size: 28, color: H.RED })}</g>
+        <g id="prom" opacity="0"><rect x="${cx}" y="${ty + 40}" width="${cw}" height="${th - 40}" fill="none" stroke="${H.RED}" stroke-width="5" stroke-dasharray="12 8"/>${H.sans(cx + cw / 2, ty + 30, 'まだやっていない', { size: 24, anchor: 'middle', color: H.RED })}${H.sans(cx + cw / 2, ty + th / 2 + 20, '施術の', { size: 34, anchor: 'middle', color: H.RED })}${H.sans(cx + cw / 2, ty + th / 2 + 64, '約束', { size: 46, anchor: 'middle', color: H.RED })}</g>
+        <g id="ad" opacity="0">${H.sans(W / 2, Hh - 40, 'だから、新しい前払いを呼ぶ広告を止めにくい', { size: 30, anchor: 'middle' })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 70, y: 470, rot: 1, at: s.line(4, .05), w: W });
+      s.tape(60, 452, -8, s.line(4, .4)); s.tape(880, 460, 12, s.line(4, .5));
+      const j = [s.line(4, 1.6), s.line(5, .6), s.line(5, 1.6), s.line(5, 2.6)], tS = s.line(5, 5.0), drain = 26, fast = 150;
+      s.show($('inlab'), j[0] - .3); s.show($('outlab'), s.line(4, 4.2));
+      s.show($('stop'), tS, { sfx: 'stamp' }); s.show($('prom'), tS + 1.2, { sfx: 'pin' }); s.show($('ad'), s.line(5, 9.6), { sfx: 'pin' });
+      s.anim(t => { let lv = 0, last = j[0];
+        for (let i = 0; i < j.length; i++) { if (t < j[i]) break; lv = Math.max(0, lv - drain * (j[i] - last)); lv += Math.min(1, (t - j[i]) / .35) * (i === 0 ? 260 : 90); last = Math.max(last, j[i]); }
+        if (t > j[0]) { const tt = Math.min(t, tS); lv = Math.max(0, lv - drain * Math.max(0, tt - last)); if (t > tS) lv = Math.max(0, lv - fast * (t - tS)); }
+        lv = Math.min(lv, th - 10); const w = document.getElementById('water'); if (w) { w.setAttribute('y', (ty + th - lv).toFixed(1)); w.setAttribute('height', lv.toFixed(1)); } });
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 6, area: [2, 1], head: ['毛の根っこを壊せるのは、', '<u>医師だけ</u>'], build(s) {
+      s.piece(H.clipping({ id: 'mhlw', kicker: '厚生労働省 · 2001年11月8日 · 医政医発第105号', lines: ['医師免許を有しない者による', '脱毛行為等の取扱いについて'], underline: [50, 560, 0], note: '毛乳頭などを光で壊す行為は、医師法違反', h: 300, size: 34 }), { x: 100, y: 450, rot: 1.2, at: s.line(6, .05), w: 880 });
+      s.tape(80, 430, -10, s.line(6, .4));
+      const W = 600, Hh = 480;
+      const inner = `${H.mono(30, 46, 'HAIR ROOT', { size: 15, ls: 3 })}${H.sans(W - 30, 46, '模式図', { anchor: 'end', size: 18, weight: 500 })}
+        <path d="M40 140H${W - 40}" stroke="${H.INK}" stroke-width="3"/>${H.sans(W - 40, 130, '皮膚', { size: 22, anchor: 'end' })}
+        <path d="M300 60V360" stroke="${H.INK}" stroke-width="6"/><ellipse cx="300" cy="380" rx="44" ry="34" fill="#E39A86" stroke="${H.INK}" stroke-width="4"/>
+        ${H.leader(330, 380, 400, 260, 'PAPILLA', '毛乳頭', { color: H.RED, id: 'pap' })}${H.sans(300, 450, '毛を作る根っこ', { size: 26, anchor: 'middle', color: H.RED })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 400, y: 800, rot: -1.5, at: s.line(6, 1.2), w: W });
+      s.show($('pap'), s.line(6, 2.0), { sfx: 'pin' });
+      s.piece(`<img src="${PR('device-sticker.png')}" width="300">`, { x: 70, y: 860, rot: -8, at: s.line(6, 1.0), w: 300 });
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 7, area: [1, 1], head: ['2025年から、', '<u>保証制度</u>'], build(s) {
+      s.piece(H.sticky([['2025年〜', 56], ['前払金の', 32, 700], ['保証制度', 46]], 420, 380, 'blue'), { x: 330, y: 520, rot: -4, at: s.line(7, .3), mode: 'pop', w: 420 });
+      s.piece(H.hand('ただし、入るかは店しだい', 44), { x: 150, y: 1000, rot: -3, at: s.line(7, 4.4), mode: 'write', dur: .8, shadow: false });
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
+    { line: 8, area: [0, 1], head: ['結論、', '前払いは<u>店の明日</u>'], build(s) {
+      s.piece(H.cover({ kicker: 'PREPAID SALONS', lines: ['前払いが', '店の明日を', '支えている'], note: 'TSR 2024 · MHLW 2001 · GUARANTEE 2025' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
       s.tape(450, 395, 4, s.line(8, .45), 170);
     } },
   ],
