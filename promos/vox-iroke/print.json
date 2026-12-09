@@ -13,7 +13,7 @@
   ]
  },
  {
-  "src": "generated-images/scarf.cutout.png",
+  "src": "asset/scarf.rekey.png",
   "out": "scarf-sticker.png",
   "mode": "sticker",
   "args": [

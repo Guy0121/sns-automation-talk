@@ -595,3 +595,31 @@
 8. 二千二十五年からは、倒産に備える、前払いの保証制度も始まりました。ただし、入るかどうかは、店しだいです。
 9. 安い前払いは、あなたのお金が、店の明日を支えている、ということでもあるのです。
 
+## vox-iroke — 色気の正体は、顔ではなかった
+
+朝昼夜の運用（2026-12-10 朝）。企画メモから。Hess 1965（瞳を大きくした写真が魅力的）、Kellerman 1989（2 分見つめ合う）、赤い服の効果（Elliot & Niesta 2008）はメタ分析で水増し・追試で再現されず、声の高さ（結果は一様でない）。瞳が興味で開く動き。スカーフの穴の緑を `asset/scarf.rekey.png` で抜いた。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-iroke/film/`（`make.py render vox-iroke` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-iroke/narration-request.json`（vox-iroke-v1）、`promos/vox-iroke/image-request.json`（vox-iroke-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-iroke/narration/narration.wav`、`promos/vox-iroke/generated-images/` |
+| 検査（`make.py qa`） | 70.2 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 76.01 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（glass, scarf） |
+| 見本 | [previews/vox-iroke.mp4](previews/vox-iroke.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-iroke-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `hand`, `mono`, `numeral`, `print`, `sans`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：Hess (1965, Scientific American)、Kellerman ら (1989, J. Research in Personality)、Elliot & Niesta (2008, JPSP)、Lehmann ら (2018, メタ分析)、Peperkoorn ら (2023, 追試)、声の高さの研究（Puts、Feinberg ほか。結果は一様でない） ／ 図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. あの人には色気があって、自分にはない。でも、色気の正体は、顔でも体でもないかもしれません。
+2. 千九百六十五年、心理学者のヘスは、同じ女性の写真を二枚用意し、片方だけ、瞳を大きく修正しました。
+3. 男性たちは、瞳の大きいほうを、より魅力的だと評価しました。
+4. 瞳は、興味のあるものを見ると、大きく開きます。つまり人は、相手の興味のサインに、惹かれていたのです。
+5. 千九百八十九年の実験では、初対面の男女に、二分間、黙って見つめ合ってもらいました。
+6. 相手の手を見ていた組に比べ、見つめ合った組は、相手への恋愛感情が高まったと答えました。
+7. では、赤い服は。赤を着ると魅力的に見える、という有名な研究は、まとめて調べ直すと、効果が水増しされていて、追試でも、うまく再現されませんでした。
+8. 声はどうか。女性は低い男性の声を、男性は高い女性の声を、魅力的と評価しやすい、という研究が多くあります。
+9. 色気とは、生まれつきの顔ではなく、相手に向けた興味が、目や声から、漏れ出したものなのかもしれません。
+
