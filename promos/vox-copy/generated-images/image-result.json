@@ -1,0 +1,35 @@
+{
+  "images": {
+    "piano": {
+      "file": "piano.jpg",
+      "sha256": "00249951e151199d55f883519bd95deaf22b200ca26a8aeeac02580997727870",
+      "bytes": 784571,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "e2f83223c3859951a7f7dda35d2883b9936399d6636c5b4a7bff260c930a8970",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-10T11:14:25+09:00"
+    },
+    "gum": {
+      "file": "gum.jpg",
+      "sha256": "6e1836f378ac50fd81bdd920bcef139ee94e796293b9d8eecc6b50545ede9fa1",
+      "bytes": 696189,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "efca410c0ad984ad684d61712e41c4ef229a1cd7f2964f2126478b0696d00a5d",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-10T11:14:41+09:00",
+      "cutout_file": "gum.cutout.png",
+      "cutout_sha256": "8045a7fd6e911f977164227121baaf424abd6de4ec6b0cd88fad8c3f3a0e57b6"
+    }
+  },
+  "request_id": "vox-copy-parts-v1",
+  "project": "vox-copy",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
