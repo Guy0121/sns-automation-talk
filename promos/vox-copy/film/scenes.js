@@ -1,71 +1,107 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-copy, desk edition. Plan: promos/vox-copy/PLAN.md. Theme: why an ad line plays in your head for decades.
+   Sources: Takemoto Piano press release (@Press 2024 / AdverTimes: the Zaitsu Ichiro CM started in Kansai in 1997 and aired 20+ years
+   until Aug 2023); earworms experienced by over 90 % (nazology / karapaia summaries), D. Levitin on simple melodies and a short fragment
+   looping (Lifehacker); McGlone & Tofighbakhsh (2000) Psychological Science "Birds of a feather flock conjointly (?)" (rhyming versions
+   judged more accurate; "woes unite foes" vs "woes unite enemies"); Harvard Health (suppressing can backfire); University of Reading
+   chewing-gum study (fewer thoughts of the song). Figures are schematic. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
+const arr = (x0, y0, x1, y1, c = H.INK) => { const a = Math.atan2(y1 - y0, x1 - x0), h = 16;
+  return `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${x1} ${y1}L${(x1 - h * Math.cos(a - .45)).toFixed(1)} ${(y1 - h * Math.sin(a - .45)).toFixed(1)}M${x1} ${y1}L${(x1 - h * Math.cos(a + .45)).toFixed(1)} ${(y1 - h * Math.sin(a + .45)).toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; };
+const person = (x, y, c, note, id) => `<g ${id ? `id="${id}" opacity="0"` : ''}><circle cx="${x}" cy="${y}" r="22" fill="${c}"/><path d="M${x - 30} ${y + 90}Q${x - 30} ${y + 30} ${x} ${y + 30}Q${x + 30} ${y + 30} ${x + 30} ${y + 90}Z" fill="${c}"/>${note ? `<path d="M${x + 8} ${y - 70}v-28l18 -6v28" fill="none" stroke="${H.RED}" stroke-width="4"/><circle cx="${x + 3}" cy="${y - 70}" r="7" fill="${H.RED}"/><circle cx="${x + 21}" cy="${y - 76}" r="7" fill="${H.RED}"/>` : ''}</g>`;
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  hook: true,
+  outro: { after: .25, dur: 1.9 },
+  subs: ['「ピアノ売ってちょーだい」。\n聞きたくもないのに、\n頭の中で、勝手に流れる。\nそれは、脳の故障ではありません。',
+    'このCMは、1997年に関西で始まり、\n2023年まで、\n20年以上流れ続けました。',
+    '頭から離れない曲は、\nイヤーワームと呼ばれ、\n9割以上の人が経験するとされます。',
+    '残りやすいのは、単純で短いフレーズ。\n脳は、そのほんの一部分を、\nループ再生してしまうと考えられています。',
+    'しかも、言葉は、韻を踏むだけで、\n正しく聞こえる。2000年の実験では、\n同じ意味でも、韻を踏んだほうが、\n正確だと判断されました。',
+    'だから、残るコピーは、\n短く、リズムがあって、声に出したくなる。\n覚えやすさは、信じやすさにもなるのです。',
+    'では、止めたいときは。\n無理に忘れようとすると、\nかえって逆効果だと言われます。',
+    'イギリスの大学の実験では、ガムをかむと、\nその曲を思い出す回数が減りました。\n口を動かすと、頭の中で\n歌いにくくなるからだと考えられています。',
+    'あなたの頭に住みついた言葉は、\nあなたが弱いからではない。作り手が、\n脳の仕組みを、よく知っていたからなのです。'],
+  foot: '出典：タケモトピアノ（@Press・AdverTimes 2024）、McGlone & Tofighbakhsh (2000, Psychological Science)、英レディング大学（ガムの実験）、Harvard Health、D. Levitin の解説<br>図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
+    { line: 0, area: [0, 0], head: ['あの言葉は、なぜ', '<u>頭から消えない</u>？'], build(s) {
+      s.piece(H.print(PR('piano.jpg'), 940, 900, { caption: '写真　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
       s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+      s.piece(H.sticky([['ピアノ', 46, 700], ['売ってちょーだい', 40]], 460, 280, 'pink'), { x: 520, y: 1100, rot: 5, at: s.line(0, .3), mode: 'pop', w: 460 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['同じ言葉を、', '<u>20年以上</u>'], build(s) {
+      const W = 920, Hh = 440, x0 = 90, x1 = 830, yr = y => x0 + (y - 1995) / 30 * (x1 - x0);
+      const ticks = [1995, 2000, 2005, 2010, 2015, 2020, 2025].map(y => `<path d="M${yr(y)} 300v14" stroke="${H.INK}" stroke-width="2"/>${H.mono(yr(y), 340, String(y), { size: 16, anchor: 'middle' })}`).join('');
+      const inner = `${H.mono(40, 54, 'ON AIR', { size: 17, ls: 4 })}
+        <path d="M${x0} 300H${x1}" stroke="${H.INK}" stroke-width="3"/>${ticks}
+        <rect id="band" x="${yr(1997)}" y="200" width="0" height="80" fill="${H.RED}" opacity=".85"/>
+        ${H.sans(yr(1997), 180, '1997 関西で開始', { size: 26 })}<g id="end" opacity="0">${H.sans(yr(2023.7), 180, '2023 終了', { size: 26, anchor: 'end' })}</g>
+        <g id="yrs" opacity="0">${H.sans((yr(1997) + yr(2023.7)) / 2, 255, '20年以上、同じ言葉', { size: 36, anchor: 'middle', color: '#EFE8D8' })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 600, rot: -1, at: s.line(1, .05), w: W });
+      s.tape(70, 582, -8, s.line(1, .4));
+      const t0 = s.line(1, 1.0), wmax = yr(2023.7) - yr(1997);
+      s.anim(t => { const k = Math.max(0, Math.min(1, (t - t0) / 2.6)); const b = document.getElementById('band'); if (b) b.setAttribute('width', (wmax * k).toFixed(1)); });
+      s.show($('end'), t0 + 2.6, { sfx: 'pin' }); s.show($('yrs'), t0 + 3.0);
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 2, area: [2, 0], head: ['頭の中のループは、', '<u>9割以上</u>が経験'], build(s) {
+      const W = 920, Hh = 520;
+      const ps = Array.from({ length: 10 }, (_, i) => person(90 + i * 82, 250, i < 9 ? H.RED : '#B9B2A2', i < 9, 'p' + i)).join('');
+      const inner = `${H.mono(40, 54, 'EARWORMS', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '10人に置き換えた図', { anchor: 'end', size: 20, weight: 500 })}${ps}
+        <g id="p9t" opacity="0">${H.sans(W / 2, 440, '10人のうち9人以上（とされる）', { size: 36, anchor: 'middle', color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 560, rot: 1, at: s.line(2, .05), w: W });
+      s.tape(70, 542, -8, s.line(2, .4));
+      for (let i = 0; i < 10; i++) s.show($('p' + i), s.line(2, 1.2 + i * .22), { sfx: i === 9 ? 'pin' : undefined });
+      s.show($('p9t'), s.line(2, 3.8));
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 3, area: [3, 0], head: ['短いひとかけらが、', '<u>ループ</u>する'], build(s) {
+      const W = 920, Hh = 620;
+      let d = ''; for (let i = 0; i <= 240; i++) { const x = 60 + i * 3.3; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (180 + 40 * Math.sin(i / 7) * Math.sin(i / 31)).toFixed(1); }
+      const inner = `${H.mono(40, 54, 'ONE FRAGMENT ON LOOP', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        <path d="${d}" fill="none" stroke="#9B9384" stroke-width="4"/>
+        <rect id="frag" x="380" y="120" width="130" height="120" fill="${H.RED}" opacity="0"/>
+        <g id="loop" opacity="0"><ellipse cx="460" cy="430" rx="230" ry="110" fill="none" stroke="${H.RED}" stroke-width="6" stroke-dasharray="18 10"/><path d="M690 430l-14 -26l-14 26z" fill="${H.RED}"/>
+          ${H.sans(440, 444, 'ほんの一部分だけが、くり返す', { size: 28, anchor: 'middle', color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 540, rot: -1, at: s.line(3, .05), w: W });
+      s.tape(70, 522, -8, s.line(3, .4));
+      s.show($('frag'), s.line(3, 1.8), { d: .4, sfx: 'pin' }); s.show($('loop'), s.line(3, 3.6));
+      s.anim(t => { const f = document.getElementById('frag'); if (f && t > s.line(3, 1.8)) f.setAttribute('opacity', (.25 + .2 * Math.sin(t * 6)).toFixed(3)); });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 4, area: [3, 1], head: ['韻を踏むだけで、', '<u>正しく</u>聞こえる'], build(s) {
+      s.piece(H.clipping({ id: 'mcg', kicker: 'McGLONE & TOFIGHBAKHSH · 2000', lines: ['Birds of a feather', 'flock conjointly (?)'], underline: [50, 380, 0], note: 'Psychological Science', h: 280, size: 38 }), { x: 100, y: 450, rot: -1.2, at: s.line(4, .05), w: 880 });
+      const W = 880, Hh = 440;
+      const inner = `${H.mono(40, 50, 'SAME MEANING · JUDGED ACCURACY', { size: 17, ls: 4 })}${H.sans(W - 40, 50, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${H.serif(60, 150, 'Woes unite foes.', { size: 40, color: H.RED })}${H.sans(60, 190, '韻あり（苦難は敵どうしを結ぶ）', { size: 22, color: H.RED })}<rect id="ac1" x="560" y="115" width="260" height="50" fill="${H.RED}"/>
+        ${H.serif(60, 290, 'Woes unite enemies.', { size: 40 })}${H.sans(60, 330, '韻なし（意味は同じ）', { size: 22 })}<rect id="ac2" x="560" y="255" width="150" height="50" fill="#9B9384"/>
+        ${H.sans(560, 380, '「正確だ」と判断された度合い', { size: 22 })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 800, rot: 1, at: s.line(4, 2.6), w: W });
+      s.grow($('ac1'), s.line(4, 5.0), .5); s.grow($('ac2'), s.line(4, 5.8), .5);
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 5, area: [2, 1], head: ['覚えやすいと、', '<u>信じやすい</u>'], build(s) {
+      const W = 920, Hh = 460;
+      const box = (x, t, c, id) => `<g id="${id}" opacity="0"><rect x="${x}" y="170" width="220" height="110" rx="6" fill="${c}"/>${H.sans(x + 110, 240, t, { size: 40, anchor: 'middle', color: '#EFE8D8' })}</g>`;
+      const inner = `${H.mono(40, 54, 'SHORT · RHYTHM · RHYME', { size: 17, ls: 4 })}
+        ${box(50, '短い', H.TEAL, 'c1')}${box(350, '覚える', H.INK, 'c2')}${box(650, '信じる', H.RED, 'c3')}
+        <g id="a1" opacity="0">${arr(275, 225, 340, 225)}</g><g id="a2" opacity="0">${arr(575, 225, 640, 225)}</g>
+        ${H.sans(W / 2, 380, '声に出したくなる言葉ほど、残って、正しく感じる', { size: 28, anchor: 'middle' })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 600, rot: -1, at: s.line(5, .05), w: W });
+      s.tape(70, 582, -8, s.line(5, .4));
+      s.show($('c1'), s.line(5, .8), { sfx: 'pin' }); s.show($('a1'), s.line(5, 3.2)); s.show($('c2'), s.line(5, 3.6), { sfx: 'pin' }); s.show($('a2'), s.line(5, 5.0)); s.show($('c3'), s.line(5, 5.4), { sfx: 'pin' });
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 6, area: [1, 1], head: ['忘れようとすると逆効果、', '<u>ガム</u>なら減る'], build(s) {
+      s.piece(H.sheet(`${H.mono(40, 50, 'TRYING NOT TO THINK', { size: 17, ls: 4 })}${H.sans(60, 130, '忘れようとする', { size: 34 })}<path d="M380 118C560 60 640 200 520 220" fill="none" stroke="${H.RED}" stroke-width="5"/><path d="M520 220l26 -4l-12 -22z" fill="${H.RED}"/>${H.sans(560, 210, 'かえって浮かぶ', { size: 34, color: H.RED })}`, 880, 260), { x: 100, y: 470, rot: 1, at: s.line(6, .8), w: 880 });
+      s.piece(`<img src="${PR('gum-sticker.png')}" width="300">`, { x: 80, y: 800, rot: -6, at: s.line(7, .3), w: 300 });
+      const W = 560, Hh = 360;
+      const inner = `${H.mono(30, 46, 'TIMES THE SONG CAME BACK', { size: 14, ls: 2 })}${H.sans(W - 30, 46, '模式図', { anchor: 'end', size: 18, weight: 500 })}
+        <path d="M40 290H${W - 40}" stroke="${H.INK}" stroke-width="3"/>
+        <rect id="g1" x="90" y="110" width="140" height="180" fill="#9B9384" transform-origin="160 290"/>${H.sans(160, 330, 'ガムなし', { size: 24, anchor: 'middle' })}
+        <rect id="g2" x="330" y="190" width="140" height="100" fill="${H.TEAL}" transform-origin="400 290"/>${H.sans(400, 330, 'ガムをかむ', { size: 24, anchor: 'middle', color: H.TEAL })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 430, y: 820, rot: -1.5, at: s.line(7, 1.2), w: W });
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
+    { line: 8, area: [0, 1], head: ['結論、', '<u>作り手</u>は知っていた'], build(s) {
+      s.piece(H.cover({ kicker: 'EARWORM', lines: ['弱いのは', 'あなたでは', 'ない。'], note: 'SHORT · LOOP · RHYME · (GUM)' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
       s.tape(450, 395, 4, s.line(8, .45), 170);
     } },
   ],

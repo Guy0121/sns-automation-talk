@@ -13,7 +13,7 @@
   ]
  },
  {
-  "src": "generated-images/gum.cutout.png",
+  "src": "asset/gum.rekey.png",
   "out": "gum-sticker.png",
   "mode": "sticker",
   "args": [
