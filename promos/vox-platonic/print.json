@@ -1,0 +1,22 @@
+[
+ {
+  "src": "generated-images/cafe.jpg",
+  "out": "cafe.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#C0783A",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "generated-images/ladder.cutout.png",
+  "out": "ladder-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]

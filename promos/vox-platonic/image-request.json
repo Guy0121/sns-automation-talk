@@ -1,0 +1,22 @@
+{
+  "project": "vox-platonic",
+  "request_id": "vox-platonic-parts-v1",
+  "artifact_name": "vox-platonic-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "cafe",
+      "prompt": "Two cups of coffee facing each other on a small round cafe table by a rainy window, two empty chairs, warm afternoon light. No people, no hands, no text, no logos."
+    },
+    {
+      "id": "ladder",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A small old wooden step ladder with five rungs standing upright, seen from the front. Only the ladder."
+    }
+  ]
+}
