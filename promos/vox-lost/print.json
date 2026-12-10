@@ -1,0 +1,13 @@
+[
+ {
+  "src": "generated-images/desk.jpg",
+  "out": "desk.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#2F5D7C",
+   "--cell",
+   "6.5"
+  ]
+ }
+]
