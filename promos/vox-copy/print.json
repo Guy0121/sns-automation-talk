@@ -1,0 +1,24 @@
+[
+ {
+  "src": "generated-images/piano.jpg",
+  "out": "piano.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#B07A3C",
+   "--tint-strength",
+   ".55",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "generated-images/gum.cutout.png",
+  "out": "gum-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]

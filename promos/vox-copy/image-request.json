@@ -1,0 +1,22 @@
+{
+  "project": "vox-copy",
+  "request_id": "vox-copy-parts-v1",
+  "artifact_name": "vox-copy-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "piano",
+      "prompt": "An old black upright piano standing alone in an empty sunlit room with bare wooden floor, lid closed, dust in the light beams. No people, no text, no logos, no brand name on the piano."
+    },
+    {
+      "id": "gum",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A few plain sticks of chewing gum, one half unwrapped from plain silver foil, lying flat, seen from directly above. No printing, no logos. Only the gum."
+    }
+  ]
+}
