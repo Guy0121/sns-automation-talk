@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 65,
-  "reserved_usd": 2.184,
+  "reserved_images": 67,
+  "reserved_usd": 2.2512,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1099,6 +1099,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-10T18:14:33+09:00",
       "output_sha256": "9bbbb0db0ec220d3f12f43f54482f5be743f9238b832cd64f59b461ea17ef0b0"
+    },
+    {
+      "key": "vox-platonic-parts-v1/cafe",
+      "request_id": "vox-platonic-parts-v1",
+      "image_id": "cafe",
+      "attempt": 1,
+      "run_key": "promo:vox-platonic",
+      "prompt_sha256": "0d254d8f630f51b684352aae36990485911c5413d42c2a07e9efb93d2786cd39",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T06:13:24+09:00",
+      "output_sha256": "4a7310728c8ad9f52738ca0df5d35733b1644dc69d9f90a068529ea1a0f61a0b"
+    },
+    {
+      "key": "vox-platonic-parts-v1/ladder",
+      "request_id": "vox-platonic-parts-v1",
+      "image_id": "ladder",
+      "attempt": 1,
+      "run_key": "promo:vox-platonic",
+      "prompt_sha256": "8b41b53eeb111c3d5ee309fa5534ed5d7f154a30db081446a565acc282311025",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T06:13:40+09:00",
+      "output_sha256": "c474b890c11457320814f015183939cb954f98417eca56623ae3a624446928aa"
     }
   ],
   "hard_limit_images": 420,

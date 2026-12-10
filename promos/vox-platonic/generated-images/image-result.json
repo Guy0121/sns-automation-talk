@@ -1,0 +1,35 @@
+{
+  "images": {
+    "cafe": {
+      "file": "cafe.jpg",
+      "sha256": "4a7310728c8ad9f52738ca0df5d35733b1644dc69d9f90a068529ea1a0f61a0b",
+      "bytes": 809518,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "0d254d8f630f51b684352aae36990485911c5413d42c2a07e9efb93d2786cd39",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T06:13:40+09:00"
+    },
+    "ladder": {
+      "file": "ladder.jpg",
+      "sha256": "c474b890c11457320814f015183939cb954f98417eca56623ae3a624446928aa",
+      "bytes": 519495,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "8b41b53eeb111c3d5ee309fa5534ed5d7f154a30db081446a565acc282311025",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T06:13:52+09:00",
+      "cutout_file": "ladder.cutout.png",
+      "cutout_sha256": "1db0edb496882d3c16cac0e75bb35e81f4c1ae1ff036d3aea7e0877d88ca1f98"
+    }
+  },
+  "request_id": "vox-platonic-parts-v1",
+  "project": "vox-platonic",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
