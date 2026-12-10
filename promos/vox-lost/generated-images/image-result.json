@@ -1,0 +1,21 @@
+{
+  "images": {
+    "desk": {
+      "file": "desk.jpg",
+      "sha256": "9bbbb0db0ec220d3f12f43f54482f5be743f9238b832cd64f59b461ea17ef0b0",
+      "bytes": 716070,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "02c576eb43de443ac74a35749bbbe84d9ab06b50efa229317fe636a6ca2bb05b",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-10T18:14:47+09:00"
+    }
+  },
+  "request_id": "vox-lost-parts-v1",
+  "project": "vox-lost",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
