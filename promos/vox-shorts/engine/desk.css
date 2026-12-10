@@ -31,3 +31,13 @@ html,body{margin:0;background:#000}
 .sticky i{position:absolute;left:5%;right:5%;bottom:-7px;height:16px;z-index:-1;background:radial-gradient(ellipse at 50% 0,rgba(40,28,8,.45),rgba(40,28,8,0) 70%);filter:blur(2.5px)}
 .sticky div{position:relative;z-index:1;text-shadow:0 0 .6px rgba(43,40,34,.7);opacity:.94}
 .stamp{font-family:'Shippori Mincho B1',serif;font-weight:800;border:6px double;padding:6px 26px;letter-spacing:.06em;white-space:nowrap;opacity:.88;mix-blend-mode:multiply}
+/* beat style (def.style = 'beat'): punch words, cut flash, subtitle line pops */
+#pun{position:absolute;inset:0;z-index:7;pointer-events:none}
+.pun{position:absolute;left:0;top:0;transform-origin:50% 50%;white-space:pre;text-align:center;line-height:1.02;letter-spacing:-.02em;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:900;filter:drop-shadow(0 10px 0 rgba(27,27,27,.22))}
+.pun .o{display:block;color:#fff;-webkit-text-stroke:22px #fff}
+.pun .f{position:absolute;left:0;top:0;right:0}
+.pun.ink .f{color:#1B1B1B}
+#flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
+.beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
+.beat #subt .ck{display:inline-block;transform-origin:50% 60%}
+.beat #subt .ck.now{background:linear-gradient(transparent 58%,rgba(255,216,74,.9) 58%)}

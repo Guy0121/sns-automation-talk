@@ -1,0 +1,24 @@
+[
+ {
+  "src": "../vox-copy/generated-images/piano.jpg",
+  "out": "piano.jpg",
+  "mode": "duotone",
+  "args": [
+   "--tint",
+   "#B07A3C",
+   "--tint-strength",
+   ".55",
+   "--cell",
+   "6.5"
+  ]
+ },
+ {
+  "src": "../vox-copy/asset/gum.rekey.png",
+  "out": "gum-sticker.png",
+  "mode": "sticker",
+  "args": [
+   "--border",
+   "16"
+  ]
+ }
+]

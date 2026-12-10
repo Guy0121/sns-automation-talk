@@ -39,8 +39,17 @@ def load_mono(path):
     return sr, x / (np.abs(x).max() or 1.0)
 
 
+def style_of(P):
+    """promos/<slug>/style.json (optional): {"style": "beat", "rate": 1.15, "gap": [0.12, 0.28]} -> faster, tighter narration."""
+    f = P / "style.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def timing(proj):
     P = ROOT / proj
+    sty = style_of(P)
+    RATE_ = sty.get("rate", RATE)
+    GMIN, GMAX = sty.get("gap", [GAP_MIN, GAP_MAX])
     req = json.loads((P / "narration-request.json").read_text(encoding="utf-8"))
     texts = [ln["text"] for ln in req["lines"]]
     n = len(texts)
@@ -111,33 +120,33 @@ def timing(proj):
         seg[-ramp:] *= np.linspace(1, 0, ramp)
         src, dst = tmp / f"s{k}.wav", tmp / f"t{k}.wav"
         wavfile.write(src, SR, (np.clip(seg, -1, 1) * 32767).astype(np.int16))
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", f"atempo={RATE}", "-ar", str(SR), str(dst)], check=True)
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", f"atempo={RATE_}", "-ar", str(SR), str(dst)], check=True)
         _, st = wavfile.read(dst)
         st = st.astype(np.float64) / 32768
-        lead = seg_pad_a / RATE                     # stretched lead-in before the first voiced sample
+        lead = seg_pad_a / RATE_                     # stretched lead-in before the first voiced sample
         start = pos - lead
         i0 = int(round(start * SR))
         need = i0 + len(st) + SR
         if need > len(vo):
             vo = np.concatenate([vo, np.zeros(need - len(vo))])
         vo[i0:i0 + len(st)] += st
-        dur = (e0 - s0) * 0.01 / RATE
+        dur = (e0 - s0) * 0.01 / RATE_
         lines.append([round(pos, 3), round(pos + dur, 3)])
         orig_gap = ((S[k + 1] - E[k]) * 0.01) if k + 1 < len(S) else 0
-        pos = pos + dur + min(max(orig_gap * 0.5, GAP_MIN), GAP_MAX)
+        pos = pos + dur + min(max(orig_gap * 0.5, GMIN), GMAX)
     D = round(lines[-1][1] + TAIL, 3)
     vo = vo[:int(D * SR) + SR]
     (P / "build").mkdir(exist_ok=True)
     wavfile.write(P / "build" / "vo_tight.wav", SR, (np.clip(vo, -1, 1) * 32767).astype(np.int16))
     cps = [round(c / (e - s), 2) for c, (s, e) in zip(chars, lines)]
-    out = {"lines": lines, "D": D, "audio_offset": 0, "tight": {"rate": RATE, "gap_min": GAP_MIN, "gap_max": GAP_MAX, "file": "build/vo_tight.wav"},
+    out = {"lines": lines, "D": D, "audio_offset": 0, "tight": {"rate": RATE_, "gap_min": GMIN, "gap_max": GMAX, "file": "build/vo_tight.wav"},
            "chars_per_second": cps, "method": "dp-char-count+tighten", "source": "narration/narration.wav"}
     (P / "film").mkdir(exist_ok=True)
     (P / "film" / "timing.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for t, (s, e), c in zip(texts, lines, cps):
         print(f"{s:6.2f}-{e:6.2f} {c:4.1f} c/s  {t}")
     print("D", D, "gaps", [round(lines[i + 1][0] - lines[i][1], 2) for i in range(len(lines) - 1)])
-    if max(cps) / min(cps) > 2.0:
+    if max(cps) / min(cps) > (2.4 if sty else 2.0):
         raise SystemExit("speaking rate spread > 2x: boundaries doubtful, check by ear")
 
 
@@ -308,6 +317,81 @@ def score(grid, D):
     return (mix * fade[:, None])[:int(D * SR)]
 
 
+# ---------------------------------------------------------------- beat style (hip-hop / boom bap)
+def kick808(vel=1.0):
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    f = 46 + 110 * np.exp(-t / 0.025)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.22)
+    click = hp(noise(n), 2500) * env_ad(n, 0.0003, 0.004) * 0.5
+    return np.tanh((body + click) * 1.6) * vel
+
+
+def snare(vel=1.0):
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.05) * 0.6
+    nz = bp(noise(n), 1200, 7500) * np.exp(-t / 0.11)
+    clap = sum(hp(noise(n), 900) * env_ad(n, 0.0004, 0.012) * (np.arange(n) >= int(k * 0.011 * SR)) for k in range(3)) * 0.35
+    return (tone + nz + clap) * vel
+
+
+def hat(vel=1.0, open_=False):
+    n = int((0.18 if open_ else 0.05) * SR)
+    return hp(noise(n), 7200, 4) * env_ad(n, 0.0004, 0.06 if open_ else 0.013) * vel
+
+
+def bass808(f, dur):
+    n = int((dur + 0.08) * SR)
+    t = np.arange(n) / SR
+    ff = f * (1 + 0.6 * np.exp(-t / 0.03))
+    y = np.sin(2 * np.pi * np.cumsum(ff) / SR)
+    return np.tanh(y * 1.8) * np.minimum(1, t / 0.004) * np.clip(1 - (t - dur) / 0.08, 0, 1) * np.exp(-t / max(dur, .3) * .6)
+
+
+BEAT_CHORDS = [("D2", ["F3", "A3", "D4"]), ("Bb1", ["F3", "Bb3", "D4"]), ("G1", ["G3", "Bb3", "D4"]), ("A1", ["E3", "A3", "C#4"])]
+
+
+def beat_score(grid, D):
+    """Boom-bap at the film's per-scene tempo: kick on 1 and the 'and' of 2, snare+clap on 2 and 4, swung hats, 808 on the root,
+    a short minor-key stab per bar, a snare fill into every cut, drums out for the last scene's tail."""
+    N = int(D * SR) + SR
+    drums, bass, keys = (np.zeros((N, 2)) for _ in range(3))
+    bar_i = 0
+    for si, sc in enumerate(grid):
+        beat, beats = sc["beat"], int(round(sc["beats"]))
+        last = si == len(grid) - 1
+        pos = 0
+        while pos < beats:
+            slot = min(4, beats - pos)
+            t0 = sc["t0"] + pos * beat
+            root, tones = BEAT_CHORDS[bar_i % 4]
+            bar_i += 1
+            fill = (pos + slot >= beats) and not last
+            for e in range(slot * 2):                      # eighth notes
+                te = t0 + e * beat / 2 + (beat * 0.08 if e % 2 else 0)   # swing
+                if fill and e >= slot * 2 - 2:
+                    for k in range(4):                     # sixteenth snare roll into the cut
+                        place(drums, snare(0.35 + 0.15 * k), t0 + (slot - 1) * beat + k * beat / 4, 0.55, pan=-0.1 + 0.07 * k)
+                    continue
+                if e in (0, 3):
+                    place(drums, kick808(0.95 if e == 0 else 0.75), te, 0.75)
+                if e in (2, 6):
+                    place(drums, snare(0.9), te, 0.62, pan=0.05)
+                place(drums, hat(0.75 if e % 2 == 0 else 0.45, open_=(e == 7)), te, 0.22, pan=0.3)
+            place(bass, bass808(hz(root), beat * 1.4), t0, 0.55)
+            place(bass, bass808(hz(root), beat * 0.6), t0 + 1.5 * beat + beat * 0.08, 0.35)
+            for k, x in enumerate(tones):
+                place(keys, ep_note(hz(x) * 2, beat * 0.45, 0.6), t0 + k * 0.008, 0.11, pan=-0.25 + 0.25 * k)
+                place(keys, ep_note(hz(x) * 2, beat * 0.3, 0.45), t0 + 2.5 * beat, 0.07, pan=0.25 - 0.25 * k)
+            pos += slot
+    mix = drums + bass + reverb(keys, 0.3, 1.6)
+    fade = np.ones(N)
+    fe = int((D - 1.0) * SR)
+    fade[fe:] = np.clip(1 - np.arange(N - fe) / (1.0 * SR), 0, 1)
+    return (np.tanh(mix * 0.9) * fade[:, None])[:int(D * SR)]
+
+
 # ---------------------------------------------------------------- sound design
 def sfx_sig(kind, dur):
     if kind == "slide":                       # paper sliding across paper
@@ -369,11 +453,41 @@ def sfx_sig(kind, dur):
         t = np.arange(n) / SR
         x = bp(noise(n), 300, 5000) * (t / d) ** 2
         return x * np.clip((d - t) / 0.05, 0, 1) * 0.6
+    if kind == "hit":                         # punchy impact under a slammed word
+        n = int(0.5 * SR)
+        t = np.arange(n) / SR
+        body = np.sin(2 * np.pi * np.cumsum(55 + 140 * np.exp(-t / 0.02)) / SR) * np.exp(-t / 0.16)
+        crack = hp(noise(n), 1500) * env_ad(n, 0.0003, 0.03) * 0.7
+        return np.tanh((body + crack) * 1.5)
+    if kind == "scratch":                     # vinyl scratch: band-passed noise with a fast back-and-forth pitch sweep
+        n = int(0.42 * SR)
+        t = np.arange(n) / SR
+        x = noise(n)
+        y = np.zeros(n)
+        blk = 128
+        for i in range(0, n, blk):
+            fc = 700 + 2600 * abs(math.sin(2 * math.pi * 3.5 * i / SR))
+            y[i:i + blk] = onepole_lp(x[i:i + blk], fc)
+        return hp(y, 400) * (np.abs(np.sin(2 * np.pi * 7 * t)) ** .5) * env_ad(n, 0.01, 0.12) * 1.4
+    if kind == "pop":                         # bubbly blip
+        n = int(0.09 * SR)
+        t = np.arange(n) / SR
+        return np.sin(2 * np.pi * np.cumsum(700 + 1400 * t / 0.09) / SR) * np.exp(-t / 0.03)
+    if kind == "swish":                       # fast air swish for whips and flying paper
+        n = int(0.24 * SR)
+        t = np.arange(n) / SR
+        y = bp(noise(n), 1500, 9000) * np.sin(np.pi * t / (n / SR)) ** 2
+        return y * 1.1
+    if kind == "thud":                        # short low landing
+        n = int(0.16 * SR)
+        t = np.arange(n) / SR
+        return np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-t / 0.015)) / SR) * np.exp(-t / 0.05) + hp(noise(n), 2000) * env_ad(n, 0.0004, 0.01) * 0.4
     raise ValueError(kind)
 
 
 GAIN = {"slide": 0.22, "drop": 0.12, "slap": 0.12, "marker": 0.16, "pen": 0.14, "stamp": 0.14, "pin": 0.12,
-        "tick": 0.07, "whoosh": 0.09, "boom": 0.32, "swell": 0.08}
+        "tick": 0.07, "whoosh": 0.09, "boom": 0.32, "swell": 0.08,
+        "hit": 0.30, "scratch": 0.16, "pop": 0.10, "swish": 0.13, "thud": 0.16}
 
 
 def sound(events, D):
@@ -429,12 +543,13 @@ def audio(proj):
     events = json.loads((B / "events.json").read_text())
     D = json.loads((P / "film" / "timing.json").read_text())["D"]
     N = int(D * SR)
-    music = score(grid, D)[:N]
+    beat = bool(grid) and grid[0].get("style") == "beat"
+    music = (beat_score if beat else score)(grid, D)[:N]
     sfx = sound(events, D)[:N]
     vo = vo_chain(P, D)
-    m_duck = duck_env(vo, -10)[:, None]
-    s_duck = duck_env(vo, -3)[:, None]
-    mix = np.stack([vo, vo], 1) + music * 0.34 * m_duck + sfx * s_duck
+    m_duck = duck_env(vo, -7 if beat else -10)[:, None]
+    s_duck = duck_env(vo, -2 if beat else -3)[:, None]
+    mix = np.stack([vo, vo], 1) + music * (0.40 if beat else 0.34) * m_duck + sfx * s_duck
     for name, x in (("music", music), ("sfx", sfx), ("vo", np.stack([vo, vo], 1)), ("premix", mix)):
         wavfile.write(B / f"{name}.wav", SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
     meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(B / "premix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],

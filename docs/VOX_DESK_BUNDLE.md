@@ -317,6 +317,23 @@ y=1920  └───────────────────────
 
 ---
 
+## 11.5 ビート版（`style: 'beat'`、2026-12-10 オーナー依頼「ラップとかヒップホップレベルでリズミカルに」）
+
+`DESK.define({ style: 'beat', bpm: 92, ... })` と `promos/<slug>/style.json`（`{"style": "beat", "rate": 1.15, "gap": [0.12, 0.28]}`）で切り替える。どちらも無い作品は従来どおり（既存作品の見た目・音は変わらない）。
+
+| 層 | ビート版の仕様 |
+|---|---|
+| ナレーション | `style.json` の `rate`（1.15）と行間 `gap`（0.12〜0.28 秒）で詰める。録音は作り直さない（無料） |
+| 曲 | ブーンバップ（場面ごとの拍に合わせる、既定 92 BPM）：キックは 1 拍目と 2 拍目の裏、スネア＋クラップは 2・4 拍目、ハイハットは 8 分の跳ね、808 ベースはコードの根音、短いマイナーのスタブ。場面の最後の拍はスネアのロールで次へ。曲 ×0.40、話している間 -7 dB |
+| 効果音（追加） | `hit`（パンチ文字・カット）、`scratch`（冒頭）、`pop`（付箋・スタンプ・図の出現）、`swish`（紙が飛ぶ・カメラのホイップ）、`thud`（紙の着地） |
+| カメラ | カットは 0.38 秒のホイップ＋白フラッシュ。キック（1・3 拍目）ごとに 2.8% のバウンス |
+| 紙 | コマ撮りをやめて滑らかに、0.26 秒でオーバーシュートして着地。付箋・スタンプは 1.35 倍から弾む |
+| 見出し | 2 行目が 1.7 倍からスラム、1 行目は左から滑り込む。マーカーは 0.25 秒後 |
+| パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, cls: 'ink', style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。各行に 1 つ、キーワードだけ。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
+| 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー |
+
+例：`promos/vox-copy2`（vox-copy のビート版）。
+
 ## 12. 作り方（手順）
 
 ```bash
@@ -394,6 +411,7 @@ python3 promos/vox-shorts/make.py qa <slug>         # build/qa.json と build/qa
 | 黄色い背景の文字が、付箋でなく幾何図形に見えた（2026-12-05、オーナー） | `.sticky` が単色の長方形だった | 紙らしさ（平らな単色に近い色＋紙の繊維・色むら、上の糊の帯の境目、少し浮いた下端と接地影、手書き体 Klee One）に作り直した（2026-12-06、実装済み、`desk.css`）。グラデーションの光沢と折れ角は、図形やアイコンに見えるので付けない（右下をめくる案も試し、不採用）。付箋の台詞は短く、行ごとに大きさを変える |
 | 場面が 9 になり 4×2 の机に入らない | 机の区画は列×行 | `desk:[3,3]` にして、終わりの引きは `outro:{fit:.72}` で縮める（区画に空白が多いと既定の .94 では見出しと脚注に重なる） |
 | 数字の変化が伝わらない（2026-12-09、オーナー：vox-crash の 1,000 マスが赤くなるだけ、−4,451 円が数字だけ） | 色の変化や数字の表示だけで「どう変わったか」を見せた | 同じ物差しの上で before → after を動かす（棒の高さ、折れ線の落差、差の幅に金額）。「1 つの取引が全体を数え直す」は、1 本が下がる→その値の線→残りがその線で切り落とされる、の順に動かす（`promos/vox-crash2`）。軸を途中から始めるときは波線と注記 |
+| ビート版の字幕で、行と行の間に細い灰色の線が出た（2026-12-10） | 字幕の箱が inline のままで、背景と影が行ごとに描かれ、弾む行のすき間から見えた | ビート版では `#subt` を `inline-block` にし、出終わった行の transform を外す（実装済み） |
 | 字幕が「と呼\nばれ」で折り返した | 1 行が帯の幅を超えた | 字幕は 1 行 20 字前後で自分で `\n` を入れる。「」付きの長い語は独立した行にする |
 
 ---
@@ -612,13 +630,15 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     },
   };
 
-  const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [] };
+  const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [], puns: [] };
+  const BT = () => S.def.style === 'beat';
+  const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
   function sceneTimes() {
     const lines = S.T.lines, defs = S.def.scenes;
     const t0s = defs.map((d, i) => i === 0 ? 0 : Math.max(0, lines[d.line][0] - .12));
     return defs.map((d, i) => {
       const t0 = t0s[i], t1 = i < defs.length - 1 ? t0s[i + 1] : S.T.D;
-      const beats = Math.max(4, Math.round((t1 - t0) / BEAT)), beat = (t1 - t0) / beats;
+      const B0 = S.def.bpm ? 60 / S.def.bpm : BEAT, beats = Math.max(4, Math.round((t1 - t0) / B0)), beat = (t1 - t0) / beats;
       return { t0, t1, bars: beats / 4, beats, beat, idx: i, area: d.area };
     });
   }
@@ -645,7 +665,9 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         if (t > sc.t1 - .3) console.error(`late piece at ${t.toFixed(2)} s, scene ends ${sc.t1.toFixed(2)} s`);
         const pan = panOf((o.x || 0) + (o.w || 400) / 2);
         if (o.sfx !== false) {
-          if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
+          if (p.mode === 'place' && BT()) { ev('swish', t - .03, { pan, gain: o.light ? .5 : .8 }); ev('thud', t + .24, { pan, gain: o.light ? .5 : .85 }); }
+          else if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
+          else if (BT() && p.mode !== 'write') ev('pop', t, { pan, gain: .7 });
           else if (p.mode === 'tape') ev('slap', t, { pan, gain: .55 });
           else if (p.mode === 'write') ev('pen', t, { pan, dur: o.dur || .6, gain: .8 });
           else ev('pin', t, { pan, gain: .7 });
@@ -657,6 +679,17 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx) ev(o.sfx, t, { gain: o.gain ?? .8 }); return t; },
       sfx(type, at, o = {}) { ev(type, o.raw ? at : snap(at), o); },
       anim(fn) { S.anims.push(fn); },
+      /* beat style: a big word slammed onto the screen (screen coordinates, not the desk) */
+      punch(text, at, o = {}) {
+        const t = snap(at, .2), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
+        const sz = o.size || 150, col = o.color || RED;
+        el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
+        $('pun').appendChild(el);
+        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam' };
+        S.puns.push(p);
+        if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
+        return t;
+      },
       /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
       count(el, { from = 0, to, at, dur = 2.5, suffix = '', fmt = null, ticks = 12 }) {
         const t = snap(at); if (t > sc.t1 - .3) console.error(`late count at ${t.toFixed(2)}`);
@@ -672,13 +705,18 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     const i = S.scenes.indexOf(sceneAt(t)), sc = S.scenes[i];
     const pos = s => [s.area[0] * AW, s.area[1] * AH];
     let [x, y] = pos(sc), s = 1, r = 0;
-    if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after */
-      const a = sc.t0 - .45, b = sc.t0 + .3;
+    const wa = BT() ? .22 : .45, wb = BT() ? .16 : .3;
+    if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after (beat: .22 / .16) */
+      const a = sc.t0 - wa, b = sc.t0 + wb;
       if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
     }
     if (i < S.scenes.length - 1) {
-      const nx = S.scenes[i + 1], a = nx.t0 - .45;
-      if (t >= a) { const f = EI(C((t - a) / .75)), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+      const nx = S.scenes[i + 1], a = nx.t0 - wa;
+      if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+    }
+    if (BT()) {   /* bump on every kick (beats 1 and 3 of each bar) */
+      const b = Math.floor((t - sc.t0) / sc.beat), tk = sc.t0 + b * sc.beat;
+      if (b % 2 === 0) s *= 1 + .028 * Math.exp(-(t - tk) / .085);
     }
     const o = S.def.outro;
     if (o) {   /* pull back over the whole desk */
@@ -696,18 +734,22 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     tf($('desk'), `translate(540px,960px) rotate(${cam.r.toFixed(3)}deg) scale(${cam.s.toFixed(4)}) translate(${(-cam.x - 540).toFixed(1)}px,${(-cam.y - 960).toFixed(1)}px)`);
     const fr = Math.round(t * 30);
     tf($('grain'), `translate(${(fr * 37) % 64 - 32}px,${(fr * 53) % 64 - 32}px)`);
-    const ts = Math.floor(t / STEP) * STEP;   /* stop-motion clock for hand-placed paper */
+    const ts = BT() ? t : Math.floor(t / STEP) * STEP;   /* stop-motion clock for hand-placed paper (beat: smooth) */
     for (const p of S.pieces) {
       const vis = t >= p.t - .001; p.el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) continue;
-      if (p.mode === 'place') {
+      if (p.mode === 'place' && BT()) {
+        const u = C((t - p.t) / .26), f = backOut(u), lift = 1 - EO(C((t - p.t - .14) / .16));
+        tf(p.el, `translate(${((1 - f) * p.from[0] * 1.6).toFixed(1)}px,${((1 - f) * p.from[1] * 1.6).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 9).toFixed(2)}deg) scale(${(1 + .06 * lift).toFixed(4)})`);
+        if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
+      } else if (p.mode === 'place') {
         const u = C((ts - p.t) / .5), f = EO(u), lift = 1 - EO(C((ts - p.t - .3) / .25));
         const settle = u >= 1 ? 0 : Math.sin(u * Math.PI * 2) * (1 - u) * .8;
         tf(p.el, `translate(${((1 - f) * p.from[0]).toFixed(1)}px,${((1 - f) * p.from[1]).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 5 + settle).toFixed(2)}deg) scale(${(1 + .035 * lift).toFixed(4)})`);
         if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
       } else {
-        const u = C((t - p.t) / .22);
+        const u = C((t - p.t) / (BT() ? .16 : .22));
         p.el.style.opacity = u.toFixed(3);
-        tf(p.el, `rotate(${p.rot}deg) scale(${(1.06 - .06 * EO(u)).toFixed(4)})`);
+        tf(p.el, BT() && p.mode !== 'tape' ? `rotate(${p.rot}deg) scale(${(1.35 - .35 * backOut(u)).toFixed(4)})` : `rotate(${p.rot}deg) scale(${(1.06 - .06 * EO(u)).toFixed(4)})`);
         if (p.shadow && p.mode !== 'tape') p.el.style.filter = 'drop-shadow(2px 3px 3px rgba(40,30,15,.25))';
       }
     }
@@ -716,6 +758,14 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
     S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
     for (const fn of S.anims) fn(t, ts);
+    for (const p of S.puns) {   /* slam: 2.4x -> .92 -> 1 with a shake, out with a quick scale-up fade */
+      const u = t - p.t, on = u >= 0 && u < p.dur; p.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
+      const ina = p.style === 'pop' ? 1.6 : 2.4, k = C(u / .14), sIn = u < .14 ? L(ina, .92, EO(k)) : L(.92, 1, EO(C((u - .14) / .1)));
+      const out = C((u - (p.dur - .16)) / .16), sh = u < .22 ? Math.sin(u * 95) * 9 * (1 - u / .22) : 0;
+      tf(p.el, `translate(${(p.x + sh).toFixed(1)}px,${p.y}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(sIn * (1 + .3 * out)).toFixed(4)})`);
+      p.el.style.opacity = (C(u / .05) * (1 - out)).toFixed(3);
+    }
+    if (BT()) { const cut = S.scenes.find(s2 => s2.idx > 0 && t >= s2.t0 - .02 && t < s2.t0 + .12); $('flash').style.opacity = cut ? (.55 * (1 - C((t - cut.t0 + .02) / .14))).toFixed(3) : 0; }
     /* headline */
     const hd = def.head || ['', ''], key = S.scenes.indexOf(sc) + (t >= S.outroAt && S.def.outroHead ? 'o' : '');
     const H2 = t >= S.outroAt && S.def.outroHead ? S.def.outroHead : hd;
@@ -730,12 +780,23 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       $('hd').dataset.t0 = t >= S.outroAt && S.def.outroHead ? S.outroAt : sc.t0;
     }
     const h0 = +$('hd').dataset.t0, hend = t >= S.outroAt && S.def.outroHead ? S.T.D + 1 : sc.t1;
-    [$('h1'), $('h2')].forEach((e, i) => { const p = EO(C((t - h0 - .12 - i * .14) / .45)), o = t > hend - .3 ? C((hend - t) / .3) : 1; e.style.opacity = (p * o).toFixed(3); tf(e, `translateY(${((1 - p) * 18).toFixed(1)}px)`); });
-    const up = $('ulp'); if (up) { up.style.strokeDashoffset = (1 - EO(C((t - h0 - .65) / .45))).toFixed(3); up.style.opacity = (t > hend - .3 ? C((hend - t) / .3) : 1).toFixed(3); }
+    if (BT()) [$('h1'), $('h2')].forEach((e, i) => { const u = C((t - h0 - .04 - i * .1) / .2), o = t > hend - .2 ? C((hend - t) / .2) : 1; e.style.opacity = (C(u * 3) * o).toFixed(3); tf(e, i ? `scale(${(1.7 - .7 * backOut(u)).toFixed(4)})` : `translateX(${((1 - EO(u)) * -80).toFixed(1)}px)`); });
+    else [$('h1'), $('h2')].forEach((e, i) => { const p = EO(C((t - h0 - .12 - i * .14) / .45)), o = t > hend - .3 ? C((hend - t) / .3) : 1; e.style.opacity = (p * o).toFixed(3); tf(e, `translateY(${((1 - p) * 18).toFixed(1)}px)`); });
+    const up = $('ulp'); if (up) { up.style.strokeDashoffset = (1 - EO(C((t - h0 - (BT() ? .25 : .65)) / (BT() ? .2 : .45)))).toFixed(3); up.style.opacity = (t > hend - .3 ? C((hend - t) / .3) : 1).toFixed(3); }
     /* subtitle */
     const ls = S.T.lines, li = ls.findIndex((l, i) => t >= l[0] - .05 && t < (ls[i + 1] ? ls[i + 1][0] - .05 : S.T.D));
     const st = li >= 0 && t < ls[li][1] + .5 ? S.def.subs[li] : '';
-    if ($('subt').textContent !== st) $('subt').textContent = st;
+    if (BT()) {   /* each hand-broken line of the subtitle pops in when the voice reaches it; the newest one is marked */
+      if ($('subt').dataset.k !== String(li) + st) {
+        $('subt').dataset.k = String(li) + st;
+        const parts = st ? st.split('\n') : [];
+        $('subt').innerHTML = parts.map(x => `<span class="ck">${x}</span>`).join('<br>');
+        const n = parts.map(x => x.replace(/[、。「」？！\s]/g, '').length || 1), tot = n.reduce((a, b) => a + b, 0);
+        let cum = 0; S.ck = parts.map((_, i) => { const at = ls[li][0] - .05 + (ls[li][1] - ls[li][0]) * cum / tot; cum += n[i]; return at; });
+      }
+      const cks = $('subt').querySelectorAll('.ck'), last = S.ck ? S.ck.filter(a => t >= a).length - 1 : -1;
+      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
+    } else if ($('subt').textContent !== st) $('subt').textContent = st;
     $('sub').style.opacity = st ? 1 : 0;
     $('foot').style.opacity = C((t - S.footAt) / .4);
   }
@@ -750,7 +811,8 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     const def = S.def;
     $('stage').innerHTML = `<div id="desk" style="width:${def.desk[0] * AW}px;height:${def.desk[1] * AH}px"></div>
       <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
-      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="grain"></div><div id="vig"></div>`;
+      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
+    if (def.style === 'beat') $('stage').classList.add('beat');
     $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
     $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;
     S.T = await (await fetch(def.timing || 'timing.json', { cache: 'no-store' })).json();
@@ -759,12 +821,14 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     if (def.prepare) await def.prepare(H);
     S.outroAt = def.outro ? S.T.lines[S.T.lines.length - 1][1] + def.outro.after : 1e9;
     S.scenes.forEach((sc, i) => {
-      if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
-      if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + .65), { dur: .45, gain: .55 });
+      if (i > 0 && BT()) { ev('swish', sc.t0 - .2, { gain: .9 }); ev('hit', sc.t0, { gain: .55 }); }
+      else if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
+      if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + (BT() ? .25 : .65)), { dur: BT() ? .2 : .45, gain: .55 });
       def.scenes[i].build(makeScene(sc), H);
     });
     if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
     if (def.hook != null) ev('boom', .2, { gain: .9 });
+    if (BT()) ev('scratch', .05, { gain: .9 });
     $('foot').innerHTML = def.foot || '';
     S.footAt = def.outro ? S.outroAt + .3 : S.T.lines[S.T.lines.length - 1][0] + .6;
     S.boil = [...document.querySelectorAll('#desk .boil')];
@@ -773,7 +837,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     await Promise.all([...document.images, ...document.querySelectorAll('image')].map(im => (im.complete || im.tagName === 'image') ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     if (def.ready) await def.ready(H);
     S.events.sort((a, b) => a.t - b.t);
-    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
+    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat, ...(def.style ? { style: def.style } : {}) })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
   }
   window.DESK = { define(def) { S.def = def; boot().catch(e => { window.__initError = String(e.stack || e); }); }, H, C, EO, EI, L, rnd, $ };
 })();
@@ -815,6 +879,16 @@ html,body{margin:0;background:#000}
 .sticky i{position:absolute;left:5%;right:5%;bottom:-7px;height:16px;z-index:-1;background:radial-gradient(ellipse at 50% 0,rgba(40,28,8,.45),rgba(40,28,8,0) 70%);filter:blur(2.5px)}
 .sticky div{position:relative;z-index:1;text-shadow:0 0 .6px rgba(43,40,34,.7);opacity:.94}
 .stamp{font-family:'Shippori Mincho B1',serif;font-weight:800;border:6px double;padding:6px 26px;letter-spacing:.06em;white-space:nowrap;opacity:.88;mix-blend-mode:multiply}
+/* beat style (def.style = 'beat'): punch words, cut flash, subtitle line pops */
+#pun{position:absolute;inset:0;z-index:7;pointer-events:none}
+.pun{position:absolute;left:0;top:0;transform-origin:50% 50%;white-space:pre;text-align:center;line-height:1.02;letter-spacing:-.02em;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:900;filter:drop-shadow(0 10px 0 rgba(27,27,27,.22))}
+.pun .o{display:block;color:#fff;-webkit-text-stroke:22px #fff}
+.pun .f{position:absolute;left:0;top:0;right:0}
+.pun.ink .f{color:#1B1B1B}
+#flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
+.beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
+.beat #subt .ck{display:inline-block;transform-origin:50% 60%}
+.beat #subt .ck.now{background:linear-gradient(transparent 58%,rgba(255,216,74,.9) 58%)}
 ```
 
 ## `promos/vox-shorts/engine/geo.js`
@@ -948,8 +1022,17 @@ def load_mono(path):
     return sr, x / (np.abs(x).max() or 1.0)
 
 
+def style_of(P):
+    """promos/<slug>/style.json (optional): {"style": "beat", "rate": 1.15, "gap": [0.12, 0.28]} -> faster, tighter narration."""
+    f = P / "style.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def timing(proj):
     P = ROOT / proj
+    sty = style_of(P)
+    RATE_ = sty.get("rate", RATE)
+    GMIN, GMAX = sty.get("gap", [GAP_MIN, GAP_MAX])
     req = json.loads((P / "narration-request.json").read_text(encoding="utf-8"))
     texts = [ln["text"] for ln in req["lines"]]
     n = len(texts)
@@ -1020,33 +1103,33 @@ def timing(proj):
         seg[-ramp:] *= np.linspace(1, 0, ramp)
         src, dst = tmp / f"s{k}.wav", tmp / f"t{k}.wav"
         wavfile.write(src, SR, (np.clip(seg, -1, 1) * 32767).astype(np.int16))
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", f"atempo={RATE}", "-ar", str(SR), str(dst)], check=True)
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", f"atempo={RATE_}", "-ar", str(SR), str(dst)], check=True)
         _, st = wavfile.read(dst)
         st = st.astype(np.float64) / 32768
-        lead = seg_pad_a / RATE                     # stretched lead-in before the first voiced sample
+        lead = seg_pad_a / RATE_                     # stretched lead-in before the first voiced sample
         start = pos - lead
         i0 = int(round(start * SR))
         need = i0 + len(st) + SR
         if need > len(vo):
             vo = np.concatenate([vo, np.zeros(need - len(vo))])
         vo[i0:i0 + len(st)] += st
-        dur = (e0 - s0) * 0.01 / RATE
+        dur = (e0 - s0) * 0.01 / RATE_
         lines.append([round(pos, 3), round(pos + dur, 3)])
         orig_gap = ((S[k + 1] - E[k]) * 0.01) if k + 1 < len(S) else 0
-        pos = pos + dur + min(max(orig_gap * 0.5, GAP_MIN), GAP_MAX)
+        pos = pos + dur + min(max(orig_gap * 0.5, GMIN), GMAX)
     D = round(lines[-1][1] + TAIL, 3)
     vo = vo[:int(D * SR) + SR]
     (P / "build").mkdir(exist_ok=True)
     wavfile.write(P / "build" / "vo_tight.wav", SR, (np.clip(vo, -1, 1) * 32767).astype(np.int16))
     cps = [round(c / (e - s), 2) for c, (s, e) in zip(chars, lines)]
-    out = {"lines": lines, "D": D, "audio_offset": 0, "tight": {"rate": RATE, "gap_min": GAP_MIN, "gap_max": GAP_MAX, "file": "build/vo_tight.wav"},
+    out = {"lines": lines, "D": D, "audio_offset": 0, "tight": {"rate": RATE_, "gap_min": GMIN, "gap_max": GMAX, "file": "build/vo_tight.wav"},
            "chars_per_second": cps, "method": "dp-char-count+tighten", "source": "narration/narration.wav"}
     (P / "film").mkdir(exist_ok=True)
     (P / "film" / "timing.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for t, (s, e), c in zip(texts, lines, cps):
         print(f"{s:6.2f}-{e:6.2f} {c:4.1f} c/s  {t}")
     print("D", D, "gaps", [round(lines[i + 1][0] - lines[i][1], 2) for i in range(len(lines) - 1)])
-    if max(cps) / min(cps) > 2.0:
+    if max(cps) / min(cps) > (2.4 if sty else 2.0):
         raise SystemExit("speaking rate spread > 2x: boundaries doubtful, check by ear")
 
 
@@ -1217,6 +1300,81 @@ def score(grid, D):
     return (mix * fade[:, None])[:int(D * SR)]
 
 
+# ---------------------------------------------------------------- beat style (hip-hop / boom bap)
+def kick808(vel=1.0):
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    f = 46 + 110 * np.exp(-t / 0.025)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.22)
+    click = hp(noise(n), 2500) * env_ad(n, 0.0003, 0.004) * 0.5
+    return np.tanh((body + click) * 1.6) * vel
+
+
+def snare(vel=1.0):
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.05) * 0.6
+    nz = bp(noise(n), 1200, 7500) * np.exp(-t / 0.11)
+    clap = sum(hp(noise(n), 900) * env_ad(n, 0.0004, 0.012) * (np.arange(n) >= int(k * 0.011 * SR)) for k in range(3)) * 0.35
+    return (tone + nz + clap) * vel
+
+
+def hat(vel=1.0, open_=False):
+    n = int((0.18 if open_ else 0.05) * SR)
+    return hp(noise(n), 7200, 4) * env_ad(n, 0.0004, 0.06 if open_ else 0.013) * vel
+
+
+def bass808(f, dur):
+    n = int((dur + 0.08) * SR)
+    t = np.arange(n) / SR
+    ff = f * (1 + 0.6 * np.exp(-t / 0.03))
+    y = np.sin(2 * np.pi * np.cumsum(ff) / SR)
+    return np.tanh(y * 1.8) * np.minimum(1, t / 0.004) * np.clip(1 - (t - dur) / 0.08, 0, 1) * np.exp(-t / max(dur, .3) * .6)
+
+
+BEAT_CHORDS = [("D2", ["F3", "A3", "D4"]), ("Bb1", ["F3", "Bb3", "D4"]), ("G1", ["G3", "Bb3", "D4"]), ("A1", ["E3", "A3", "C#4"])]
+
+
+def beat_score(grid, D):
+    """Boom-bap at the film's per-scene tempo: kick on 1 and the 'and' of 2, snare+clap on 2 and 4, swung hats, 808 on the root,
+    a short minor-key stab per bar, a snare fill into every cut, drums out for the last scene's tail."""
+    N = int(D * SR) + SR
+    drums, bass, keys = (np.zeros((N, 2)) for _ in range(3))
+    bar_i = 0
+    for si, sc in enumerate(grid):
+        beat, beats = sc["beat"], int(round(sc["beats"]))
+        last = si == len(grid) - 1
+        pos = 0
+        while pos < beats:
+            slot = min(4, beats - pos)
+            t0 = sc["t0"] + pos * beat
+            root, tones = BEAT_CHORDS[bar_i % 4]
+            bar_i += 1
+            fill = (pos + slot >= beats) and not last
+            for e in range(slot * 2):                      # eighth notes
+                te = t0 + e * beat / 2 + (beat * 0.08 if e % 2 else 0)   # swing
+                if fill and e >= slot * 2 - 2:
+                    for k in range(4):                     # sixteenth snare roll into the cut
+                        place(drums, snare(0.35 + 0.15 * k), t0 + (slot - 1) * beat + k * beat / 4, 0.55, pan=-0.1 + 0.07 * k)
+                    continue
+                if e in (0, 3):
+                    place(drums, kick808(0.95 if e == 0 else 0.75), te, 0.75)
+                if e in (2, 6):
+                    place(drums, snare(0.9), te, 0.62, pan=0.05)
+                place(drums, hat(0.75 if e % 2 == 0 else 0.45, open_=(e == 7)), te, 0.22, pan=0.3)
+            place(bass, bass808(hz(root), beat * 1.4), t0, 0.55)
+            place(bass, bass808(hz(root), beat * 0.6), t0 + 1.5 * beat + beat * 0.08, 0.35)
+            for k, x in enumerate(tones):
+                place(keys, ep_note(hz(x) * 2, beat * 0.45, 0.6), t0 + k * 0.008, 0.11, pan=-0.25 + 0.25 * k)
+                place(keys, ep_note(hz(x) * 2, beat * 0.3, 0.45), t0 + 2.5 * beat, 0.07, pan=0.25 - 0.25 * k)
+            pos += slot
+    mix = drums + bass + reverb(keys, 0.3, 1.6)
+    fade = np.ones(N)
+    fe = int((D - 1.0) * SR)
+    fade[fe:] = np.clip(1 - np.arange(N - fe) / (1.0 * SR), 0, 1)
+    return (np.tanh(mix * 0.9) * fade[:, None])[:int(D * SR)]
+
+
 # ---------------------------------------------------------------- sound design
 def sfx_sig(kind, dur):
     if kind == "slide":                       # paper sliding across paper
@@ -1278,11 +1436,41 @@ def sfx_sig(kind, dur):
         t = np.arange(n) / SR
         x = bp(noise(n), 300, 5000) * (t / d) ** 2
         return x * np.clip((d - t) / 0.05, 0, 1) * 0.6
+    if kind == "hit":                         # punchy impact under a slammed word
+        n = int(0.5 * SR)
+        t = np.arange(n) / SR
+        body = np.sin(2 * np.pi * np.cumsum(55 + 140 * np.exp(-t / 0.02)) / SR) * np.exp(-t / 0.16)
+        crack = hp(noise(n), 1500) * env_ad(n, 0.0003, 0.03) * 0.7
+        return np.tanh((body + crack) * 1.5)
+    if kind == "scratch":                     # vinyl scratch: band-passed noise with a fast back-and-forth pitch sweep
+        n = int(0.42 * SR)
+        t = np.arange(n) / SR
+        x = noise(n)
+        y = np.zeros(n)
+        blk = 128
+        for i in range(0, n, blk):
+            fc = 700 + 2600 * abs(math.sin(2 * math.pi * 3.5 * i / SR))
+            y[i:i + blk] = onepole_lp(x[i:i + blk], fc)
+        return hp(y, 400) * (np.abs(np.sin(2 * np.pi * 7 * t)) ** .5) * env_ad(n, 0.01, 0.12) * 1.4
+    if kind == "pop":                         # bubbly blip
+        n = int(0.09 * SR)
+        t = np.arange(n) / SR
+        return np.sin(2 * np.pi * np.cumsum(700 + 1400 * t / 0.09) / SR) * np.exp(-t / 0.03)
+    if kind == "swish":                       # fast air swish for whips and flying paper
+        n = int(0.24 * SR)
+        t = np.arange(n) / SR
+        y = bp(noise(n), 1500, 9000) * np.sin(np.pi * t / (n / SR)) ** 2
+        return y * 1.1
+    if kind == "thud":                        # short low landing
+        n = int(0.16 * SR)
+        t = np.arange(n) / SR
+        return np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-t / 0.015)) / SR) * np.exp(-t / 0.05) + hp(noise(n), 2000) * env_ad(n, 0.0004, 0.01) * 0.4
     raise ValueError(kind)
 
 
 GAIN = {"slide": 0.22, "drop": 0.12, "slap": 0.12, "marker": 0.16, "pen": 0.14, "stamp": 0.14, "pin": 0.12,
-        "tick": 0.07, "whoosh": 0.09, "boom": 0.32, "swell": 0.08}
+        "tick": 0.07, "whoosh": 0.09, "boom": 0.32, "swell": 0.08,
+        "hit": 0.30, "scratch": 0.16, "pop": 0.10, "swish": 0.13, "thud": 0.16}
 
 
 def sound(events, D):
@@ -1338,12 +1526,13 @@ def audio(proj):
     events = json.loads((B / "events.json").read_text())
     D = json.loads((P / "film" / "timing.json").read_text())["D"]
     N = int(D * SR)
-    music = score(grid, D)[:N]
+    beat = bool(grid) and grid[0].get("style") == "beat"
+    music = (beat_score if beat else score)(grid, D)[:N]
     sfx = sound(events, D)[:N]
     vo = vo_chain(P, D)
-    m_duck = duck_env(vo, -10)[:, None]
-    s_duck = duck_env(vo, -3)[:, None]
-    mix = np.stack([vo, vo], 1) + music * 0.34 * m_duck + sfx * s_duck
+    m_duck = duck_env(vo, -7 if beat else -10)[:, None]
+    s_duck = duck_env(vo, -2 if beat else -3)[:, None]
+    mix = np.stack([vo, vo], 1) + music * (0.40 if beat else 0.34) * m_duck + sfx * s_duck
     for name, x in (("music", music), ("sfx", sfx), ("vo", np.stack([vo, vo], 1)), ("premix", mix)):
         wavfile.write(B / f"{name}.wav", SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
     meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(B / "premix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],

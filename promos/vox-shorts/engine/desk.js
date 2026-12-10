@@ -157,13 +157,15 @@
     },
   };
 
-  const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [] };
+  const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [], puns: [] };
+  const BT = () => S.def.style === 'beat';
+  const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
   function sceneTimes() {
     const lines = S.T.lines, defs = S.def.scenes;
     const t0s = defs.map((d, i) => i === 0 ? 0 : Math.max(0, lines[d.line][0] - .12));
     return defs.map((d, i) => {
       const t0 = t0s[i], t1 = i < defs.length - 1 ? t0s[i + 1] : S.T.D;
-      const beats = Math.max(4, Math.round((t1 - t0) / BEAT)), beat = (t1 - t0) / beats;
+      const B0 = S.def.bpm ? 60 / S.def.bpm : BEAT, beats = Math.max(4, Math.round((t1 - t0) / B0)), beat = (t1 - t0) / beats;
       return { t0, t1, bars: beats / 4, beats, beat, idx: i, area: d.area };
     });
   }
@@ -190,7 +192,9 @@
         if (t > sc.t1 - .3) console.error(`late piece at ${t.toFixed(2)} s, scene ends ${sc.t1.toFixed(2)} s`);
         const pan = panOf((o.x || 0) + (o.w || 400) / 2);
         if (o.sfx !== false) {
-          if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
+          if (p.mode === 'place' && BT()) { ev('swish', t - .03, { pan, gain: o.light ? .5 : .8 }); ev('thud', t + .24, { pan, gain: o.light ? .5 : .85 }); }
+          else if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
+          else if (BT() && p.mode !== 'write') ev('pop', t, { pan, gain: .7 });
           else if (p.mode === 'tape') ev('slap', t, { pan, gain: .55 });
           else if (p.mode === 'write') ev('pen', t, { pan, dur: o.dur || .6, gain: .8 });
           else ev('pin', t, { pan, gain: .7 });
@@ -202,6 +206,17 @@
       show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx) ev(o.sfx, t, { gain: o.gain ?? .8 }); return t; },
       sfx(type, at, o = {}) { ev(type, o.raw ? at : snap(at), o); },
       anim(fn) { S.anims.push(fn); },
+      /* beat style: a big word slammed onto the screen (screen coordinates, not the desk) */
+      punch(text, at, o = {}) {
+        const t = snap(at, .2), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
+        const sz = o.size || 150, col = o.color || RED;
+        el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
+        $('pun').appendChild(el);
+        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam' };
+        S.puns.push(p);
+        if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
+        return t;
+      },
       /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
       count(el, { from = 0, to, at, dur = 2.5, suffix = '', fmt = null, ticks = 12 }) {
         const t = snap(at); if (t > sc.t1 - .3) console.error(`late count at ${t.toFixed(2)}`);
@@ -217,13 +232,18 @@
     const i = S.scenes.indexOf(sceneAt(t)), sc = S.scenes[i];
     const pos = s => [s.area[0] * AW, s.area[1] * AH];
     let [x, y] = pos(sc), s = 1, r = 0;
-    if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after */
-      const a = sc.t0 - .45, b = sc.t0 + .3;
+    const wa = BT() ? .22 : .45, wb = BT() ? .16 : .3;
+    if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after (beat: .22 / .16) */
+      const a = sc.t0 - wa, b = sc.t0 + wb;
       if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
     }
     if (i < S.scenes.length - 1) {
-      const nx = S.scenes[i + 1], a = nx.t0 - .45;
-      if (t >= a) { const f = EI(C((t - a) / .75)), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+      const nx = S.scenes[i + 1], a = nx.t0 - wa;
+      if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+    }
+    if (BT()) {   /* bump on every kick (beats 1 and 3 of each bar) */
+      const b = Math.floor((t - sc.t0) / sc.beat), tk = sc.t0 + b * sc.beat;
+      if (b % 2 === 0) s *= 1 + .028 * Math.exp(-(t - tk) / .085);
     }
     const o = S.def.outro;
     if (o) {   /* pull back over the whole desk */
@@ -241,18 +261,22 @@
     tf($('desk'), `translate(540px,960px) rotate(${cam.r.toFixed(3)}deg) scale(${cam.s.toFixed(4)}) translate(${(-cam.x - 540).toFixed(1)}px,${(-cam.y - 960).toFixed(1)}px)`);
     const fr = Math.round(t * 30);
     tf($('grain'), `translate(${(fr * 37) % 64 - 32}px,${(fr * 53) % 64 - 32}px)`);
-    const ts = Math.floor(t / STEP) * STEP;   /* stop-motion clock for hand-placed paper */
+    const ts = BT() ? t : Math.floor(t / STEP) * STEP;   /* stop-motion clock for hand-placed paper (beat: smooth) */
     for (const p of S.pieces) {
       const vis = t >= p.t - .001; p.el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) continue;
-      if (p.mode === 'place') {
+      if (p.mode === 'place' && BT()) {
+        const u = C((t - p.t) / .26), f = backOut(u), lift = 1 - EO(C((t - p.t - .14) / .16));
+        tf(p.el, `translate(${((1 - f) * p.from[0] * 1.6).toFixed(1)}px,${((1 - f) * p.from[1] * 1.6).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 9).toFixed(2)}deg) scale(${(1 + .06 * lift).toFixed(4)})`);
+        if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
+      } else if (p.mode === 'place') {
         const u = C((ts - p.t) / .5), f = EO(u), lift = 1 - EO(C((ts - p.t - .3) / .25));
         const settle = u >= 1 ? 0 : Math.sin(u * Math.PI * 2) * (1 - u) * .8;
         tf(p.el, `translate(${((1 - f) * p.from[0]).toFixed(1)}px,${((1 - f) * p.from[1]).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 5 + settle).toFixed(2)}deg) scale(${(1 + .035 * lift).toFixed(4)})`);
         if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
       } else {
-        const u = C((t - p.t) / .22);
+        const u = C((t - p.t) / (BT() ? .16 : .22));
         p.el.style.opacity = u.toFixed(3);
-        tf(p.el, `rotate(${p.rot}deg) scale(${(1.06 - .06 * EO(u)).toFixed(4)})`);
+        tf(p.el, BT() && p.mode !== 'tape' ? `rotate(${p.rot}deg) scale(${(1.35 - .35 * backOut(u)).toFixed(4)})` : `rotate(${p.rot}deg) scale(${(1.06 - .06 * EO(u)).toFixed(4)})`);
         if (p.shadow && p.mode !== 'tape') p.el.style.filter = 'drop-shadow(2px 3px 3px rgba(40,30,15,.25))';
       }
     }
@@ -261,6 +285,14 @@
     const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
     S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
     for (const fn of S.anims) fn(t, ts);
+    for (const p of S.puns) {   /* slam: 2.4x -> .92 -> 1 with a shake, out with a quick scale-up fade */
+      const u = t - p.t, on = u >= 0 && u < p.dur; p.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
+      const ina = p.style === 'pop' ? 1.6 : 2.4, k = C(u / .14), sIn = u < .14 ? L(ina, .92, EO(k)) : L(.92, 1, EO(C((u - .14) / .1)));
+      const out = C((u - (p.dur - .16)) / .16), sh = u < .22 ? Math.sin(u * 95) * 9 * (1 - u / .22) : 0;
+      tf(p.el, `translate(${(p.x + sh).toFixed(1)}px,${p.y}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(sIn * (1 + .3 * out)).toFixed(4)})`);
+      p.el.style.opacity = (C(u / .05) * (1 - out)).toFixed(3);
+    }
+    if (BT()) { const cut = S.scenes.find(s2 => s2.idx > 0 && t >= s2.t0 - .02 && t < s2.t0 + .12); $('flash').style.opacity = cut ? (.55 * (1 - C((t - cut.t0 + .02) / .14))).toFixed(3) : 0; }
     /* headline */
     const hd = def.head || ['', ''], key = S.scenes.indexOf(sc) + (t >= S.outroAt && S.def.outroHead ? 'o' : '');
     const H2 = t >= S.outroAt && S.def.outroHead ? S.def.outroHead : hd;
@@ -275,12 +307,23 @@
       $('hd').dataset.t0 = t >= S.outroAt && S.def.outroHead ? S.outroAt : sc.t0;
     }
     const h0 = +$('hd').dataset.t0, hend = t >= S.outroAt && S.def.outroHead ? S.T.D + 1 : sc.t1;
-    [$('h1'), $('h2')].forEach((e, i) => { const p = EO(C((t - h0 - .12 - i * .14) / .45)), o = t > hend - .3 ? C((hend - t) / .3) : 1; e.style.opacity = (p * o).toFixed(3); tf(e, `translateY(${((1 - p) * 18).toFixed(1)}px)`); });
-    const up = $('ulp'); if (up) { up.style.strokeDashoffset = (1 - EO(C((t - h0 - .65) / .45))).toFixed(3); up.style.opacity = (t > hend - .3 ? C((hend - t) / .3) : 1).toFixed(3); }
+    if (BT()) [$('h1'), $('h2')].forEach((e, i) => { const u = C((t - h0 - .04 - i * .1) / .2), o = t > hend - .2 ? C((hend - t) / .2) : 1; e.style.opacity = (C(u * 3) * o).toFixed(3); tf(e, i ? `scale(${(1.7 - .7 * backOut(u)).toFixed(4)})` : `translateX(${((1 - EO(u)) * -80).toFixed(1)}px)`); });
+    else [$('h1'), $('h2')].forEach((e, i) => { const p = EO(C((t - h0 - .12 - i * .14) / .45)), o = t > hend - .3 ? C((hend - t) / .3) : 1; e.style.opacity = (p * o).toFixed(3); tf(e, `translateY(${((1 - p) * 18).toFixed(1)}px)`); });
+    const up = $('ulp'); if (up) { up.style.strokeDashoffset = (1 - EO(C((t - h0 - (BT() ? .25 : .65)) / (BT() ? .2 : .45)))).toFixed(3); up.style.opacity = (t > hend - .3 ? C((hend - t) / .3) : 1).toFixed(3); }
     /* subtitle */
     const ls = S.T.lines, li = ls.findIndex((l, i) => t >= l[0] - .05 && t < (ls[i + 1] ? ls[i + 1][0] - .05 : S.T.D));
     const st = li >= 0 && t < ls[li][1] + .5 ? S.def.subs[li] : '';
-    if ($('subt').textContent !== st) $('subt').textContent = st;
+    if (BT()) {   /* each hand-broken line of the subtitle pops in when the voice reaches it; the newest one is marked */
+      if ($('subt').dataset.k !== String(li) + st) {
+        $('subt').dataset.k = String(li) + st;
+        const parts = st ? st.split('\n') : [];
+        $('subt').innerHTML = parts.map(x => `<span class="ck">${x}</span>`).join('<br>');
+        const n = parts.map(x => x.replace(/[、。「」？！\s]/g, '').length || 1), tot = n.reduce((a, b) => a + b, 0);
+        let cum = 0; S.ck = parts.map((_, i) => { const at = ls[li][0] - .05 + (ls[li][1] - ls[li][0]) * cum / tot; cum += n[i]; return at; });
+      }
+      const cks = $('subt').querySelectorAll('.ck'), last = S.ck ? S.ck.filter(a => t >= a).length - 1 : -1;
+      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
+    } else if ($('subt').textContent !== st) $('subt').textContent = st;
     $('sub').style.opacity = st ? 1 : 0;
     $('foot').style.opacity = C((t - S.footAt) / .4);
   }
@@ -295,7 +338,8 @@
     const def = S.def;
     $('stage').innerHTML = `<div id="desk" style="width:${def.desk[0] * AW}px;height:${def.desk[1] * AH}px"></div>
       <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
-      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="grain"></div><div id="vig"></div>`;
+      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
+    if (def.style === 'beat') $('stage').classList.add('beat');
     $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
     $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;
     S.T = await (await fetch(def.timing || 'timing.json', { cache: 'no-store' })).json();
@@ -304,12 +348,14 @@
     if (def.prepare) await def.prepare(H);
     S.outroAt = def.outro ? S.T.lines[S.T.lines.length - 1][1] + def.outro.after : 1e9;
     S.scenes.forEach((sc, i) => {
-      if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
-      if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + .65), { dur: .45, gain: .55 });
+      if (i > 0 && BT()) { ev('swish', sc.t0 - .2, { gain: .9 }); ev('hit', sc.t0, { gain: .55 }); }
+      else if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
+      if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + (BT() ? .25 : .65)), { dur: BT() ? .2 : .45, gain: .55 });
       def.scenes[i].build(makeScene(sc), H);
     });
     if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
     if (def.hook != null) ev('boom', .2, { gain: .9 });
+    if (BT()) ev('scratch', .05, { gain: .9 });
     $('foot').innerHTML = def.foot || '';
     S.footAt = def.outro ? S.outroAt + .3 : S.T.lines[S.T.lines.length - 1][0] + .6;
     S.boil = [...document.querySelectorAll('#desk .boil')];
@@ -318,7 +364,7 @@
     await Promise.all([...document.images, ...document.querySelectorAll('image')].map(im => (im.complete || im.tagName === 'image') ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     if (def.ready) await def.ready(H);
     S.events.sort((a, b) => a.t - b.t);
-    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
+    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat, ...(def.style ? { style: def.style } : {}) })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
   }
   window.DESK = { define(def) { S.def = def; boot().catch(e => { window.__initError = String(e.stack || e); }); }, H, C, EO, EI, L, rnd, $ };
 })();
