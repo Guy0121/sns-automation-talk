@@ -39,5 +39,5 @@ html,body{margin:0;background:#000}
 .pun.ink .f{color:#1B1B1B}
 #flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
 .beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
-.beat #subt .ck{display:inline-block;transform-origin:50% 60%}
+.beat #subt .ck{display:block;width:fit-content;margin:0 auto;transform-origin:50% 60%;line-height:1.5;padding:0;box-shadow:none;background:none;max-width:none}
 .beat #subt .ck.now{background:linear-gradient(transparent 58%,rgba(255,216,74,.9) 58%)}

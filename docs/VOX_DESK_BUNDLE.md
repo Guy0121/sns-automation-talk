@@ -330,7 +330,7 @@ y=1920  └───────────────────────
 | 紙 | コマ撮りをやめて滑らかに、0.26 秒でオーバーシュートして着地。付箋・スタンプは 1.35 倍から弾む |
 | 見出し | 2 行目が 1.7 倍からスラム、1 行目は左から滑り込む。マーカーは 0.25 秒後 |
 | パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, cls: 'ink', style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。各行に 1 つ、キーワードだけ。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
-| 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー |
+| 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー。画面に出るのは最新の 3 行まで（長い行でも字幕帯が y 1660 を超えない） |
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
 
@@ -411,7 +411,7 @@ python3 promos/vox-shorts/make.py qa <slug>         # build/qa.json と build/qa
 | 黄色い背景の文字が、付箋でなく幾何図形に見えた（2026-12-05、オーナー） | `.sticky` が単色の長方形だった | 紙らしさ（平らな単色に近い色＋紙の繊維・色むら、上の糊の帯の境目、少し浮いた下端と接地影、手書き体 Klee One）に作り直した（2026-12-06、実装済み、`desk.css`）。グラデーションの光沢と折れ角は、図形やアイコンに見えるので付けない（右下をめくる案も試し、不採用）。付箋の台詞は短く、行ごとに大きさを変える |
 | 場面が 9 になり 4×2 の机に入らない | 机の区画は列×行 | `desk:[3,3]` にして、終わりの引きは `outro:{fit:.72}` で縮める（区画に空白が多いと既定の .94 では見出しと脚注に重なる） |
 | 数字の変化が伝わらない（2026-12-09、オーナー：vox-crash の 1,000 マスが赤くなるだけ、−4,451 円が数字だけ） | 色の変化や数字の表示だけで「どう変わったか」を見せた | 同じ物差しの上で before → after を動かす（棒の高さ、折れ線の落差、差の幅に金額）。「1 つの取引が全体を数え直す」は、1 本が下がる→その値の線→残りがその線で切り落とされる、の順に動かす（`promos/vox-crash2`）。軸を途中から始めるときは波線と注記 |
-| ビート版の字幕で、行と行の間に細い灰色の線が出た（2026-12-10） | 字幕の箱が inline のままで、背景と影が行ごとに描かれ、弾む行のすき間から見えた | ビート版では `#subt` を `inline-block` にし、出終わった行の transform を外す（実装済み） |
+| ビート版の字幕で、行と行の間に細い灰色の線が出た（2026-12-10） | `#sub span` の白い背景・影・余白が、行ごとの `span.ck` にも効いていた | `.ck` では padding・box-shadow・background を消す。`#subt` は `inline-block`、行は `display:block; width:fit-content`（実装済み） |
 | 字幕が「と呼\nばれ」で折り返した | 1 行が帯の幅を超えた | 字幕は 1 行 20 字前後で自分で `\n` を入れる。「」付きの長い語は独立した行にする |
 
 ---
@@ -790,12 +790,12 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       if ($('subt').dataset.k !== String(li) + st) {
         $('subt').dataset.k = String(li) + st;
         const parts = st ? st.split('\n') : [];
-        $('subt').innerHTML = parts.map(x => `<span class="ck">${x}</span>`).join('<br>');
+        $('subt').innerHTML = parts.map(x => `<span class="ck">${x}</span>`).join('');
         const n = parts.map(x => x.replace(/[、。「」？！\s]/g, '').length || 1), tot = n.reduce((a, b) => a + b, 0);
         let cum = 0; S.ck = parts.map((_, i) => { const at = ls[li][0] - .05 + (ls[li][1] - ls[li][0]) * cum / tot; cum += n[i]; return at; });
       }
       const cks = $('subt').querySelectorAll('.ck'), last = S.ck ? S.ck.filter(a => t >= a).length - 1 : -1;
-      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
+      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.display = i < Math.max(last, 2) - 2 ? 'none' : '';   /* at most 3 lines on screen */ c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
     } else if ($('subt').textContent !== st) $('subt').textContent = st;
     $('sub').style.opacity = st ? 1 : 0;
     $('foot').style.opacity = C((t - S.footAt) / .4);
@@ -887,7 +887,7 @@ html,body{margin:0;background:#000}
 .pun.ink .f{color:#1B1B1B}
 #flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
 .beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
-.beat #subt .ck{display:inline-block;transform-origin:50% 60%}
+.beat #subt .ck{display:block;width:fit-content;margin:0 auto;transform-origin:50% 60%;line-height:1.5;padding:0;box-shadow:none;background:none;max-width:none}
 .beat #subt .ck.now{background:linear-gradient(transparent 58%,rgba(255,216,74,.9) 58%)}
 ```
 

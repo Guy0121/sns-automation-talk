@@ -317,12 +317,12 @@
       if ($('subt').dataset.k !== String(li) + st) {
         $('subt').dataset.k = String(li) + st;
         const parts = st ? st.split('\n') : [];
-        $('subt').innerHTML = parts.map(x => `<span class="ck">${x}</span>`).join('<br>');
+        $('subt').innerHTML = parts.map(x => `<span class="ck">${x}</span>`).join('');
         const n = parts.map(x => x.replace(/[、。「」？！\s]/g, '').length || 1), tot = n.reduce((a, b) => a + b, 0);
         let cum = 0; S.ck = parts.map((_, i) => { const at = ls[li][0] - .05 + (ls[li][1] - ls[li][0]) * cum / tot; cum += n[i]; return at; });
       }
       const cks = $('subt').querySelectorAll('.ck'), last = S.ck ? S.ck.filter(a => t >= a).length - 1 : -1;
-      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
+      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.display = i < Math.max(last, 2) - 2 ? 'none' : '';   /* at most 3 lines on screen */ c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
     } else if ($('subt').textContent !== st) $('subt').textContent = st;
     $('sub').style.opacity = st ? 1 : 0;
     $('foot').style.opacity = C((t - S.footAt) / .4);
