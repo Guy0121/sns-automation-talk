@@ -1,0 +1,37 @@
+{
+  "request_id": "vox-lost-v1",
+  "project": "vox-lost",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "d00f5a400dee6e29f816d05cc0da2f699c8550677094eec4fd924f7055cf9b6c",
+  "narration_sha256": "841c221c378b95efda91b3e25f19e12a2eba34f085a9966a17339b5a0071e87f",
+  "generated_audio_seconds": 79.08,
+  "wav_seconds": 79.08,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 85,
+  "monthly_reserved_after_request": 1850.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-10T18:16:40+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
