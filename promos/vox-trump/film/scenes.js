@@ -85,8 +85,8 @@ DESK.define({
         ${bar('pc', 150, 65.8 * sc, H.TEAL, 'クリントン', '6580万')}${bar('pt', 240, 63.0 * sc, H.RED, 'トランプ', '6300万')}
         <g id="gap" opacity="0"><path d="M${270 + 63 * sc} 330V140" stroke="${H.INK}" stroke-width="3" stroke-dasharray="8 6"/>${H.sans(270 + 64.4 * sc, 370, '約290万票差', { size: 28, anchor: 'middle' })}</g>
         ${H.sans(60, 450, '選挙人（270で当選）', { size: 40 })}
-        ${bar('ec', 480, 227 * sv * 1.9 / 1.18, H.TEAL, 'クリントン', '227')}${bar('et', 570, 304 * sv * 1.9 / 1.18, H.RED, 'トランプ', '304')}
-        <path d="M${270 + 270 * 1.9} 465V660" stroke="${H.INK}" stroke-width="4"/>${H.mono(270 + 270 * 1.9, 695, '270', { size: 24, anchor: 'middle', ls: 0 })}`;
+        ${bar('ec', 480, 227 * 1.6, H.TEAL, 'クリントン', '227')}${bar('et', 570, 304 * 1.6, H.RED, 'トランプ', '304')}
+        <path d="M${270 + 270 * 1.6} 465V660" stroke="${H.INK}" stroke-width="4"/>${H.mono(270 + 270 * 1.6, 695, '270', { size: 24, anchor: 'middle', ls: 0 })}`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 430, rot: .8, at: s.line(5, .05), w: W });
       s.grow($('pc'), s.line(5, .6), .65); s.show($('pcv'), s.line(5, 1.4)); s.grow($('pt'), s.line(5, 1.0), .65); s.show($('ptv'), s.line(5, 1.8)); s.show($('gap'), s.line(5, 2.4));
       s.grow($('ec'), s.line(5, 5.2), .65); s.show($('ecv'), s.line(5, 6.0)); s.grow($('et'), s.line(5, 5.6), 1.3); s.show($('etv'), s.line(5, 7.0));
@@ -124,7 +124,6 @@ DESK.define({
       s.piece(H.sheet(inner, W, Hh), { x: 100, y: 440, rot: -1.5, at: s.line(8, .05), w: W });
       for (let i = 0; i < 4; i++) s.show($('pp' + i), s.line(8, 1.6) + i * .326);
       s.show($('pl'), s.line(8, 3.0));
-      s.piece(`<img src="${PR('ballot-sticker.png')}" width="300">`, { x: 650, y: 980, rot: 6, at: s.line(8, 4.0), w: 300 });
       s.punch('変化', s.line(8, 5.6), { y: 1200, size: 220, color: H.RED });
     } },
   ],
