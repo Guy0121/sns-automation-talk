@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 70,
-  "reserved_usd": 2.352,
+  "reserved_images": 72,
+  "reserved_usd": 2.4192,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1174,6 +1174,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-11T11:15:38+09:00",
       "output_sha256": "9285ff8027351fe05c94eb1cccf7796845658394a6886a976f88962ff48e6b71"
+    },
+    {
+      "key": "vox-voice-parts-v1/phone",
+      "request_id": "vox-voice-parts-v1",
+      "image_id": "phone",
+      "attempt": 1,
+      "run_key": "promo:vox-voice",
+      "prompt_sha256": "e0833c79da652efb075c25847143dcfcafb7576841eae9bb02afca95fdd9c558",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T18:14:21+09:00",
+      "output_sha256": "936f5d7e338e2e2cea06039e2fb5e888a8ea7708fb1830a547bbcdb83e9571a0"
+    },
+    {
+      "key": "vox-voice-parts-v1/mic",
+      "request_id": "vox-voice-parts-v1",
+      "image_id": "mic",
+      "attempt": 1,
+      "run_key": "promo:vox-voice",
+      "prompt_sha256": "805b60ba9574fee18234f3a181f647d489d4d3ff1fb13737a53708aa1aff5098",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T18:14:37+09:00",
+      "output_sha256": "deddef9ae9ffc782b13953f4e0ebb51d4e45dc4bfdce908de65a56980c72fc2e"
     }
   ],
   "hard_limit_images": 420,

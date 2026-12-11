@@ -1,0 +1,35 @@
+{
+  "images": {
+    "phone": {
+      "file": "phone.jpg",
+      "sha256": "936f5d7e338e2e2cea06039e2fb5e888a8ea7708fb1830a547bbcdb83e9571a0",
+      "bytes": 697948,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "e0833c79da652efb075c25847143dcfcafb7576841eae9bb02afca95fdd9c558",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T18:14:37+09:00"
+    },
+    "mic": {
+      "file": "mic.jpg",
+      "sha256": "deddef9ae9ffc782b13953f4e0ebb51d4e45dc4bfdce908de65a56980c72fc2e",
+      "bytes": 484284,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "805b60ba9574fee18234f3a181f647d489d4d3ff1fb13737a53708aa1aff5098",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T18:14:49+09:00",
+      "cutout_file": "mic.cutout.png",
+      "cutout_sha256": "29c5e73ca54eac56992887131ebc6a6a8e6cfb388e8c3d3f702fd8345c666dbf"
+    }
+  },
+  "request_id": "vox-voice-parts-v1",
+  "project": "vox-voice",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
