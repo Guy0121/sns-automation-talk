@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 67,
-  "reserved_usd": 2.2512,
+  "reserved_images": 70,
+  "reserved_usd": 2.352,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1129,6 +1129,51 @@
       "status": "generated",
       "generated_at_jst": "2026-12-11T06:13:40+09:00",
       "output_sha256": "c474b890c11457320814f015183939cb954f98417eca56623ae3a624446928aa"
+    },
+    {
+      "key": "vox-trump-parts-v1/tv",
+      "request_id": "vox-trump-parts-v1",
+      "image_id": "tv",
+      "attempt": 1,
+      "run_key": "promo:vox-trump",
+      "prompt_sha256": "5d875cf02af73e729e1f6ead7efc09c4a137d66d1b228966e83cb7c56c7ece12",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T11:14:57+09:00",
+      "output_sha256": "be459072a24def9a5de1aa7fdbd34bbda219b6ea945c17fb4714215397097a30"
+    },
+    {
+      "key": "vox-trump-parts-v1/chips",
+      "request_id": "vox-trump-parts-v1",
+      "image_id": "chips",
+      "attempt": 1,
+      "run_key": "promo:vox-trump",
+      "prompt_sha256": "8941ff6f05a77a4c0c5a69c63688747e67f765ec1b6d86cd640bc2f297ac0caf",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T11:15:10+09:00",
+      "output_sha256": "cba8eb6474f3afebbdcd34ab6ab7d7a444237caf68a3721bf19ef79d07515b7b"
+    },
+    {
+      "key": "vox-trump-parts-v1/ballot",
+      "request_id": "vox-trump-parts-v1",
+      "image_id": "ballot",
+      "attempt": 1,
+      "run_key": "promo:vox-trump",
+      "prompt_sha256": "b2748e38199557a667a675f45bbd14d8cee556b839ec387cd899d30befc752bd",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-11T11:15:38+09:00",
+      "output_sha256": "9285ff8027351fe05c94eb1cccf7796845658394a6886a976f88962ff48e6b71"
     }
   ],
   "hard_limit_images": 420,

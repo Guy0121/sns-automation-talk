@@ -1,0 +1,49 @@
+{
+  "images": {
+    "tv": {
+      "file": "tv.jpg",
+      "sha256": "be459072a24def9a5de1aa7fdbd34bbda219b6ea945c17fb4714215397097a30",
+      "bytes": 693001,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "5d875cf02af73e729e1f6ead7efc09c4a137d66d1b228966e83cb7c56c7ece12",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T11:15:10+09:00"
+    },
+    "chips": {
+      "file": "chips.jpg",
+      "sha256": "cba8eb6474f3afebbdcd34ab6ab7d7a444237caf68a3721bf19ef79d07515b7b",
+      "bytes": 621555,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "8941ff6f05a77a4c0c5a69c63688747e67f765ec1b6d86cd640bc2f297ac0caf",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T11:15:34+09:00",
+      "cutout_file": "chips.cutout.png",
+      "cutout_sha256": "458cc0f9d3d842b58d2e7f9d02758801c6c11a1b74df0b6495e986ee1d79881a"
+    },
+    "ballot": {
+      "file": "ballot.jpg",
+      "sha256": "9285ff8027351fe05c94eb1cccf7796845658394a6886a976f88962ff48e6b71",
+      "bytes": 658658,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "b2748e38199557a667a675f45bbd14d8cee556b839ec387cd899d30befc752bd",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-11T11:15:54+09:00",
+      "cutout_file": "ballot.cutout.png",
+      "cutout_sha256": "51b9af0359a960d1138250194d4dd2bee2cd806a4424564606c52dcb007e965a"
+    }
+  },
+  "request_id": "vox-trump-parts-v1",
+  "project": "vox-trump",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
