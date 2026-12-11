@@ -220,13 +220,14 @@
       anim(fn) { S.anims.push(fn); },
       /* beat style: a big word slammed onto the screen (screen coordinates, not the desk) */
       punch(text, at, o = {}) {
-        const t = snapG(at, 1), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
+        const t = o.style === 'hold' ? at : snapG(at, 1), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
         const sz = o.size || 150, col = o.color || INK;   /* ink by default; red only when asked (owner 2026-12-11: too much red text) */
         el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
         $('pun').appendChild(el);
-        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam' };
+        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam', veil: !!o.veil };
         S.puns.push(p);
-        if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
+        if (p.style === 'hold') { p.dur = Math.max(1, Math.round((o.dur || 1.6) / GB())) * GB(); if (o.sfx !== false) { ev('hit', t, { gain: .8 }); ev('swish', t + p.dur - .2, { gain: .9 }); } }   /* cold open: on screen from frame 0, flies off on a beat */
+        else if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
         return t;
       },
       /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
@@ -303,13 +304,20 @@
     const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
     S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
     for (const fn of S.anims) fn(t, ts);
+    let veil = 0;
     for (const p of S.puns) {   /* slam: 2.4x -> .92 -> 1 with a shake, out with a quick scale-up fade */
       const u = t - p.t, on = u >= 0 && u < p.dur; p.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
+      if (p.style === 'hold') {   /* cold open: full size from frame 0 (the feed decides in the first second), a beat bump, then off */
+        const out = C((u - (p.dur - .2)) / .2), q = GB(), b = 1 + .04 * Math.exp(-((u % q)) / .09);
+        tf(p.el, `translate(${p.x}px,${(p.y - 260 * EI(out)).toFixed(1)}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(b * (1 + .5 * out)).toFixed(4)})`);
+        p.el.style.opacity = (1 - out).toFixed(3); if (p.veil) veil = Math.max(veil, .88 * (1 - out)); continue;
+      }
       const ina = p.style === 'pop' ? 1.6 : 2.4, k = C(u / .14), sIn = u < .14 ? L(ina, .92, EO(k)) : L(.92, 1, EO(C((u - .14) / .1)));
       const out = C((u - (p.dur - .16)) / .16), sh = u < .22 ? Math.sin(u * 95) * 9 * (1 - u / .22) : 0;
       tf(p.el, `translate(${(p.x + sh).toFixed(1)}px,${p.y}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(sIn * (1 + .3 * out)).toFixed(4)})`);
       p.el.style.opacity = (C(u / .05) * (1 - out)).toFixed(3);
     }
+    $('veil').style.opacity = veil.toFixed(3);
     if (BT()) { const cut = S.scenes.find(s2 => s2.idx > 0 && t >= s2.t0 - .02 && t < s2.t0 + .12); $('flash').style.opacity = cut ? (.55 * (1 - C((t - cut.t0 + .02) / .14))).toFixed(3) : 0; }
     /* headline */
     const hd = def.head || ['', ''], key = S.scenes.indexOf(sc) + (t >= S.outroAt && S.def.outroHead ? 'o' : '');
@@ -356,7 +364,7 @@
     const def = S.def;
     $('stage').innerHTML = `<div id="desk" style="width:${def.desk[0] * AW}px;height:${def.desk[1] * AH}px"></div>
       <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
-      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
+      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="veil"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
     if (def.style === 'beat') $('stage').classList.add('beat');
     $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
     $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;

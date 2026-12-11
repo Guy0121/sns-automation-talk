@@ -332,6 +332,7 @@ y=1920  └───────────────────────
 | 図解 | `show` は 0.55 倍からオーバーシュートで弾んで出る（SVG の `transform` 属性を持たない要素のみ）＋小さな `pop`。`grow`（棒）は長さを拍の整数倍にしてオーバーシュート、伸び切った拍に `thud`。`count` は 16 分でカチカチ鳴って拍で止まる。`draw` の長さも 8 分の整数倍。同じ瞬間の同じ効果音は 1 つにまとめる（10 本の棒が同時に出ても pop は 1 回） |
 | 見出し | 2 行目が 1.7 倍からスラム、1 行目は左から滑り込む。マーカーは 0.25 秒後 |
 | パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。**既定の色は黒（2026-12-11〜、オーナー「余計な赤いテキストが出過ぎ」）。1 本に 2〜3 個まで、赤は答えの 1 語だけ（`color: RED`）**。動きは文字ではなく図解で出す。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
+| 冒頭（cold open） | `s.punch(問い, 0, { style: 'hold', veil: true, dur: 2.0, y: 900, size: 150 })`：0 フレーム目から全面に問い（1 行 7 字以内、白フチ黒文字）。紙色の幕（`#veil`、不透明度 .88）で机を隠し、拍ごとに 4% 弾み、`dur` を拍の整数倍に丸めた最後の 0.2 秒で上へ飛んで消える。`hit` で始まり、抜けに `swish` |
 | 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー。画面に出るのは声が来た行だけ、最新の 2 行まで（まだ読んでいない行の空白で字幕帯が膨らまない。2026-12-11〜） |
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
@@ -695,13 +696,14 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       anim(fn) { S.anims.push(fn); },
       /* beat style: a big word slammed onto the screen (screen coordinates, not the desk) */
       punch(text, at, o = {}) {
-        const t = snapG(at, 1), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
+        const t = o.style === 'hold' ? at : snapG(at, 1), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
         const sz = o.size || 150, col = o.color || INK;   /* ink by default; red only when asked (owner 2026-12-11: too much red text) */
         el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
         $('pun').appendChild(el);
-        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam' };
+        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam', veil: !!o.veil };
         S.puns.push(p);
-        if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
+        if (p.style === 'hold') { p.dur = Math.max(1, Math.round((o.dur || 1.6) / GB())) * GB(); if (o.sfx !== false) { ev('hit', t, { gain: .8 }); ev('swish', t + p.dur - .2, { gain: .9 }); } }   /* cold open: on screen from frame 0, flies off on a beat */
+        else if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
         return t;
       },
       /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
@@ -778,13 +780,20 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
     S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
     for (const fn of S.anims) fn(t, ts);
+    let veil = 0;
     for (const p of S.puns) {   /* slam: 2.4x -> .92 -> 1 with a shake, out with a quick scale-up fade */
       const u = t - p.t, on = u >= 0 && u < p.dur; p.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
+      if (p.style === 'hold') {   /* cold open: full size from frame 0 (the feed decides in the first second), a beat bump, then off */
+        const out = C((u - (p.dur - .2)) / .2), q = GB(), b = 1 + .04 * Math.exp(-((u % q)) / .09);
+        tf(p.el, `translate(${p.x}px,${(p.y - 260 * EI(out)).toFixed(1)}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(b * (1 + .5 * out)).toFixed(4)})`);
+        p.el.style.opacity = (1 - out).toFixed(3); if (p.veil) veil = Math.max(veil, .88 * (1 - out)); continue;
+      }
       const ina = p.style === 'pop' ? 1.6 : 2.4, k = C(u / .14), sIn = u < .14 ? L(ina, .92, EO(k)) : L(.92, 1, EO(C((u - .14) / .1)));
       const out = C((u - (p.dur - .16)) / .16), sh = u < .22 ? Math.sin(u * 95) * 9 * (1 - u / .22) : 0;
       tf(p.el, `translate(${(p.x + sh).toFixed(1)}px,${p.y}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(sIn * (1 + .3 * out)).toFixed(4)})`);
       p.el.style.opacity = (C(u / .05) * (1 - out)).toFixed(3);
     }
+    $('veil').style.opacity = veil.toFixed(3);
     if (BT()) { const cut = S.scenes.find(s2 => s2.idx > 0 && t >= s2.t0 - .02 && t < s2.t0 + .12); $('flash').style.opacity = cut ? (.55 * (1 - C((t - cut.t0 + .02) / .14))).toFixed(3) : 0; }
     /* headline */
     const hd = def.head || ['', ''], key = S.scenes.indexOf(sc) + (t >= S.outroAt && S.def.outroHead ? 'o' : '');
@@ -831,7 +840,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     const def = S.def;
     $('stage').innerHTML = `<div id="desk" style="width:${def.desk[0] * AW}px;height:${def.desk[1] * AH}px"></div>
       <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
-      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
+      <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="veil"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
     if (def.style === 'beat') $('stage').classList.add('beat');
     $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
     $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;
@@ -905,6 +914,7 @@ html,body{margin:0;background:#000}
 .pun .o{display:block;color:#fff;-webkit-text-stroke:22px #fff}
 .pun .f{position:absolute;left:0;top:0;right:0}
 .pun.ink .f{color:#1B1B1B}
+#veil{position:absolute;inset:0;z-index:7;background:#F3ECDD;opacity:0;pointer-events:none}
 #flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
 .beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
 .beat #subt .ck{display:block;width:fit-content;margin:0 auto;transform-origin:50% 60%;line-height:1.5;padding:0;box-shadow:none;background:none;max-width:none}
