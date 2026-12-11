@@ -329,7 +329,7 @@ y=1920  └───────────────────────
 | 効果音（追加） | `hit`（パンチ文字・カット）、`scratch`（冒頭）、`pop`（付箋・スタンプ・図の出現）、`swish`（紙が飛ぶ・カメラのホイップ）、`thud`（紙の着地） |
 | カメラ | カットは 0.38 秒のホイップ＋白フラッシュ。**曲が実際にキックを鳴らす時刻**（8 分の 0・3 番目）に 3% のバウンス、スネア（2・6 番目）で 0.5° の傾き |
 | 紙 | 8 分に乗せて出し、**ちょうど 8 分 1 つ後（0.326 秒）にオーバーシュートして着地**、その瞬間に `thud`。`swish` は着地へ向けて膨らむ位置（着地 −0.2 秒）。付箋・スタンプは 1.35 倍から弾む |
-| 図解 | `show` は 0.55 倍からオーバーシュートで弾んで出る（SVG の `transform` 属性を持たない要素のみ）＋小さな `pop`。`grow`（棒）は長さを拍の整数倍にしてオーバーシュート、伸び切った拍に `thud`。`count` は 16 分でカチカチ鳴って拍で止まる。`draw` の長さも 8 分の整数倍。同じ瞬間の同じ効果音は 1 つにまとめる（10 本の棒が同時に出ても pop は 1 回） |
+| 図解 | `grow` は SVG の棒なら棒自身の左端から伸びる（2026-12-12 修正：以前は紙の左端が原点で、伸びながら左から滑ってきた）。`show` は 0.55 倍からオーバーシュートで弾んで出る（SVG の `transform` 属性を持たない要素のみ）＋小さな `pop`。`grow`（棒）は長さを拍の整数倍にしてオーバーシュート、伸び切った拍に `thud`。`count` は 16 分でカチカチ鳴って拍で止まる。`draw` の長さも 8 分の整数倍。同じ瞬間の同じ効果音は 1 つにまとめる（10 本の棒が同時に出ても pop は 1 回） |
 | 見出し | 2 行目が 1.7 倍からスラム、1 行目は左から滑り込む。マーカーは 0.25 秒後 |
 | パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。**既定の色は黒（2026-12-11〜、オーナー「余計な赤いテキストが出過ぎ」）。1 本に 2〜3 個まで、赤は答えの 1 語だけ（`color: RED`）**。動きは文字ではなく図解で出す。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
 | 冒頭（cold open） | `s.punch(問い, 0, { style: 'hold', veil: true, dur: 2.0, y: 900, size: 150 })`：0 フレーム目から全面に問い（1 行 7 字以内、白フチ黒文字）。紙色の幕（`#veil`、不透明度 .88）で机を隠し、拍ごとに 4% 弾み、`dur` を拍の整数倍に丸めた最後の 0.2 秒で上へ飛んで消える。`hit` で始まり、抜けに `swish` |
@@ -714,7 +714,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         S.anims.push(tt => { const p = C((tt - t) / dur), v = L(from, to, 1 - (1 - p) ** 1.6), txt = fmt ? fmt(v) : Math.round(v).toLocaleString('en-US') + suffix; if (el.textContent !== txt) el.textContent = txt; });
         return t;
       },
-      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (BT()) dur = Math.max(1, Math.round(dur / GB())) * GB(); if (o.sfx !== false) ev(o.sfx || (BT() ? 'swish' : 'slide'), BT() ? Math.max(0, t + dur - .2) : t, { gain: o.gain ?? .5 }); if (BT()) ev('thud', t + dur, { gain: .5 });
+      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (el instanceof SVGElement) { el.style.transformBox = 'fill-box'; el.style.transformOrigin = '0% 50%'; }   /* grow from the bar's own left end, not the sheet's */ if (BT()) dur = Math.max(1, Math.round(dur / GB())) * GB(); if (o.sfx !== false) ev(o.sfx || (BT() ? 'swish' : 'slide'), BT() ? Math.max(0, t + dur - .2) : t, { gain: o.gain ?? .5 }); if (BT()) ev('thud', t + dur, { gain: .5 });
         S.anims.push(tt => { const u = C((tt - t) / dur); el.style.transform = `scaleX(${(BT() ? backOut(u) : EO(u)).toFixed(4)})`; }); return t; },
     };
   }

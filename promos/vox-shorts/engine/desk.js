@@ -238,7 +238,7 @@
         S.anims.push(tt => { const p = C((tt - t) / dur), v = L(from, to, 1 - (1 - p) ** 1.6), txt = fmt ? fmt(v) : Math.round(v).toLocaleString('en-US') + suffix; if (el.textContent !== txt) el.textContent = txt; });
         return t;
       },
-      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (BT()) dur = Math.max(1, Math.round(dur / GB())) * GB(); if (o.sfx !== false) ev(o.sfx || (BT() ? 'swish' : 'slide'), BT() ? Math.max(0, t + dur - .2) : t, { gain: o.gain ?? .5 }); if (BT()) ev('thud', t + dur, { gain: .5 });
+      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (el instanceof SVGElement) { el.style.transformBox = 'fill-box'; el.style.transformOrigin = '0% 50%'; }   /* grow from the bar's own left end, not the sheet's */ if (BT()) dur = Math.max(1, Math.round(dur / GB())) * GB(); if (o.sfx !== false) ev(o.sfx || (BT() ? 'swish' : 'slide'), BT() ? Math.max(0, t + dur - .2) : t, { gain: o.gain ?? .5 }); if (BT()) ev('thud', t + dur, { gain: .5 });
         S.anims.push(tt => { const u = C((tt - t) / dur); el.style.transform = `scaleX(${(BT() ? backOut(u) : EO(u)).toFixed(4)})`; }); return t; },
     };
   }
