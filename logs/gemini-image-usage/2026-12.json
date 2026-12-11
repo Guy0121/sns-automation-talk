@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 72,
-  "reserved_usd": 2.4192,
+  "reserved_images": 74,
+  "reserved_usd": 2.4864,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1204,6 +1204,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-11T18:14:37+09:00",
       "output_sha256": "deddef9ae9ffc782b13953f4e0ebb51d4e45dc4bfdce908de65a56980c72fc2e"
+    },
+    {
+      "key": "vox-schaden-parts-v1/honey",
+      "request_id": "vox-schaden-parts-v1",
+      "image_id": "honey",
+      "attempt": 1,
+      "run_key": "promo:vox-schaden",
+      "prompt_sha256": "7fb4f4c9557032f2b3d98f9de5991b97dec24cb88cd848ff8f1da41935cd11ee",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-12T06:14:34+09:00",
+      "output_sha256": "6031f1516056daadea17502b251002a202faa869ddbdfe788749af0cd7428633"
+    },
+    {
+      "key": "vox-schaden-parts-v1/ball",
+      "request_id": "vox-schaden-parts-v1",
+      "image_id": "ball",
+      "attempt": 1,
+      "run_key": "promo:vox-schaden",
+      "prompt_sha256": "8cfa29318d58e5802c55129628cd4d75880aabe8f9a9dc58e01ab61e3039a7e0",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-12T06:15:03+09:00",
+      "output_sha256": "ea324aa9737774b393cd2c8e85d465bb5dd2c64d39b7f4ec5511e1d377dab281"
     }
   ],
   "hard_limit_images": 420,

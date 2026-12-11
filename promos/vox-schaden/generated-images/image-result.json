@@ -1,0 +1,37 @@
+{
+  "images": {
+    "honey": {
+      "file": "honey.jpg",
+      "sha256": "6031f1516056daadea17502b251002a202faa869ddbdfe788749af0cd7428633",
+      "bytes": 567035,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "7fb4f4c9557032f2b3d98f9de5991b97dec24cb88cd848ff8f1da41935cd11ee",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-12T06:15:00+09:00",
+      "cutout_file": "honey.cutout.png",
+      "cutout_sha256": "45413c0d8c8568bf55abebffd27f045301e1412efbf79f8991b3a2a36f0d902e"
+    },
+    "ball": {
+      "file": "ball.jpg",
+      "sha256": "ea324aa9737774b393cd2c8e85d465bb5dd2c64d39b7f4ec5511e1d377dab281",
+      "bytes": 569169,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "8cfa29318d58e5802c55129628cd4d75880aabe8f9a9dc58e01ab61e3039a7e0",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-12T06:15:17+09:00",
+      "cutout_file": "ball.cutout.png",
+      "cutout_sha256": "9553d5c1be91b7a430158d001fffe2870983e3b3cd6dfb1b52ac4050cfa2026e"
+    }
+  },
+  "request_id": "vox-schaden-parts-v1",
+  "project": "vox-schaden",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
