@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 5600,
-  "reserved_audio_seconds": 1935.0,
+  "reserved_audio_seconds": 2022.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -366,6 +366,20 @@
       "generated_at_jst": "2026-12-11T06:15:03+09:00",
       "generated_audio_seconds": 76.32,
       "narration_sha256": "ff20e495a110eca5e0f94771e6140b399b30ba274ef86222f131d210e66ba92c"
+    },
+    {
+      "request_id": "vox-trump-v1",
+      "run_key": "promo:vox-trump",
+      "request_sha256": "5e2183cab623bed41ffde8d69533be85ec51790b1784684a326dc772b6e6d828",
+      "reserved_audio_seconds": 87,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-11T11:18:40+09:00",
+      "generated_audio_seconds": 86.72,
+      "narration_sha256": "95f391f02a6bd7c4eec002b351a20d7dc9cc5d643b834c3a177735c73f4175a3"
     }
   ]
 }
