@@ -353,38 +353,43 @@ BEAT_CHORDS = [("D2", ["F3", "A3", "D4"]), ("Bb1", ["F3", "Bb3", "D4"]), ("G1", 
 
 
 def beat_score(grid, D):
-    """Boom-bap at the film's per-scene tempo: kick on 1 and the 'and' of 2, snare+clap on 2 and 4, swung hats, 808 on the root,
-    a short minor-key stab per bar, a snare fill into every cut, drums out for the last scene's tail."""
+    """Boom-bap on ONE global grid from t = 0 (same grid desk.js snaps cuts, punches and lands to):
+    kick on eighths 0 and 3 of every bar, snare on 2 and 6, straight hats, 808 on the root, a minor-key stab per bar,
+    a sixteenth snare roll on the beat before every cut, drums out for the last second."""
     N = int(D * SR) + SR
     drums, bass, keys = (np.zeros((N, 2)) for _ in range(3))
-    bar_i = 0
-    for si, sc in enumerate(grid):
-        beat, beats = sc["beat"], int(round(sc["beats"]))
-        last = si == len(grid) - 1
-        pos = 0
-        while pos < beats:
-            slot = min(4, beats - pos)
-            t0 = sc["t0"] + pos * beat
-            root, tones = BEAT_CHORDS[bar_i % 4]
-            bar_i += 1
-            fill = (pos + slot >= beats) and not last
-            for e in range(slot * 2):                      # eighth notes
-                te = t0 + e * beat / 2 + (beat * 0.08 if e % 2 else 0)   # swing
-                if fill and e >= slot * 2 - 2:
-                    for k in range(4):                     # sixteenth snare roll into the cut
-                        place(drums, snare(0.35 + 0.15 * k), t0 + (slot - 1) * beat + k * beat / 4, 0.55, pan=-0.1 + 0.07 * k)
-                    continue
-                if e in (0, 3):
-                    place(drums, kick808(0.95 if e == 0 else 0.75), te, 0.75)
-                if e in (2, 6):
-                    place(drums, snare(0.9), te, 0.62, pan=0.05)
-                place(drums, hat(0.75 if e % 2 == 0 else 0.45, open_=(e == 7)), te, 0.22, pan=0.3)
-            place(bass, bass808(hz(root), beat * 1.4), t0, 0.55)
-            place(bass, bass808(hz(root), beat * 0.6), t0 + 1.5 * beat + beat * 0.08, 0.35)
-            for k, x in enumerate(tones):
-                place(keys, ep_note(hz(x) * 2, beat * 0.45, 0.6), t0 + k * 0.008, 0.11, pan=-0.25 + 0.25 * k)
-                place(keys, ep_note(hz(x) * 2, beat * 0.3, 0.45), t0 + 2.5 * beat, 0.07, pan=0.25 - 0.25 * k)
-            pos += slot
+    bpm = grid[0].get("bpm") or 92
+    B = 60.0 / bpm
+    cuts = [sc["t0"] for sc in grid[1:]]
+    fill_beats = {int(round(c / B)) - 1 for c in cuts}          # the beat that leads into each cut
+    nbeats = int(D / B) + 1
+    for g in range(0, nbeats, 4):                               # bars
+        root, tones = BEAT_CHORDS[(g // 4) % 4]
+        t0 = g * B
+        if t0 > D - 1.0:
+            break
+        for e in range(8):                                     # eighths of this bar
+            te = t0 + e * B / 2
+            if te > D - 1.0:
+                break
+            gb = g + e // 2
+            if gb in fill_beats:
+                if e % 2 == 0:
+                    for k in range(4):                         # sixteenth snare roll into the cut
+                        place(drums, snare(0.35 + 0.15 * k), te + k * B / 4, 0.55, pan=-0.1 + 0.07 * k)
+                continue
+            if e in (0, 3):
+                place(drums, kick808(0.95 if e == 0 else 0.75), te, 0.75)
+            if e in (2, 6):
+                place(drums, snare(0.9), te, 0.62, pan=0.05)
+            place(drums, hat(0.75 if e % 2 == 0 else 0.45, open_=(e == 7)), te, 0.22, pan=0.3)
+        place(bass, bass808(hz(root), B * 1.4), t0, 0.55)
+        place(bass, bass808(hz(root), B * 0.6), t0 + 1.5 * B, 0.35)
+        for k, x in enumerate(tones):
+            place(keys, ep_note(hz(x) * 2, B * 0.45, 0.6), t0, 0.11, pan=-0.25 + 0.25 * k)
+            place(keys, ep_note(hz(x) * 2, B * 0.3, 0.45), t0 + 2.5 * B, 0.07, pan=0.25 - 0.25 * k)
+    for c in cuts:                                             # a crash-ish kick exactly on every cut
+        place(drums, kick808(1.0), c, 0.6)
     mix = drums + bass + reverb(keys, 0.3, 1.6)
     fade = np.ones(N)
     fe = int((D - 1.0) * SR)

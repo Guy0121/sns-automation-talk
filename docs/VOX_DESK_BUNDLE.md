@@ -324,13 +324,15 @@ y=1920  └───────────────────────
 | 層 | ビート版の仕様 |
 |---|---|
 | ナレーション | `style.json` の `rate`（1.15）と行間 `gap`（0.12〜0.28 秒）で詰める。録音は作り直さない（無料） |
-| 曲 | ブーンバップ（場面ごとの拍に合わせる、既定 92 BPM）：キックは 1 拍目と 2 拍目の裏、スネア＋クラップは 2・4 拍目、ハイハットは 8 分の跳ね、808 ベースはコードの根音、短いマイナーのスタブ。場面の最後の拍はスネアのロールで次へ。曲 ×0.40、話している間 -7 dB |
+| 拍の格子（2026-12-11〜） | **t = 0 から一定テンポ（`bpm`、既定 92 → 1 拍 0.652 秒、8 分 0.326 秒）の 1 本の格子**を、曲・カット・紙の着地・パンチ文字・カメラが全部共有する。場面の切れ目は声の頭の手前の拍へ切り下げる（2 拍未満にはしない）。`snap()` は許容幅なしで 8 分に強制、パンチ文字は拍に強制。以前の「場面ごとに拍を作り直す」方式は、場面が変わるたびに曲の小節がずれて音ハメが外れていた（オーナー 2026-12-11「音ハメが全然上手く行ってない」） |
+| 曲 | ブーンバップ（全体の格子、既定 92 BPM）：キックは各小節の 8 分の 0・3 番目、スネアは 2・6 番目、ハイハットは 8 分（跳ねなし＝格子どおり）、808 ベースはコードの根音、短いマイナーのスタブ。カットの直前の 1 拍は 16 分のスネアロール、カットの瞬間にキック。曲 ×0.40、話している間 -7 dB。声（1 本の録音）は格子に乗せない |
 | 効果音（追加） | `hit`（パンチ文字・カット）、`scratch`（冒頭）、`pop`（付箋・スタンプ・図の出現）、`swish`（紙が飛ぶ・カメラのホイップ）、`thud`（紙の着地） |
-| カメラ | カットは 0.38 秒のホイップ＋白フラッシュ。キック（1・3 拍目）ごとに 2.8% のバウンス |
-| 紙 | コマ撮りをやめて滑らかに、0.26 秒でオーバーシュートして着地。付箋・スタンプは 1.35 倍から弾む |
+| カメラ | カットは 0.38 秒のホイップ＋白フラッシュ。**曲が実際にキックを鳴らす時刻**（8 分の 0・3 番目）に 3% のバウンス、スネア（2・6 番目）で 0.5° の傾き |
+| 紙 | 8 分に乗せて出し、**ちょうど 8 分 1 つ後（0.326 秒）にオーバーシュートして着地**、その瞬間に `thud`。`swish` は着地へ向けて膨らむ位置（着地 −0.2 秒）。付箋・スタンプは 1.35 倍から弾む |
+| 図解 | `show` は 0.55 倍からオーバーシュートで弾んで出る（SVG の `transform` 属性を持たない要素のみ）＋小さな `pop`。`grow`（棒）は長さを拍の整数倍にしてオーバーシュート、伸び切った拍に `thud`。`count` は 16 分でカチカチ鳴って拍で止まる。`draw` の長さも 8 分の整数倍。同じ瞬間の同じ効果音は 1 つにまとめる（10 本の棒が同時に出ても pop は 1 回） |
 | 見出し | 2 行目が 1.7 倍からスラム、1 行目は左から滑り込む。マーカーは 0.25 秒後 |
-| パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, cls: 'ink', style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。各行に 1 つ、キーワードだけ。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
-| 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー。画面に出るのは最新の 3 行まで（長い行でも字幕帯が y 1660 を超えない） |
+| パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。**既定の色は黒（2026-12-11〜、オーナー「余計な赤いテキストが出過ぎ」）。1 本に 2〜3 個まで、赤は答えの 1 語だけ（`color: RED`）**。動きは文字ではなく図解で出す。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
+| 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー。画面に出るのは声が来た行だけ、最新の 2 行まで（まだ読んでいない行の空白で字幕帯が膨らまない。2026-12-11〜） |
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
 
@@ -635,6 +637,12 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
   const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
   function sceneTimes() {
     const lines = S.T.lines, defs = S.def.scenes;
+    if (BT()) {   /* beat style: one global grid from t = 0; every cut lands on a beat (floor, so the picture leads the voice) */
+      const B = 60 / (S.def.bpm || 92), t0b = [];
+      defs.forEach((d, i) => { const raw = i === 0 ? 0 : Math.floor((lines[d.line][0] - .12) / B) * B; t0b.push(i === 0 ? 0 : Math.max(raw, t0b[i - 1] + 2 * B)); });
+      return defs.map((d, i) => { const t0 = t0b[i], t1 = i < defs.length - 1 ? t0b[i + 1] : S.T.D;
+        return { t0, t1, bars: (t1 - t0) / B / 4, beats: Math.max(1, Math.round((t1 - t0) / B)), beat: B, idx: i, area: d.area }; });
+    }
     const t0s = defs.map((d, i) => i === 0 ? 0 : Math.max(0, lines[d.line][0] - .12));
     return defs.map((d, i) => {
       const t0 = t0s[i], t1 = i < defs.length - 1 ? t0s[i + 1] : S.T.D;
@@ -643,8 +651,14 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     });
   }
   const sceneAt = t => S.scenes.find(s => t >= s.t0 && t < s.t1) || S.scenes[S.scenes.length - 1];
-  function snap(t, tol = .16) { const s = sceneAt(t), q = s.beat / 2, k = Math.round((t - s.t0) / q), ts = s.t0 + k * q; return Math.abs(ts - t) <= tol ? ts : t; }
-  function ev(type, t, o = {}) { S.events.push({ type, t: +t.toFixed(3), gain: o.gain ?? 1, pan: o.pan ?? 0, dur: o.dur ?? 0 }); }
+  const GB = () => 60 / (S.def.bpm || 92);
+  /* beat style: everything is forced onto the global eighth-note grid (div 2) or the beat (div 1) */
+  function snapG(t, div = 2) { const q = GB() / div; return Math.round(t / q) * q; }
+  function snap(t, tol = .16) { if (BT()) return snapG(t, 2); const s = sceneAt(t), q = s.beat / 2, k = Math.round((t - s.t0) / q), ts = s.t0 + k * q; return Math.abs(ts - t) <= tol ? ts : t; }
+  function ev(type, t, o = {}) {
+    /* beat style: one sound per type per instant (ten bars popping together = one pop, not ten stacked) */
+    if (BT() && S.events.some(e => e.type === type && Math.abs(e.t - t) < .02)) return;
+    S.events.push({ type, t: +t.toFixed(3), gain: o.gain ?? 1, pan: o.pan ?? 0, dur: o.dur ?? 0 }); }
   const panOf = x => C((x - 540) / 540, -1, 1) * .55;
 
   function makeScene(sc) {
@@ -665,7 +679,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         if (t > sc.t1 - .3) console.error(`late piece at ${t.toFixed(2)} s, scene ends ${sc.t1.toFixed(2)} s`);
         const pan = panOf((o.x || 0) + (o.w || 400) / 2);
         if (o.sfx !== false) {
-          if (p.mode === 'place' && BT()) { ev('swish', t - .03, { pan, gain: o.light ? .5 : .8 }); ev('thud', t + .24, { pan, gain: o.light ? .5 : .85 }); }
+          if (p.mode === 'place' && BT()) { ev('swish', t + GB() / 2 - .2, { pan, gain: o.light ? .5 : .8 }); ev('thud', t + GB() / 2, { pan, gain: o.light ? .5 : .85 }); }
           else if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
           else if (BT() && p.mode !== 'write') ev('pop', t, { pan, gain: .7 });
           else if (p.mode === 'tape') ev('slap', t, { pan, gain: .55 });
@@ -675,14 +689,14 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         return el;
       },
       tape(x, y, rot, at, w = 150) { return this.piece(H.tape(w), { x, y, rot, at, mode: 'tape', shadow: false, z: 5 }); },
-      draw(el, at, dur, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late draw at ${t.toFixed(2)}`); S.draws.push({ el, t, dur }); if (o.sfx !== false) ev(o.sfx || 'pen', t, { dur, gain: o.gain ?? .9 }); return t; },
-      show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx) ev(o.sfx, t, { gain: o.gain ?? .8 }); return t; },
+      draw(el, at, dur, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late draw at ${t.toFixed(2)}`); if (BT()) dur = Math.max(.5, Math.round(dur / (GB() / 2))) * GB() / 2; S.draws.push({ el, t, dur }); if (o.sfx !== false) ev(o.sfx || 'pen', t, { dur, gain: o.gain ?? .9 }); return t; },
+      show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx || (BT() && o.sfx !== false)) ev(o.sfx || 'pop', t, { gain: o.gain ?? (o.sfx ? .8 : .45) }); return t; },
       sfx(type, at, o = {}) { ev(type, o.raw ? at : snap(at), o); },
       anim(fn) { S.anims.push(fn); },
       /* beat style: a big word slammed onto the screen (screen coordinates, not the desk) */
       punch(text, at, o = {}) {
-        const t = snap(at, .2), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
-        const sz = o.size || 150, col = o.color || RED;
+        const t = snapG(at, 1), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
+        const sz = o.size || 150, col = o.color || INK;   /* ink by default; red only when asked (owner 2026-12-11: too much red text) */
         el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
         $('pun').appendChild(el);
         const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam' };
@@ -693,11 +707,13 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
       count(el, { from = 0, to, at, dur = 2.5, suffix = '', fmt = null, ticks = 12 }) {
         const t = snap(at); if (t > sc.t1 - .3) console.error(`late count at ${t.toFixed(2)}`);
-        for (let k = 0; k < ticks; k++) ev('tick', t + dur * (1 - (1 - k / ticks) ** 1.6), { gain: .8 });
+        if (BT()) { const q = GB() / 4; dur = Math.max(2, Math.round(dur / GB())) * GB(); for (let k = 0; k < Math.round(dur / q); k++) ev('tick', t + k * q, { gain: .5 + .4 * k * q / dur }); ev('thud', t + dur, { gain: .7 }); }   /* ticks on sixteenths, lands on a beat */
+        else for (let k = 0; k < ticks; k++) ev('tick', t + dur * (1 - (1 - k / ticks) ** 1.6), { gain: .8 });
         S.anims.push(tt => { const p = C((tt - t) / dur), v = L(from, to, 1 - (1 - p) ** 1.6), txt = fmt ? fmt(v) : Math.round(v).toLocaleString('en-US') + suffix; if (el.textContent !== txt) el.textContent = txt; });
         return t;
       },
-      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (o.sfx !== false) ev(o.sfx || 'slide', t, { gain: o.gain ?? .5 }); S.anims.push(tt => { el.style.transform = `scaleX(${EO(C((tt - t) / dur)).toFixed(4)})`; }); return t; },
+      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (BT()) dur = Math.max(1, Math.round(dur / GB())) * GB(); if (o.sfx !== false) ev(o.sfx || (BT() ? 'swish' : 'slide'), BT() ? Math.max(0, t + dur - .2) : t, { gain: o.gain ?? .5 }); if (BT()) ev('thud', t + dur, { gain: .5 });
+        S.anims.push(tt => { const u = C((tt - t) / dur); el.style.transform = `scaleX(${(BT() ? backOut(u) : EO(u)).toFixed(4)})`; }); return t; },
     };
   }
 
@@ -714,9 +730,10 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       const nx = S.scenes[i + 1], a = nx.t0 - wa;
       if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
     }
-    if (BT()) {   /* bump on every kick (beats 1 and 3 of each bar) */
-      const b = Math.floor((t - sc.t0) / sc.beat), tk = sc.t0 + b * sc.beat;
-      if (b % 2 === 0) s *= 1 + .028 * Math.exp(-(t - tk) / .085);
+    if (BT()) {   /* bump on the kicks the music actually plays (eighths 0 and 3 of each bar), a small tilt on the snares (2 and 6) */
+      const q = GB() / 2, e = Math.floor(t / q);
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 0 || m === 3) { s *= 1 + .03 * Math.exp(-(t - ek * q) / .09); break; } }
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 2 || m === 6) { r += (m === 2 ? .5 : -.5) * Math.exp(-(t - ek * q) / .07); break; } }
     }
     const o = S.def.outro;
     if (o) {   /* pull back over the whole desk */
@@ -738,7 +755,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     for (const p of S.pieces) {
       const vis = t >= p.t - .001; p.el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) continue;
       if (p.mode === 'place' && BT()) {
-        const u = C((t - p.t) / .26), f = backOut(u), lift = 1 - EO(C((t - p.t - .14) / .16));
+        const q = GB() / 2, u = C((t - p.t) / q), f = backOut(u), lift = 1 - EO(C((t - p.t - q * .55) / (q * .6)));
         tf(p.el, `translate(${((1 - f) * p.from[0] * 1.6).toFixed(1)}px,${((1 - f) * p.from[1] * 1.6).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 9).toFixed(2)}deg) scale(${(1 + .06 * lift).toFixed(4)})`);
         if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
       } else if (p.mode === 'place') {
@@ -754,7 +771,10 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       }
     }
     for (const d of S.draws) { const p = C((t - d.t) / d.dur); d.el.style.strokeDashoffset = (1 - EO(p)).toFixed(4); d.el.style.visibility = p > 0 ? 'inherit' : 'hidden'; }
-    for (const s of S.shows) s.el.style.opacity = C((t - s.t) / s.d).toFixed(3);
+    for (const s of S.shows) {
+      const u = C((t - s.t) / (BT() ? Math.min(s.d, .12) : s.d)); s.el.style.opacity = u.toFixed(3);
+      if (BT() && !s.el.hasAttribute('transform')) { const v = C((t - s.t) / .22); s.el.style.transformBox = 'fill-box'; s.el.style.transformOrigin = '50% 50%'; s.el.style.transform = v >= 1 ? '' : `scale(${(.55 + .45 * backOut(v)).toFixed(4)})`; }
+    }
     const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
     S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
     for (const fn of S.anims) fn(t, ts);
@@ -795,7 +815,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         let cum = 0; S.ck = parts.map((_, i) => { const at = ls[li][0] - .05 + (ls[li][1] - ls[li][0]) * cum / tot; cum += n[i]; return at; });
       }
       const cks = $('subt').querySelectorAll('.ck'), last = S.ck ? S.ck.filter(a => t >= a).length - 1 : -1;
-      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.display = i < Math.max(last, 2) - 2 ? 'none' : '';   /* at most 3 lines on screen */ c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
+      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.display = (u <= 0 || i < last - 1) ? 'none' : '';   /* only spoken lines, at most the last 2 on screen (no empty box waiting for later lines) */ c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
     } else if ($('subt').textContent !== st) $('subt').textContent = st;
     $('sub').style.opacity = st ? 1 : 0;
     $('foot').style.opacity = C((t - S.footAt) / .4);
@@ -821,14 +841,14 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     if (def.prepare) await def.prepare(H);
     S.outroAt = def.outro ? S.T.lines[S.T.lines.length - 1][1] + def.outro.after : 1e9;
     S.scenes.forEach((sc, i) => {
-      if (i > 0 && BT()) { ev('swish', sc.t0 - .2, { gain: .9 }); ev('hit', sc.t0, { gain: .55 }); }
+      if (i > 0 && BT()) { ev('swish', sc.t0 - .2, { gain: .9 }); ev('hit', sc.t0, { gain: .55 });   /* cuts sit on the global beat grid */ }
       else if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
       if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + (BT() ? .25 : .65)), { dur: BT() ? .2 : .45, gain: .55 });
       def.scenes[i].build(makeScene(sc), H);
     });
     if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
     if (def.hook != null) ev('boom', .2, { gain: .9 });
-    if (BT()) ev('scratch', .05, { gain: .9 });
+    if (BT()) ev('scratch', 0, { gain: .9 });
     $('foot').innerHTML = def.foot || '';
     S.footAt = def.outro ? S.outroAt + .3 : S.T.lines[S.T.lines.length - 1][0] + .6;
     S.boil = [...document.querySelectorAll('#desk .boil')];
@@ -837,7 +857,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     await Promise.all([...document.images, ...document.querySelectorAll('image')].map(im => (im.complete || im.tagName === 'image') ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     if (def.ready) await def.ready(H);
     S.events.sort((a, b) => a.t - b.t);
-    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat, ...(def.style ? { style: def.style } : {}) })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
+    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat, ...(def.style ? { style: def.style, bpm: def.bpm || 92 } : {}) })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
   }
   window.DESK = { define(def) { S.def = def; boot().catch(e => { window.__initError = String(e.stack || e); }); }, H, C, EO, EI, L, rnd, $ };
 })();
@@ -1336,38 +1356,43 @@ BEAT_CHORDS = [("D2", ["F3", "A3", "D4"]), ("Bb1", ["F3", "Bb3", "D4"]), ("G1", 
 
 
 def beat_score(grid, D):
-    """Boom-bap at the film's per-scene tempo: kick on 1 and the 'and' of 2, snare+clap on 2 and 4, swung hats, 808 on the root,
-    a short minor-key stab per bar, a snare fill into every cut, drums out for the last scene's tail."""
+    """Boom-bap on ONE global grid from t = 0 (same grid desk.js snaps cuts, punches and lands to):
+    kick on eighths 0 and 3 of every bar, snare on 2 and 6, straight hats, 808 on the root, a minor-key stab per bar,
+    a sixteenth snare roll on the beat before every cut, drums out for the last second."""
     N = int(D * SR) + SR
     drums, bass, keys = (np.zeros((N, 2)) for _ in range(3))
-    bar_i = 0
-    for si, sc in enumerate(grid):
-        beat, beats = sc["beat"], int(round(sc["beats"]))
-        last = si == len(grid) - 1
-        pos = 0
-        while pos < beats:
-            slot = min(4, beats - pos)
-            t0 = sc["t0"] + pos * beat
-            root, tones = BEAT_CHORDS[bar_i % 4]
-            bar_i += 1
-            fill = (pos + slot >= beats) and not last
-            for e in range(slot * 2):                      # eighth notes
-                te = t0 + e * beat / 2 + (beat * 0.08 if e % 2 else 0)   # swing
-                if fill and e >= slot * 2 - 2:
-                    for k in range(4):                     # sixteenth snare roll into the cut
-                        place(drums, snare(0.35 + 0.15 * k), t0 + (slot - 1) * beat + k * beat / 4, 0.55, pan=-0.1 + 0.07 * k)
-                    continue
-                if e in (0, 3):
-                    place(drums, kick808(0.95 if e == 0 else 0.75), te, 0.75)
-                if e in (2, 6):
-                    place(drums, snare(0.9), te, 0.62, pan=0.05)
-                place(drums, hat(0.75 if e % 2 == 0 else 0.45, open_=(e == 7)), te, 0.22, pan=0.3)
-            place(bass, bass808(hz(root), beat * 1.4), t0, 0.55)
-            place(bass, bass808(hz(root), beat * 0.6), t0 + 1.5 * beat + beat * 0.08, 0.35)
-            for k, x in enumerate(tones):
-                place(keys, ep_note(hz(x) * 2, beat * 0.45, 0.6), t0 + k * 0.008, 0.11, pan=-0.25 + 0.25 * k)
-                place(keys, ep_note(hz(x) * 2, beat * 0.3, 0.45), t0 + 2.5 * beat, 0.07, pan=0.25 - 0.25 * k)
-            pos += slot
+    bpm = grid[0].get("bpm") or 92
+    B = 60.0 / bpm
+    cuts = [sc["t0"] for sc in grid[1:]]
+    fill_beats = {int(round(c / B)) - 1 for c in cuts}          # the beat that leads into each cut
+    nbeats = int(D / B) + 1
+    for g in range(0, nbeats, 4):                               # bars
+        root, tones = BEAT_CHORDS[(g // 4) % 4]
+        t0 = g * B
+        if t0 > D - 1.0:
+            break
+        for e in range(8):                                     # eighths of this bar
+            te = t0 + e * B / 2
+            if te > D - 1.0:
+                break
+            gb = g + e // 2
+            if gb in fill_beats:
+                if e % 2 == 0:
+                    for k in range(4):                         # sixteenth snare roll into the cut
+                        place(drums, snare(0.35 + 0.15 * k), te + k * B / 4, 0.55, pan=-0.1 + 0.07 * k)
+                continue
+            if e in (0, 3):
+                place(drums, kick808(0.95 if e == 0 else 0.75), te, 0.75)
+            if e in (2, 6):
+                place(drums, snare(0.9), te, 0.62, pan=0.05)
+            place(drums, hat(0.75 if e % 2 == 0 else 0.45, open_=(e == 7)), te, 0.22, pan=0.3)
+        place(bass, bass808(hz(root), B * 1.4), t0, 0.55)
+        place(bass, bass808(hz(root), B * 0.6), t0 + 1.5 * B, 0.35)
+        for k, x in enumerate(tones):
+            place(keys, ep_note(hz(x) * 2, B * 0.45, 0.6), t0, 0.11, pan=-0.25 + 0.25 * k)
+            place(keys, ep_note(hz(x) * 2, B * 0.3, 0.45), t0 + 2.5 * B, 0.07, pan=0.25 - 0.25 * k)
+    for c in cuts:                                             # a crash-ish kick exactly on every cut
+        place(drums, kick808(1.0), c, 0.6)
     mix = drums + bass + reverb(keys, 0.3, 1.6)
     fade = np.ones(N)
     fe = int((D - 1.0) * SR)

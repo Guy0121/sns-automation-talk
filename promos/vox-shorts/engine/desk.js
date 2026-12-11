@@ -162,6 +162,12 @@
   const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
   function sceneTimes() {
     const lines = S.T.lines, defs = S.def.scenes;
+    if (BT()) {   /* beat style: one global grid from t = 0; every cut lands on a beat (floor, so the picture leads the voice) */
+      const B = 60 / (S.def.bpm || 92), t0b = [];
+      defs.forEach((d, i) => { const raw = i === 0 ? 0 : Math.floor((lines[d.line][0] - .12) / B) * B; t0b.push(i === 0 ? 0 : Math.max(raw, t0b[i - 1] + 2 * B)); });
+      return defs.map((d, i) => { const t0 = t0b[i], t1 = i < defs.length - 1 ? t0b[i + 1] : S.T.D;
+        return { t0, t1, bars: (t1 - t0) / B / 4, beats: Math.max(1, Math.round((t1 - t0) / B)), beat: B, idx: i, area: d.area }; });
+    }
     const t0s = defs.map((d, i) => i === 0 ? 0 : Math.max(0, lines[d.line][0] - .12));
     return defs.map((d, i) => {
       const t0 = t0s[i], t1 = i < defs.length - 1 ? t0s[i + 1] : S.T.D;
@@ -170,8 +176,14 @@
     });
   }
   const sceneAt = t => S.scenes.find(s => t >= s.t0 && t < s.t1) || S.scenes[S.scenes.length - 1];
-  function snap(t, tol = .16) { const s = sceneAt(t), q = s.beat / 2, k = Math.round((t - s.t0) / q), ts = s.t0 + k * q; return Math.abs(ts - t) <= tol ? ts : t; }
-  function ev(type, t, o = {}) { S.events.push({ type, t: +t.toFixed(3), gain: o.gain ?? 1, pan: o.pan ?? 0, dur: o.dur ?? 0 }); }
+  const GB = () => 60 / (S.def.bpm || 92);
+  /* beat style: everything is forced onto the global eighth-note grid (div 2) or the beat (div 1) */
+  function snapG(t, div = 2) { const q = GB() / div; return Math.round(t / q) * q; }
+  function snap(t, tol = .16) { if (BT()) return snapG(t, 2); const s = sceneAt(t), q = s.beat / 2, k = Math.round((t - s.t0) / q), ts = s.t0 + k * q; return Math.abs(ts - t) <= tol ? ts : t; }
+  function ev(type, t, o = {}) {
+    /* beat style: one sound per type per instant (ten bars popping together = one pop, not ten stacked) */
+    if (BT() && S.events.some(e => e.type === type && Math.abs(e.t - t) < .02)) return;
+    S.events.push({ type, t: +t.toFixed(3), gain: o.gain ?? 1, pan: o.pan ?? 0, dur: o.dur ?? 0 }); }
   const panOf = x => C((x - 540) / 540, -1, 1) * .55;
 
   function makeScene(sc) {
@@ -192,7 +204,7 @@
         if (t > sc.t1 - .3) console.error(`late piece at ${t.toFixed(2)} s, scene ends ${sc.t1.toFixed(2)} s`);
         const pan = panOf((o.x || 0) + (o.w || 400) / 2);
         if (o.sfx !== false) {
-          if (p.mode === 'place' && BT()) { ev('swish', t - .03, { pan, gain: o.light ? .5 : .8 }); ev('thud', t + .24, { pan, gain: o.light ? .5 : .85 }); }
+          if (p.mode === 'place' && BT()) { ev('swish', t + GB() / 2 - .2, { pan, gain: o.light ? .5 : .8 }); ev('thud', t + GB() / 2, { pan, gain: o.light ? .5 : .85 }); }
           else if (p.mode === 'place') { ev('slide', t - .04, { pan, gain: o.light ? .5 : .85 }); ev('drop', t + .46, { pan, gain: o.light ? .45 : .9 }); }
           else if (BT() && p.mode !== 'write') ev('pop', t, { pan, gain: .7 });
           else if (p.mode === 'tape') ev('slap', t, { pan, gain: .55 });
@@ -202,14 +214,14 @@
         return el;
       },
       tape(x, y, rot, at, w = 150) { return this.piece(H.tape(w), { x, y, rot, at, mode: 'tape', shadow: false, z: 5 }); },
-      draw(el, at, dur, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late draw at ${t.toFixed(2)}`); S.draws.push({ el, t, dur }); if (o.sfx !== false) ev(o.sfx || 'pen', t, { dur, gain: o.gain ?? .9 }); return t; },
-      show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx) ev(o.sfx, t, { gain: o.gain ?? .8 }); return t; },
+      draw(el, at, dur, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late draw at ${t.toFixed(2)}`); if (BT()) dur = Math.max(.5, Math.round(dur / (GB() / 2))) * GB() / 2; S.draws.push({ el, t, dur }); if (o.sfx !== false) ev(o.sfx || 'pen', t, { dur, gain: o.gain ?? .9 }); return t; },
+      show(el, at, o = {}) { const t = snap(at); if (t > sc.t1 - .15) console.error(`late show at ${t.toFixed(2)}`); S.shows.push({ el, t, d: o.d ?? .3 }); if (o.sfx || (BT() && o.sfx !== false)) ev(o.sfx || 'pop', t, { gain: o.gain ?? (o.sfx ? .8 : .45) }); return t; },
       sfx(type, at, o = {}) { ev(type, o.raw ? at : snap(at), o); },
       anim(fn) { S.anims.push(fn); },
       /* beat style: a big word slammed onto the screen (screen coordinates, not the desk) */
       punch(text, at, o = {}) {
-        const t = snap(at, .2), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
-        const sz = o.size || 150, col = o.color || RED;
+        const t = snapG(at, 1), el = document.createElement('div'); el.className = 'pun' + (o.cls ? ' ' + o.cls : '');
+        const sz = o.size || 150, col = o.color || INK;   /* ink by default; red only when asked (owner 2026-12-11: too much red text) */
         el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
         $('pun').appendChild(el);
         const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam' };
@@ -220,11 +232,13 @@
       /* animated number: from -> to with ease-out, formatted (default thousands separator + suffix), soft ticks while it runs */
       count(el, { from = 0, to, at, dur = 2.5, suffix = '', fmt = null, ticks = 12 }) {
         const t = snap(at); if (t > sc.t1 - .3) console.error(`late count at ${t.toFixed(2)}`);
-        for (let k = 0; k < ticks; k++) ev('tick', t + dur * (1 - (1 - k / ticks) ** 1.6), { gain: .8 });
+        if (BT()) { const q = GB() / 4; dur = Math.max(2, Math.round(dur / GB())) * GB(); for (let k = 0; k < Math.round(dur / q); k++) ev('tick', t + k * q, { gain: .5 + .4 * k * q / dur }); ev('thud', t + dur, { gain: .7 }); }   /* ticks on sixteenths, lands on a beat */
+        else for (let k = 0; k < ticks; k++) ev('tick', t + dur * (1 - (1 - k / ticks) ** 1.6), { gain: .8 });
         S.anims.push(tt => { const p = C((tt - t) / dur), v = L(from, to, 1 - (1 - p) ** 1.6), txt = fmt ? fmt(v) : Math.round(v).toLocaleString('en-US') + suffix; if (el.textContent !== txt) el.textContent = txt; });
         return t;
       },
-      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (o.sfx !== false) ev(o.sfx || 'slide', t, { gain: o.gain ?? .5 }); S.anims.push(tt => { el.style.transform = `scaleX(${EO(C((tt - t) / dur)).toFixed(4)})`; }); return t; },
+      grow(el, at, dur = .6, o = {}) { const t = snap(at); if (BT()) dur = Math.max(1, Math.round(dur / GB())) * GB(); if (o.sfx !== false) ev(o.sfx || (BT() ? 'swish' : 'slide'), BT() ? Math.max(0, t + dur - .2) : t, { gain: o.gain ?? .5 }); if (BT()) ev('thud', t + dur, { gain: .5 });
+        S.anims.push(tt => { const u = C((tt - t) / dur); el.style.transform = `scaleX(${(BT() ? backOut(u) : EO(u)).toFixed(4)})`; }); return t; },
     };
   }
 
@@ -241,9 +255,10 @@
       const nx = S.scenes[i + 1], a = nx.t0 - wa;
       if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
     }
-    if (BT()) {   /* bump on every kick (beats 1 and 3 of each bar) */
-      const b = Math.floor((t - sc.t0) / sc.beat), tk = sc.t0 + b * sc.beat;
-      if (b % 2 === 0) s *= 1 + .028 * Math.exp(-(t - tk) / .085);
+    if (BT()) {   /* bump on the kicks the music actually plays (eighths 0 and 3 of each bar), a small tilt on the snares (2 and 6) */
+      const q = GB() / 2, e = Math.floor(t / q);
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 0 || m === 3) { s *= 1 + .03 * Math.exp(-(t - ek * q) / .09); break; } }
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 2 || m === 6) { r += (m === 2 ? .5 : -.5) * Math.exp(-(t - ek * q) / .07); break; } }
     }
     const o = S.def.outro;
     if (o) {   /* pull back over the whole desk */
@@ -265,7 +280,7 @@
     for (const p of S.pieces) {
       const vis = t >= p.t - .001; p.el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) continue;
       if (p.mode === 'place' && BT()) {
-        const u = C((t - p.t) / .26), f = backOut(u), lift = 1 - EO(C((t - p.t - .14) / .16));
+        const q = GB() / 2, u = C((t - p.t) / q), f = backOut(u), lift = 1 - EO(C((t - p.t - q * .55) / (q * .6)));
         tf(p.el, `translate(${((1 - f) * p.from[0] * 1.6).toFixed(1)}px,${((1 - f) * p.from[1] * 1.6).toFixed(1)}px) rotate(${(p.rot + (1 - f) * 9).toFixed(2)}deg) scale(${(1 + .06 * lift).toFixed(4)})`);
         if (p.shadow) p.el.style.filter = `drop-shadow(${(3 + 16 * lift).toFixed(1)}px ${(5 + 26 * lift).toFixed(1)}px ${(3 + 14 * lift).toFixed(1)}px rgba(40,30,15,${(.34 - .12 * lift).toFixed(2)})) drop-shadow(0 1px 1px rgba(40,30,15,.25))`;
       } else if (p.mode === 'place') {
@@ -281,7 +296,10 @@
       }
     }
     for (const d of S.draws) { const p = C((t - d.t) / d.dur); d.el.style.strokeDashoffset = (1 - EO(p)).toFixed(4); d.el.style.visibility = p > 0 ? 'inherit' : 'hidden'; }
-    for (const s of S.shows) s.el.style.opacity = C((t - s.t) / s.d).toFixed(3);
+    for (const s of S.shows) {
+      const u = C((t - s.t) / (BT() ? Math.min(s.d, .12) : s.d)); s.el.style.opacity = u.toFixed(3);
+      if (BT() && !s.el.hasAttribute('transform')) { const v = C((t - s.t) / .22); s.el.style.transformBox = 'fill-box'; s.el.style.transformOrigin = '50% 50%'; s.el.style.transform = v >= 1 ? '' : `scale(${(.55 + .45 * backOut(v)).toFixed(4)})`; }
+    }
     const bf = Math.floor(t * 8);   /* line boil on hand-drawn marks */
     S.boil.forEach((e, i) => { const a = Math.sin(bf * 12.9898 + i * 78.233) * 43758.5453; const j = (a - Math.floor(a)) - .5; e.setAttribute('transform', `translate(${(j * 1.6).toFixed(2)} ${(j * -1.2).toFixed(2)})`); });
     for (const fn of S.anims) fn(t, ts);
@@ -322,7 +340,7 @@
         let cum = 0; S.ck = parts.map((_, i) => { const at = ls[li][0] - .05 + (ls[li][1] - ls[li][0]) * cum / tot; cum += n[i]; return at; });
       }
       const cks = $('subt').querySelectorAll('.ck'), last = S.ck ? S.ck.filter(a => t >= a).length - 1 : -1;
-      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.visibility = u > 0 ? 'visible' : 'hidden'; c.style.display = i < Math.max(last, 2) - 2 ? 'none' : '';   /* at most 3 lines on screen */ c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
+      cks.forEach((c, i) => { const u = C((t - S.ck[i]) / .12); c.style.display = (u <= 0 || i < last - 1) ? 'none' : '';   /* only spoken lines, at most the last 2 on screen (no empty box waiting for later lines) */ c.style.transform = u >= 1 ? 'none' : `scale(${(1.25 - .25 * backOut(u)).toFixed(4)})`; c.classList.toggle('now', i === last); });
     } else if ($('subt').textContent !== st) $('subt').textContent = st;
     $('sub').style.opacity = st ? 1 : 0;
     $('foot').style.opacity = C((t - S.footAt) / .4);
@@ -348,14 +366,14 @@
     if (def.prepare) await def.prepare(H);
     S.outroAt = def.outro ? S.T.lines[S.T.lines.length - 1][1] + def.outro.after : 1e9;
     S.scenes.forEach((sc, i) => {
-      if (i > 0 && BT()) { ev('swish', sc.t0 - .2, { gain: .9 }); ev('hit', sc.t0, { gain: .55 }); }
+      if (i > 0 && BT()) { ev('swish', sc.t0 - .2, { gain: .9 }); ev('hit', sc.t0, { gain: .55 });   /* cuts sit on the global beat grid */ }
       else if (i > 0) { ev('whoosh', sc.t0 - .42, { gain: .75 }); }
       if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + (BT() ? .25 : .65)), { dur: BT() ? .2 : .45, gain: .55 });
       def.scenes[i].build(makeScene(sc), H);
     });
     if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
     if (def.hook != null) ev('boom', .2, { gain: .9 });
-    if (BT()) ev('scratch', .05, { gain: .9 });
+    if (BT()) ev('scratch', 0, { gain: .9 });
     $('foot').innerHTML = def.foot || '';
     S.footAt = def.outro ? S.outroAt + .3 : S.T.lines[S.T.lines.length - 1][0] + .6;
     S.boil = [...document.querySelectorAll('#desk .boil')];
@@ -364,7 +382,7 @@
     await Promise.all([...document.images, ...document.querySelectorAll('image')].map(im => (im.complete || im.tagName === 'image') ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     if (def.ready) await def.ready(H);
     S.events.sort((a, b) => a.t - b.t);
-    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat, ...(def.style ? { style: def.style } : {}) })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
+    window.__film = { seek, D: S.T.D, events: S.events, grid: S.scenes.map(s => ({ t0: s.t0, t1: s.t1, bars: s.bars, beats: s.beats, beat: s.beat, ...(def.style ? { style: def.style, bpm: def.bpm || 92 } : {}) })), missing: [...document.images].filter(i => !i.naturalWidth).map(i => i.src) };
   }
   window.DESK = { define(def) { S.def = def; boot().catch(e => { window.__initError = String(e.stack || e); }); }, H, C, EO, EI, L, rnd, $ };
 })();
