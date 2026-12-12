@@ -1,0 +1,35 @@
+{
+  "images": {
+    "tray": {
+      "file": "tray.jpg",
+      "sha256": "8f7fcdec47c0856de9977a171aef9f156c3b126f74f84b3d5d28b2dd37ca6cb8",
+      "bytes": 759986,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "bcddefe863f07065eba05fb533197010d34599e45253b962ac129e3096db0478",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-12T11:14:46+09:00"
+    },
+    "tomato": {
+      "file": "tomato.jpg",
+      "sha256": "399388684cb1808255c82e321a36e39c96ff37ac803dac6a2f8b7add5ebc20e5",
+      "bytes": 466593,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "8edc8b817e67bf727c571fd36ee4a6cfd6eef3f4e2784b641ff17036d3b3a04b",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-12T11:15:03+09:00",
+      "cutout_file": "tomato.cutout.png",
+      "cutout_sha256": "24d344628e2f6921a6ead42c79827ec7d105603bd340b21bb2ab56c37b6c6e83"
+    }
+  },
+  "request_id": "vox-planefood-parts-v1",
+  "project": "vox-planefood",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
