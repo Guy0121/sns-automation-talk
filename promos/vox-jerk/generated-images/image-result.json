@@ -1,0 +1,35 @@
+{
+  "images": {
+    "train": {
+      "file": "train.jpg",
+      "sha256": "c1b5fc1c846f4f87aa429c5d77afb7a1cac9716334530bc8a671fd243473c147",
+      "bytes": 907726,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "0f42bb9dbc048ff6f59b1d6550848981b3464bb09b589f3a6b9aa37a63c6de94",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-13T06:15:19+09:00"
+    },
+    "branch": {
+      "file": "branch.jpg",
+      "sha256": "3168ccae43fff57852ef80477f7232e644b6e4af4d1b5110f5c9dc80b5037269",
+      "bytes": 543876,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "7fd9d231ca33e6b3d6970e4e52123a0bfcbb762f9fa24ffbc3764f76421cafe4",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-13T06:15:39+09:00",
+      "cutout_file": "branch.cutout.png",
+      "cutout_sha256": "1a707280ab5c322fb250e86468a3f323b844ebdca5097b367e3c06ab087adb5d"
+    }
+  },
+  "request_id": "vox-jerk-parts-v1",
+  "project": "vox-jerk",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
