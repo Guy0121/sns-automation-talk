@@ -1,0 +1,22 @@
+{
+  "project": "vox-names",
+  "request_id": "vox-names-parts-v1",
+  "artifact_name": "vox-names-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "1:1",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "bread",
+      "cutout": true,
+      "prompt": "A single freshly baked crusty bread loaf, golden brown, seen from the side. Only the bread, no plate, no text."
+    },
+    {
+      "id": "tag",
+      "cutout": true,
+      "prompt": "A blank white adhesive name tag sticker with a plain red top band and an empty white writing area, slightly curled, seen from the front. Completely blank, no letters, no words, no text."
+    }
+  ]
+}
