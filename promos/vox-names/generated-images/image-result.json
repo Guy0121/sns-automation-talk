@@ -1,0 +1,37 @@
+{
+  "images": {
+    "bread": {
+      "file": "bread.jpg",
+      "sha256": "70cab127bb4efb4d8a2a94046eb288972051daea6351e9d408fd87874341632e",
+      "bytes": 735384,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "6e934b9ed9d0f09f300ba15c2c5fcf1647a635f7ec4425f83275a6086e9afd24",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-12T18:15:08+09:00",
+      "cutout_file": "bread.cutout.png",
+      "cutout_sha256": "b99e8c7001e76f92f5aa324aa26e8a6d709a7e6e62097a9ce6cefe41f92d1211"
+    },
+    "tag": {
+      "file": "tag.jpg",
+      "sha256": "85163fd99fb0bad60218d15b5c4bbfd158150aa5860655441da90e1e2ac9d7a9",
+      "bytes": 651705,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "4766d8562229d61af7f1d815ae6522de4bb4fd3a1750f90ddd81349998c68668",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-12T18:15:34+09:00",
+      "cutout_file": "tag.cutout.png",
+      "cutout_sha256": "33a38bab50e37e8b1b0c953658d56d91234094987c76be2cce2ea67fbf725162"
+    }
+  },
+  "request_id": "vox-names-parts-v1",
+  "project": "vox-names",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
