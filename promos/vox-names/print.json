@@ -1,6 +1,4 @@
 [
-  {"src": "generated-images/hero-photo.jpg", "out": "hero.jpg", "mode": "duotone", "args": ["--tint", "#2F5D7C", "--cell", "6.5"]},
-  {"src": "generated-images/context-photo.jpg", "out": "context.jpg", "mode": "duotone", "args": ["--tint", "#B07A3C", "--tint-strength", ".55", "--cell", "6.5"]},
-  {"src": "generated-images/detail-photo.jpg", "out": "detail.jpg", "mode": "duotone", "args": ["--tint", "#8A6A45", "--tint-strength", ".6", "--cell", "6"]},
-  {"src": "generated-images/object.cutout.png", "out": "object-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
+ {"src": "asset/bread.rekey.png", "out": "bread-sticker.png", "mode": "sticker", "args": ["--border", "16"]},
+ {"src": "asset/tag.rekey.png", "out": "tag-sticker.png", "mode": "sticker", "args": ["--border", "16"]}
 ]
