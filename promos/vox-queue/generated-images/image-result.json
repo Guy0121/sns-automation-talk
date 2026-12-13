@@ -1,0 +1,35 @@
+{
+  "images": {
+    "checkout": {
+      "file": "checkout.jpg",
+      "sha256": "c558f08b70439d53d8be363b24cd793ad1d2e657b5244c9fdb55bc91e19813e7",
+      "bytes": 874849,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "8fee0c345ee3325ceb3cb0eba4b0fd0eee9c535fb1f07d5523c18cfcb1d04cd2",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T06:14:26+09:00"
+    },
+    "basket": {
+      "file": "basket.jpg",
+      "sha256": "5fd9d16babadfdd6a2db8ed25cce8222d55ad78da95b38a4246398278dd3895a",
+      "bytes": 519432,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "c84657dca8009562e07933641a58a302005ce45c64c375abde5e0079e15dbe1f",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T06:14:37+09:00",
+      "cutout_file": "basket.cutout.png",
+      "cutout_sha256": "b9a4e50e50aff11c047d7a93715e07fdf51ea8b82813ba3ae67583c92fcaec57"
+    }
+  },
+  "request_id": "vox-queue-parts-v1",
+  "project": "vox-queue",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

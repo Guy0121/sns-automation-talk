@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 84,
-  "reserved_usd": 2.8224,
+  "reserved_images": 86,
+  "reserved_usd": 2.8896,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1384,6 +1384,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-13T18:15:16+09:00",
       "output_sha256": "9c32e4b2cfb2b8b07d2c6d13d6e9da8ef9aa76c9db56ec3b890c24c5f9277777"
+    },
+    {
+      "key": "vox-queue-parts-v1/checkout",
+      "request_id": "vox-queue-parts-v1",
+      "image_id": "checkout",
+      "attempt": 1,
+      "run_key": "promo:vox-queue",
+      "prompt_sha256": "8fee0c345ee3325ceb3cb0eba4b0fd0eee9c535fb1f07d5523c18cfcb1d04cd2",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-14T06:14:14+09:00",
+      "output_sha256": "c558f08b70439d53d8be363b24cd793ad1d2e657b5244c9fdb55bc91e19813e7"
+    },
+    {
+      "key": "vox-queue-parts-v1/basket",
+      "request_id": "vox-queue-parts-v1",
+      "image_id": "basket",
+      "attempt": 1,
+      "run_key": "promo:vox-queue",
+      "prompt_sha256": "c84657dca8009562e07933641a58a302005ce45c64c375abde5e0079e15dbe1f",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-14T06:14:26+09:00",
+      "output_sha256": "5fd9d16babadfdd6a2db8ed25cce8222d55ad78da95b38a4246398278dd3895a"
     }
   ],
   "hard_limit_images": 420,
