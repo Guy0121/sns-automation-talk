@@ -1,0 +1,36 @@
+{
+  "request_id": "var-whisper-v1",
+  "project": "var-whisper",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "耳元でささやく日本語のナレーター。秘密を打ち明けるように、低く小さな声で、息まじりに。ゆっくりすぎず、言葉ははっきり聞き取れるように。数字は一語ずつ丁寧に。すべての行で同じ声色と距離感を保つ。",
+  "request_sha256": "20f8b1f90927fa4af4ef99e5493ed2c23d068e2c4fe2d4c47383a2fd85c00414",
+  "narration_sha256": "71cff2f7b530b5b1a5ed4babc8fae219321181e13a0ec7b45756b8c326cef06e",
+  "generated_audio_seconds": 68.77,
+  "wav_seconds": 68.77,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 69,
+  "monthly_reserved_after_request": 2700.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-13T22:57:52+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
