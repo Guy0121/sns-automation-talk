@@ -958,3 +958,30 @@
 7. つまり答えは、お金としては損。でも人は、「もしかしたら」を買っている。
 8. 当たらないのに買うのは、バカだからではない。脳が、小さな夢を大きく見せるからです。
 
+## vox-queue — 隣のレジは、なぜ速く見えるのか
+
+朝昼夜の運用（2026-12-14 朝）、NEXT-PLAN の型。3 列ともたつく客、3 回の勝ち負けの例（あなたが 1 位は 1 回）、3 回に 2 回は負ける、道路の実験で 7 割が「隣が速い」（隣が少し遅い映像でも、車が抜いていく動き）、答えのカード、フォーク並びで運の差が消える。Hammack 2004、Redelmeier & Tibshirani 1999。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-queue/film/`（`make.py render vox-queue` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-queue/narration-request.json`（vox-queue-v1）、`promos/vox-queue/image-request.json`（vox-queue-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-queue/narration/narration.wav`、`promos/vox-queue/generated-images/` |
+| 検査（`make.py qa`） | 48.6 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.2 dBFS、合格 |
+| 音声の実測 | 56.11 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（checkout, basket） |
+| 見本 | [previews/vox-queue.mp4](previews/vox-queue.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-queue-contact.jpg) |
+| 使った部品 | `mono`, `print`, `rule`, `sans`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：B. Hammack「Mathematics of Lines」(2004)、Redelmeier & Tibshirani (1999, Nature)、トロント大学の紹介記事 ／ 3回の勝ち負けの図は説明のための例。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. あなたが並んだレジだけ、なぜか遅い。気のせいではありません。本当に、隣の方が速いことが多いのです。
+2. 列が三つあるとします。どの列にも、もたつく客がランダムに現れる。
+3. すると、あなたの列が一番速い確率は、三回に一回だけ。
+4. つまり三回に二回は、どこかの列に負ける。運が悪いのではなく、数の問題です。
+5. しかも、脳がそれを大げさにします。
+6. 道路の実験では、隣の車線が実は少し遅いのに、七割の人が隣の方が速いと答えました。抜かれる場面ばかり、目に残るからです。
+7. だから答えは、隣のレジは本当に速いことが多く、しかも実際以上に速く見える。
+8. 負けない並び方は一つ。一本の列から空いたレジへ進む、フォーク並び。そこでは、運の差が消えます。
+
