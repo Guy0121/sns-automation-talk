@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 82,
-  "reserved_usd": 2.7552,
+  "reserved_images": 84,
+  "reserved_usd": 2.8224,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1354,6 +1354,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-13T11:14:59+09:00",
       "output_sha256": "a0892773f9cf28c960b9d87039b38e275cfca7fe067d790cb9deedcaf0dfde2e"
+    },
+    {
+      "key": "vox-lottery-parts-v1/tickets",
+      "request_id": "vox-lottery-parts-v1",
+      "image_id": "tickets",
+      "attempt": 1,
+      "run_key": "promo:vox-lottery",
+      "prompt_sha256": "744390a6d39d4fcecd24636a0ef4caad244a5de1eeff1b89abd7d331a8a007c9",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-13T18:15:04+09:00",
+      "output_sha256": "6a5abcfa757f2c4dd4bca698afcb97fbd63e3403ee29216ced4d92d6e53c3bb0"
+    },
+    {
+      "key": "vox-lottery-parts-v1/jar",
+      "request_id": "vox-lottery-parts-v1",
+      "image_id": "jar",
+      "attempt": 1,
+      "run_key": "promo:vox-lottery",
+      "prompt_sha256": "d812cec4f76ca2281d25333a3bd10461d5a58a5b29667caf00cfc09c5ec8dcf2",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-13T18:15:16+09:00",
+      "output_sha256": "9c32e4b2cfb2b8b07d2c6d13d6e9da8ef9aa76c9db56ec3b890c24c5f9277777"
     }
   ],
   "hard_limit_images": 420,

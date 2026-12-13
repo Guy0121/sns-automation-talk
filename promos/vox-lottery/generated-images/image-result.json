@@ -1,0 +1,35 @@
+{
+  "images": {
+    "tickets": {
+      "file": "tickets.jpg",
+      "sha256": "6a5abcfa757f2c4dd4bca698afcb97fbd63e3403ee29216ced4d92d6e53c3bb0",
+      "bytes": 679338,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "744390a6d39d4fcecd24636a0ef4caad244a5de1eeff1b89abd7d331a8a007c9",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-13T18:15:16+09:00"
+    },
+    "jar": {
+      "file": "jar.jpg",
+      "sha256": "9c32e4b2cfb2b8b07d2c6d13d6e9da8ef9aa76c9db56ec3b890c24c5f9277777",
+      "bytes": 672767,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "d812cec4f76ca2281d25333a3bd10461d5a58a5b29667caf00cfc09c5ec8dcf2",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-13T18:15:41+09:00",
+      "cutout_file": "jar.cutout.png",
+      "cutout_sha256": "11209c03eaaae7783f8fc556da3fad3a313aa185876d24f6abe22697926b704d"
+    }
+  },
+  "request_id": "vox-lottery-parts-v1",
+  "project": "vox-lottery",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
