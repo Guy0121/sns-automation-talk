@@ -1,0 +1,31 @@
+{
+  "request_id": "test-voice-b-v1",
+  "project": "test-voice-b",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Leda",
+  "style": "日本語の解説ショート動画のナレーター。各行の演技指示に従って、同じ文を違う演技で読み分ける。",
+  "request_sha256": "0441a806cbb14eac9b56fd0bfb6b266fb3043e7eb36702f453543092d90b4bf5",
+  "narration_sha256": "28b473460bef36777923411f2f41148312c24e8ca26396527f8b314328b45048",
+  "generated_audio_seconds": 17.2,
+  "wav_seconds": 17.2,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "b1",
+    "b2",
+    "b3"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 18,
+  "monthly_reserved_after_request": 2631.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-13T22:20:57+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
