@@ -903,3 +903,31 @@
 8. ドイツとオーストリアの百九十四人の調査では、不安が強い人ほど、そしてストレスの多い時期ほど、ビクッが多いと答えていました。
 9. ビクッは、恥ずかしい失敗じゃない。疲れた夜に脳が鳴らす、木の上の時代の、落下警報です。
 
+## vox-dejavu — デジャヴは、なぜ起きるのか
+
+朝昼夜の運用（2026-12-13 昼）、ビート版、cold open。企画メモから。約 6 割が経験し若い人ほど多い（Brown 2003、年齢の棒は模式図）、疲れとストレス、Cleary ら 2012（ゲームで作った部屋、配置だけ同じ忘れた部屋を線で結ぶ）、Cleary & Claxton 2018（予感の自信は高いが当たりはふつう）、O'Connor ら 2021（記憶のくい違いの場所、2 つの箱がぶつかる）。前世などは扱わない。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-dejavu/film/`（`make.py render vox-dejavu` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-dejavu/narration-request.json`（vox-dejavu-v1）、`promos/vox-dejavu/image-request.json`（vox-dejavu-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-dejavu/narration/narration.wav`、`promos/vox-dejavu/generated-images/` |
+| 検査（`make.py qa`） | 61.7 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.2 dBFS、合格 |
+| 音声の実測 | 72.94 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（room, chair） |
+| 見本 | [previews/vox-dejavu.mp4](previews/vox-dejavu.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-dejavu-contact.jpg) |
+| 使った部品 | `clipping`, `cover`, `mono`, `print`, `sans`, `sheet`, `stamp`, `sticky` |
+| 画面の出典 | 出典：Brown (2003, Psychological Bulletin)、Cleary ら (2012, Consciousness and Cognition)、Cleary & Claxton (2018, Psychological Science)、Urquhart, O\ |
+
+台本（ナレーションの全文）:
+
+1. 初めての場所なのに、来たことがある気がする。予知？　いいえ。それは、あなたの記憶が、自分のまちがいに気づいた瞬間なのかもしれません。
+2. デジャヴを経験したことがある人は、六割ほど。十五歳から二十五歳に一番多く、年をとるにつれて減っていきます。
+3. 疲れているときや、ストレスがあるときにも、起きやすいとされます。
+4. 二千十二年、アメリカのコロラド州立大学は、ゲームで作った部屋を、次々に人に見せました。
+5. 見た目はまったく違うのに、家具の配置だけが、前に見て忘れた部屋と同じ。そのとき、デジャヴが一番多く起きたのです。
+6. 「この先、何が起きるか分かる」。そんな感じも、よく一緒に来ます。
+7. 二千十八年の実験では、その予感がした人は、自信満々でした。でも実際には、当たっていませんでした。
+8. イギリスの研究では、デジャヴの最中、記憶のくい違いを調べる脳の場所が働いていました。「なじみがある」と「覚えがない」の、ぶつかり合いです。
+9. デジャヴは、予知でも、不思議な力でもない。あなたの脳が、記憶のまちがいに気づいた合図です。
+
