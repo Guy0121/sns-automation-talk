@@ -1,0 +1,35 @@
+{
+  "images": {
+    "room": {
+      "file": "room.jpg",
+      "sha256": "676df8386a276616caea21e6da6dd75c41142843040d0324bbac61541d772f09",
+      "bytes": 740967,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "586edd36c9467ba1ac0760939dd3fdd1247ff4ff3452c96830da28ad4eabf87b",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-13T11:14:59+09:00"
+    },
+    "chair": {
+      "file": "chair.jpg",
+      "sha256": "a0892773f9cf28c960b9d87039b38e275cfca7fe067d790cb9deedcaf0dfde2e",
+      "bytes": 532932,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "b8d321936398a316cafd6f8b7a5be0e15c46d7ca97bde5953fa9289208985091",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-13T11:15:13+09:00",
+      "cutout_file": "chair.cutout.png",
+      "cutout_sha256": "90f74e55340280b96d5417244257ffbdac8ae109f5e10065e04b98cfb5ad7e4f"
+    }
+  },
+  "request_id": "vox-dejavu-parts-v1",
+  "project": "vox-dejavu",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
