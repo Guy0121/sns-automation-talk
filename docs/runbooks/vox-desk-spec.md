@@ -334,6 +334,12 @@ y=1920  └───────────────────────
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
 
+## 11.6 見た目のバリエーション（2026-12-13 試作、`docs/vox-handover/FORMATS.md`）
+
+`DESK.define` に足した設定（指定しなければ今までと同じ）：`motion`（揺れの強さ、2 以上でパンチ文字ごとにカメラが寄る）、`deskColor`（単色の背景、`paper` を省く）、`theme: 'kinetic' | 'board' | 'telop'`（見出しの字体・色）。パンチ文字の `cls: 'telop'`（`'telop red'`）と `cls: 'chalk'`（`'chalk yel'`）。試作は `promos/fmt-kinetic`・`fmt-board`・`fmt-telop`（音声は vox-lottery のものをローカルにコピーして使う。`narration/` と `build/vo_tight.wav` はコミットしない）。
+
+**エンジン予約の id**：`stage desk hd h1 h2 ul ulp sub subt foot veil pun flash grain vig` は場面の中で使わない（使うとエンジンがそれを掴んで、見出しが消えたりマーカーがずれる。2026-12-13 から sheet／render でエラーを出す）。
+
 ## 12. 作り方（手順）
 
 ```bash

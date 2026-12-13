@@ -159,6 +159,7 @@
 
   const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [], puns: [] };
   const BT = () => S.def.style === 'beat';
+  const MO = () => S.def.motion || 1;   /* camera energy: 1 = standard beat style, 2 = "グワングワン" */
   const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
   function sceneTimes() {
     const lines = S.T.lines, defs = S.def.scenes;
@@ -250,16 +251,17 @@
     const wa = BT() ? .22 : .45, wb = BT() ? .16 : .3;
     if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after (beat: .22 / .16) */
       const a = sc.t0 - wa, b = sc.t0 + wb;
-      if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
+      if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * MO() * Math.sin(Math.PI * f); r = .8 * MO() * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
     }
     if (i < S.scenes.length - 1) {
       const nx = S.scenes[i + 1], a = nx.t0 - wa;
-      if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+      if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * MO() * Math.sin(Math.PI * f); r = .8 * MO() * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
     }
     if (BT()) {   /* bump on the kicks the music actually plays (eighths 0 and 3 of each bar), a small tilt on the snares (2 and 6) */
       const q = GB() / 2, e = Math.floor(t / q);
-      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 0 || m === 3) { s *= 1 + .03 * Math.exp(-(t - ek * q) / .09); break; } }
-      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 2 || m === 6) { r += (m === 2 ? .5 : -.5) * Math.exp(-(t - ek * q) / .07); break; } }
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 0 || m === 3) { s *= 1 + .03 * MO() * Math.exp(-(t - ek * q) / .09); break; } }
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 2 || m === 6) { r += (m === 2 ? .5 : -.5) * MO() * Math.exp(-(t - ek * q) / .07); break; } }
+      if (MO() > 1) for (const p of S.puns) { const u = t - p.t; if (p.style !== 'hold' && u >= 0 && u < .6) { s *= 1 + .045 * (MO() - 1) * Math.exp(-u / .12); r += 1.1 * (MO() - 1) * Math.sin(u * 42) * Math.exp(-u / .1); } }   /* motion > 1: the camera punches in when a word slams */
     }
     const o = S.def.outro;
     if (o) {   /* pull back over the whole desk */
@@ -366,7 +368,9 @@
       <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
       <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="veil"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
     if (def.style === 'beat') $('stage').classList.add('beat');
-    $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
+    if (def.theme) $('stage').classList.add('th-' + def.theme);   /* format variations: kinetic / board / telop */
+    if (def.deskColor) { $('desk').style.backgroundColor = def.deskColor; $('stage').style.background = def.deskColor; }
+    if (def.paper) $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
     $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;
     S.T = await (await fetch(def.timing || 'timing.json', { cache: 'no-store' })).json();
     if (S.T.lines.length !== def.subs.length) throw new Error('timing/subs mismatch');
@@ -379,6 +383,9 @@
       if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + (BT() ? .25 : .65)), { dur: BT() ? .2 : .45, gain: .55 });
       def.scenes[i].build(makeScene(sc), H);
     });
+    /* ids the engine looks up with $(): a scene element with the same id steals it (2026-12-13: hatch ids h1/h2 hid the headline) */
+    for (const id of ['stage', 'desk', 'hd', 'h1', 'h2', 'ul', 'ulp', 'sub', 'subt', 'foot', 'veil', 'pun', 'flash', 'grain', 'vig'])
+      if ($('desk').querySelector('#' + id)) console.error(`scene uses reserved id "${id}" (the engine's own element); rename it`);
     if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
     if (def.hook != null) ev('boom', .2, { gain: .9 });
     if (BT()) ev('scratch', 0, { gain: .9 });

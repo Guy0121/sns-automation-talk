@@ -42,3 +42,24 @@ html,body{margin:0;background:#000}
 .beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
 .beat #subt .ck{display:block;width:fit-content;margin:0 auto;transform-origin:50% 60%;line-height:1.5;padding:0;box-shadow:none;background:none;max-width:none}
 .beat #subt .ck.now{background:linear-gradient(transparent 58%,rgba(255,216,74,.9) 58%)}
+
+/* telop: Japanese variety-show caption band (punch cls 'telop'; colour via o.color = band colour) */
+.pun.telop .o{-webkit-text-stroke:0;color:transparent;padding:.08em .35em}
+.pun.telop .f{color:#1B1B1B!important;background:#FFD84A;padding:.08em .35em;box-shadow:12px 12px 0 #1B1B1B;transform:skewX(-8deg)}
+.pun.telop.red .f{background:#E5332A;color:#fff!important}
+.pun.chalk .o{-webkit-text-stroke:0;color:transparent}
+.pun.chalk .f{color:#F4F1E6!important;font-family:'Zen Kaku Gothic New',sans-serif;text-shadow:0 0 2px rgba(255,255,255,.5)}
+.pun.chalk.yel .f{color:#F6D55C!important}
+
+/* format themes (2026-12-13 variations) */
+.th-kinetic #h1{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#1B1B1B}
+.th-kinetic #h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#1B1B1B;font-size:92px}
+.th-kinetic #foot{color:#1B1B1B}
+.th-board #h1{font-family:'Klee One',sans-serif;font-weight:600;color:#E9E4D4}
+.th-board #h2{font-family:'Klee One',sans-serif;font-weight:600;color:#F6D55C;font-size:90px}
+.th-board #foot{color:#C9C4B4}
+.th-board #grain{opacity:.35}
+.th-telop #h1{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:10px #1B1B1B;paint-order:stroke fill}
+.th-telop #h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#FFD84A;-webkit-text-stroke:14px #1B1B1B;paint-order:stroke fill;font-size:92px}
+.th-telop #foot{color:#ddd}
+.th-telop #ul{display:none}

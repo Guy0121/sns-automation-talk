@@ -338,6 +338,12 @@ y=1920  └───────────────────────
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
 
+## 11.6 見た目のバリエーション（2026-12-13 試作、`docs/vox-handover/FORMATS.md`）
+
+`DESK.define` に足した設定（指定しなければ今までと同じ）：`motion`（揺れの強さ、2 以上でパンチ文字ごとにカメラが寄る）、`deskColor`（単色の背景、`paper` を省く）、`theme: 'kinetic' | 'board' | 'telop'`（見出しの字体・色）。パンチ文字の `cls: 'telop'`（`'telop red'`）と `cls: 'chalk'`（`'chalk yel'`）。試作は `promos/fmt-kinetic`・`fmt-board`・`fmt-telop`（音声は vox-lottery のものをローカルにコピーして使う。`narration/` と `build/vo_tight.wav` はコミットしない）。
+
+**エンジン予約の id**：`stage desk hd h1 h2 ul ulp sub subt foot veil pun flash grain vig` は場面の中で使わない（使うとエンジンがそれを掴んで、見出しが消えたりマーカーがずれる。2026-12-13 から sheet／render でエラーを出す）。
+
 ## 12. 作り方（手順）
 
 ```bash
@@ -636,6 +642,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
 
   const S = { def: null, T: null, scenes: [], pieces: [], anims: [], events: [], draws: [], shows: [], boil: [], puns: [] };
   const BT = () => S.def.style === 'beat';
+  const MO = () => S.def.motion || 1;   /* camera energy: 1 = standard beat style, 2 = "グワングワン" */
   const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
   function sceneTimes() {
     const lines = S.T.lines, defs = S.def.scenes;
@@ -727,16 +734,17 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
     const wa = BT() ? .22 : .45, wb = BT() ? .16 : .3;
     if (i > 0) {   /* travel from the previous area: starts .45 s before the cut, lands .3 s after (beat: .22 / .16) */
       const a = sc.t0 - wa, b = sc.t0 + wb;
-      if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
+      if (t < b) { const f = EI(C((t - a) / (b - a))), [px, py] = pos(S.scenes[i - 1]); x = L(px, x, f); y = L(py, y, f); s = 1 - .07 * MO() * Math.sin(Math.PI * f); r = .8 * MO() * Math.sin(Math.PI * f) * (x > px ? 1 : -1); }
     }
     if (i < S.scenes.length - 1) {
       const nx = S.scenes[i + 1], a = nx.t0 - wa;
-      if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * Math.sin(Math.PI * f); r = .8 * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
+      if (t >= a) { const f = EI(C((t - a) / (wa + wb))), [qx, qy] = pos(nx); x = L(x, qx, f); y = L(y, qy, f); s = 1 - .07 * MO() * Math.sin(Math.PI * f); r = .8 * MO() * Math.sin(Math.PI * f) * (qx > x ? 1 : -1); }
     }
     if (BT()) {   /* bump on the kicks the music actually plays (eighths 0 and 3 of each bar), a small tilt on the snares (2 and 6) */
       const q = GB() / 2, e = Math.floor(t / q);
-      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 0 || m === 3) { s *= 1 + .03 * Math.exp(-(t - ek * q) / .09); break; } }
-      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 2 || m === 6) { r += (m === 2 ? .5 : -.5) * Math.exp(-(t - ek * q) / .07); break; } }
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 0 || m === 3) { s *= 1 + .03 * MO() * Math.exp(-(t - ek * q) / .09); break; } }
+      for (let k = 0; k < 8; k++) { const ek = e - k, m = ((ek % 8) + 8) % 8; if (m === 2 || m === 6) { r += (m === 2 ? .5 : -.5) * MO() * Math.exp(-(t - ek * q) / .07); break; } }
+      if (MO() > 1) for (const p of S.puns) { const u = t - p.t; if (p.style !== 'hold' && u >= 0 && u < .6) { s *= 1 + .045 * (MO() - 1) * Math.exp(-u / .12); r += 1.1 * (MO() - 1) * Math.sin(u * 42) * Math.exp(-u / .1); } }   /* motion > 1: the camera punches in when a word slams */
     }
     const o = S.def.outro;
     if (o) {   /* pull back over the whole desk */
@@ -843,7 +851,9 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       <div id="hd"><div id="h1"></div><div id="h2"></div><svg id="ul" width="960" height="320" viewBox="0 0 960 320"></svg></div>
       <div id="sub"><span id="subt"></span></div><div id="foot"></div><div id="veil"></div><div id="pun"></div><div id="flash"></div><div id="grain"></div><div id="vig"></div>`;
     if (def.style === 'beat') $('stage').classList.add('beat');
-    $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
+    if (def.theme) $('stage').classList.add('th-' + def.theme);   /* format variations: kinetic / board / telop */
+    if (def.deskColor) { $('desk').style.backgroundColor = def.deskColor; $('stage').style.background = def.deskColor; }
+    if (def.paper) $('desk').style.backgroundImage = `radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.18),transparent 70%),radial-gradient(70% 50% at 80% 70%,rgba(120,90,50,.10),transparent 70%),url(${def.paper})`;
     $('desk').style.backgroundSize = `100% 100%,100% 100%,${AW}px ${AH}px`;
     S.T = await (await fetch(def.timing || 'timing.json', { cache: 'no-store' })).json();
     if (S.T.lines.length !== def.subs.length) throw new Error('timing/subs mismatch');
@@ -856,6 +866,9 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       if (def.scenes[i].head && def.scenes[i].head[1].includes('<u>')) ev('marker', snap(sc.t0 + (BT() ? .25 : .65)), { dur: BT() ? .2 : .45, gain: .55 });
       def.scenes[i].build(makeScene(sc), H);
     });
+    /* ids the engine looks up with $(): a scene element with the same id steals it (2026-12-13: hatch ids h1/h2 hid the headline) */
+    for (const id of ['stage', 'desk', 'hd', 'h1', 'h2', 'ul', 'ulp', 'sub', 'subt', 'foot', 'veil', 'pun', 'flash', 'grain', 'vig'])
+      if ($('desk').querySelector('#' + id)) console.error(`scene uses reserved id "${id}" (the engine's own element); rename it`);
     if (def.outro) ev('swell', S.outroAt - .6, { dur: 1.2, gain: .8 });
     if (def.hook != null) ev('boom', .2, { gain: .9 });
     if (BT()) ev('scratch', 0, { gain: .9 });
@@ -920,6 +933,27 @@ html,body{margin:0;background:#000}
 .beat #sub #subt{font-size:44px;letter-spacing:.02em;display:inline-block}
 .beat #subt .ck{display:block;width:fit-content;margin:0 auto;transform-origin:50% 60%;line-height:1.5;padding:0;box-shadow:none;background:none;max-width:none}
 .beat #subt .ck.now{background:linear-gradient(transparent 58%,rgba(255,216,74,.9) 58%)}
+
+/* telop: Japanese variety-show caption band (punch cls 'telop'; colour via o.color = band colour) */
+.pun.telop .o{-webkit-text-stroke:0;color:transparent;padding:.08em .35em}
+.pun.telop .f{color:#1B1B1B!important;background:#FFD84A;padding:.08em .35em;box-shadow:12px 12px 0 #1B1B1B;transform:skewX(-8deg)}
+.pun.telop.red .f{background:#E5332A;color:#fff!important}
+.pun.chalk .o{-webkit-text-stroke:0;color:transparent}
+.pun.chalk .f{color:#F4F1E6!important;font-family:'Zen Kaku Gothic New',sans-serif;text-shadow:0 0 2px rgba(255,255,255,.5)}
+.pun.chalk.yel .f{color:#F6D55C!important}
+
+/* format themes (2026-12-13 variations) */
+.th-kinetic #h1{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#1B1B1B}
+.th-kinetic #h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#1B1B1B;font-size:92px}
+.th-kinetic #foot{color:#1B1B1B}
+.th-board #h1{font-family:'Klee One',sans-serif;font-weight:600;color:#E9E4D4}
+.th-board #h2{font-family:'Klee One',sans-serif;font-weight:600;color:#F6D55C;font-size:90px}
+.th-board #foot{color:#C9C4B4}
+.th-board #grain{opacity:.35}
+.th-telop #h1{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:10px #1B1B1B;paint-order:stroke fill}
+.th-telop #h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;color:#FFD84A;-webkit-text-stroke:14px #1B1B1B;paint-order:stroke fill;font-size:92px}
+.th-telop #foot{color:#ddd}
+.th-telop #ul{display:none}
 ```
 
 ## `promos/vox-shorts/engine/geo.js`
