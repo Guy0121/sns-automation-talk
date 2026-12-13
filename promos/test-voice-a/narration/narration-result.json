@@ -1,0 +1,32 @@
+{
+  "request_id": "test-voice-a-v1",
+  "project": "test-voice-a",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "日本語の解説ショート動画のナレーター。各行の演技指示に従って、同じ文を違う演技で読み分ける。",
+  "request_sha256": "5fa75a2094d318d0c8952a8d655368285518d526d5557c64f9a0148d000148e0",
+  "narration_sha256": "c63f502822bb86954a4d01ef7d704d08f72ef9a269981287a1d041d39cb93708",
+  "generated_audio_seconds": 23.75,
+  "wav_seconds": 23.75,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 24,
+  "monthly_reserved_after_request": 2613.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-13T22:16:59+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
