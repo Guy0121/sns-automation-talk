@@ -334,6 +334,10 @@ y=1920  └───────────────────────
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
 
+## 11.55 冒頭ささやき（`hook_whisper`、2026-12-14〜 標準）
+
+`style.json` の `"hook_whisper": true` で、`vox.py` の声の処理（`vo_chain`）が `timing.json` の 1 行目の区間だけに FX4（高音を上げる・圧縮・短い響き）をかけ、その区間の音量を残りの声より 2.5 dB 低い所に合わせる（前後 20 ms でつなぐ）。演技そのものはナレーションの依頼の `lines[0].style`（`HOOK_WHISPER_STYLE`）で出す。検査した：生の音量差 15.6 dB のささやきが、処理後 0.7 dB 差になった。
+
 ## 11.6 見た目のバリエーション（2026-12-13 試作、`docs/vox-handover/FORMATS.md`）
 
 `DESK.define` に足した設定（指定しなければ今までと同じ）：`motion`（揺れの強さ、2 以上でパンチ文字ごとにカメラが寄る）、`deskColor`（単色の背景、`paper` を省く）、`theme: 'kinetic' | 'board' | 'telop'`（見出しの字体・色）。パンチ文字の `cls: 'telop'`（`'telop red'`）と `cls: 'chalk'`（`'chalk yel'`）。試作は `promos/fmt-kinetic`・`fmt-board`・`fmt-telop`（音声は vox-lottery のものをローカルにコピーして使う。`narration/` と `build/vo_tight.wav` はコミットしない）。

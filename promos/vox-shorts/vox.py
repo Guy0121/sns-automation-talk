@@ -513,6 +513,41 @@ def compress(x, thr_db=-22, ratio=2.5, att=0.008, rel=0.12):
     return x * 10 ** (-(over * (1 - 1 / ratio)) / 20)
 
 
+HOOK_WHISPER_STYLE = ("耳元でささやく。秘密を打ち明けるように、低く小さな声で、息まじりに。"
+                      "ゆっくりすぎず、言葉ははっきり聞き取れるように。")
+WHISPER_FX = "highshelf=f=6000:g=5,acompressor=threshold=-28dB:ratio=4:makeup=4,aecho=0.6:0.3:12:0.2"
+
+
+def hook_whisper(v, line, below_db=2.5):
+    """Owner 2026-12-14 「今後は冒頭囁きで行こう」: line 1 is read as a whisper (lines[0].style in the narration request).
+    Here: close-mic treatment (FX4) on that line only, then level it to `below_db` under the rest of the voice."""
+    import tempfile
+    a, b = max(0, int((line[0] - 0.05) * SR)), min(len(v), int((line[1] + 0.12) * SR))
+    seg = v[a:b].copy()
+    if len(seg) < SR // 4:
+        return v
+    with tempfile.TemporaryDirectory() as td:
+        src, dst = Path(td) / "a.wav", Path(td) / "b.wav"
+        wavfile.write(src, SR, (np.clip(seg, -1, 1) * 32767).astype(np.int16))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-af", f"{WHISPER_FX},atrim=0:{len(seg) / SR:.6f}",
+                        "-ac", "1", "-ar", str(SR), str(dst)], check=True)
+        _, w = wavfile.read(dst)
+    w = w.astype(np.float64) / 32768
+    w = np.concatenate([w, np.zeros(max(0, len(seg) - len(w)))])[:len(seg)]
+    rest = np.concatenate([v[:a], v[b:]])
+    rms = lambda x: math.sqrt(float(np.mean(x[np.abs(x) > 0.01] ** 2))) if np.any(np.abs(x) > 0.01) else 0.0
+    rw, rr = rms(w), rms(rest)
+    if rw > 0 and rr > 0:
+        w *= rr / rw * 10 ** (-below_db / 20)
+    f = int(0.02 * SR)
+    ramp = np.linspace(0, 1, f)
+    w[:f] = w[:f] * ramp + seg[:f] * (1 - ramp)
+    w[-f:] = w[-f:] * ramp[::-1] + seg[-f:] * (1 - ramp[::-1])
+    out = v.copy()
+    out[a:b] = np.clip(w, -1, 1)
+    return out
+
+
 def vo_chain(P, D):
     tim = json.loads((P / "film" / "timing.json").read_text(encoding="utf-8"))
     sr, v = wavfile.read(P / (tim["tight"]["file"] if tim.get("tight") else "narration/narration.wav"))
@@ -523,6 +558,8 @@ def vo_chain(P, D):
     v = v[s0:] if s0 >= 0 else np.concatenate([np.zeros(-s0), v])
     N = int(D * SR)
     v = np.concatenate([v, np.zeros(max(0, N - len(v)))])[:N]
+    if style_of(P).get("hook_whisper") and tim.get("lines"):
+        v = hook_whisper(v, tim["lines"][0])
     v = hp(v, 75)
     v = v + 0.25 * bp(v, 2500, 6000)     # gentle presence lift
     v = compress(v)

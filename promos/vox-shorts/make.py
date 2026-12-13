@@ -73,6 +73,9 @@ def check(slug):
             total = sum(gi.PRICE_USD[req["model"]][i.get("image_size", req["image_size"])] for i in req["images"])
             print(f"{f.name}: {len(req['images'])} images, estimated USD {total:.3f}")
         else:
+            sty = json.loads((P / "style.json").read_text(encoding="utf-8")) if (P / "style.json").exists() else {}
+            if sty.get("hook_whisper") and "ささや" not in req["lines"][0].get("style", ""):
+                raise SystemExit(f"{f.name}: style.json has hook_whisper but lines[0].style has no whisper direction (owner 2026-12-14)")
             chars = sum(len(re.sub(r"[、。？！\s]", "", ln["text"])) for ln in req["lines"])
             print(f"{f.name}: {len(req['lines'])} lines, {chars} chars, reserve {req['duration_seconds']} s (about {chars / 5.5 + len(req['lines']):.0f} s spoken)")
     print("ok")

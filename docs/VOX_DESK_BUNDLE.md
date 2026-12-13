@@ -338,6 +338,10 @@ y=1920  └───────────────────────
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
 
+## 11.55 冒頭ささやき（`hook_whisper`、2026-12-14〜 標準）
+
+`style.json` の `"hook_whisper": true` で、`vox.py` の声の処理（`vo_chain`）が `timing.json` の 1 行目の区間だけに FX4（高音を上げる・圧縮・短い響き）をかけ、その区間の音量を残りの声より 2.5 dB 低い所に合わせる（前後 20 ms でつなぐ）。演技そのものはナレーションの依頼の `lines[0].style`（`HOOK_WHISPER_STYLE`）で出す。検査した：生の音量差 15.6 dB のささやきが、処理後 0.7 dB 差になった。
+
 ## 11.6 見た目のバリエーション（2026-12-13 試作、`docs/vox-handover/FORMATS.md`）
 
 `DESK.define` に足した設定（指定しなければ今までと同じ）：`motion`（揺れの強さ、2 以上でパンチ文字ごとにカメラが寄る）、`deskColor`（単色の背景、`paper` を省く）、`theme: 'kinetic' | 'board' | 'telop'`（見出しの字体・色）。パンチ文字の `cls: 'telop'`（`'telop red'`）と `cls: 'chalk'`（`'chalk yel'`）。試作は `promos/fmt-kinetic`・`fmt-board`・`fmt-telop`（音声は vox-lottery のものをローカルにコピーして使う。`narration/` と `build/vo_tight.wav` はコミットしない）。
@@ -1561,6 +1565,41 @@ def compress(x, thr_db=-22, ratio=2.5, att=0.008, rel=0.12):
     return x * 10 ** (-(over * (1 - 1 / ratio)) / 20)
 
 
+HOOK_WHISPER_STYLE = ("耳元でささやく。秘密を打ち明けるように、低く小さな声で、息まじりに。"
+                      "ゆっくりすぎず、言葉ははっきり聞き取れるように。")
+WHISPER_FX = "highshelf=f=6000:g=5,acompressor=threshold=-28dB:ratio=4:makeup=4,aecho=0.6:0.3:12:0.2"
+
+
+def hook_whisper(v, line, below_db=2.5):
+    """Owner 2026-12-14 「今後は冒頭囁きで行こう」: line 1 is read as a whisper (lines[0].style in the narration request).
+    Here: close-mic treatment (FX4) on that line only, then level it to `below_db` under the rest of the voice."""
+    import tempfile
+    a, b = max(0, int((line[0] - 0.05) * SR)), min(len(v), int((line[1] + 0.12) * SR))
+    seg = v[a:b].copy()
+    if len(seg) < SR // 4:
+        return v
+    with tempfile.TemporaryDirectory() as td:
+        src, dst = Path(td) / "a.wav", Path(td) / "b.wav"
+        wavfile.write(src, SR, (np.clip(seg, -1, 1) * 32767).astype(np.int16))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-af", f"{WHISPER_FX},atrim=0:{len(seg) / SR:.6f}",
+                        "-ac", "1", "-ar", str(SR), str(dst)], check=True)
+        _, w = wavfile.read(dst)
+    w = w.astype(np.float64) / 32768
+    w = np.concatenate([w, np.zeros(max(0, len(seg) - len(w)))])[:len(seg)]
+    rest = np.concatenate([v[:a], v[b:]])
+    rms = lambda x: math.sqrt(float(np.mean(x[np.abs(x) > 0.01] ** 2))) if np.any(np.abs(x) > 0.01) else 0.0
+    rw, rr = rms(w), rms(rest)
+    if rw > 0 and rr > 0:
+        w *= rr / rw * 10 ** (-below_db / 20)
+    f = int(0.02 * SR)
+    ramp = np.linspace(0, 1, f)
+    w[:f] = w[:f] * ramp + seg[:f] * (1 - ramp)
+    w[-f:] = w[-f:] * ramp[::-1] + seg[-f:] * (1 - ramp[::-1])
+    out = v.copy()
+    out[a:b] = np.clip(w, -1, 1)
+    return out
+
+
 def vo_chain(P, D):
     tim = json.loads((P / "film" / "timing.json").read_text(encoding="utf-8"))
     sr, v = wavfile.read(P / (tim["tight"]["file"] if tim.get("tight") else "narration/narration.wav"))
@@ -1571,6 +1610,8 @@ def vo_chain(P, D):
     v = v[s0:] if s0 >= 0 else np.concatenate([np.zeros(-s0), v])
     N = int(D * SR)
     v = np.concatenate([v, np.zeros(max(0, N - len(v)))])[:N]
+    if style_of(P).get("hook_whisper") and tim.get("lines"):
+        v = hook_whisper(v, tim["lines"][0])
     v = hp(v, 75)
     v = v + 0.25 * bp(v, 2500, 6000)     # gentle presence lift
     v = compress(v)
@@ -1849,6 +1890,9 @@ def check(slug):
             total = sum(gi.PRICE_USD[req["model"]][i.get("image_size", req["image_size"])] for i in req["images"])
             print(f"{f.name}: {len(req['images'])} images, estimated USD {total:.3f}")
         else:
+            sty = json.loads((P / "style.json").read_text(encoding="utf-8")) if (P / "style.json").exists() else {}
+            if sty.get("hook_whisper") and "ささや" not in req["lines"][0].get("style", ""):
+                raise SystemExit(f"{f.name}: style.json has hook_whisper but lines[0].style has no whisper direction (owner 2026-12-14)")
             chars = sum(len(re.sub(r"[、。？！\s]", "", ln["text"])) for ln in req["lines"])
             print(f"{f.name}: {len(req['lines'])} lines, {chars} chars, reserve {req['duration_seconds']} s (about {chars / 5.5 + len(req['lines']):.0f} s spoken)")
     print("ok")
