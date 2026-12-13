@@ -333,7 +333,7 @@ y=1920  └───────────────────────
 | 見出し | 2 行目が 1.7 倍からスラム、1 行目は左から滑り込む。マーカーは 0.25 秒後 |
 | パンチ文字 | `s.punch('言葉', s.line(i, 秒), { x, y, size, color, style: 'slam'\|'pop', dur })`。画面座標（机ではない）に、白フチの極太ゴシック（Zen Kaku Gothic New 900）を 2.4 倍から叩きつけ、揺れて止まり、1.2 秒で抜ける。`hit` が自動で鳴る。**既定の色は黒（2026-12-11〜、オーナー「余計な赤いテキストが出過ぎ」）。1 本に 2〜3 個まで、赤は答えの 1 語だけ（`color: RED`）**。動きは文字ではなく図解で出す。字幕（y 1452〜）と重ならない y 1150〜1300 が基本 |
 | 見出し `head` | `head[0]`（上の小さい行）は文字としてそのまま出る（`<u>` を書くと `<u>` と表示される）。マーカー `<u>…</u>` は `head[1]` にだけ書く（2026-12-12、3 作品で同じ間違いがあったため明記） |
-| 冒頭（cold open） | `s.punch(問い, 0, { style: 'hold', veil: true, dur: 2.0, y: 900, size: 150 })`：0 フレーム目から全面に問い（1 行 7 字以内、白フチ黒文字）。紙色の幕（`#veil`、不透明度 .88）で机を隠し、拍ごとに 4% 弾み、`dur` を拍の整数倍に丸めた最後の 0.2 秒で上へ飛んで消える。`hit` で始まり、抜けに `swish` |
+| 冒頭（cold open） | `s.punch(問い, 0, { style: 'hold', veil: true, dur: 2.0, y: 900, size: 150 })`：0 フレーム目から全面に問い（1 行 7 字以内、白フチ黒文字）。紙色の幕（`#veil`、`veil: true` は不透明度 .88、数で指定もできる。2026-12-13〜 の標準は `veil: .45, y: 1180` で写真の上半分を見せたまま下に問い）で机を隠し、拍ごとに 4% 弾み、`dur` を拍の整数倍に丸めた最後の 0.2 秒で上へ飛んで消える。`hit` で始まり、抜けに `swish` |
 | 字幕 | 手で入れた改行ごとに、声がそこに来たら弾んで出る（文字数で配分）。いま読んでいる行に黄色のマーカー。画面に出るのは声が来た行だけ、最新の 2 行まで（まだ読んでいない行の空白で字幕帯が膨らまない。2026-12-11〜） |
 
 例：`promos/vox-copy2`（vox-copy のビート版）。
@@ -701,7 +701,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
         const sz = o.size || 150, col = o.color || INK;   /* ink by default; red only when asked (owner 2026-12-11: too much red text) */
         el.innerHTML = `<span class="o" style="font-size:${sz}px">${text}</span><span class="f" style="font-size:${sz}px;color:${col}">${text}</span>`;
         $('pun').appendChild(el);
-        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam', veil: !!o.veil };
+        const p = { el, t, dur: o.dur || 1.2, x: o.x ?? 540, y: o.y ?? 900, rot: o.rot ?? (S.puns.length % 2 ? 4 : -4), style: o.style || 'slam', veil: o.veil === true ? .88 : (+o.veil || 0) };   /* veil: true = .88, or a number (e.g. .5 keeps the photo visible behind the question) */
         S.puns.push(p);
         if (p.style === 'hold') { p.dur = Math.max(1, Math.round((o.dur || 1.6) / GB())) * GB(); if (o.sfx !== false) { ev('hit', t, { gain: .8 }); ev('swish', t + p.dur - .2, { gain: .9 }); } }   /* cold open: on screen from frame 0, flies off on a beat */
         else if (o.sfx !== false) ev(o.sfx || (p.style === 'pop' ? 'pop' : 'hit'), t, { gain: o.gain ?? .9 });
@@ -787,7 +787,7 @@ promos/<slug>/        film/, generated-images/, narration/, archival/, print.jso
       if (p.style === 'hold') {   /* cold open: full size from frame 0 (the feed decides in the first second), a beat bump, then off */
         const out = C((u - (p.dur - .2)) / .2), q = GB(), b = 1 + .04 * Math.exp(-((u % q)) / .09);
         tf(p.el, `translate(${p.x}px,${(p.y - 260 * EI(out)).toFixed(1)}px) translate(-50%,-50%) rotate(${p.rot}deg) scale(${(b * (1 + .5 * out)).toFixed(4)})`);
-        p.el.style.opacity = (1 - out).toFixed(3); if (p.veil) veil = Math.max(veil, .88 * (1 - out)); continue;
+        p.el.style.opacity = (1 - out).toFixed(3); if (p.veil) veil = Math.max(veil, p.veil * (1 - out)); continue;
       }
       const ina = p.style === 'pop' ? 1.6 : 2.4, k = C(u / .14), sIn = u < .14 ? L(ina, .92, EO(k)) : L(.92, 1, EO(C((u - .14) / .1)));
       const out = C((u - (p.dur - .16)) / .16), sh = u < .22 ? Math.sin(u * 95) * 9 * (1 - u / .22) : 0;
