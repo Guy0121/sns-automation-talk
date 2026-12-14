@@ -1,0 +1,22 @@
+{
+  "project": "vox-marshmallow",
+  "request_id": "vox-marshmallow-parts-v1",
+  "artifact_name": "vox-marshmallow-parts-v1",
+  "model": "gemini-nano-banana-2.1",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "mime_type": "image/jpeg",
+  "style": "A single straight documentary photograph to be printed and cut out by hand later: one continuous real photo that fills the whole frame edge to edge. Not a collage, no torn or layered paper, no frame, border, mat or photo print edge. Natural slightly desaturated colours, soft film grain. Absolutely no text, letters, numbers, logos, signatures, watermarks, flags with symbols, people or faces anywhere in the image.",
+  "images": [
+    {
+      "id": "plate",
+      "prompt": "A single white marshmallow on a small white plate on a low child-size wooden table in a plain, quiet, empty room with a bare wall, a small metal desk bell next to the plate, soft window light from the side. No people, no hands, no text, no logos."
+    },
+    {
+      "id": "timer",
+      "aspect_ratio": "1:1",
+      "cutout": true,
+      "prompt": "A round retro mechanical kitchen timer in pale cream colour with a plain dial without any numbers or text, seen from the front. Only the timer, no text, no logos."
+    }
+  ]
+}
