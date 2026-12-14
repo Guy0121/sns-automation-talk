@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 5600,
-  "reserved_audio_seconds": 2991.0,
+  "reserved_audio_seconds": 3054.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -590,6 +590,20 @@
       "generated_at_jst": "2026-12-14T18:16:32+09:00",
       "generated_audio_seconds": 49.16,
       "narration_sha256": "bce2bc86f4ef85a10973139c4665bdd277e7ebf515bb98c8788041aa36416212"
+    },
+    {
+      "request_id": "3d-daily-20261214-seatbelt-v1",
+      "run_key": "promo:3d-science",
+      "request_sha256": "217940d220744e0680d953541329095b73031907ce0ef9bc9d96ec6df2e505ae",
+      "reserved_audio_seconds": 63,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-14T21:38:14+09:00",
+      "generated_audio_seconds": 29.71,
+      "narration_sha256": "cb6c8a34fbb97a89b69398708535b50e131b4b4457055b9438aaff4a82a782f4"
     }
   ]
 }
