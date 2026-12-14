@@ -36,7 +36,7 @@ to pin the channel ID. Delete the test video in YouTube Studio afterwards (scope
 
 ### 非公開素材から3Dショートを作る
 
-- 実装した。非公開の映像・台本・音声を扱う場合は、`Saru private 3D Short` を使う。`promos/private-shorts/<id>/job.json` に入力アーカイブの SHA-256 だけを記録し、main に1件 push する。実行ごとの `saru-transfer/<run_id>-<attempt>` に公開証明書が置かれたら、同じブランチにその証明書で暗号化した `payload.cms` を追加する。OpenSSL の CMS と AES-256-GCM を使用する。入力 tar には `base.mp4`、`meta.json`、`request.json`、確認用の公開証明書 `review.pem` を入れる。現在の編集コードは47秒の3章構成（14秒・14秒・19秒）を受け付ける。
-- 実装した。台帳とチャンネル確認は既存の処理を使う。登録済みの GitHub Secrets だけで生成と投稿を行い、平文の映像と音声はランナー内で扱う。YouTube に明示的に非公開で1本投稿し、API の公開設定を読み返す。定期投稿のキューは経由しない。
-- 検査した。ローカルで入力の整合性、映像の書き出し、既存テストを確認する。初回の実機結果は Actions と `state/<id>.json` で確認する。
-- アップロードの結果が不明な場合は、YouTube Studio と `state/<id>.json` を照合する。同じ依頼IDで自動再生成・再課金しない。
+- 実装した。`Saru private 3D Short` の手動実行を main で使う。`narrate` は登録済みシークレットでナレーションを作り、暗号化した成果物を返す。作業環境で映像と音声を合成し、`prepare` が発行する非公開の投稿セッションへ MP4 を直接送る。動画をコミットせず、定期キューも使わない。
+- 実装した。`verify` では YouTube API からチャンネルと非公開設定を読み返し、`state/<id>.json` に結果を記録する。実行入力の manifest にトークンや秘密鍵は入れない。確認用の公開証明書を使い、復号は作業環境で行う。
+- 検査した。ローカルで映像の合成・全編のデコードとワークフローの構文を確認した。実機の結果は Actions と `state/<id>.json` を参照。
+- アップロードの結果が不明な場合は、YouTube Studio と状態ファイルを照合する。同じ依頼IDで自動再生成・再課金しない。

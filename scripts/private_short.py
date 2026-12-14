@@ -1,25 +1,17 @@
 #!/usr/bin/env python3
-"""Assemble and verify a privately staged three-chapter science Short."""
+"""Assemble and verify the three-chapter science Short in a local directory."""
 
 import argparse
-import hashlib
 import json
 import math
-import os
 import re
-import shutil
 import subprocess
-import sys
-import tarfile
 import wave
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src" / "youtube_saru"))
 CHAPTERS = (0, 14, 28, 47)
-FILES = {"base.mp4", "meta.json", "request.json", "review.pem"}
 
 
 def ffmpeg(*args):
@@ -31,35 +23,6 @@ def probe(path):
         "ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)
     ])
     return json.loads(output)
-
-
-def unpack(bundle, spec, destination):
-    with bundle.open("rb") as incoming:
-        digest = hashlib.file_digest(incoming, "sha256").hexdigest()
-    if digest != json.loads(spec.read_text())["bundle_sha256"]:
-        raise ValueError("Private bundle checksum did not match the requested input")
-    destination.mkdir(mode=0o700, exist_ok=True)
-    with tarfile.open(bundle, "r:") as archive:
-        members = archive.getmembers()
-        if len(members) != len(FILES) or {m.name for m in members} != FILES:
-            raise ValueError("Unexpected files in the private media bundle")
-        for member in members:
-            maximum = 100_000_000 if member.name == "base.mp4" else 128_000
-            if not member.isfile() or not 0 < member.size <= maximum:
-                raise ValueError("Invalid private bundle member")
-            with archive.extractfile(member) as incoming, (destination / member.name).open("wb") as target:
-                shutil.copyfileobj(incoming, target)
-    meta = json.loads((destination / "meta.json").read_text())
-    if meta.get("privacy") != "private":
-        raise ValueError("Only explicitly private uploads are supported")
-    base = probe(destination / "base.mp4")
-    streams = [s for s in base["streams"] if s["codec_type"] == "video"]
-    if len(streams) != 1 or not any(s["codec_type"] == "audio" for s in base["streams"]):
-        raise ValueError("Expected one video stream and an audio bed")
-    video = streams[0]
-    if (video["width"], video["height"]) != (1080, 1920) or abs(float(base["format"]["duration"]) - CHAPTERS[-1]) > .04:
-        raise ValueError("Unexpected dimension or runtime for the science edit")
-    print("Private input verified: 1080 × 1920, 47 seconds")
 
 
 def divide_voice(path, lines):
@@ -143,40 +106,8 @@ def assemble(directory):
     print(f"Short passed decode QA: {length:.2f}s, {final.stat().st_size} bytes")
 
 
-def publish(directory, job_id):
-    import publish_queue
-    from saru_common import build_youtube, verify_channel
-
-    meta, video = publish_queue.validate(directory)
-    if meta.get("privacy") != "private":
-        raise ValueError("This workflow only accepts private videos")
-    yt = build_youtube()
-    _, channel = verify_channel(yt)
-    print(f"Channel verified: {channel}")
-    state = publish_queue.load_state(job_id) or {}
-    if state.get("status") == "started":
-        raise RuntimeError("Previous upload outcome uncertain. Check YouTube Studio before retrying.")
-    if not state.get("video_id"):
-        publish_queue.publish_one(yt, directory, meta, video)
-        state = publish_queue.load_state(job_id)
-    item, = yt.videos().list(part="snippet,status", id=state["video_id"]).execute()["items"]
-    if item["status"]["privacyStatus"] != "private" or item["snippet"]["title"] != meta["title"]:
-        raise ValueError("YouTube returned unexpected privacy or title")
-    publish_queue.save_state(job_id, {**state, "privacy": "private", "workflow_run_id": os.environ["GITHUB_RUN_ID"]})
-    print("YouTube privacy verified: private")
-    print(f"Studio: https://studio.youtube.com/video/{state['video_id']}/edit")
-
-
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["unpack", "assemble", "publish"])
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--bundle", type=Path)
-    parser.add_argument("--spec", type=Path)
     args = parser.parse_args()
-    if args.command == "unpack":
-        unpack(args.bundle, args.spec, args.directory)
-    elif args.command == "assemble":
-        assemble(args.directory)
-    else:
-        publish(args.directory, args.directory.name)
+    assemble(args.directory)
