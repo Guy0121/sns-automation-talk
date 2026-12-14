@@ -1,0 +1,35 @@
+{
+  "images": {
+    "cups": {
+      "file": "cups.jpg",
+      "sha256": "c41ad1813df82d0f83a25529760c2c21d324c58f00d909a503cc23c59a11e953",
+      "bytes": 733298,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "3931131791f108a879447a812cc9a58c8e45929a40f016c4340bc0070a939da3",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T11:13:48+09:00"
+    },
+    "watch": {
+      "file": "watch.jpg",
+      "sha256": "216759dce7a0900813b687d720c3f35efab789ed86ce719ddf8a70726cb000ac",
+      "bytes": 725732,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "e72ca8983456cb151735fe20d8aabb1e9db79e8d488536cb9547361b320b3064",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T11:14:03+09:00",
+      "cutout_file": "watch.cutout.png",
+      "cutout_sha256": "ba95c39efad42f04195aa474cac2dba02e859a18cfa6953937117880b4f86735"
+    }
+  },
+  "request_id": "vox-beast-parts-v1",
+  "project": "vox-beast",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
