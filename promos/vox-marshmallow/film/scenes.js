@@ -1,72 +1,103 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-marshmallow, desk edition, beat style, NEXT-PLAN format + whisper hook. Plan: promos/vox-marshmallow/PLAN.md.
+   Sources: Mischel, Shoda & Rodriguez (1989) Science 244 (Stanford preschool delay-of-gratification studies and follow-ups).
+   Watts, Duncan & Quan (2018) Psychological Science 29(7): 900+ children; the association with later achievement was about half the
+   original, and about two-thirds smaller again after controlling for family background and early cognitive ability.
+   Kidd, Palmeri & Aslin (2013) Cognition 126(1): 28 children; after an unreliable adult they waited about 3 minutes on average,
+   after a reliable adult about 12 minutes. Gap bars are schematic. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
+const scaleTo = (s, el, at, from, to, dur, o = {}) => {   /* horizontal bar resizes from its own left end */
+  el.style.transformBox = 'fill-box'; el.style.transformOrigin = '0% 50%';
+  if (o.sfx) s.sfx(o.sfx, at, { gain: o.gain ?? .6 });
+  s.anim(tt => { const u = C((tt - at) / dur); el.style.transform = `scaleX(${L(from, to, EO(u)).toFixed(4)})`; });
+};
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  style: 'beat',
+  bpm: 92,
+  hook: true,
+  subs: ['待てない子は、将来しくじる。\nあなたも、そう思わされて\nきましたよね。',
+    '一人きりの部屋で、お菓子を我慢できたら、\nもう一つもらえる。\n有名な実験です。',
+    '長く待てた子ほど、後の成績が良かった。\nだから、我慢は才能だと\n言われてきました。',
+    'ところが、900人を超える子どもで追試すると、\nその差はぐっと小さくなりました。',
+    'しかも、家の豊かさや、\nもともとの学力をそろえると、\n差はさらに縮みました。',
+    '別の実験では、\n約束を破られた子は3分で食べ、\n守られた子は12分待てました。',
+    'つまり答えは、ほとんどノー。\n成功とつながっていたのは、\n我慢強さより、育った環境でした。',
+    '待てなかった子は、\nダメなんじゃない。\n待つ理由が、なかっただけです。'],
+  foot: '出典：Mischel ら (1989, Science)、Watts, Duncan & Quan (2018, Psychological Science, 900人超)、Kidd, Palmeri & Aslin (2013, Cognition, 28人・平均の待ち時間)<br>成績の差の棒は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
-      s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+    { line: 0, area: [0, 0], head: ['我慢できる子は、', '本当に<u>成功</u>するのか'], build(s) {
+      s.punch('我慢できる子\n本当に\n成功する？', 0, { style: 'hold', veil: .45, dur: 2.0, y: 1180, size: 135, rot: -2 });
+      s.piece(H.print(PR('plate.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: -1.5, at: .05, w: 900 });
+      s.tape(440, 410, -5, .3, 170);
+      s.piece(H.sticky([['待てない子は', 40, 700], ['しくじる？', 62]], 460, 250, 'pink'), { x: 300, y: 1090, rot: -4, at: s.line(0, 2.1), mode: 'pop', w: 460 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['一人きりで、', 'お菓子を<u>我慢</u>'], build(s) {
+      s.piece(`<img src="${PR('timer-sticker.png')}" width="380">`, { x: 90, y: 470, rot: -7, at: s.line(1, .1), w: 380 });
+      s.piece(H.sticky([['今食べる', 40, 700], ['1個', 96]], 360, 280, 'blue'), { x: 560, y: 500, rot: 5, at: s.line(1, 1.6), mode: 'pop', w: 360 });
+      s.piece(H.sticky([['待てたら', 40, 700], ['2個', 96]], 360, 280, ''), { x: 520, y: 860, rot: -4, at: s.line(1, 2.8), mode: 'pop', w: 360 });
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 2, area: [2, 0], head: ['待てた子ほど、', '<u>成績</u>が良かった'], build(s) {
+      const W = 920, Hh = 700;
+      const inner = `${H.mono(40, 54, 'LATER GRADES', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${H.sans(60, 215, '待てなかった子', { size: 36, weight: 900 })}<rect id="g1" x="360" y="170" width="260" height="64" fill="#9AA8B0"/>
+        ${H.sans(60, 375, '長く待てた子', { size: 36, weight: 900 })}<rect id="g2" x="360" y="330" width="500" height="64" fill="${H.TEAL}"/>
+        <g id="gl" opacity="0">${H.rule(80, W - 80, 480)}${H.sans(W / 2, 590, '我慢は、才能？', { size: 64, anchor: 'middle', weight: 900 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: 1, at: s.line(2, .05), w: W });
+      s.grow($('g1'), s.line(2, .6), .5); s.grow($('g2'), s.line(2, 1.4), .8);
+      s.show($('gl'), s.line(2, 3.6), { sfx: 'thud' });
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 3, area: [3, 0], head: ['900人でやり直すと、', '差は<u>小さく</u>'], build(s) {
+      const W = 920, Hh = 700;
+      const inner = `${H.mono(40, 54, 'GAP IN LATER GRADES', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        <g id="nn" opacity="0">${H.sans(W / 2, 220, '900人超', { size: 120, anchor: 'middle', weight: 900, color: H.TEAL })}</g>
+        ${H.sans(60, 395, '昔の実験', { size: 34, weight: 900, color: '#999' })}<rect x="300" y="350" width="560" height="60" fill="#D9D2C3"/>
+        ${H.sans(60, 525, 'やり直し', { size: 34, weight: 900 })}<rect id="gp" x="300" y="480" width="560" height="60" fill="${H.TEAL}"/>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(3, .05), w: W });
+      s.show($('nn'), s.line(3, 1.0), { sfx: 'hit', gain: .6 });
+      scaleTo(s, $('gp'), s.line(3, 2.9), 1, .5, .7, { sfx: 'swish' });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 4, area: [3, 1], head: ['家の豊かさをそろえると、', '差は<u>さらに縮む</u>'], build(s) {
+      const W = 920, Hh = 700;
+      const inner = `${H.mono(40, 54, 'SAME HOMES, SAME STARTING ABILITY', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        <g id="c1" opacity="0"><rect x="70" y="110" width="360" height="90" rx="45" fill="#F3E6B8"/>${H.sans(250, 170, '家の豊かさ', { size: 40, anchor: 'middle', weight: 900 })}</g>
+        <g id="c2" opacity="0"><rect x="470" y="110" width="390" height="90" rx="45" fill="#F3E6B8"/>${H.sans(665, 170, 'もともとの学力', { size: 40, anchor: 'middle', weight: 900 })}</g>
+        ${H.sans(60, 335, '昔の実験', { size: 34, weight: 900, color: '#999' })}<rect x="300" y="290" width="560" height="60" fill="#D9D2C3"/>
+        ${H.sans(60, 465, 'そろえると', { size: 34, weight: 900 })}<rect id="gq" x="300" y="420" width="280" height="60" fill="${H.TEAL}"/>
+        <g id="gz" opacity="0">${H.sans(W / 2, 620, '我慢の差は、ほんの少し', { size: 46, anchor: 'middle', weight: 900, color: H.TEAL })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: 1, at: s.line(4, .05), w: W });
+      s.show($('c1'), s.line(4, .6), { sfx: 'pop' }); s.show($('c2'), s.line(4, 1.6), { sfx: 'pop' });
+      scaleTo(s, $('gq'), s.line(4, 3.0), 1, .33, .7, { sfx: 'swish' });
+      s.show($('gz'), s.line(4, 3.8));
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 5, area: [2, 1], head: ['約束を破られた子は、', '<u>3分</u>で食べた'], build(s) {
+      const W = 920, Hh = 700;
+      const inner = `${H.mono(40, 54, 'AVERAGE WAIT · 28 CHILDREN', { size: 17, ls: 4 })}
+        ${H.sans(60, 215, '約束を破られた', { size: 36, weight: 900 })}<rect id="w1" x="400" y="170" width="110" height="64" fill="#9AA8B0"/><g id="t1" opacity="0">${H.sans(530, 220, '3分', { size: 54, weight: 900 })}</g>
+        ${H.sans(60, 375, '約束を守られた', { size: 36, weight: 900 })}<rect id="w2" x="400" y="330" width="440" height="64" fill="${H.TEAL}"/><g id="t2" opacity="0">${H.sans(830, 440, '12分', { size: 54, weight: 900, anchor: 'end', color: H.TEAL })}</g>
+        <g id="wl" opacity="0">${H.rule(80, W - 80, 510)}${H.sans(W / 2, 610, '待てるかは、大人しだい', { size: 52, anchor: 'middle', weight: 900 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(5, .05), w: W });
+      s.grow($('w1'), s.line(5, 1.2), .4); s.show($('t1'), s.line(5, 1.9), { sfx: 'hit', gain: .5 });
+      s.grow($('w2'), s.line(5, 2.8), 1.0); s.show($('t2'), s.line(5, 4.0), { sfx: 'hit', gain: .6 });
+      s.show($('wl'), s.line(5, 4.6));
+      s.punch('約束しだい', s.line(5, 4.4), { y: 1340, size: 140 });
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 6, area: [1, 1], head: ['答えは、', 'ほとんど<u>ノー</u>'], build(s) {
+      const W = 880, Hh = 660;
+      const inner = `${H.mono(40, 54, 'THE ANSWER', { size: 17, ls: 4 })}
+        <g id="a1" opacity="0">${H.sans(W / 2, 170, '成功とつながっていたのは', { size: 46, anchor: 'middle', weight: 900 })}</g>
+        <g id="a2" opacity="0">${H.sans(W / 2, 300, '我慢強さ', { size: 64, anchor: 'middle', weight: 900, color: '#999' })}<path d="M290 280H590" stroke="${H.INK}" stroke-width="8"/></g>
+        <g id="a3" opacity="0">${H.rule(80, W - 80, 380)}${H.sans(W / 2, 510, '育った環境', { size: 96, anchor: 'middle', weight: 900 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 500, rot: -1, at: s.line(6, .05), w: W });
+      s.show($('a1'), s.line(6, 1.6), { sfx: 'hit', gain: .6 }); s.show($('a2'), s.line(6, 3.4)); s.show($('a3'), s.line(6, 4.4), { sfx: 'thud' });
+      s.punch('環境', s.line(6, 4.6), { y: 1340, size: 170, color: H.RED });
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
-      s.tape(450, 395, 4, s.line(8, .45), 170);
+    { line: 7, area: [0, 1], head: ['待てなかった子は、', '<u>ダメ</u>じゃない'], build(s) {
+      s.piece(H.print(PR('plate.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: 1.5, at: s.line(7, .05), w: 900 });
+      s.piece(H.sticky([['待つ理由が', 40, 700], ['なかった', 80]], 480, 280, ''), { x: 300, y: 1090, rot: 4, at: s.line(7, 2.6), mode: 'pop', w: 480 });
     } },
   ],
 });
