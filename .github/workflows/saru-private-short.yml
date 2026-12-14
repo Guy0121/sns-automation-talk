@@ -1,0 +1,115 @@
+name: Saru private 3D Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Generate narration, prepare an upload, or verify an uploaded video
+        type: choice
+        options: [narrate, prepare, verify]
+        required: true
+      manifest:
+        description: Request JSON and recipient public certificate. Never include a private key, token, or video.
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-38-promo-narration-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  private-short:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check "requests>=2.32,<3" google-api-python-client google-auth google-auth-httplib2
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Prepare job
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$RUNNER_TEMP/private-short"
+          mkdir -p "$dir"
+          printf '%s' "$MANIFEST" > "$dir/dispatch.json"
+          echo "STAGING=$dir" >> "$GITHUB_ENV"
+          if [[ "$MODE" != verify ]]; then
+            python scripts/private_short_relay.py stage "$dir"
+            openssl x509 -in "$dir/review.pem" -noout -checkend 120
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git pull --rebase origin main
+      - name: Generate narration without committing audio
+        if: inputs.mode == 'narrate'
+        id: narrate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GEMINI_API_KEY" ]]; then echo 'GEMINI_API_KEY is missing'; exit 1; fi
+          python scripts/gemini_38_promo_narration.py --request "$STAGING/request.json" --output-dir "$STAGING/tts"
+      - name: Persist the narration ledger
+        if: always() && steps.narrate.outcome != 'skipped' && steps.narrate.outcome != ''
+        run: |
+          set -euo pipefail
+          git add -- logs/gemini-tts-usage
+          if ! git diff --cached --quiet; then
+            git commit -m "Record private 3D Short narration usage"
+            git pull --rebase origin main
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Prepare private YouTube upload session
+        if: inputs.mode == 'prepare'
+        env:
+          SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+          SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: python scripts/private_short_relay.py prepare "$STAGING"
+      - name: Encrypt the requested result
+        if: inputs.mode != 'verify'
+        run: |
+          python scripts/private_short_relay.py package "$STAGING"
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER \
+            -in "$STAGING/relay.tar" -out "$STAGING/relay.cms" "$STAGING/review.pem"
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode != 'verify'
+        with:
+          name: saru-private-short-${{ inputs.mode }}
+          path: ${{ env.STAGING }}/relay.cms
+          retention-days: 1
+      - name: Verify private status and record the video ID
+        if: inputs.mode == 'verify'
+        env:
+          SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+          SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: |
+          set -euo pipefail
+          python scripts/private_short_relay.py verify "$STAGING"
+          git add -- state
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified private 3D Short"
+            git pull --rebase origin main
+            git push origin HEAD:refs/heads/main
+          fi
