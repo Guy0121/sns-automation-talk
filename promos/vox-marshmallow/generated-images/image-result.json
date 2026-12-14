@@ -1,0 +1,35 @@
+{
+  "images": {
+    "plate": {
+      "file": "plate.jpg",
+      "sha256": "f13c1e5ab58d3dc1bac2d0b38e72caf766128d736404d04acc02ca3ae2dfce63",
+      "bytes": 675662,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "c6b861472ad7bd5fa5578449f8c949c37ecf035371d01964acee7bbc957bd1ca",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T18:14:40+09:00"
+    },
+    "timer": {
+      "file": "timer.jpg",
+      "sha256": "471496cb0ec0fc47a3832b1ab5741764bbf3c647238c29e4c138d9425987fe9b",
+      "bytes": 604840,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "b76ebeb655bfd45e57573d82f212424ad5904d35268cd9be8c2faf9619efe538",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T18:14:53+09:00",
+      "cutout_file": "timer.cutout.png",
+      "cutout_sha256": "d2bfb624b60e3ea9ce9dacc47b3a638519fce22ff7f2aef143c7adf0173a64b6"
+    }
+  },
+  "request_id": "vox-marshmallow-parts-v1",
+  "project": "vox-marshmallow",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

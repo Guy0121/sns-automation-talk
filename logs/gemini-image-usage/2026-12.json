@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 90,
-  "reserved_usd": 3.024,
+  "reserved_images": 92,
+  "reserved_usd": 3.0912,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1474,6 +1474,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-14T16:24:15+09:00",
       "output_sha256": "9e0905f782078160dbfd629135b6d71e5a49fd8a1dba8dcd2c1eee87e458f425"
+    },
+    {
+      "key": "vox-marshmallow-parts-v1/plate",
+      "request_id": "vox-marshmallow-parts-v1",
+      "image_id": "plate",
+      "attempt": 1,
+      "run_key": "promo:vox-marshmallow",
+      "prompt_sha256": "c6b861472ad7bd5fa5578449f8c949c37ecf035371d01964acee7bbc957bd1ca",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-14T18:14:28+09:00",
+      "output_sha256": "f13c1e5ab58d3dc1bac2d0b38e72caf766128d736404d04acc02ca3ae2dfce63"
+    },
+    {
+      "key": "vox-marshmallow-parts-v1/timer",
+      "request_id": "vox-marshmallow-parts-v1",
+      "image_id": "timer",
+      "attempt": 1,
+      "run_key": "promo:vox-marshmallow",
+      "prompt_sha256": "b76ebeb655bfd45e57573d82f212424ad5904d35268cd9be8c2faf9619efe538",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-14T18:14:40+09:00",
+      "output_sha256": "471496cb0ec0fc47a3832b1ab5741764bbf3c647238c29e4c138d9425987fe9b"
     }
   ],
   "hard_limit_images": 420,
