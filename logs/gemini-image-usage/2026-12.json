@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 88,
-  "reserved_usd": 2.9568,
+  "reserved_images": 90,
+  "reserved_usd": 3.024,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1444,6 +1444,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-14T11:13:48+09:00",
       "output_sha256": "216759dce7a0900813b687d720c3f35efab789ed86ce719ddf8a70726cb000ac"
+    },
+    {
+      "key": "vox-firstsight-parts-v1/glasses",
+      "request_id": "vox-firstsight-parts-v1",
+      "image_id": "glasses",
+      "attempt": 1,
+      "run_key": "promo:vox-firstsight",
+      "prompt_sha256": "12fadf9eff3adf75b4dd1d7f19f6e6e84ac62bc7884d0bf11d0d4c59ea32fbc8",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-14T16:24:02+09:00",
+      "output_sha256": "cc0fa77701b9d83354bd25f461e39cd8383528aa5af691d21cd5f1685b2bb445"
+    },
+    {
+      "key": "vox-firstsight-parts-v1/hourglass",
+      "request_id": "vox-firstsight-parts-v1",
+      "image_id": "hourglass",
+      "attempt": 1,
+      "run_key": "promo:vox-firstsight",
+      "prompt_sha256": "36c071dcfb29543b97f3eb2a4455dc05ad1b1e4ddef9a280091b43a955abcd73",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-14T16:24:15+09:00",
+      "output_sha256": "9e0905f782078160dbfd629135b6d71e5a49fd8a1dba8dcd2c1eee87e458f425"
     }
   ],
   "hard_limit_images": 420,

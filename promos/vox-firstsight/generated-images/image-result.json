@@ -1,0 +1,35 @@
+{
+  "images": {
+    "glasses": {
+      "file": "glasses.jpg",
+      "sha256": "cc0fa77701b9d83354bd25f461e39cd8383528aa5af691d21cd5f1685b2bb445",
+      "bytes": 765529,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "12fadf9eff3adf75b4dd1d7f19f6e6e84ac62bc7884d0bf11d0d4c59ea32fbc8",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T16:24:15+09:00"
+    },
+    "hourglass": {
+      "file": "hourglass.jpg",
+      "sha256": "9e0905f782078160dbfd629135b6d71e5a49fd8a1dba8dcd2c1eee87e458f425",
+      "bytes": 677341,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "36c071dcfb29543b97f3eb2a4455dc05ad1b1e4ddef9a280091b43a955abcd73",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-14T16:24:30+09:00",
+      "cutout_file": "hourglass.cutout.png",
+      "cutout_sha256": "61b5bb7f2d5903e0309d6c392cc93a172c672ea64ec9a7a3af4aab74077e4d51"
+    }
+  },
+  "request_id": "vox-firstsight-parts-v1",
+  "project": "vox-firstsight",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
