@@ -1,0 +1,140 @@
+name: Saru private 3D Short
+
+on:
+  push:
+    branches: [main]
+    paths: ["promos/private-shorts/*/job.json"]
+
+permissions:
+  contents: write
+
+# The existing narration workflow uses this same group on main and owns the shared ledger.
+concurrency:
+  group: gemini-38-promo-narration-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  make-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: main
+      - name: Select the single request and configure the run
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mapfile -t requests < <(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'promos/private-shorts/*/job.json')
+          [[ ${#requests[@]} == 1 ]]
+          path="${requests[0]}"
+          [[ "$path" =~ ^promos/private-shorts/([a-z0-9-]{8,64})/job\.json$ ]]
+          id="${BASH_REMATCH[1]}"
+          cmp <(git show "$GITHUB_SHA:$path") "$path"
+          echo "JOB_SPEC=$path" >> "$GITHUB_ENV"
+          echo "JOB_ID=$id" >> "$GITHUB_ENV"
+          echo "STAGING=$RUNNER_TEMP/private-short/$id" >> "$GITHUB_ENV"
+          echo "TRANSFER=refs/heads/saru-transfer/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Open encrypted transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$STAGING"
+          openssl req -x509 -newkey rsa:3072 -sha256 -nodes -days 1 -subj '/CN=Saru one-time media transfer' \
+            -keyout "$STAGING/transfer.key" -out "$STAGING/certificate.pem" 2>/dev/null
+          certificate=$(git hash-object -w "$STAGING/certificate.pem")
+          tree=$(printf '100644 blob %s\tcertificate.pem\n' "$certificate" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Saru transfer public certificate for run $GITHUB_RUN_ID")
+          git push origin "$commit:$TRANSFER"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install processing and upload dependencies
+        run: |
+          python -m pip install --disable-pip-version-check "requests>=2.32,<3" "numpy>=1.26,<3" google-api-python-client google-auth google-auth-httplib2
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Verify destination and availability of narration credentials
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+          SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GEMINI_API_KEY" ]]; then echo "GEMINI_API_KEY is missing"; exit 1; fi
+          python src/youtube_saru/saru_check_and_upload.py verify
+      - name: Receive and validate encrypted input
+        run: |
+          set -euo pipefail
+          for delay in {1..156}; do
+            git fetch --no-tags --depth=1 origin "$TRANSFER"
+            if git cat-file -e 'FETCH_HEAD:payload.cms' 2>/dev/null; then
+              git show 'FETCH_HEAD:payload.cms' > "$STAGING/payload.cms"
+              break
+            fi
+            sleep 5
+          done
+          test -s "$STAGING/payload.cms"
+          openssl cms -decrypt -binary -inform DER -in "$STAGING/payload.cms" \
+            -recip "$STAGING/certificate.pem" -inkey "$STAGING/transfer.key" -out "$STAGING/input.tar"
+          python scripts/private_short.py unpack "$STAGING" --bundle "$STAGING/input.tar" --spec "$JOB_SPEC"
+      - name: Generate one continuous Japanese narration
+        id: narrate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          git pull --rebase origin main
+          cmp <(git show "$GITHUB_SHA:$JOB_SPEC") "$JOB_SPEC"
+          python scripts/gemini_38_promo_narration.py --request "$STAGING/request.json" --output-dir "$STAGING/tts"
+      - name: Record narration usage without storing the audio
+        if: always() && steps.narrate.outcome != 'skipped' && steps.narrate.outcome != ''
+        run: |
+          set -euo pipefail
+          git add -- logs/gemini-tts-usage
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Gemini TTS use for $JOB_ID"
+            git pull --rebase origin main
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Assemble and check vertical MP4
+        run: python scripts/private_short.py assemble "$STAGING"
+      - name: Encrypt the completed video for local review
+        run: |
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER \
+            -in "$STAGING/video.mp4" -out "$STAGING/review.cms" "$STAGING/review.pem"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: saru-private-short-review
+          path: ${{ env.STAGING }}/review.cms
+          retention-days: 3
+      - name: Upload just this video as private
+        id: publish
+        env:
+          SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
+          SARU_YOUTUBE_CLIENT_SECRET: ${{ secrets.SARU_YOUTUBE_CLIENT_SECRET }}
+          SARU_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SARU_YOUTUBE_REFRESH_TOKEN }}
+          SARU_EXPECTED_CHANNEL_ID: ${{ vars.SARU_EXPECTED_CHANNEL_ID }}
+        run: python scripts/private_short.py publish "$STAGING"
+      - name: Record publication result
+        if: always() && steps.publish.outcome != 'skipped' && steps.publish.outcome != ''
+        run: |
+          set -euo pipefail
+          state="state/$JOB_ID.json"
+          if [[ -f "$state" ]]; then
+            git add -- "$state"
+            if ! git diff --cached --quiet; then
+              git commit -m "Record private YouTube upload for $JOB_ID"
+              git pull --rebase origin main
+              git push origin HEAD:refs/heads/main
+            fi
+          fi

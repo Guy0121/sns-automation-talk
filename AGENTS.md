@@ -4,6 +4,7 @@
 - **最初に `docs/vox-handover/README.md` を読む**（作品一覧、守るルール、いまの状態、作り方の最短手順）。続きは README が示す物だけ読む。
 - **有料の生成は GitHub Actions だけ**。依頼ファイル（`promos/<slug>/image-request*.json`、`narration-request*.json`）を main に push して起動する。**1 回の push に 1 依頼**。`make.py` は無料の処理だけ。
 - **投稿は `queue/<id>/video.mp4` ＋ `meta.json` 経由**（`docs/runbooks/saru-youtube.md`）。既定は非公開（`privacy` 省略）。**毎日の 3 本（`docs/runbooks/daily-vox.md`、2026-12-14 から昼 1 本・夜 2 本、JST 12:00・17:00・19:00 ごろ投稿（12-14 夕方から。同日昼までは夜を 19:00・21:00 で予定）。以前は朝・昼・夜に 1 本ずつ）は、オーナー承認（2026-12-06）で `privacy: public`**。それ以外の動画は、オーナーが「上げて」と言った作品だけ queue に入れる。
+- 非公開素材の3Dショートは、暗号化した入力を使う `Saru private 3D Short` を使う。手順は `docs/runbooks/saru-youtube.md`。
 - **このリポジトリは public。**秘密・個人情報（メールアドレス等）・未公開にしたい物をコミットしない。`SARU_YOUTUBE_*`、`GEMINI_API_KEY` は GitHub Secrets のみ。
 - 予算の上限（音声は `MONTHLY_LIMITS`、画像は `scripts/gemini_image_generate.py` の `MONTHLY_LIMITS`。2026-12 は音声 5,600 秒、画像 420 枚・15 ドル）は、オーナーのチャットでの承認なしに上げない。
 - main に push する前に実行：
