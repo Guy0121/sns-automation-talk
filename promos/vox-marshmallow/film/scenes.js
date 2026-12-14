@@ -37,8 +37,8 @@ DESK.define({
     } },
     { line: 1, area: [1, 0], head: ['一人きりで、', 'お菓子を<u>我慢</u>'], build(s) {
       s.piece(`<img src="${PR('timer-sticker.png')}" width="380">`, { x: 90, y: 470, rot: -7, at: s.line(1, .1), w: 380 });
-      s.piece(H.sticky([['今食べる', 40, 700], ['1個', 96]], 360, 280, 'blue'), { x: 560, y: 500, rot: 5, at: s.line(1, 1.6), mode: 'pop', w: 360 });
-      s.piece(H.sticky([['待てたら', 40, 700], ['2個', 96]], 360, 280, ''), { x: 520, y: 860, rot: -4, at: s.line(1, 2.8), mode: 'pop', w: 360 });
+      s.piece(H.sticky([['今食べる', 40, 700], ['1個', 96]], 360, 280, 'blue'), { x: 560, y: 500, rot: 5, at: s.line(1, 1.8), mode: 'pop', w: 360 });
+      s.piece(H.sticky([['待てたら', 40, 700], ['2個', 96]], 360, 280, ''), { x: 520, y: 860, rot: -4, at: s.line(1, 3.0), mode: 'pop', w: 360 });
     } },
     { line: 2, area: [2, 0], head: ['待てた子ほど、', '<u>成績</u>が良かった'], build(s) {
       const W = 920, Hh = 700;
@@ -47,7 +47,7 @@ DESK.define({
         ${H.sans(60, 375, '長く待てた子', { size: 36, weight: 900 })}<rect id="g2" x="360" y="330" width="500" height="64" fill="${H.TEAL}"/>
         <g id="gl" opacity="0">${H.rule(80, W - 80, 480)}${H.sans(W / 2, 590, '我慢は、才能？', { size: 64, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: 1, at: s.line(2, .05), w: W });
-      s.grow($('g1'), s.line(2, .6), .5); s.grow($('g2'), s.line(2, 1.4), .8);
+      s.grow($('g1'), s.line(2, .8), .5); s.grow($('g2'), s.line(2, 1.6), .8);
       s.show($('gl'), s.line(2, 3.6), { sfx: 'thud' });
     } },
     { line: 3, area: [3, 0], head: ['900人でやり直すと、', '差は<u>小さく</u>'], build(s) {
@@ -57,8 +57,8 @@ DESK.define({
         ${H.sans(60, 395, '昔の実験', { size: 34, weight: 900, color: '#999' })}<rect x="300" y="350" width="560" height="60" fill="#D9D2C3"/>
         ${H.sans(60, 525, 'やり直し', { size: 34, weight: 900 })}<rect id="gp" x="300" y="480" width="560" height="60" fill="${H.TEAL}"/>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(3, .05), w: W });
-      s.show($('nn'), s.line(3, 1.0), { sfx: 'hit', gain: .6 });
-      scaleTo(s, $('gp'), s.line(3, 2.9), 1, .5, .7, { sfx: 'swish' });
+      s.show($('nn'), s.line(3, .7), { sfx: 'hit', gain: .6 });
+      scaleTo(s, $('gp'), s.line(3, 3.3), 1, .5, .7, { sfx: 'swish' });
     } },
     { line: 4, area: [3, 1], head: ['家の豊かさをそろえると、', '差は<u>さらに縮む</u>'], build(s) {
       const W = 920, Hh = 700;
@@ -69,9 +69,9 @@ DESK.define({
         ${H.sans(60, 465, 'そろえると', { size: 34, weight: 900 })}<rect id="gq" x="300" y="420" width="280" height="60" fill="${H.TEAL}"/>
         <g id="gz" opacity="0">${H.sans(W / 2, 620, '我慢の差は、ほんの少し', { size: 46, anchor: 'middle', weight: 900, color: H.TEAL })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: 1, at: s.line(4, .05), w: W });
-      s.show($('c1'), s.line(4, .6), { sfx: 'pop' }); s.show($('c2'), s.line(4, 1.6), { sfx: 'pop' });
-      scaleTo(s, $('gq'), s.line(4, 3.0), 1, .33, .7, { sfx: 'swish' });
-      s.show($('gz'), s.line(4, 3.8));
+      s.show($('c1'), s.line(4, .5), { sfx: 'pop' }); s.show($('c2'), s.line(4, 1.4), { sfx: 'pop' });
+      scaleTo(s, $('gq'), s.line(4, 3.2), 1, .33, .7, { sfx: 'swish' });
+      s.show($('gz'), s.line(4, 3.9));
     } },
     { line: 5, area: [2, 1], head: ['約束を破られた子は、', '<u>3分</u>で食べた'], build(s) {
       const W = 920, Hh = 700;
@@ -80,9 +80,9 @@ DESK.define({
         ${H.sans(60, 375, '約束を守られた', { size: 36, weight: 900 })}<rect id="w2" x="400" y="330" width="440" height="64" fill="${H.TEAL}"/><g id="t2" opacity="0">${H.sans(830, 440, '12分', { size: 54, weight: 900, anchor: 'end', color: H.TEAL })}</g>
         <g id="wl" opacity="0">${H.rule(80, W - 80, 510)}${H.sans(W / 2, 610, '待てるかは、大人しだい', { size: 52, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(5, .05), w: W });
-      s.grow($('w1'), s.line(5, 1.2), .4); s.show($('t1'), s.line(5, 1.9), { sfx: 'hit', gain: .5 });
-      s.grow($('w2'), s.line(5, 2.8), 1.0); s.show($('t2'), s.line(5, 4.0), { sfx: 'hit', gain: .6 });
-      s.show($('wl'), s.line(5, 4.6));
+      s.grow($('w1'), s.line(5, 1.5), .4); s.show($('t1'), s.line(5, 2.2), { sfx: 'hit', gain: .5 });
+      s.grow($('w2'), s.line(5, 3.0), 1.0); s.show($('t2'), s.line(5, 4.0), { sfx: 'hit', gain: .6 });
+      s.show($('wl'), s.line(5, 4.3));
       s.punch('約束しだい', s.line(5, 4.4), { y: 1340, size: 140 });
     } },
     { line: 6, area: [1, 1], head: ['答えは、', 'ほとんど<u>ノー</u>'], build(s) {
@@ -92,12 +92,12 @@ DESK.define({
         <g id="a2" opacity="0">${H.sans(W / 2, 300, '我慢強さ', { size: 64, anchor: 'middle', weight: 900, color: '#999' })}<path d="M290 280H590" stroke="${H.INK}" stroke-width="8"/></g>
         <g id="a3" opacity="0">${H.rule(80, W - 80, 380)}${H.sans(W / 2, 510, '育った環境', { size: 96, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 100, y: 500, rot: -1, at: s.line(6, .05), w: W });
-      s.show($('a1'), s.line(6, 1.6), { sfx: 'hit', gain: .6 }); s.show($('a2'), s.line(6, 3.4)); s.show($('a3'), s.line(6, 4.4), { sfx: 'thud' });
-      s.punch('環境', s.line(6, 4.6), { y: 1340, size: 170, color: H.RED });
+      s.show($('a1'), s.line(6, 1.8), { sfx: 'hit', gain: .6 }); s.show($('a2'), s.line(6, 3.6)); s.show($('a3'), s.line(6, 4.5), { sfx: 'thud' });
+      s.punch('環境', s.line(6, 4.7), { y: 1340, size: 170, color: H.RED });
     } },
     { line: 7, area: [0, 1], head: ['待てなかった子は、', '<u>ダメ</u>じゃない'], build(s) {
       s.piece(H.print(PR('plate.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: 1.5, at: s.line(7, .05), w: 900 });
-      s.piece(H.sticky([['待つ理由が', 40, 700], ['なかった', 80]], 480, 280, ''), { x: 300, y: 1090, rot: 4, at: s.line(7, 2.6), mode: 'pop', w: 480 });
+      s.piece(H.sticky([['待つ理由が', 40, 700], ['なかった', 80]], 480, 280, ''), { x: 300, y: 1090, rot: 4, at: s.line(7, 2.0), mode: 'pop', w: 480 });
     } },
   ],
 });

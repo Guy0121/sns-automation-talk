@@ -1039,3 +1039,30 @@
 7. つまり答えは、一目惚れは見た目から、時間をかけた恋は中身から始まる。入り口が違うのです。
 8. ところが、続いているカップルで比べると、幸せさはほぼ同じ。一目惚れも、育てれば恋になります。
 
+## vox-marshmallow — 我慢できる子は、本当に成功するのか
+
+昼1・夜2の運用（2026-12-14 夜2）。心理学・オーナー指定の順の 3 本目、冒頭ささやき。お菓子を一人で我慢できたらもう一つ（Mischel ら 1989）、長く待てた子ほど後の成績が良かった（棒は模式図）、900 人超のやり直しで差は小さく、家の豊かさ・もともとの学力をそろえるとさらに縮む（Watts ら 2018、縮む棒は模式図）、約束を破られた子は平均 3 分・守られた子は 12 分（Kidd ら 2013、28 人）、答えのカード「育った環境」。Watts への「統制しすぎ」批判があるので「ほとんどノー」「縮んだ」と言い、ゼロとは言わない。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-marshmallow/film/`（`make.py render vox-marshmallow` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-marshmallow/narration-request.json`（vox-marshmallow-v1）、`promos/vox-marshmallow/image-request.json`（vox-marshmallow-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-marshmallow/narration/narration.wav`、`promos/vox-marshmallow/generated-images/` |
+| 検査（`make.py qa`） | 42.8 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.5 dBFS、合格 |
+| 音声の実測 | 49.16 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（plate, timer） |
+| 見本 | [previews/vox-marshmallow.mp4](previews/vox-marshmallow.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-marshmallow-contact.jpg) |
+| 使った部品 | `mono`, `print`, `rule`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Mischel ら (1989, Science)、Watts, Duncan & Quan (2018, Psychological Science, 900人超)、Kidd, Palmeri & Aslin (2013, Cognition, 28人・平均の待ち時間) ／ 成績の差の棒は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 待てない子は、将来しくじる。あなたも、そう思わされてきましたよね。
+2. 一人きりの部屋で、お菓子を我慢できたら、もう一つもらえる。有名な実験です。
+3. 長く待てた子ほど、後の成績が良かった。だから、我慢は才能だと言われてきました。
+4. ところが、九百人を超える子どもで追試すると、その差はぐっと小さくなりました。
+5. しかも、家の豊かさや、もともとの学力をそろえると、差はさらに縮みました。
+6. 別の実験では、約束を破られた子は三分で食べ、守られた子は十二分待てました。
+7. つまり答えは、ほとんどノー。成功とつながっていたのは、我慢強さより、育った環境でした。
+8. 待てなかった子は、ダメなんじゃない。待つ理由が、なかっただけです。
+
