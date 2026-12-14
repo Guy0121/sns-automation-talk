@@ -34,8 +34,8 @@ DESK.define({
       s.punch('一目惚れと\n時間をかけた恋\n何が違う？', 0, { style: 'hold', veil: .45, dur: 2.0, y: 1180, size: 125, rot: -2 });
       s.piece(H.print(PR('glasses.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: -1.5, at: .05, w: 900 });
       s.tape(440, 410, -5, .3, 170);
-      s.piece(H.sticky([['恋？', 70]], 360, 200, 'pink'), { x: 110, y: 1120, rot: -5, at: s.line(0, 2.2), mode: 'pop', w: 360 });
-      s.piece(H.sticky([['見た目？', 62]], 400, 200, 'blue'), { x: 560, y: 1130, rot: 5, at: s.line(0, 3.6), mode: 'pop', w: 400 });
+      s.piece(H.sticky([['恋？', 70]], 360, 200, 'pink'), { x: 110, y: 1120, rot: -5, at: s.line(0, 2.1), mode: 'pop', w: 360 });
+      s.piece(H.sticky([['見た目？', 62]], 400, 200, 'blue'), { x: 560, y: 1130, rot: 5, at: s.line(0, 3.0), mode: 'pop', w: 400 });
     } },
     { line: 1, area: [1, 0], head: ['およそ400人の', '<u>出会いの瞬間</u>'], build(s) {
       const W = 920, Hh = 660; let dots = '';
@@ -68,8 +68,8 @@ DESK.define({
         ${row(130, '見た目に惹かれる', 450, 'm1', H.TEAL)}${row(280, '親しさ', 120, 'm2', '#D9D2C3')}${row(430, 'ずっと一緒に', 110, 'm3', '#D9D2C3')}
         <g id="ml" opacity="0">${H.sans(W / 2, 590, '恋の中身は、まだ育っていない', { size: 38, anchor: 'middle', weight: 900, color: H.TEAL })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: -1, at: s.line(3, .05), w: W });
-      s.grow($('m1'), s.line(3, .3), .8); s.grow($('m2'), s.line(3, 1.4), .33); s.grow($('m3'), s.line(3, 2.6), .33);
-      s.show($('ml'), s.line(3, 4.0), { sfx: 'thud' });
+      s.grow($('m1'), s.line(3, .3), .8); s.grow($('m2'), s.line(3, .9), .33); s.grow($('m3'), s.line(3, 1.5), .33);
+      s.show($('ml'), s.line(3, 2.8), { sfx: 'thud' });
     } },
     { line: 4, area: [3, 1], head: ['出会いのパーティーで、', '<u>両思い</u>はゼロ'], build(s) {
       const W = 920, Hh = 700;
@@ -80,12 +80,12 @@ DESK.define({
         <g id="z0" opacity="0">${H.sans(W / 2, 560, '両思い　0', { size: 110, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: 1, at: s.line(4, .05), w: W });
       s.show($('ha'), s.line(4, .6), { sfx: 'pop' }); s.draw($('ar'), s.line(4, 1.1), .6, { sfx: 'swish' }); s.show($('hb'), s.line(4, 1.8));
-      s.show($('z0'), s.line(4, 3.4), { sfx: 'hit', gain: .7 });
+      s.show($('z0'), s.line(4, 2.4), { sfx: 'hit', gain: .7 });
     } },
     { line: 5, area: [2, 1], head: ['友達から始まると、', '<u>性格</u>が似ている'], build(s) {
       s.piece(`<img src="${PR('hourglass-sticker.png')}" width="340">`, { x: 90, y: 470, rot: -7, at: s.line(5, .1), w: 340 });
-      s.piece(H.sticky([['見た目の', 36, 700], ['釣り合い', 64], ['弱い', 50, 700]], 380, 300, 'blue'), { x: 520, y: 500, rot: 5, at: s.line(5, 3.6), mode: 'pop', w: 380 });
-      s.piece(H.sticky([['性格が', 40, 700], ['似ている', 76]], 460, 300, 'pink'), { x: 380, y: 900, rot: -4, at: s.line(5, 4.6), mode: 'pop', w: 460 });
+      s.piece(H.sticky([['見た目の', 36, 700], ['釣り合い', 64], ['弱い', 50, 700]], 380, 300, 'blue'), { x: 520, y: 500, rot: 5, at: s.line(5, 3.4), mode: 'pop', w: 380 });
+      s.piece(H.sticky([['性格が', 40, 700], ['似ている', 76]], 460, 300, 'pink'), { x: 380, y: 900, rot: -4, at: s.line(5, 4.3), mode: 'pop', w: 460 });
     } },
     { line: 6, area: [1, 1], head: ['答えは、', '<u>入り口</u>が違う'], build(s) {
       const W = 880, Hh = 660;
@@ -94,12 +94,12 @@ DESK.define({
         <g id="a2" opacity="0">${H.sans(60, 320, '時間をかけた恋', { size: 56, weight: 900 })}${H.sans(W - 60, 320, '→ 中身から', { size: 56, anchor: 'end', weight: 900, color: H.RED })}</g>
         <g id="a3" opacity="0">${H.rule(80, W - 80, 410)}${H.sans(W / 2, 530, '入り口が違うだけ', { size: 70, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 100, y: 500, rot: -1, at: s.line(6, .05), w: W });
-      s.show($('a1'), s.line(6, .9), { sfx: 'hit', gain: .6 }); s.show($('a2'), s.line(6, 2.8), { sfx: 'hit', gain: .6 }); s.show($('a3'), s.line(6, 4.6));
-      s.punch('入り口が違う', s.line(6, 4.8), { y: 1340, size: 130, color: H.RED });
+      s.show($('a1'), s.line(6, 1.2), { sfx: 'hit', gain: .6 }); s.show($('a2'), s.line(6, 3.0), { sfx: 'hit', gain: .6 }); s.show($('a3'), s.line(6, 4.8));
+      s.punch('入り口が違う', s.line(6, 5.0), { y: 1340, size: 130, color: H.RED });
     } },
     { line: 7, area: [0, 1], head: ['一目惚れも、', '<u>育てれば</u>恋'], build(s) {
       s.piece(H.print(PR('glasses.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: 1.5, at: s.line(7, .05), w: 900 });
-      s.piece(H.sticky([['幸せさは', 36, 700], ['ほぼ同じ', 74]], 420, 270, ''), { x: 90, y: 1100, rot: -4, at: s.line(7, 2.4), mode: 'pop', w: 420 });
+      s.piece(H.sticky([['幸せさは', 36, 700], ['ほぼ同じ', 74]], 420, 270, ''), { x: 90, y: 1100, rot: -4, at: s.line(7, 2.6), mode: 'pop', w: 420 });
       s.piece(H.sticky([['育てれば', 36, 700], ['恋', 100]], 360, 270, 'pink'), { x: 600, y: 1110, rot: 5, at: s.line(7, 4.6), mode: 'pop', w: 360 });
     } },
   ],

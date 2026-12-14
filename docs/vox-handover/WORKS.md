@@ -1012,3 +1012,30 @@
 7. つまり答えは、男は見た目を、女は見た目以外を重く見るから。その差が、美女と野獣を生むのです。
 8. そして見た目で負けても、時間は味方になる。それは、男も女も同じです。
 
+## vox-firstsight — 一目惚れと、時間をかけた恋は何が違うのか
+
+昼1・夜2の運用（2026-12-14 夜1、夜を 2 時間前倒しした最初の回）。心理学・オーナー指定の順の 2 本目、冒頭ささやき。約 400 人の出会いの瞬間（Zsok ら 2017：一目惚れの決め手は見た目、評価 1 段ごとにオッズ約 9 倍、親しさ・ずっと一緒にいたい気持ちは強くない、出会いのパーティーで両思いゼロ）、友達から始まると性格が似ていて見た目の釣り合いは弱い（Barelds & Barelds-Dijkstra 2007、Hunt ら 2015）、答えのカード「入り口が違う」、続いているカップルでは幸せさはほぼ同じ。棒とメーターは模式図。砂時計の切り抜きは緑の映り込みを抜いた asset/hourglass.rekey.png。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-firstsight/film/`（`make.py render vox-firstsight` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-firstsight/narration-request.json`（vox-firstsight-v1）、`promos/vox-firstsight/image-request.json`（vox-firstsight-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-firstsight/narration/narration.wav`、`promos/vox-firstsight/generated-images/` |
+| 検査（`make.py qa`） | 45.2 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.1 dBFS、合格 |
+| 音声の実測 | 52.96 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（glasses, hourglass） |
+| 見本 | [previews/vox-firstsight.mp4](previews/vox-firstsight.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-firstsight-contact.jpg) |
+| 使った部品 | `mono`, `print`, `rule`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Zsok ら (2017, Personal Relationships, 396人)、Barelds & Barelds-Dijkstra (2007, 137組)、Hunt ら (2015, Psychological Science) ／ 棒とメーターは模式図。「約9倍」は見た目の評価1段ごとのオッズ比。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. あなたの一目惚れ。それ、恋というより、ほぼ見た目への反応です。
+2. オランダの大学が、およそ四百人の、出会いの瞬間を調べました。
+3. 決め手は見た目。見た目の点が一段上がるごとに、一目惚れは約九倍起きやすくなりました。
+4. しかもその瞬間、親しさや、ずっと一緒にいたい気持ちは、強くありませんでした。
+5. だから、出会いのパーティーの一目惚れに、両思いは一つもありませんでした。
+6. では、時間をかけた恋は？友達から始まった二人は、見た目より、性格が似ていました。
+7. つまり答えは、一目惚れは見た目から、時間をかけた恋は中身から始まる。入り口が違うのです。
+8. ところが、続いているカップルで比べると、幸せさはほぼ同じ。一目惚れも、育てれば恋になります。
+
