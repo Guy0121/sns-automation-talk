@@ -3,7 +3,7 @@ name: Saru YouTube Publish (private)
 
 on:
   schedule:
-    - cron: "0 3,10,12 * * *"   # 毎日 JST 12:00・19:00・21:00（1回に最大1本。昼1・夜2の投稿の取りこぼしを拾う、2026-12-14〜）
+    - cron: "0 3,8,10 * * *"   # 毎日 JST 12:00・17:00・19:00（1回に最大1本。昼1・夜2の投稿の取りこぼしを拾う、2026-12-14 夕方〜）
   workflow_dispatch:
     inputs:
       dry_run:
