@@ -1093,3 +1093,30 @@
 7. つまり答えは、遺伝子より、それが好きな人の匂いだと分かっているから、いい匂いなのです。
 8. 嗅いでいたあなたは、変じゃない。鼻は、相手が誰かを覚えているのです。
 
+## vox-jealous — 浮気で許せないのは、男女で違うのか
+
+昼1・夜2の運用（2026-12-15 夜1）。心理学・オーナー指定の順の 5 本目、冒頭ささやき。6 万人超に 2 択（Frederick & Fales 2016：体の浮気がつらいのは男性 54%・女性 35%、数が増える棒）、体と心の帯（内訳は 2 択の残り）、研究者の説明（男は父親が分からない不安・女は相手を失う不安、Buss ら 1992）、別々に点数にすると男女とも両方に傷つく（DeSteno ら 2002、Harris 2003、棒は模式図）、答えのカード「どちらも許せない」。Buss の女性側の数字は確かめきれなかったので使わない。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-jealous/film/`（`make.py render vox-jealous` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-jealous/narration-request.json`（vox-jealous-v1）、`promos/vox-jealous/image-request.json`（vox-jealous-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-jealous/narration/narration.wav`、`promos/vox-jealous/generated-images/` |
+| 検査（`make.py qa`） | 48.6 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.2 dBFS、合格 |
+| 音声の実測 | 56.93 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（phone, heart） |
+| 見本 | [previews/vox-jealous.mp4](previews/vox-jealous.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-jealous-contact.jpg) |
+| 使った部品 | `mono`, `print`, `rule`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Frederick & Fales (2016, Archives of Sexual Behavior, 63,894人・2択)、Buss ら (1992, Psychological Science)、DeSteno ら (2002, JPSP)、Harris (2003, PSPR) ／ 帯の内訳と点数の棒は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. 恋人の浮気。体だけなら、許せますか。心だけなら、許せますか。
+2. アメリカで、六万人以上に、どちらの浮気がつらいかを選んでもらいました。
+3. 体の浮気がつらいと選んだのは、男性の五十四パーセント、女性の三十五パーセント。
+4. 女性は、心が離れるほうがつらい人が多い。男女で、許せない所がずれているのです。
+5. 根っこには、男は自分の子か分からなくなる不安、女は相手を失う不安があると言われます。
+6. ところが、一つを選ばせず、それぞれのつらさを点数にすると、男女とも両方に深く傷つく。
+7. つまり答えは、男は体、女は心に傾く。でもそれは傾きで、どちらも許せないのが本音です。
+8. だから、体だけ、心だけという言い訳は、どちらにも通じません。
+
