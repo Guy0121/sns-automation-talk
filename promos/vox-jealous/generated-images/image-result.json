@@ -1,0 +1,35 @@
+{
+  "images": {
+    "phone": {
+      "file": "phone.jpg",
+      "sha256": "840c62ef20474467a3554deae95b01d0eea74c4df0ad4a93e473b0c43fec9459",
+      "bytes": 641280,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "95919bd2d9db778736ebd0a97df91a0b564eb9328907f49aa040a4df2bdf36b0",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-15T16:15:17+09:00"
+    },
+    "heart": {
+      "file": "heart.jpg",
+      "sha256": "5f99ed94357ba05c28f8611d4f78a32b0a44c6be34154becb866fc30d811be99",
+      "bytes": 701594,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "0c93e242c18e81ded6eab9090dd2f73436a6d5d9ee1a981b0d9e8755d7b17c92",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-15T16:15:31+09:00",
+      "cutout_file": "heart.cutout.png",
+      "cutout_sha256": "d430efc0ba5d36060dc06f3cb34b8b5520cf26315b4ff47c30d24be9fb8f3ccd"
+    }
+  },
+  "request_id": "vox-jealous-parts-v1",
+  "project": "vox-jealous",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
