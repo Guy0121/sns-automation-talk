@@ -39,7 +39,7 @@ DESK.define({
     { line: 1, area: [1, 0], head: ['2晩着たTシャツを、', '女性が<u>嗅ぐ</u>'], build(s) {
       s.piece(`<img src="${PR('jar-sticker.png')}" width="400">`, { x: 80, y: 470, rot: -6, at: s.line(1, .1), w: 400 });
       s.piece(H.sticky([['男性が', 40, 700], ['2晩着た', 74]], 400, 270, 'blue'), { x: 520, y: 500, rot: 5, at: s.line(1, .9), mode: 'pop', w: 400 });
-      s.piece(H.sticky([['女性が', 40, 700], ['点をつける', 60]], 420, 270, ''), { x: 460, y: 860, rot: -4, at: s.line(1, 2.4), mode: 'pop', w: 420 });
+      s.piece(H.sticky([['女性が', 40, 700], ['点をつける', 60]], 420, 270, ''), { x: 460, y: 860, rot: -4, at: s.line(1, 2.0), mode: 'pop', w: 420 });
     } },
     { line: 2, area: [2, 0], head: ['遺伝子が違うほど、', '<u>いい匂い</u>'], build(s) {
       const W = 920, Hh = 760;
@@ -50,8 +50,8 @@ DESK.define({
         ${H.sans(300, 660, '免疫の遺伝子', { size: 30, anchor: 'middle', weight: 900 })}${H.sans(300, 705, '似ている', { size: 30, anchor: 'middle', weight: 900 })}
         ${H.sans(630, 660, '免疫の遺伝子', { size: 30, anchor: 'middle', weight: 900, color: H.TEAL })}${H.sans(630, 705, '違う', { size: 30, anchor: 'middle', weight: 900, color: H.TEAL })}`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 460, rot: 1, at: s.line(2, .05), w: W });
-      rise(s, $('b1'), s.line(2, 1.6), .5, { sfx: 'pop' });
-      rise(s, $('b2'), s.line(2, 2.8), .8, { sfx: 'swish' });
+      rise(s, $('b1'), s.line(2, 1.2), .5, { sfx: 'pop' });
+      rise(s, $('b2'), s.line(2, 2.0), .8, { sfx: 'swish' });
     } },
     { line: 3, area: [3, 0], head: ['その匂いは、', '<u>恋人</u>を思い出させた'], build(s) {
       const W = 920, Hh = 660;
@@ -60,7 +60,7 @@ DESK.define({
         <g id="r2" opacity="0"><rect x="80" y="310" width="760" height="130" rx="65" fill="#F6D5D0"/>${H.sans(W / 2, 400, '昔の恋人', { size: 64, anchor: 'middle', weight: 900 })}</g>
         <g id="r3" opacity="0">${H.sans(W / 2, 560, '遺伝子が違う人の匂いほど', { size: 42, anchor: 'middle', weight: 900, color: H.TEAL })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: -1, at: s.line(3, .05), w: W });
-      s.show($('r1'), s.line(3, 1.3), { sfx: 'pop' }); s.show($('r2'), s.line(3, 2.1), { sfx: 'pop' }); s.show($('r3'), s.line(3, 3.3));
+      s.show($('r1'), s.line(3, 1.2), { sfx: 'pop' }); s.show($('r2'), s.line(3, 1.8), { sfx: 'pop' }); s.show($('r3'), s.line(3, 3.0));
     } },
     { line: 4, area: [3, 1], head: ['大きく調べ直すと、', '<u>つながらない</u>'], build(s) {
       const W = 920, Hh = 760;
@@ -72,20 +72,20 @@ DESK.define({
         <g id="eq" opacity="0">${H.sans(465, 470, '＝', { size: 110, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 460, rot: 1, at: s.line(4, .05), w: W });
       rise(s, $('c1'), s.line(4, 1.4), .6, { sfx: 'pop' }); rise(s, $('c2'), s.line(4, 1.9), .6, { sfx: 'pop' });
-      s.show($('eq'), s.line(4, 3.0), { sfx: 'hit', gain: .6 });
+      s.show($('eq'), s.line(4, 3.2), { sfx: 'hit', gain: .6 });
       s.punch('つながらない', s.line(4, 3.2), { y: 1340, size: 130 });
     } },
-    { line: 5, area: [2, 1], head: ['恋人の匂いだと', '<u>気づいた</u>人が落ち着いた'], build(s) {
+    { line: 5, area: [2, 1], head: ['恋人の匂いだと気づくと、', '体が<u>落ち着いた</u>'], build(s) {
       const W = 920, Hh = 700;
       const inner = `${H.mono(40, 54, "PARTNER'S SHIRT · HOW CALM THE BODY WAS", { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
         ${H.sans(60, 215, '気づかなかった', { size: 36, weight: 900, color: '#999' })}<rect id="k1" x="380" y="170" width="200" height="64" fill="#9AA8B0"/>
         ${H.sans(60, 375, '恋人だと気づいた', { size: 36, weight: 900 })}<rect id="k2" x="380" y="330" width="470" height="64" fill="${H.TEAL}"/>
         <g id="kl" opacity="0">${H.rule(80, W - 80, 480)}${H.sans(W / 2, 590, '効いたのは「あの人だ」', { size: 54, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(5, .05), w: W });
-      s.grow($('k1'), s.line(5, 1.6), .5); s.grow($('k2'), s.line(5, 3.0), .8);
-      s.show($('kl'), s.line(5, 4.2), { sfx: 'thud' });
+      s.grow($('k1'), s.line(5, 1.6), .5); s.grow($('k2'), s.line(5, 3.6), .8);
+      s.show($('kl'), s.line(5, 4.6), { sfx: 'thud' });
     } },
-    { line: 6, area: [1, 1], head: ['答えは、', '好きな人だと<u>分かる</u>から'], build(s) {
+    { line: 6, area: [1, 1], head: ['答えは、好きな人だと', '<u>分かる</u>から'], build(s) {
       const W = 880, Hh = 660;
       const inner = `${H.mono(40, 54, 'THE ANSWER', { size: 17, ls: 4 })}
         <g id="a1" opacity="0">${H.sans(W / 2, 190, '遺伝子', { size: 70, anchor: 'middle', weight: 900, color: '#999' })}<path d="M300 165H580" stroke="${H.INK}" stroke-width="8"/></g>
