@@ -1,72 +1,98 @@
-/* TEMPLATE — desk-style explainer short (see docs/runbooks/vox-desk-spec.md). Copied by `make.py new <slug>`.
-   Replace every 「…」 text and every TODO. Keep: one idea per scene, one hero piece per screen, headline <= 9 chars on line 2.
-   Narration: 9 lines (n01..n09) -> scenes below use s.line(i, seconds-after-line-start) so everything follows the voice.
-   Desk: 4 x 2 screens. Camera path: top row left->right, bottom row right->left, ends on the cover at [0,1], then pulls back. */
+/* vox-matching, desk edition, beat style, NEXT-PLAN format + whisper hook. Plan: promos/vox-matching/PLAN.md.
+   Sources: Walster, Aronson, Abrahams & Rottman (1966) JPSP 4(5): 752 Minnesota freshmen randomly paired at a dance; wanting to see the
+   date again depended on the date's looks, not on one's own. Feingold (1988) Psychological Bulletin 104(2): real couples are similar in
+   looks. Taylor, Fiore, Mendelsohn & Cheshire (2011) PSPB 37(7): online daters contact more attractive people; popular people reply less.
+   Horwitz, Balbona, Paulich & Keller (2023) Nature Human Behaviour 7: 199 studies, 22 traits; political values r = .58 the highest,
+   personality the lowest (extraversion r = .08). Feingold (1988): couples' attractiveness r = .39. Answer-card bars use these; the rest is schematic. */
 const { H, C, EO, EI, L, $ } = DESK;
-const PR = n => `../build/print/${n}`;   // print_fx outputs (duotone prints, stickers); see print.json
+const PR = n => `../build/print/${n}`;
 
 DESK.define({
-  paper: '../../vox-sky/generated-images/paper-bg.jpg',   // shared desk paper; replace only if the theme needs another surface
+  paper: '../../vox-sky/generated-images/paper-bg.jpg',
+  timing: 'timing.json',
   desk: [4, 2],
-  hook: true,                                            // one low boom under the first piece
-  outro: { after: .25, dur: 1.9 },                       // pull back over the whole desk after the last line
-  /* Subtitles: hand-set line breaks at phrase boundaries, <= 18 full-width chars per line, 2 lines (3 only if unavoidable).
-     Use digits (1569年, 14倍) even when the narration text spells them in kanji for the voice. */
-  subs: ['「問いの1行目、\n問いの2行目」', '「意外な事実」', '「出典」', '「仕組み1」', '「仕組み2」', '「証拠」', '「結果」', '「原理」', '「結論」'],
-  foot: '出典：TODO（一次資料）<br>写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
-  async prepare() { /* load data here, e.g. G = await VOXGEO.load(); compute projections, values, ratios */ },
+  style: 'beat',
+  bpm: 92,
+  hook: true,
+  subs: ['あなたの恋人、正直、釣り合ってますか。\nそこには、\n残酷な仕組みがあります。',
+    '新入生およそ750人を、くじで組ませて\nダンスパーティーをした\n実験があります。',
+    'また会いたいかを決めたのは、\n相手の見た目だけ。\n自分の見た目は、関係なかった。',
+    'なのに現実のカップルは、\n見た目が似ている。\nなぜでしょう。',
+    'ネットの出会いでは、\n誰もが少し上の相手に声をかける。\nでも、上すぎると返事が来ない。',
+    'だから釣り合いは、望んだ結果ではなく、\n返事をくれる相手と\n結ばれた結果なのです。',
+    'つまり答えは、選ばれる範囲で釣り合う。\n一番そろうのは、\n見た目より価値観です。',
+    'だから、性格まで同じ人を探さなくていい。\n夫婦でも、性格は\nほとんど似ていません。'],
+  foot: '出典：Walster ら (1966, JPSP, 752人)、Feingold (1988, Psychological Bulletin)、Taylor ら (2011, PSPB)、Horwitz ら (2023, Nature Human Behaviour, 199研究)<br>答えの棒はカップルの似かたの相関（価値観・性格は Horwitz ら、見た目は Feingold）。そのほかの図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
   scenes: [
-    /* 1 HOOK (line n01) — the most surprising picture within the first seconds */
-    { line: 0, area: [0, 0], head: ['見出しの小さい行、', '<u>キーワード</u>？'], build(s) {
-      s.piece(H.print(PR('hero.jpg'), 940, 900, { caption: 'TODO キャプション　AI生成イメージ' }), { x: 70, y: 450, rot: -1.5, at: .1, w: 940 });
-      s.tape(420, 430, -6, .5, 170);
-      s.piece(H.ring(420, 300), { x: 330, y: 700, at: s.line(0, 1.2), mode: 'write', dur: .6, shadow: false });
-      s.piece(H.hand('TODO 手書きメモ', 40) + H.arrow(10, 60, -60, 140), { x: 640, y: 1240, at: s.line(0, 1.9), mode: 'write', dur: .6, shadow: false });
+    { line: 0, area: [0, 0], head: ['人は、自分と', '<u>釣り合う</u>人を選ぶのか'], build(s) {
+      s.punch('釣り合う人を\n選ぶのか？', 0, { style: 'hold', veil: .45, dur: 2.0, y: 1180, size: 140, rot: -2 });
+      s.piece(H.print(PR('shoes.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: -1.5, at: .05, w: 900 });
+      s.tape(440, 410, -5, .3, 170);
+      s.piece(H.sticky([['正直', 40, 700], ['釣り合ってる？', 54]], 480, 260, 'pink'), { x: 300, y: 1090, rot: -4, at: s.line(0, 2.1), mode: 'pop', w: 480 });
     } },
-    /* 2 TWIST (n02) — one big number */
-    { line: 1, area: [1, 0], head: ['でも実際は、', '<u>数字</u>が違う'], build(s) {
-      s.piece(H.print(PR('context.jpg'), 900, 520, { caption: 'TODO　AI生成イメージ' }), { x: 90, y: 460, rot: 1.5, at: s.line(1, .05), w: 900 });
-      s.tape(440, 440, -5, s.line(1, .4));
-      s.piece(H.numeral({ label: 'TODO ラベル', value: '14', unit: '倍', note: 'TODO 計算式 a ÷ b' }), { x: 600, y: 1040, rot: 3, at: s.line(1, 1.6), w: 380 });
+    { line: 1, area: [1, 0], head: ['およそ750人を、', '<u>くじ</u>で組ませた'], build(s) {
+      const W = 920, Hh = 700; let dots = '', ln = '';
+      for (let i = 0; i < 32; i++) { const cx = 120 + (i % 8) * 97, cy = 150 + Math.floor(i / 8) * 90;
+        dots += `<circle id="d${i}" cx="${cx}" cy="${cy}" r="26" fill="${i % 2 ? H.RED : H.TEAL}" opacity="0"/>`;
+        if (i % 2 === 0) ln += `<path d="M${cx + 26} ${cy}H${cx + 71}" stroke="${H.INK}" stroke-width="5"/>`; }
+      const inner = `${H.mono(40, 54, '752 FRESHMEN · RANDOM PAIRS · ONE DANCE', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${dots}<g id="ln" opacity="0">${ln}</g>
+        <g id="nl" opacity="0">${H.sans(W / 2, 600, 'また会いたい？', { size: 56, anchor: 'middle', weight: 900 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(1, .05), w: W });
+      for (let i = 0; i < 32; i++) s.show($('d' + i), s.line(1, .6) + Math.floor(i / 8) * .163, { sfx: i % 8 ? false : 'pop', d: .06 });
+      s.show($('ln'), s.line(1, 2.0), { sfx: 'swish' }); s.show($('nl'), s.line(1, 3.0), { sfx: 'thud' });
     } },
-    /* 3 SOURCE (n03) — the document / person / event, as a clipping + a sticky date */
-    { line: 2, area: [2, 0], head: ['始まりは、', '<u>一枚の記録</u>'], build(s) {
-      s.piece(H.clipping({ id: 'src', kicker: 'TODO AUTHOR · PLACE · YEAR', lines: ['TODO title line 1', 'TODO title line 2'], underline: [46, 380, 0], note: 'TODO 出典の書誌' }), { x: 100, y: 520, rot: -1.5, at: s.line(2, .1), w: 880 });
-      s.draw($('src-u'), s.line(2, 1.4), .55);
-      s.piece(H.sticky([['1569年', 58], ['TODO', 32, 700], ['TODO', 44]]), { x: 640, y: 900, rot: 6, at: s.line(2, 2.0), mode: 'pop', w: 330 });
+    { line: 2, area: [2, 0], head: ['決めたのは、', '<u>相手</u>の見た目だけ'], build(s) {
+      const W = 920, Hh = 640;
+      const inner = `${H.mono(40, 54, 'WHAT DECIDED "SEE YOU AGAIN"', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        ${H.sans(60, 215, '相手の見た目', { size: 40, weight: 900 })}<rect id="g1" x="350" y="170" width="500" height="64" fill="${H.TEAL}"/>
+        ${H.sans(60, 375, '自分の見た目', { size: 40, weight: 900, color: '#999' })}<rect id="g2" x="350" y="330" width="24" height="64" fill="#D9D2C3"/>
+        <g id="gl" opacity="0">${H.rule(80, W - 80, 470)}${H.sans(W / 2, 570, '釣り合いは、気にしない', { size: 54, anchor: 'middle', weight: 900 })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: 1, at: s.line(2, .05), w: W });
+      s.grow($('g1'), s.line(2, 1.6), .8); s.grow($('g2'), s.line(2, 3.0), .3, { sfx: false });
+      s.show($('gl'), s.line(2, 3.6), { sfx: 'thud' });
     } },
-    /* 4 MECHANISM (n04, n05) — one diagram sheet (custom SVG) next to a detail print */
-    { line: 3, area: [3, 0], head: ['仕組みは、', '<u>ここ</u>にある'], build(s) {
-      s.piece(H.print(PR('detail.jpg'), 480, 620, { caption: 'AI生成イメージ' }), { x: 50, y: 450, rot: -3, at: s.line(3, .05), w: 480 });
-      const W = 560, Hh = 640;
-      const diagram = `${H.sans(40, 70, 'TODO 図のタイトル')}${H.rule(40, W - 40, 90)}
-        <path id="mech" d="M80 520 C 200 200, 360 600, 480 220" fill="none" stroke="${H.RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        ${H.leader(480, 220, 380, 150, 'TODO', 'TODO 注記', { id: 'mech-l' })}`;
-      s.piece(H.sheet(diagram, W, Hh), { x: 470, y: 700, rot: 2, at: s.line(3, .8), w: W });
-      s.draw($('mech'), s.line(4, .3), 1.2);
-      s.show($('mech-l'), s.line(4, 1.6), { sfx: 'pin' });
+    { line: 3, area: [3, 0], head: ['なのに現実のカップルは、', '見た目が<u>似ている</u>'], build(s) {
+      s.piece(`<img src="${PR('scale-sticker.png')}" width="460">`, { x: 300, y: 470, rot: -3, at: s.line(3, .1), w: 460 });
+      s.piece(H.sticky([['なぜ？', 90]], 360, 240, 'pink'), { x: 340, y: 1000, rot: 4, at: s.line(3, 2.4), mode: 'pop', w: 360 });
     } },
-    /* 5 EVIDENCE (n06) — bars or a table with computed values */
-    { line: 5, area: [3, 1], head: ['数字で見ると、', '<u>差は歴然</u>'], build(s) {
-      s.piece(H.bars({ id: 'ev', title: 'TODO 比較の題', items: [{ label: 'A', value: 14, text: '14' }, { label: 'B', value: 1, text: '1' }] }), { x: 110, y: 520, rot: -1, at: s.line(5, .1), w: 860 });
-      s.grow($('ev-b0'), s.line(5, 1.0)); s.grow($('ev-b1'), s.line(5, 1.4));
+    { line: 4, area: [3, 1], head: ['少し上には声をかけ、', '上すぎると<u>返事がない</u>'], build(s) {
+      const W = 920, Hh = 760;
+      const inner = `${H.mono(40, 54, 'ONLINE DATING · WHO YOU MESSAGE', { size: 17, ls: 4 })}${H.sans(W - 40, 54, '模式図', { anchor: 'end', size: 20, weight: 500 })}
+        <path d="M150 680V120" stroke="${H.INK}" stroke-width="3"/>${H.sans(130, 130, '見た目', { size: 26, anchor: 'end' })}
+        <circle cx="260" cy="560" r="40" fill="${H.TEAL}"/>${H.sans(260, 640, 'あなた', { size: 32, anchor: 'middle', weight: 900 })}
+        <circle cx="560" cy="420" r="40" fill="${H.RED}"/>${H.sans(640, 430, '少し上', { size: 34, weight: 900 })}
+        <circle cx="560" cy="180" r="40" fill="${H.RED}"/>${H.sans(640, 190, 'ずっと上', { size: 34, weight: 900 })}
+        <path id="m1" d="M300 540L520 430" fill="none" stroke="${H.INK}" stroke-width="7" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+        <path id="m2" d="M290 520L525 200" fill="none" stroke="${H.INK}" stroke-width="7" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+        <g id="ok" opacity="0">${H.sans(790, 430, '◯ 返事', { size: 40, weight: 900, color: H.TEAL })}</g>
+        <g id="ng" opacity="0">${H.sans(790, 190, '✕ 無視', { size: 40, weight: 900, color: H.RED })}</g>`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 460, rot: 1, at: s.line(4, .05), w: W });
+      s.draw($('m1'), s.line(4, 1.2), .5, { sfx: 'swish' }); s.draw($('m2'), s.line(4, 1.7), .5, { sfx: 'swish' });
+      s.show($('ng'), s.line(4, 3.4), { sfx: 'hit', gain: .6 }); s.show($('ok'), s.line(4, 3.8), { sfx: 'pop' });
     } },
-    /* 6 CONSEQUENCE (n07) — a timeline */
-    { line: 6, area: [2, 1], head: ['その結果、', '<u>こう変わった</u>'], build(s) {
-      const ev = [{ date: '1954', label: 'TODO 出来事', key: true }, { date: '1955', label: 'TODO' }, { date: '1958', label: 'TODO', sub: 'TODO 補足' }];
-      s.piece(H.timeline({ id: 'tl', title: 'TODO 年表の題', events: ev, w: 620, h: 860 }), { x: 230, y: 470, rot: 1.2, at: s.line(6, .05), w: 620 });
-      ev.forEach((e, i) => s.show($('tl-e' + i), s.line(6, .8 + i * .7), { sfx: 'pin' }));
+    { line: 5, area: [2, 1], head: ['釣り合いは、', '<u>返事</u>の結果'], build(s) {
+      const W = 920, Hh = 700, step = (i, t) => `<g id="s${i}" opacity="0"><rect x="${110 + i * 0}" y="${110 + i * 140}" width="700" height="100" rx="50" fill="${['#D7E3EA', '#F3E6B8', '#F6D5D0', '#DDE8D5'][i]}"/>${H.sans(W / 2, 178 + i * 140, t, { size: 46, anchor: 'middle', weight: 900 })}</g>`;
+      const inner = `${H.mono(40, 54, 'HOW COUPLES END UP MATCHED', { size: 17, ls: 4 })}
+        ${step(0, '少し上に声をかける')}${step(1, '返事が来た人とだけ')}${step(2, '付き合う')}${step(3, '結果、釣り合っている')}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(5, .05), w: W });
+      [0, 1, 2, 3].forEach(i => s.show($('s' + i), s.line(5, 1.0 + i * .65), { sfx: 'pop' }));
+      s.punch('返事の結果', s.line(5, 3.8), { y: 1340, size: 150 });
     } },
-    /* 7 PRINCIPLE (n08) — one tactile object (sticker) and a handwritten rule */
-    { line: 7, area: [1, 1], head: ['つまり、', '<u>原理</u>はひとつ'], build(s) {
-      s.piece(`<img src="${PR('object-sticker.png')}" width="760">`, { x: 160, y: 470, rot: -5, at: s.line(7, .05), w: 760 });
-      s.piece(H.hand('TODO 原理を一言で', 42), { x: 110, y: 1300, at: s.line(7, 1.4), mode: 'write', dur: .8, shadow: false });
-      s.piece(H.stamp('TODO'), { x: 700, y: 560, rot: -8, at: s.line(7, 2.2), mode: 'pop' });
+    { line: 6, area: [1, 1], head: ['答えは、', '<u>選ばれる</u>範囲で釣り合う'], build(s) {
+      const W = 880, Hh = 700, row = (y, lab, r, id, col) => `${H.sans(60, y + 44, lab, { size: 38, weight: 900, color: col })}<rect id="${id}" x="300" y="${y}" width="${r * 900}" height="56" fill="${col}"/>${H.sans(300 + r * 900 + 14, y + 42, r.toFixed(2).slice(1), { size: 30, weight: 700, color: col })}`;
+      const inner = `${H.mono(40, 54, 'HOW ALIKE COUPLES ARE · CORRELATION', { size: 17, ls: 4 })}
+        <g id="a0" opacity="0">${H.sans(W / 2, 140, '選ばれる範囲で、釣り合う', { size: 50, anchor: 'middle', weight: 900 })}</g>
+        ${row(230, '価値観', .58, 'r1', H.RED)}${row(350, '見た目', .39, 'r3', H.TEAL)}${row(470, '性格', .08, 'r4', '#999')}
+        ${H.sans(W / 2, 650, '価値観＝政治や社会の考え方', { size: 26, anchor: 'middle' })}`;
+      s.piece(H.sheet(inner, W, Hh), { x: 100, y: 480, rot: -1, at: s.line(6, .05), w: W });
+      s.show($('a0'), s.line(6, .8), { sfx: 'hit', gain: .6 });
+      s.grow($('r3'), s.line(6, 3.2), .5); s.grow($('r1'), s.line(6, 4.0), .6); s.grow($('r4'), s.line(6, 4.8), .3, { sfx: false });
+      s.punch('価値観', s.line(6, 4.4), { y: 1350, size: 160, color: H.RED });
     } },
-    /* 8 TAKEAWAY (n09) — the cover sheet; then the camera pulls back over the whole desk */
-    { line: 8, area: [0, 1], head: ['結論の小さい行、', '<u>結論のキーワード</u>'], build(s) {
-      s.piece(H.cover({ kicker: 'TODO SUBJECT · YEAR', lines: ['TODO', 'TODO', 'TODO。'], note: 'TODO data line' }), { x: 110, y: 420, rot: -2, at: s.line(8, .05), w: 860 });
-      s.tape(450, 395, 4, s.line(8, .45), 170);
+    { line: 7, area: [0, 1], head: ['性格は、', '<u>似てなくていい</u>'], build(s) {
+      s.piece(H.print(PR('shoes.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: 1.5, at: s.line(7, .05), w: 900 });
+      s.piece(H.sticky([['性格は', 40, 700], ['似てなくていい', 54]], 500, 280, ''), { x: 280, y: 1090, rot: 4, at: s.line(7, 2.2), mode: 'pop', w: 500 });
     } },
   ],
 });

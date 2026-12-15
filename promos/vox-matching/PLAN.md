@@ -14,9 +14,9 @@
 
 ## 題名・答え
 - 題名：人は、自分と釣り合う人を選ぶのか（NEXT-PLAN のまま）。cold open「釣り合う人を／選ぶのか？」
-- **答え（1 文）**：望んで選ぶのではなく、返事をくれる範囲で結ばれるうちに釣り合う。そろうのは見た目より学歴や価値観。
+- **答え（1 文）**：望んで選ぶのではなく、返事をくれる範囲で結ばれるうちに釣り合う。一番そろうのは見た目より価値観。
 - **理由（2 つ）**：① くじで組ませたダンスでは、誰もが自分の見た目に関係なく見た目のいい相手を望んだ（Walster ら 1966） ② ネットでは誰もが少し上に声をかけるが、人気の人ほど返事をしない（Taylor ら 2011）→ 釣り合いは返事の結果
-- 何がそろうか：政治・社会の考え方と学歴が強く、性格はほとんど似ていない（Horwitz ら 2023、199 研究・22 の特徴）
+- 何がそろうか：政治・社会の考え方が一番強く（r=.58）、性格はほとんど似ていない（外向性 r=.08）（Horwitz ら 2023、199 研究・22 の特徴）。見た目は r=.39（Feingold 1988）。学歴も強いとされるが数字を確かめきれなかったので台本と図からは外した
 - 注意：ダンスの実験は「断られる心配がない」状況だったという批判がある。だから「望みは釣り合いを気にしない、でも結果は釣り合う」という流れにする。
 
 ## 5 つの確認（NEXT-PLAN 2.5）
@@ -25,5 +25,5 @@
 ## 出典
 - Walster, E., Aronson, V., Abrahams, D., & Rottman, L. (1966). Importance of physical attractiveness in dating behavior. JPSP 4(5), 508–516（ミネソタ大学の新入生 752 人をくじで組ませたダンス。また会いたいかを決めたのは相手の見た目）
 - Taylor, L. S., Fiore, A. T., Mendelsohn, G. A., & Cheshire, C. (2011). "Out of my league": A real-world test of the matching hypothesis. PSPB 37(7)（ネットの出会い。人は自分より魅力的な相手に連絡し、人気の人ほど返事が少ない）
-- Feingold, A. (1988). Matching for attractiveness in romantic partners and same-sex friends. Psychological Bulletin 104(2)（実際のカップルは見た目が似ている）
-- Horwitz, T. B., Balbona, J. V., Paulich, K. N., & Keller, M. C. (2023). Nature Human Behaviour 7（199 研究・22 の特徴。政治の考え方 r=.58 が最大、学歴も強い、性格は外向性 r=.08 など弱い）
+- Feingold, A. (1988). Matching for attractiveness in romantic partners and same-sex friends. Psychological Bulletin 104(2)（実際のカップルは見た目が似ている。27 標本の平均 r=.39）
+- Horwitz, T. B., Balbona, J. V., Paulich, K. N., & Keller, M. C. (2023). Nature Human Behaviour 7（199 研究・22 の特徴。政治の考え方 r=.58 が最大、性格は外向性 r=.08 など弱い）
