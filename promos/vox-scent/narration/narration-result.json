@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-scent-v1",
+  "project": "vox-scent",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "d69de42c51dd4c6fcb42bebaaf744dd233bccbdafb35aa718bed615fe6a63f6e",
+  "narration_sha256": "bf2aca204452c1164c021b130fc8e33baeb1ad368e516e5a7825e0fd921f16ad",
+  "generated_audio_seconds": 51.29,
+  "wav_seconds": 51.29,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 56,
+  "monthly_reserved_after_request": 3110.0,
+  "monthly_hard_limit_seconds": 5600,
+  "generated_at_jst": "2026-12-15T11:17:53+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
