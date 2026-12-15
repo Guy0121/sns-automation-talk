@@ -1,0 +1,35 @@
+{
+  "images": {
+    "shirt": {
+      "file": "shirt.jpg",
+      "sha256": "149eb7c7981c3b76b17528a132e3b95062d09c8b5c2e17c052ad380c38fc9be6",
+      "bytes": 791406,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "0cc5b1aa450fb2fb58c07884a7a1daec7e46ee893c88ea12ff28312e49876bba",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-15T11:15:06+09:00"
+    },
+    "jar": {
+      "file": "jar.jpg",
+      "sha256": "317432a6198515494eed2cf4b410f2c224bfaf0f0a4b783e602cdf8709c5f2bf",
+      "bytes": 660705,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "1dce5ba91c6013a589b962ffe9792c24e3ea674c01122c8e59d5361308fdae47",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-15T11:15:21+09:00",
+      "cutout_file": "jar.cutout.png",
+      "cutout_sha256": "66629a069d3d9b30623a41642cd2a012f8a57b1872298fd91d0f34146c06bbff"
+    }
+  },
+  "request_id": "vox-scent-parts-v1",
+  "project": "vox-scent",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
