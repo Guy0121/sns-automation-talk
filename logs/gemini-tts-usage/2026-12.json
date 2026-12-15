@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 5600,
-  "reserved_audio_seconds": 3174.0,
+  "reserved_audio_seconds": 3231.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -632,6 +632,20 @@
       "generated_at_jst": "2026-12-15T15:59:59+09:00",
       "generated_audio_seconds": 36.18,
       "narration_sha256": "420a1ec2c30065824ac26374c85e375449aa52da6d5b21e8486befb089ef7a35"
+    },
+    {
+      "request_id": "vox-jealous-v1",
+      "run_key": "promo:vox-jealous",
+      "request_sha256": "5dbe039fa3f66435b3fc541286c4c60f5157aabd03a87fec1fb51175aefcd9ab",
+      "reserved_audio_seconds": 57,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-15T16:18:03+09:00",
+      "generated_audio_seconds": 56.93,
+      "narration_sha256": "de4ff32320c98f3e18912b88e2e8171bcbb407a7ea9dd75e2bd67c662189d110"
     }
   ]
 }
