@@ -1120,3 +1120,30 @@
 7. つまり答えは、男は体、女は心に傾く。でもそれは傾きで、どちらも許せないのが本音です。
 8. だから、体だけ、心だけという言い訳は、どちらにも通じません。
 
+## vox-matching — 人は、自分と釣り合う人を選ぶのか
+
+昼1・夜2の運用（2026-12-15 夜2）。心理学・オーナー指定の順の 6 本目、冒頭ささやき。くじで組ませたダンス（Walster ら 1966、752 人：また会いたいかは相手の見た目だけ、自分の見た目は関係なし）、現実のカップルは見た目が似ている（Feingold 1988）、ネットでは少し上に声をかけ上すぎると返事がない（Taylor ら 2011、模式図）、釣り合いは返事の結果（4 段の流れ）、答えのカード（価値観 r=.58・見た目 .39・性格 .08：Horwitz ら 2023、Feingold 1988）。学歴の数字は確かめきれず外した。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-matching/film/`（`make.py render vox-matching` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-matching/narration-request.json`（vox-matching-v1）、`promos/vox-matching/image-request.json`（vox-matching-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-matching/narration/narration.wav`、`promos/vox-matching/generated-images/` |
+| 検査（`make.py qa`） | 44.6 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.3 dBFS、合格 |
+| 音声の実測 | 52.46 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（shoes, scale） |
+| 見本 | [previews/vox-matching.mp4](previews/vox-matching.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-matching-contact.jpg) |
+| 使った部品 | `mono`, `print`, `rule`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Walster ら (1966, JPSP, 752人)、Feingold (1988, Psychological Bulletin)、Taylor ら (2011, PSPB)、Horwitz ら (2023, Nature Human Behaviour, 199研究) ／ 答えの棒はカップルの似かたの相関（価値観・性格は Horwitz ら、見た目は Feingold）。そのほかの図は模式図。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. あなたの恋人、正直、釣り合ってますか。そこには、残酷な仕組みがあります。
+2. 新入生およそ七百五十人を、くじで組ませてダンスパーティーをした実験があります。
+3. また会いたいかを決めたのは、相手の見た目だけ。自分の見た目は、関係なかった。
+4. なのに現実のカップルは、見た目が似ている。なぜでしょう。
+5. ネットの出会いでは、誰もが少し上の相手に声をかける。でも、上すぎると返事が来ない。
+6. だから釣り合いは、望んだ結果ではなく、返事をくれる相手と結ばれた結果なのです。
+7. つまり答えは、選ばれる範囲で釣り合う。一番そろうのは、見た目より価値観です。
+8. だから、性格まで同じ人を探さなくていい。夫婦でも、性格はほとんど似ていません。
+

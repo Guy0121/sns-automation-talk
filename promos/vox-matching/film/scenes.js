@@ -49,8 +49,8 @@ DESK.define({
         ${H.sans(60, 375, '自分の見た目', { size: 40, weight: 900, color: '#999' })}<rect id="g2" x="350" y="330" width="24" height="64" fill="#D9D2C3"/>
         <g id="gl" opacity="0">${H.rule(80, W - 80, 470)}${H.sans(W / 2, 570, '釣り合いは、気にしない', { size: 54, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: 1, at: s.line(2, .05), w: W });
-      s.grow($('g1'), s.line(2, 1.6), .8); s.grow($('g2'), s.line(2, 3.0), .3, { sfx: false });
-      s.show($('gl'), s.line(2, 3.6), { sfx: 'thud' });
+      s.grow($('g1'), s.line(2, 1.8), .8); s.grow($('g2'), s.line(2, 3.2), .3, { sfx: false });
+      s.show($('gl'), s.line(2, 3.8), { sfx: 'thud' });
     } },
     { line: 3, area: [3, 0], head: ['なのに現実のカップルは、', '見た目が<u>似ている</u>'], build(s) {
       s.piece(`<img src="${PR('scale-sticker.png')}" width="460">`, { x: 300, y: 470, rot: -3, at: s.line(3, .1), w: 460 });
@@ -68,8 +68,8 @@ DESK.define({
         <g id="ok" opacity="0">${H.sans(790, 430, '◯ 返事', { size: 40, weight: 900, color: H.TEAL })}</g>
         <g id="ng" opacity="0">${H.sans(790, 190, '✕ 無視', { size: 40, weight: 900, color: H.RED })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 460, rot: 1, at: s.line(4, .05), w: W });
-      s.draw($('m1'), s.line(4, 1.2), .5, { sfx: 'swish' }); s.draw($('m2'), s.line(4, 1.7), .5, { sfx: 'swish' });
-      s.show($('ng'), s.line(4, 3.4), { sfx: 'hit', gain: .6 }); s.show($('ok'), s.line(4, 3.8), { sfx: 'pop' });
+      s.draw($('m1'), s.line(4, 2.2), .5, { sfx: 'swish' }); s.draw($('m2'), s.line(4, 2.6), .5, { sfx: 'swish' });
+      s.show($('ng'), s.line(4, 4.4), { sfx: 'hit', gain: .6 }); s.show($('ok'), s.line(4, 4.8), { sfx: 'pop' });
     } },
     { line: 5, area: [2, 1], head: ['釣り合いは、', '<u>返事</u>の結果'], build(s) {
       const W = 920, Hh = 700, step = (i, t) => `<g id="s${i}" opacity="0"><rect x="${110 + i * 0}" y="${110 + i * 140}" width="700" height="100" rx="50" fill="${['#D7E3EA', '#F3E6B8', '#F6D5D0', '#DDE8D5'][i]}"/>${H.sans(W / 2, 178 + i * 140, t, { size: 46, anchor: 'middle', weight: 900 })}</g>`;
@@ -79,20 +79,20 @@ DESK.define({
       [0, 1, 2, 3].forEach(i => s.show($('s' + i), s.line(5, 1.0 + i * .65), { sfx: 'pop' }));
       s.punch('返事の結果', s.line(5, 3.8), { y: 1340, size: 150 });
     } },
-    { line: 6, area: [1, 1], head: ['答えは、', '<u>選ばれる</u>範囲で釣り合う'], build(s) {
+    { line: 6, area: [1, 1], head: ['答えは、選ばれる範囲で', '<u>釣り合う</u>'], build(s) {
       const W = 880, Hh = 700, row = (y, lab, r, id, col) => `${H.sans(60, y + 44, lab, { size: 38, weight: 900, color: col })}<rect id="${id}" x="300" y="${y}" width="${r * 900}" height="56" fill="${col}"/>${H.sans(300 + r * 900 + 14, y + 42, r.toFixed(2).slice(1), { size: 30, weight: 700, color: col })}`;
       const inner = `${H.mono(40, 54, 'HOW ALIKE COUPLES ARE · CORRELATION', { size: 17, ls: 4 })}
         <g id="a0" opacity="0">${H.sans(W / 2, 140, '選ばれる範囲で、釣り合う', { size: 50, anchor: 'middle', weight: 900 })}</g>
         ${row(230, '価値観', .58, 'r1', H.RED)}${row(350, '見た目', .39, 'r3', H.TEAL)}${row(470, '性格', .08, 'r4', '#999')}
         ${H.sans(W / 2, 650, '価値観＝政治や社会の考え方', { size: 26, anchor: 'middle' })}`;
       s.piece(H.sheet(inner, W, Hh), { x: 100, y: 480, rot: -1, at: s.line(6, .05), w: W });
-      s.show($('a0'), s.line(6, .8), { sfx: 'hit', gain: .6 });
-      s.grow($('r3'), s.line(6, 3.2), .5); s.grow($('r1'), s.line(6, 4.0), .6); s.grow($('r4'), s.line(6, 4.8), .3, { sfx: false });
-      s.punch('価値観', s.line(6, 4.4), { y: 1350, size: 160, color: H.RED });
+      s.show($('a0'), s.line(6, 1.0), { sfx: 'hit', gain: .6 });
+      s.grow($('r3'), s.line(6, 3.8), .5); s.grow($('r1'), s.line(6, 4.4), .6); s.grow($('r4'), s.line(6, 4.9), .3, { sfx: false });
+      s.punch('価値観', s.line(6, 4.6), { y: 1350, size: 160, color: H.RED });
     } },
     { line: 7, area: [0, 1], head: ['性格は、', '<u>似てなくていい</u>'], build(s) {
       s.piece(H.print(PR('shoes.jpg'), 900, 760, { caption: '写真　AI生成イメージ' }), { x: 90, y: 430, rot: 1.5, at: s.line(7, .05), w: 900 });
-      s.piece(H.sticky([['性格は', 40, 700], ['似てなくていい', 54]], 500, 280, ''), { x: 280, y: 1090, rot: 4, at: s.line(7, 2.2), mode: 'pop', w: 500 });
+      s.piece(H.sticky([['性格は', 40, 700], ['似てなくていい', 54]], 500, 280, ''), { x: 280, y: 1090, rot: 4, at: s.line(7, 1.6), mode: 'pop', w: 500 });
     } },
   ],
 });
