@@ -77,7 +77,7 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:refs/heads/main
           fi
-      - name: Prepare private YouTube upload session
+      - name: Prepare YouTube upload session
         if: inputs.mode == 'prepare'
         env:
           SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
@@ -97,7 +97,7 @@ jobs:
           name: saru-private-short-${{ inputs.mode }}
           path: ${{ env.STAGING }}/relay.cms
           retention-days: 1
-      - name: Verify private status and record the video ID
+      - name: Verify YouTube visibility and record the video ID
         if: inputs.mode == 'verify'
         env:
           SARU_YOUTUBE_CLIENT_ID: ${{ secrets.SARU_YOUTUBE_CLIENT_ID }}
@@ -109,7 +109,7 @@ jobs:
           python scripts/private_short_relay.py verify "$STAGING"
           git add -- state
           if ! git diff --cached --quiet; then
-            git commit -m "Record verified private 3D Short"
+            git commit -m "Record verified 3D Short"
             git pull --rebase origin main
             git push origin HEAD:refs/heads/main
           fi

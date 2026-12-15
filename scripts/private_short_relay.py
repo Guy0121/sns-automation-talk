@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a private YouTube resumable upload without staging video on GitHub."""
+"""Relay a YouTube resumable upload without staging media on GitHub."""
 import json
 import os
 import re
@@ -18,8 +18,8 @@ def spec(directory):
     value = json.loads((directory / "dispatch.json").read_text())
     if not re.fullmatch(r"[a-z0-9-]{8,64}", value["job_id"]):
         raise ValueError("Invalid job ID")
-    if value["meta"].get("privacy") != "private":
-        raise ValueError("Upload must explicitly be private")
+    if value["meta"].get("privacy") not in ("private", "public"):
+        raise ValueError("Upload privacy must be explicitly set to private or public")
     return value
 
 
@@ -36,7 +36,7 @@ def metadata(value):
             "defaultLanguage": "ja"
         },
         "status": {
-            "privacyStatus": "private",
+            "privacyStatus": meta["privacy"],
             "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
             "containsSyntheticMedia": bool(meta.get("syntheticMedia", False)),
         }
@@ -82,9 +82,9 @@ def prepare(directory):
         headers={"Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4"}
     )
     if response.status not in (200, 201) or "location" not in response:
-        raise RuntimeError(f"Could not open the private YouTube upload session (HTTP {response.status})")
+        raise RuntimeError(f"Could not open the YouTube upload session (HTTP {response.status})")
     (directory / "session.json").write_text(json.dumps({"url": safe_url(response["location"])}))
-    print("Private upload session ready")
+    print(f"Upload session ready with requested privacy: {value['meta']['privacy']}")
 
 
 def package(directory):
@@ -104,13 +104,17 @@ def verify(directory):
     yt, channel_id = auth()
     item, = yt.videos().list(part="status,snippet", id=video_id).execute()["items"]
     marker = f"automation-job: {value['job_id']}"
-    if item["status"]["privacyStatus"] != "private" or item["snippet"]["channelId"] != channel_id:
-        raise RuntimeError("Unexpected visibility or channel")
+    if item["snippet"]["channelId"] != channel_id:
+        raise RuntimeError("Unexpected channel for this video")
     if marker not in item["snippet"]["description"].splitlines():
         raise RuntimeError("Video does not belong to this request")
-    data = {"status": "uploaded", "video_id": video_id, "privacy": "private", "workflow_run_id": os.environ["GITHUB_RUN_ID"]}
+    privacy = item["status"]["privacyStatus"]
+    expected_privacy = value["meta"]["privacy"]
+    if privacy != expected_privacy:
+        raise RuntimeError(f"YouTube reported {privacy} visibility, expected {expected_privacy}")
+    data = {"status": "uploaded", "video_id": video_id, "privacy": privacy, "workflow_run_id": os.environ["GITHUB_RUN_ID"]}
     (ROOT / "state" / f"{value['job_id']}.json").write_text(json.dumps(data, indent=2) + "\n")
-    print(f"YouTube privacy verified: private. Studio: https://studio.youtube.com/video/{video_id}/edit")
+    print(f"YouTube privacy verified: {privacy}. Studio: https://studio.youtube.com/video/{video_id}/edit")
 
 
 if __name__ == "__main__":
