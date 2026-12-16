@@ -1,0 +1,35 @@
+{
+  "images": {
+    "room": {
+      "file": "room.jpg",
+      "sha256": "a8e507bc71f52125b2af521c17704c3c83fbee350d2e3aa69c119547f7b1c794",
+      "bytes": 749219,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "87d936a115213aa824a2129fa47a6fe21368cc20a1544bffa39bde048e0eb213",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-16T11:15:05+09:00"
+    },
+    "shirt": {
+      "file": "shirt.jpg",
+      "sha256": "c2895bd1362b1a4a9c9d2da08ccd5e2c71342f1d5f5df4df1830b65a4cfac20d",
+      "bytes": 601430,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "99b84245e310a68fbef4c278906f2120628468f951a4a1167772a97466ae1762",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-16T11:15:17+09:00",
+      "cutout_file": "shirt.cutout.png",
+      "cutout_sha256": "92a6cf00f868f6f2ad9e86766fd67be2faa4d22e507fbeec5407070b387a5952"
+    }
+  },
+  "request_id": "vox-spotlight-parts-v1",
+  "project": "vox-spotlight",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}
