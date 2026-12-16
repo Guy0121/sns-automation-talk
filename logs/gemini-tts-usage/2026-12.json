@@ -702,6 +702,18 @@
       "generated_at_jst": "2026-12-16T16:17:15+09:00",
       "generated_audio_seconds": 53.16,
       "narration_sha256": "3c8540ece96cf2ec5e5c90de1103765966462f80dd67e1b70b888c7b454378c6"
+    },
+    {
+      "request_id": "vox-jam-v1",
+      "run_key": "promo:vox-jam",
+      "request_sha256": "c8c597f1d696a13292d13a0d53d729e410972d691c7ae2b0c545a50c3f4301fe",
+      "reserved_audio_seconds": 0,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "rejected_payment_required",
+      "generated_at_jst": "2026-12-16T16:33:21+09:00"
     }
   ]
 }
