@@ -1,0 +1,35 @@
+{
+  "images": {
+    "bridge": {
+      "file": "bridge.jpg",
+      "sha256": "b5ab2ea8f44860f111c293f1c971a7f9dfa16065276e074314aad89cd4768e8e",
+      "bytes": 947585,
+      "mime_type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "prompt_sha256": "acec77b134d6acdbd5b1c0667a596f09b774676d912e7223e15c5eb775903145",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-16T16:15:09+09:00"
+    },
+    "phone": {
+      "file": "phone.jpg",
+      "sha256": "948fcfcb1fd9aefc8d5016871614fe6bd65aec30e4f61f89eb9757cc88aa9bd5",
+      "bytes": 521313,
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "prompt_sha256": "ce24c8b993c4e1b564d46af3ec37709738b4da35a7040f5afabf32e053bbd1a4",
+      "attempt": 1,
+      "estimated_usd": 0.0336,
+      "generated_at_jst": "2026-12-16T16:15:22+09:00",
+      "cutout_file": "phone.cutout.png",
+      "cutout_sha256": "c6fed60429e117a7b82582e0f4ac3e637cc5d27477549c64499e615fedfe684d"
+    }
+  },
+  "request_id": "vox-bridge-parts-v1",
+  "project": "vox-bridge",
+  "model": "gemini-nano-banana-2.1",
+  "synthetic_media": true,
+  "synthid_watermark": true
+}

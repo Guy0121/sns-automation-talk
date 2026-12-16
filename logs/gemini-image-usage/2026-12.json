@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "reserved_images": 100,
-  "reserved_usd": 3.36,
+  "reserved_images": 102,
+  "reserved_usd": 3.4272,
   "requests": [
     {
       "key": "vox-sky-parts-v1/paper-bg",
@@ -1624,6 +1624,36 @@
       "status": "generated",
       "generated_at_jst": "2026-12-16T11:15:05+09:00",
       "output_sha256": "c2895bd1362b1a4a9c9d2da08ccd5e2c71342f1d5f5df4df1830b65a4cfac20d"
+    },
+    {
+      "key": "vox-bridge-parts-v1/bridge",
+      "request_id": "vox-bridge-parts-v1",
+      "image_id": "bridge",
+      "attempt": 1,
+      "run_key": "promo:vox-bridge",
+      "prompt_sha256": "acec77b134d6acdbd5b1c0667a596f09b774676d912e7223e15c5eb775903145",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "3:4",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-16T16:14:55+09:00",
+      "output_sha256": "b5ab2ea8f44860f111c293f1c971a7f9dfa16065276e074314aad89cd4768e8e"
+    },
+    {
+      "key": "vox-bridge-parts-v1/phone",
+      "request_id": "vox-bridge-parts-v1",
+      "image_id": "phone",
+      "attempt": 1,
+      "run_key": "promo:vox-bridge",
+      "prompt_sha256": "ce24c8b993c4e1b564d46af3ec37709738b4da35a7040f5afabf32e053bbd1a4",
+      "model": "gemini-nano-banana-2.1",
+      "image_size": "1K",
+      "aspect_ratio": "1:1",
+      "estimated_usd": 0.0336,
+      "status": "generated",
+      "generated_at_jst": "2026-12-16T16:15:09+09:00",
+      "output_sha256": "948fcfcb1fd9aefc8d5016871614fe6bd65aec30e4f61f89eb9757cc88aa9bd5"
     }
   ],
   "hard_limit_images": 420,
