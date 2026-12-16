@@ -8,6 +8,7 @@ so that only the direction differs: visuals, motion, type, components, music, SF
   python3 promos/studio/lab.py new <slug>                scaffold promos/<slug>/ (film/index.html, film/main.js, film/phrases.json, sound.py)
   python3 promos/studio/lab.py sheet <slug> t1,t2,..     stills -> promos/<slug>/build/sheet + build/contact.png
   python3 promos/studio/lab.py render <slug>             60 fps frames -> sound.py music + SFX + voice -> out/<slug>.mp4 -> qa
+  python3 promos/studio/lab.py remix <slug>             audio only (after a sound.py or voice change): mix -> encode -> qa
   python3 promos/studio/lab.py qa <slug>                 1080x1920, 60 fps, -15..-13 LUFS, peak <= -1 dBFS, 5.5..6.5 s
   python3 promos/studio/lab.py reel <out.mp4> <slug>:<label> ...   the clips back to back with a label card (for comparing)
 
@@ -55,8 +56,9 @@ def hook():
     ph = json.loads((P / "film" / "phrases.json").read_text())
     assert not ph.get("provisional"), "vox-jam timing must be real (make.py timing vox-jam)"
     v = vox.vo_chain(P, ph["D"])[: int(CLIP_D * 48000)]
-    f = int(0.05 * 48000)
-    v[-f:] *= np.linspace(1, 0, f)
+    a, b = int((ph["lines"][0]["t1"] + 0.05) * 48000), int((ph["lines"][0]["t1"] + 0.17) * 48000)   # line 2 starts at 5.35 s: keep line 1 only
+    v[a:b] *= np.linspace(1, 0, b - a)
+    v[b:] = 0
     HOOK.mkdir(parents=True, exist_ok=True)
     wavfile.write(HOOK / "vo.wav", 48000, (np.clip(v, -1, 1) * 32767).astype(np.int16))
     out = {"provisional": False, "D": CLIP_D, "source": "promos/vox-jam (line 1, whisper hook)", "lines": [ph["lines"][0]]}
@@ -192,6 +194,12 @@ def render(slug):
     qa(slug)
 
 
+def remix(slug):
+    A = mix(slug)
+    A.encode(slug)
+    qa(slug)
+
+
 def qa(slug):
     P = PROMOS / slug
     mp4 = P / "out" / f"{slug}.mp4"
@@ -229,7 +237,7 @@ def reel(out, items):
              "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", str(clip)])
         parts += [card, clip]
     lst = tmp / "list.txt"
-    lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    lst.write_text("".join(f"file '{Path(p).resolve()}'\n" for p in parts))   # concat resolves relative paths against the list file
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(out)])
     print("reel", out)
 
@@ -243,4 +251,4 @@ if __name__ == "__main__":
     elif cmd == "reel":
         reel(sys.argv[2], sys.argv[3:])
     else:
-        {"new": new, "render": render, "qa": qa, "mix": mix}[cmd](sys.argv[2])
+        {"new": new, "render": render, "qa": qa, "mix": mix, "remix": remix}[cmd](sys.argv[2])
