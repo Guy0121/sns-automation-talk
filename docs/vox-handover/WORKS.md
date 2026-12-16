@@ -1147,3 +1147,30 @@
 7. つまり答えは、選ばれる範囲で釣り合う。一番そろうのは、見た目より価値観です。
 8. だから、性格まで同じ人を探さなくていい。夫婦でも、性格はほとんど似ていません。
 
+## vox-spotlight — あなたの失敗、周りは覚えているのか
+
+昼1・夜2の運用（2026-12-16 昼）。心理学・オーナー指定の順の 7 本目、冒頭ささやき。恥ずかしい T シャツで教室へ（Gilovich ら 2000：本人の予想は約半分、実際に気づいたのはおよそ 2 割、棒は模式図）、スポットライトを倍明るく感じる（光の図は模式図）、人前の失敗で周りの評価を厳しく予想（Savitsky ら 2001、模式図）、あなたは失敗だけ・周りはほかの面も（✕と点の図）、答えのカード「ほとんど覚えていない」。元論文の細かい割合は原文で確かめられず「およそ」で言う。投稿は公開。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-spotlight/film/`（`make.py render vox-spotlight` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-spotlight/narration-request.json`（vox-spotlight-v1）、`promos/vox-spotlight/image-request.json`（vox-spotlight-parts-v1） |
+| 生成物（コミット済み） | `promos/vox-spotlight/narration/narration.wav`、`promos/vox-spotlight/generated-images/` |
+| 検査（`make.py qa`） | 44.8 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.4 dBFS、合格 |
+| 音声の実測 | 52.73 秒（声 Charon） |
+| 画像 | 2 枚、約 0.07 ドル（room, shirt） |
+| 見本 | [previews/vox-spotlight.mp4](previews/vox-spotlight.mp4)（720×1280、確認用の縮小版）、[一覧画像](previews/vox-spotlight-contact.jpg) |
+| 使った部品 | `mono`, `print`, `rule`, `sans`, `sheet`, `sticky` |
+| 画面の出典 | 出典：Gilovich, Medvec & Savitsky (2000, JPSP)、Savitsky, Epley & Gilovich (2001, JPSP) ／ 棒と光の図は模式図（割合は「およそ」）。写真：AI生成イメージ（Gemini）を網点二色刷りに加工 |
+
+台本（ナレーションの全文）:
+
+1. あの日のあなたの失敗。あれ、まだみんな覚えてると思ってませんか。
+2. 恥ずかしいTシャツを着せて、学生を教室に入らせる実験があります。
+3. 本人は、半分くらいの人が気づくと予想しました。でも実際に気づいたのは、およそ二割だけ。
+4. 人は、自分に当たるスポットライトを、実際の倍ほど明るく感じているのです。
+5. しかも、人前で問題に失敗した人は、周りの評価を、実際より厳しく予想しました。
+6. なぜなら、あなたは失敗の瞬間だけを見ている。でも周りは、あなたの他の面も見ているから。
+7. つまり答えは、周りはほとんど覚えていない。覚えていても、あなたが思うほど厳しくはないのです。
+8. だから、あの失敗を覚えているのは、たぶん、あなただけです。
+

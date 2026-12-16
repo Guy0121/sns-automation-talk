@@ -14,10 +14,10 @@ DESK.define({
   hook: true,
   subs: ['あの日のあなたの失敗。\nあれ、まだみんな\n覚えてると思ってませんか。',
     '恥ずかしいTシャツを着せて、\n学生を教室に入らせる\n実験があります。',
-    '本人は、半分くらいの人が気づくと予想しました。\nでも実際に気づいたのは、\nおよそ2割だけ。',
+    '本人は、半分くらいの人が\n気づくと予想しました。\nでも実際に気づいたのは、\nおよそ2割だけ。',
     '人は、自分に当たるスポットライトを、\n実際の倍ほど\n明るく感じているのです。',
     'しかも、人前で問題に失敗した人は、\n周りの評価を、\n実際より厳しく予想しました。',
-    'なぜなら、あなたは失敗の瞬間だけを見ている。\nでも周りは、\nあなたの他の面も見ているから。',
+    'なぜなら、あなたは\n失敗の瞬間だけを見ている。\nでも周りは、\nあなたの他の面も見ているから。',
     'つまり答えは、周りはほとんど覚えていない。\n覚えていても、あなたが思うほど\n厳しくはないのです。',
     'だから、あの失敗を\n覚えているのは、\nたぶん、あなただけです。'],
   foot: '出典：Gilovich, Medvec & Savitsky (2000, JPSP)、Savitsky, Epley & Gilovich (2001, JPSP)<br>棒と光の図は模式図（割合は「およそ」）。写真：AI生成イメージ（Gemini）を網点二色刷りに加工',
@@ -42,8 +42,8 @@ DESK.define({
         ${H.sans(W / 2, 540, '「気づかれた」と思った人の半分以下', { size: 36, anchor: 'middle', weight: 700 })}`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: 1, at: s.line(2, .05), w: W });
       s.grow($('g1'), s.line(2, .8), .6); s.show($('t1'), s.line(2, 1.6));
-      s.grow($('g2'), s.line(2, 4.0), .4); s.show($('t2'), s.line(2, 4.5), { sfx: 'hit', gain: .6 });
-      s.punch('2割だけ', s.line(2, 4.8), { y: 1340, size: 160 });
+      s.grow($('g2'), s.line(2, 4.6), .4); s.show($('t2'), s.line(2, 5.2), { sfx: 'hit', gain: .6 });
+      s.punch('2割だけ', s.line(2, 5.4), { y: 1340, size: 160 });
     } },
     { line: 3, area: [3, 0], head: ['スポットライトを、', '<u>倍</u>明るく感じる'], build(s) {
       const W = 920, Hh = 700;
@@ -51,7 +51,7 @@ DESK.define({
         <g id="L1" opacity="0"><path d="M200 120L90 520H310Z" fill="#F3E6B8"/><ellipse cx="200" cy="520" rx="110" ry="30" fill="#EBD88F"/>${H.sans(200, 600, 'あなたの感じ方', { size: 34, anchor: 'middle', weight: 900 })}</g>
         <g id="L2" opacity="0"><path d="M640 300L590 520H690Z" fill="#EEE7D4"/><ellipse cx="640" cy="520" rx="50" ry="16" fill="#E2D9BF"/>${H.sans(640, 600, '実際', { size: 34, anchor: 'middle', weight: 900, color: H.TEAL })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 480, rot: -1, at: s.line(3, .05), w: W });
-      s.show($('L1'), s.line(3, 1.0), { sfx: 'swish' }); s.show($('L2'), s.line(3, 2.4), { sfx: 'pop' });
+      s.show($('L1'), s.line(3, 1.0), { sfx: 'swish' }); s.show($('L2'), s.line(3, 2.2), { sfx: 'pop' });
     } },
     { line: 4, area: [3, 1], head: ['周りの評価を、', '<u>厳しく</u>見積もる'], build(s) {
       const W = 920, Hh = 640;
@@ -60,7 +60,7 @@ DESK.define({
         ${H.sans(60, 375, '周りの実際', { size: 40, weight: 900, color: H.TEAL })}<rect id="h2x" x="330" y="330" width="240" height="64" fill="${H.TEAL}"/>
         <g id="hl" opacity="0">${H.rule(80, W - 80, 470)}${H.sans(W / 2, 565, '思うほど、厳しくない', { size: 54, anchor: 'middle', weight: 900 })}</g>`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 500, rot: 1, at: s.line(4, .05), w: W });
-      s.grow($('h1x'), s.line(4, 1.8), .7); s.grow($('h2x'), s.line(4, 3.0), .5); s.show($('hl'), s.line(4, 3.8), { sfx: 'thud' });
+      s.grow($('h1x'), s.line(4, 2.6), .7); s.grow($('h2x'), s.line(4, 3.6), .5); s.show($('hl'), s.line(4, 4.4), { sfx: 'thud' });
     } },
     { line: 5, area: [2, 1], head: ['あなたは失敗だけ、', '周りは<u>ほかの面</u>も'], build(s) {
       const W = 920, Hh = 720; let grid = '';
@@ -73,9 +73,9 @@ DESK.define({
         ${grid}
         ${H.sans(220, 660, '失敗の瞬間だけ', { size: 34, anchor: 'middle', weight: 700 })}${H.sans(660, 660, '他の面も一緒に', { size: 34, anchor: 'middle', weight: 700 })}`;
       s.piece(H.sheet(inner, W, Hh), { x: 80, y: 470, rot: -1, at: s.line(5, .05), w: W });
-      s.show($('bx'), s.line(5, 1.2), { sfx: 'hit', gain: .6 });
-      [...document.querySelectorAll('.gc')].forEach((el, k) => s.show(el, s.line(5, 3.0) + Math.floor(k / 5) * .163, { sfx: k % 5 ? false : 'pop', d: .06 }));
-      s.show($('gx'), s.line(5, 3.0));
+      s.show($('bx'), s.line(5, 1.4), { sfx: 'hit', gain: .6 });
+      [...document.querySelectorAll('.gc')].forEach((el, k) => s.show(el, s.line(5, 3.6) + Math.floor(k / 5) * .163, { sfx: k % 5 ? false : 'pop', d: .06 }));
+      s.show($('gx'), s.line(5, 3.6));
     } },
     { line: 6, area: [1, 1], head: ['答えは、周りは', 'ほとんど<u>覚えていない</u>'], build(s) {
       const W = 880, Hh = 620;
