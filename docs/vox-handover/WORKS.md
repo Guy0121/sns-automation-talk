@@ -1203,14 +1203,15 @@
 
 ## vox-jam — 選択肢が多いと、なぜ選べないのか（新しい作り方の 1 本目）
 
-オーナー依頼（2026-12-16「一旦今までの作り方を忘れて超ハイクオリティな解説動画」）。机コラージュではなく `promos/studio/`（HTML/SVG＋GSAP を 1 本の止めたタイムラインで 60 fps に書き出し、効果音と曲は場面が書き出すイベントから Python で合成）。設計は `promos/studio/SPEC-vox-jam.md`。軌道で回るプロフィールカード、7 区切りの輪が手がかりで埋まる問いの欄（なぜ選べない？→犯人は多すぎ？→じゃあ、なぜ？→答え！）、回転台のジャム（Iyengar & Lepper 2000：買った割合は 10 分の 1、100 個の点）、24 人と 6 人の双子と満足のハート（D'Angelo & Toma 2017、追試では逆の結果も）、49 枚のタイルが平均の山になる（Scheibehenne ら 2010、ほぼ 0）、比べる線が絡む 6 枚と方位磁針（Chernev ら 2015）、答え「何で選ぶか」、物差しで並べ替え、最後のフレームが最初に戻るループ。曲は 120 BPM、Dm→E♭→F の転調。**未投稿**：ナレーション `vox-jam-v1` が HTTP 402（Gemini のプリペイド残高切れ、課金なし）。見本は声なし・推定タイミング（provisional）の仮版。
+オーナー依頼（2026-12-16「一旦今までの作り方を忘れて超ハイクオリティな解説動画」）。机コラージュではなく `promos/studio/`（HTML/SVG＋GSAP を 1 本の止めたタイムラインで 60 fps に書き出し、効果音と曲は場面が書き出すイベントから Python で合成）。設計は `promos/studio/SPEC-vox-jam.md`。軌道で回るプロフィールカード、7 区切りの輪が手がかりで埋まる問いの欄（なぜ選べない？→犯人は多すぎ？→じゃあ、なぜ？→答え！）、回転台のジャム（Iyengar & Lepper 2000：買った割合は 10 分の 1、100 個の点）、24 人と 6 人の双子と満足のハート（D'Angelo & Toma 2017、追試では逆の結果も）、49 枚のタイルが平均の山になる（Scheibehenne ら 2010、ほぼ 0）、比べる線が絡む 6 枚と方位磁針（Chernev ら 2015）、答え「何で選ぶか」、物差しで並べ替え、最後のフレームが最初に戻るループ。曲は 120 BPM、Dm→E♭→F の転調。ナレーション `vox-jam-v1` は最初 HTTP 402（残高切れ、課金なし）、補充後に成功。見本は本番の書き出しの縮小版。投稿は公開（2026-12-16 夜2、遅れて）。
 
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-jam/film/`（`make.py render vox-jam` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-jam/narration-request.json`（vox-jam-v1）、`promos/vox-jam/image-request.json`（None） |
 | 生成物（コミット済み） | `promos/vox-jam/narration/narration.wav`、`promos/vox-jam/generated-images/` |
-| 検査（`make.py qa`） | 51.5 秒、1080×1920、60/1 fps、-14.7 LUFS、ピーク -2.3 dBFS、不合格 |
+| 検査（`make.py qa`） | 47.5 秒、1080×1920、60/1 fps、-14.5 LUFS、ピーク -3.3 dBFS、合格 |
+| 音声の実測 | 55.67 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-jam.mp4](previews/vox-jam.mp4)（720×1280、確認用の縮小版） |
 | 使った部品 | — |
