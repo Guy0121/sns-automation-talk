@@ -1,6 +1,6 @@
 # sns-automation-talk — エージェントの入口
 
-- このリポジトリの主な作業は、**Vox 風（机コラージュ型）の知識系ショート動画の制作と、退屈しない猿チャンネルへの非公開投稿**。
+- このリポジトリの主な作業は、**知識系ショート動画（2026-12-17〜 `promos/studio/` の C 紙のジオラマ・D マンガ・E ミニチュア3D をテーマで使い分け、E 多め。以前は Vox 風の机コラージュ型）の制作と、退屈しない猿チャンネルへの非公開投稿**。
 - **最初に `docs/vox-handover/README.md` を読む**（作品一覧、守るルール、いまの状態、作り方の最短手順）。続きは README が示す物だけ読む。
 - **有料の生成は GitHub Actions だけ**。依頼ファイル（`promos/<slug>/image-request*.json`、`narration-request*.json`）を main に push して起動する。**1 回の push に 1 依頼**。`make.py` は無料の処理だけ。
 - **投稿は `queue/<id>/video.mp4` ＋ `meta.json` 経由**（`docs/runbooks/saru-youtube.md`）。既定は非公開（`privacy` 省略）。**毎日の 3 本（`docs/runbooks/daily-vox.md`、2026-12-14 から昼 1 本・夜 2 本、JST 12:00・17:00・19:00 ごろ投稿（12-14 夕方から。同日昼までは夜を 19:00・21:00 で予定）。以前は朝・昼・夜に 1 本ずつ）は、オーナー承認（2026-12-06）で `privacy: public`**。それ以外の動画は、オーナーが「上げて」と言った作品だけ queue に入れる。

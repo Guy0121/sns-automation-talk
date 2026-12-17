@@ -934,17 +934,33 @@ def mix(slug, demo=False):
     ph = json.loads((P / "film" / "phrases.json").read_text())
     D, prov = m["D"], bool(ph.get("provisional"))
     N = int(D * SR)
-    mus = music(m["cues"], m["bpm"], D, m["lines"], events)
-    sfx = sfx_bus(events, D)
+    snd = None
+    if (P / "sound.py").exists():          # per-film score (C/D/E patterns, 2026-12-17): music(m, events), optional SFX / GAIN / MIX (same contract as lab.py)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sound_" + slug.replace("-", "_"), P / "sound.py")
+        snd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(snd)
+        mus = np.asarray(snd.music(m, events), dtype=float)
+        mus = np.concatenate([mus, np.zeros((max(0, N - len(mus)), 2))])[:N]
+        global render_sfx
+        base, extra = render_sfx, getattr(snd, "SFX", {})
+        render_sfx = lambda ev: (lambda r: r if isinstance(r, tuple) else (r, 0.0))(extra[ev["type"]](ev)) if ev["type"] in extra else base(ev)
+        GAIN.update(getattr(snd, "GAIN", {}))
+        sfx = sfx_bus(events, D)
+        render_sfx = base
+    else:
+        mus = music(m["cues"], m["bpm"], D, m["lines"], events)
+        sfx = sfx_bus(events, D)
+    mx = dict({"music": .34, "sfx": .55, "duck_db": -9}, **(getattr(snd, "MIX", {}) if snd else {}))
     v, vsrc = voice(P, D, m["lines"], prov)
-    md = duck(vsrc, m["lines"], N, -9, prov)[:, None]
+    md = duck(vsrc, m["lines"], N, mx["duck_db"], prov)[:, None]
     w0, w1 = m["lines"][0]
     wh = np.ones(N); wh[int(max(0, w0 - .1) * SR):int((w1 + .2) * SR)] = 10 ** (-6 / 20)
     md = md * np.convolve(wh, np.ones(int(.05 * SR)) / int(.05 * SR), mode="same")[:, None]   # under the whisper the music drops another 6 dB
     sd = duck(vsrc, m["lines"], N, -2.5, prov)[:, None]
     mus = mus / (np.abs(mus).max() or 1) * 0.8
     sfx = sfx / (np.abs(sfx).max() or 1) * 0.75
-    premix = np.stack([v, v], 1) + mus * 0.34 * md + sfx * 0.55 * sd
+    premix = np.stack([v, v], 1) + mus * mx["music"] * md + sfx * mx["sfx"] * sd
     if demo:
         wr(B / "music_only.wav", mus * 0.8)
         wr(B / "sfx_only.wav", sfx)
