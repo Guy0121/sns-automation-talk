@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-obey-v1",
+  "project": "vox-obey",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。意外な事実の前では一瞬ためて、抑揚をはっきりつける。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "8f098149de03566c911b46c216a52ad039f745176c3f778b4f277cb9d51d3514",
+  "narration_sha256": "70e90146fe43e7735719ec8d05a4251611d6328336a7ef99ce0be01d23b0d5c3",
+  "generated_audio_seconds": 53.7,
+  "wav_seconds": 53.7,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 57,
+  "monthly_reserved_after_request": 3632.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-17T11:18:57+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
