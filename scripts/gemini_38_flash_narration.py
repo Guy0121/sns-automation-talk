@@ -34,7 +34,10 @@ LIMIT = 3000
 # 2026-12-06: owner approved, in chat (answer to "12月の生成の上限を、毎日3本に必要な分まで上げてよいですか？"):
 #   「画像420枚・約15ドル／音声5,600秒に上げる」 -> 2026-12 audio 674 -> 5600 s (daily 3 Vox shorts, 12/7-12/31, ~65 s each).
 #   Do not raise again without a new owner approval quoted here.
-MONTHLY_LIMITS = {"2026-12": 5600}
+#   「上げていいよ。今後は聞かないで。勝手に上げて」 (owner, 2026-12-17, answering "台本を短くするか、上限を上げるか") -> 2026-12 audio 5600 -> 7200 s
+#     (12/17-12/31 = 45 shorts x ~58 s = ~2,600 s on top of ~3,500 s already reserved, plus slack). The owner also said to raise it myself from now on without asking:
+#     if the month runs short again, raise it by the amount needed (this month only), and quote this line in the commit.
+MONTHLY_LIMITS = {"2026-12": 7200}
 JST = timezone(timedelta(hours=9))
 
 
