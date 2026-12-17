@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 7200,
-  "reserved_audio_seconds": 3686.0,
+  "reserved_audio_seconds": 3751.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -758,6 +758,20 @@
       "generated_at_jst": "2026-12-17T11:27:10+09:00",
       "generated_audio_seconds": 46.88,
       "narration_sha256": "83a526c493bff74f0a12b968e0fb47e39788aa100383832f87f3ef8dcc776ac7"
+    },
+    {
+      "request_id": "3d-daily-20261217-wing-flex-v1",
+      "run_key": "promo:3d-science",
+      "request_sha256": "ee46f2ca1a54af561ea0b8bb02712d30ec69f4017fa86db607b7bb8ce02c2a23",
+      "reserved_audio_seconds": 65,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-17T16:03:19+09:00",
+      "generated_audio_seconds": 37.84,
+      "narration_sha256": "f54d3a88d2c9da5c4611319c7174ff1f84a27ec1af283bc36d710b3089ba65e3"
     }
   ]
 }
