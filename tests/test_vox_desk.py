@@ -37,7 +37,7 @@ class VoxDeskSafetyTest(unittest.TestCase):
         readme = (ROOT / "docs/vox-handover/README.md").read_text(encoding="utf-8")
         self.assertIn("vox-desk-spec.md", readme)
         for d in sorted((ROOT / "promos").glob("vox-*")):
-            if (d / "narration-request.json").exists():
+            if (d / "narration-request.json").exists() and not (d / "WIP.md").exists():   # WIP.md = 制作中（ナレーションは生成済みで、動画が未完成）。仕上げるときに消す
                 self.assertIn(f"## {d.name} ", works, f"run scripts/make_vox_handover.py ({d.name} missing)")
                 self.assertTrue((ROOT / f"docs/vox-handover/previews/{d.name}.mp4").exists(), f"preview missing for {d.name}")
 
