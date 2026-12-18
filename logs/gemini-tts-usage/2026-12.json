@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 7200,
-  "reserved_audio_seconds": 3751.0,
+  "reserved_audio_seconds": 3816.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -772,6 +772,20 @@
       "generated_at_jst": "2026-12-17T16:03:19+09:00",
       "generated_audio_seconds": 37.84,
       "narration_sha256": "f54d3a88d2c9da5c4611319c7174ff1f84a27ec1af283bc36d710b3089ba65e3"
+    },
+    {
+      "request_id": "3d-daily-20261218-pagoda-v1",
+      "run_key": "promo:3d-science",
+      "request_sha256": "31e4877447a45ee1801b0d12b868efd8a396ed3e6b908ff04832e435e5540aad",
+      "reserved_audio_seconds": 65,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-18T16:03:46+09:00",
+      "generated_audio_seconds": 39.52,
+      "narration_sha256": "d65ea7a3a79f8541aec64f39fcb8848a6ad28efc700e8d93ddb42283a7a508e9"
     }
   ]
 }
