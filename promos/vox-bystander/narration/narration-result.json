@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-bystander-v1",
+  "project": "vox-bystander",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "落ち着いた知的なドキュメンタリーのナレーター。調べた事実を一つずつ見せながら語るように、はっきり、少し速めのテンポで。問いかけの行は軽く間を取り、数字や年号は粒立てて。意外な事実の前では一瞬ためて、抑揚をはっきりつける。すべての行で、同じ声色と音域を保つ。",
+  "request_sha256": "deb5b37bb02243d2713b1be54759c53593ced1bbe5a00cdabe75e2878a26e1be",
+  "narration_sha256": "581a0b55b67c0bd5a6a9ed64529bbc92574e3a1d3ca39860d3b0a83ca063bb75",
+  "generated_audio_seconds": 54.48,
+  "wav_seconds": 54.48,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 57,
+  "monthly_reserved_after_request": 3985.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-18T16:21:24+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
