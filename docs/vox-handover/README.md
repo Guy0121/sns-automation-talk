@@ -78,7 +78,7 @@
 
 **方向性テスト lab（2026-12-16〜17）**：オーナー「一旦5秒の動画何パターンか作ってみて、で比較しようかな」。同じ声（vox-jam 1 行目）で 6 秒のクリップを 4 方向（B スワイプPOV、C 紙のジオラマ、D マンガのコマ割り、E ミニチュア3D）作り、A（今の軌道の型）と並べた。説明は `promos/studio/README.md` の「方向性テスト」。実装した：`promos/studio/lab.py`、`promos/lab-*`。検査した：4 本とも QA 合格、コマの目視。**オーナーの選択（2026-12-17）：「今後はテーマに合わせてCDEを使い分けて。Eが多めがいいかな」**。実装した：`daily-vox.md` 1.31、NEXT-PLAN 2 章の注記、AGENTS.md、定期実行の指示、`audio.py` が作品の `sound.py` を使う（全編用）。検査した：`sound.py` ありとなしの両方でミックスが通る（vox-jam で試験）。未了：C・D・E での最初の全編（12/17 昼から）。
 
-**studio-kit（2026-12-18）**：オーナー依頼「同じクオリティの動画を、他の AI でも、一式のパスを参照すれば全部が分かるように」。入口は `docs/studio-kit/README.md`（STORY・STORYBOARD・STYLE-E・STYLE-C・STYLE-D・SOUND・PIPELINE・QA・examples）。実装した：E の共通エンジン `promos/studio/engine/e/`、テンプレート `promos/studio/templates/E/`、自動チェッカー `promos/studio/check.py`、`make.py new/borrow-voice/check`、使用書。検査した：共通エンジン上で vox-obey の場面を変えずに動かして公開版と 24 コマで画素が一致（差 0.0）、テンプレートだけから作った `vox-handsome`（公開）が qa 合格。未了：C の共通エンジンとテンプレート、D の全編、`vox-conform` の 8 行目と `vox-bystander`（各 `WIP.md`）、音の耳での確認。
+**studio-kit（2026-12-18）**：オーナー依頼「同じクオリティの動画を、他の AI でも、一式のパスを参照すれば全部が分かるように」。入口は `docs/studio-kit/README.md`（STORY・STORYBOARD・STYLE-E・STYLE-C・STYLE-D・SOUND・PIPELINE・QA・examples）。実装した：E の共通エンジン `promos/studio/engine/e/`、テンプレート `promos/studio/templates/E/`、自動チェッカー `promos/studio/check.py`、`make.py new/borrow-voice/check`、使用書。検査した：共通エンジン上で vox-obey の場面を変えずに動かして公開版と 24 コマで画素が一致（差 0.0）、テンプレートだけから作った `vox-handsome`（公開）が qa 合格。その後、`vox-conform` の第8場面と `vox-bystander` の全8場面を完成。両作とも check の全6項目と qa に合格し、退屈しない猿で公開済み（[同調実験](https://www.youtube.com/shorts/Smex-woyc0Q)・[傍観者効果](https://www.youtube.com/shorts/FWZG6sku53k)）。未了：C の共通エンジンとテンプレート、D の全編、音の耳での確認。
 
 **未了・次にやること**
 1. **移行の直後の状態**：2026-12-05 に移行した。移行先での確認は「実装した／検査した／未了」を `docs/vox-handover/MIGRATION.md` に分けて書いてある。
