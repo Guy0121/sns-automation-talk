@@ -16,17 +16,53 @@
 
 ```bash
 python3 promos/studio/make.py setup                   # 一度だけ：GSAP 3.13 と Google Fonts（vendor/・fonts/ は git 対象外）
-python3 promos/studio/make.py provisional <slug>      # ナレーション前：文字数から仮の時刻（見本専用、qa が通さない）
+python3 promos/studio/make.py new <slug> --style E    # 新しい作品：templates/<E|C|D>/ を promos/<slug>/ に写す（__SLUG__ を置換。既存の slug は拒否）
+python3 promos/studio/make.py provisional <slug>      # ナレーション前：文字数から仮の時刻（見本専用、qa が通さない。narration-request.json の文が要る）
+python3 promos/studio/make.py borrow-voice <slug> --from vox-loss   # 試作・回帰テスト専用：公開済みの作品の声と時刻を写す（有料の生成なし。qa は通さない）
 python3 promos/studio/make.py sheet <slug> 1.0,2.5,…  # 静止画 → build/contact.png を目で見る
+python3 promos/studio/make.py check <slug>            # 自動検査 check.py → 表と build/check.json（FAIL は直す。下の「自動検査」）
 # 有料：narration-request.json を 1 push に 1 つ main へ（AGENTS.md のルール）。結果は narration/ に自動でコミットされる
 git pull
 python3 promos/studio/make.py timing <slug>           # 実測の時刻（vox.py timing → align.py）
 python3 promos/studio/make.py render <slug>           # 60 fps の全コマ → 音の合成 → out/<slug>.mp4
-python3 promos/studio/make.py qa <slug>               # 1080×1920、60 fps、-15〜-13 LUFS、ピーク -1 dBFS 以下、95 MB 未満、仮の時刻でない
+python3 promos/studio/make.py qa <slug>               # 1080×1920、60 fps、-15〜-13 LUFS、ピーク -1 dBFS 以下、95 MB 未満、仮の時刻でない、借りた声でない ＋ check.py（FAIL が 1 つでもあれば不合格）
 python3 scripts/make_vox_handover.py                  # 見本・WORKS.md
 ```
 
+- `new` と `borrow-voice` は `narration-request*.json`・`narration/recover.json` を決して作らない（push すると有料の生成が動く）。`borrow-voice` は `narration/narration.wav`・`film/timing.json`・`film/phrases.json`・`style.json`・`build/vo_tight.wav` を写し、`narration/BORROWED.json` に借り元を書く。自分の声がある作品には `--force` なしでは上書きしない。
+- 書き出しの道具 `render.cjs` の環境変数：`PORT`（既定 8792。並行して動かすときは人ごとに変える）、`FPS`、`SHEET_DIR`、`BUILD_DIR`（出力先を `promos/<slug>/build` 以外に）、`SCALE`（撮る倍率。0.25 で 270×480）。モードは `sheet`・`frames`・`export`・`scan`（文字の配置の調査、check.py が使う）。
+
 投稿は机版と同じく `enqueue_video.py`（`docs/runbooks/saru-youtube.md`）。
+
+### 自動検査 `check.py`（2026-12-18〜）
+
+`python3 promos/studio/make.py check <slug>`（＝`python3 promos/studio/check.py <slug>`）。表（PASS／WARN／FAIL、時刻、何を→どう直すか）を出し、`build/check.json` に全部を書く。FAIL は投稿前に必ず直す（`qa` が止める）。WARN は見て、意図でなければ直す。オプション：`--out DIR`（公開済みの作品を調べるときに作品のフォルダへ書かない）、`--only text,motion,loop,sync,audio,story`、`--fresh`（調査・試し撮り・音の分解をやり直す）。`check.py --selftest` は作品なしで自分を試す。
+
+| 検査 | 何を見るか | 基準 |
+|---|---|---|
+| story | 台本 | 8 行（FAIL）、「答えは」の行（FAIL）、1 行目 40 字以内・数字 3 つまで・`hook_whisper`・35〜58 秒（WARN） |
+| text | 0.25 秒ごとに画面の DOM／SVG の文字の箱 | 文字どうしの重なり、安全域 x 60〜1000・y 220〜1520 の外、箱で切れる・はみ出す、システムの字体への置き換え（FAIL）、字幕と台本の違い（FAIL）、不透明な物が字幕を隠す（FAIL）。1 回の調査だけの小さなはみ出し（登場の弾み）は数えない |
+| motion | コマの変化（`build/frames`、無いか古ければ 20 fps・270×480 の試し撮り） | 0.1 秒で画面の 0.4 % 未満しか変わらない状態が 0.5 秒超で WARN、1.0 秒超で FAIL |
+| loop | 最初と最後のコマ | 平均の差 6／255 超で WARN |
+| sync | `events.json`・`music.json` | 効果音が 1/16 の格子に乗る割合 45 % 未満、1 行 12 個未満、声の間に効果音なし 2 秒超（3.5 秒超は FAIL）、曲の合図のない行、鳴らし方のない効果音の名前（FAIL） |
+| audio | `mix.wav`（＋`out/<slug>.mp4`）と、`audio.py` をその場で動かして分けた声・曲・効果音 | -15〜-13 LUFS、ピーク -1 dBTP 以下、音割れ、-50 dBFS 以下の無音 1 秒以上（FAIL）、声の出ている所で曲が声より 6 dB 未満（3 dB 未満は FAIL）、効果音が声より 3 dB 超 0.15 秒以上（WARN） |
+
+作品側の約束（共有エンジンは守っている）：
+
+- 字幕の 1 枚ごとの外側の要素に `data-cap="<行、0 から>"`。これで字幕と台本を 1 字ずつ比べる（無いと推定で、抜けた言葉だけを見る）。まとめて 1 つの文字として扱いたい要素には `data-text`。
+- 意図した静止は `S.cue('freeze_ok', t0, {dur})`、意図した無音は `S.cue('silence_ok', t0, {dur})`。曲の `score.py`／`sound.py` は知らない合図の名前を無視すること。
+- 文字はすべて読み込んだ Web フォントで描く（記号・絵文字・まれな漢字は置き換えに注意）。canvas に描いた文字は調べられない。
+- 出典などの小さな文字（指定の文字の大きさ 32 px 以下）は安全域の外でも WARN だけ。
+
+基準の合わせ方（2026-12-18、公開済みの 3 本を `--out` で、作品のフォルダに書かずに検査）：
+
+| 作品 | 結果 | 主な数値 | WARN の中身 |
+|---|---|---|---|
+| vox-loss（E） | WARN | 一番長い静止 0 秒、ループ差 1.9、格子 61 %、1 行 21〜43 個、声の間の最長 0.9 秒、-14.2 LUFS／-3.2 dB、声−曲 最小 8.4・中央 19.6 dB | 25.0 秒の打撃音が声より 8 dB 大きい 0.15 秒／字幕の印なし |
+| vox-obey（E） | WARN | 静止 0 秒、ループ差 2.0（試し撮り）、格子 55 %、1 行 20〜35 個、最長 1.4 秒、-14.4 LUFS／-3.4 dB、声−曲 最小 6.9・中央 17.0 dB | `build/frames` が場面のコードより古い（12/17 13:04 に s5678.js を変更）／字幕の印なし |
+| vox-mere（C） | WARN | 静止 0 秒、ループ差 3.4、格子 55 %、1 行 25〜59 個、最長 1.0 秒、-14.5 LUFS／-3.2 dB、声−曲 最小 4.2・中央 14.0 dB | 19.5 秒で曲が声の 4.2 dB 下／字幕の印なし |
+
+わざと壊した試験用の作品（字幕の言葉違い、重なり、安全域の外、切れる文字、はみ出すピル、字幕を隠す板、置き換わる字体「𠮷♨」、2 秒の静止と `freeze_ok` の除外、ループの継ぎ目、効果音の不足・格子外・名前違い、曲の合図の抜け、声を埋める曲、最後の無音、借りた声）では、すべてが該当の時刻で FAIL／WARN になった。試験用の作品は検査のあと消した。
 
 ## 実装した／検査した／未了（2026-12-16）
 
