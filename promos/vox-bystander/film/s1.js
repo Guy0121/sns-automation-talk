@@ -1,39 +1,29 @@
-// s1.js — line 1 of vox-bystander (style E ミニチュア3D, shared engine: promos/studio/engine/e, reference API.md).
-// Role of line 1 in the 8-line arc: Hook (whisper). A bold claim or question about the viewer in 3-5 s; close and low on the hero (CAM0); one slow orbit, no cuts;
-// small personal gestures (hold, look, a '？'). Music: intro (soft pad + music box).
-// Rules (API.md §Scene rules): times only from S.L / S.kw / W.kwOr, snapped with S.q (S.B = 0.5 s); camera keys only inside [A, Z];
-// every visual hit has an S.sfx on the same frame; no Math.random (S.rng); drawables may live from A - 0.1 to Z + 0.6;
-// own text stays inside x 60-1000, y 500-1490; kanji you draw on the canvas must be preloaded (FILM.glyphs or window.GLYPHS below).
-// Recipes for this line are at the bottom (all recipes: s1-s8; index in DESIGN.md). Copy one into build(), change the keyword and positions.
-window.GLYPHS = (window.GLYPHS || []).concat([]);
 window.SCENES = window.SCENES || [];
 window.SCENES.push({
   name: 's1', lines: [1],
   build(S, W) {
-    const N = 1;
-    const w = W.win(N), { A, Z, i } = w, L = S.L, D = S.D, B = S.B, q = S.q;   // A/Z: this line's window; i: 0-based line index
-    const { E, clamp, lerp, seg, pulse, hop, P } = W;
-    const isl = W.ISL[w.isl];                          // this line's island (FILM.lineIslands)
-    const at = (u, v, h = 0) => W.loc(isl, u, v, h);   // island-local point: u right, v toward its front camera, h up
-    W.beats.arrive(1);                      // DEFAULT: slow orbit (4 deg/s) on CAM0. Replace with your own camera when you write the scene.
-
-    // ---- your beats here (copy recipes from below) ----
+    const { Z, at, beat, step, crowd, pulse, sound } = W.street(1);
+    const ring = beat('たくさん'), fall = beat('倒れたら'), look = beat('誰か'), ask = beat('そう');
+    W.cam.orbit(0.05, Z - 0.05, 4, 0.25);
+    W.cam.key(ring, { d: 13.6, pitch: 26, ty: 1.1 }, 1.2, 'inOutSine');
+    W.cam.key(ask - S.B, { d: 10.8, pitch: 16, ty: 1.55 }, 1.1, 'inOutSine');
+    const places = [[-1,-2],[1,-2],[-2.3,-1.3],[2.3,-1.3],[-3,0],[3,0],[-2.2,1.6],[2.2,1.6]];
+    crowd(places, ring, 1.04, {
+      mood(st, m, t) {
+        const turn = look + m.k * step;
+        st.yaw = Math.atan2(-m.u, -m.v) + 1.5 * W.E.inOutCubic(W.seg(t, turn, turn + 0.3));
+        st.mouth = t > fall ? 'o' : 'smile';
+        st.y += W.hop(t - turn, 0.28, 0.16);
+      },
+    }).forEach(m => sound('glance', look + m.k * step, 0.27, m.k - 3));
+    W.hero.override(fall, Z + 0.35, (t, base) => {
+      const k = W.E.outCubic(W.seg(t, fall, fall + 0.42));
+      return { ...base, q: 1 - 0.44 * k, lean: [-0.85 * k, 0.28 * k], eyes: 'closed', mouth: 'wavy' };
+    });
+    sound('swish', fall, 0.28);
+    pulse(fall + 3 * step, at(0, 0, 0.1), '#FFFFFF', 2.4, 'thud');
+    pulse(beat('助けて'), at(0, 0, 0.1), '#FF6369', 2.8, 'heartbeat');
+    W.beats.bubble({ a: ask, b: Z, at: at(0.3, 0, 2.4), kind: '？', r: 0.43 });
+    W.beats.bubble({ a: ask + 2 * step, b: Z, at: at(-2, 1.6, 2.25), kind: '…' });
   },
 });
-
-/* =====================================================================  RECIPES (copy into build above; each works on its own)
-// ---- R10. Hero override: pose, hold an item, hop
-//      seen in: vox-loss s12.js ~52-100 (catch / hold / reach: hands lerped from W.restHand, hop, eyes + mouth per beat); vox-obey s5678.js ~390 (blend back into idle)
-    const tHold = q(W.kwOr(i, 'お金', w.t0 + 0.8), 4), tHop = q(W.kwOr(i, '忘れ', tHold + 1), 4);
-    W.beats.hero(tHold - 0.15, tHop + 0.9, { pose: 'hold', hops: [tHop], eyes: 'happy', mouth: 'grin',
-      hold: (g, hp, t) => W.draw.coin(g, [hp[0], hp[1] + 0.18, hp[2] + 0.1], { r: 0.26, n: [0.2, 0.2, 1] }) });
-    S.sfx('coin_catch', tHold, { gain: 0.8 });
-    // poses: cheer shrug point (with target: [x,y,z]) think hold wave; face: 'camera' | 'target' | radians; spin: [t, turns]; glow: 0..1
-    // the override blends in/out over 0.18 s by itself. By hand: W.hero.override(a, b, (t, base) => { const st = Object.assign({}, base);
-    //   st.hands = [null, W.local(st, 0.4, 1.6, 0.5)]; st.y += hop(t - tHop, 0.3, 0.3); st.eyes = 'happy'; return st; });
-
-// ---- R6b. Reaction bubble over the hero ('!', '？', '…', 'x' or a short word)
-//      seen in: vox-obey s1234.js ~197 ('…' at the hero's ear), ~241 ('x' on a wrong answer), ~255 ('？' over the hero)
-    const tQ = q(W.kwOr(i, '離れない', w.t1 - 0.8), 4);
-    W.beats.bubble({ a: tQ, b: Z - 0.05, kind: '？', r: 0.34, at: t => { const h = W.hero.state(t); return [h.x + 0.55, h.y + 3.1, h.z]; } });
-*/

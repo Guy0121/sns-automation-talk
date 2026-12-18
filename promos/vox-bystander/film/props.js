@@ -1,26 +1,52 @@
-// vox-bystander — film-only props and set pieces (optional). Loaded after config.js, before the scenes. Never edit the shared engine for one film:
-// add what you need here through the two hooks of world.js (API.md §Extending). Everything below is an inactive example.
-//
-// 1. A new prop, usable from every scene as W.draw.<name> (runs at the end of WORLD.create):
-//
-// WORLD.extend((W, S, FILM, ISO) => {
-//   const { P, rgb, hex: H } = W;
-//   // a toy traffic cone: base = floor point, o {s, col, sat}
-//   W.draw.cone = (g, base, o = {}) => {
-//     const s = o.s || 1, col = o.col || H('#FF9F45');
-//     W.draw.cyl(g, base, { r: 0.42 * s, h: 0.08 * s, n: 12, col: H('#FFF8EA'), sat: o.sat });            // foot
-//     const a = P(base[0], base[1] + 0.08 * s, base[2]), b = P(base[0], base[1] + 0.9 * s, base[2]);
-//     g.beginPath(); g.moveTo(a[0] - 0.3 * s * a[3], a[1]); g.lineTo(b[0], b[1]); g.lineTo(a[0] + 0.3 * s * a[3], a[1]); g.closePath();
-//     g.fillStyle = rgb(col, 1, o.sat ?? 1); g.fill();
-//   };
-// });
-//
-// 2. A new island set piece (static furniture drawn with the island), used in config.js: sets: [{ kind: 'cones', n: 6 }]
-//
-// WORLD.setPiece('cones', (isl, o, ctx) => {
-//   for (let k = 0; k < (o.n || 6); k++) {
-//     const a = k / (o.n || 6) * Math.PI * 2, p = [isl.x + Math.cos(a) * (isl.r - 1.2), isl.y, isl.z + Math.sin(a) * (isl.r - 1.2)];
-//     isl.decor.push({ p: [p[0], p[1] + 0.4, p[2]], ground: g => ctx.shadow(g, p[0], p[1], p[2], 0.4, 0.2),
-//       draw: g => ctx.W.draw.cone(g, p, { s: 0.8 }) });      // W.draw.* exists at draw time
-//   }
-// });
+// Shared within this film: the same pulse travels from the intercom to a listener.
+WORLD.extend((W, S) => {
+  W.street = n => {
+    const { A, Z, i, isl } = W.win(n);
+    const island = W.ISL[isl];
+    const at = (u, v, h = 0) => W.loc(island, u, v, h);
+    const beat = word => S.q(S.kw(i, word), 4);
+    const step = S.B / 4;
+    const end = Z + 0.42;
+    const yaw = island.yaw * Math.PI / 180;
+    const sound = (type, t, gain = 0.36, pitch = 0, pan = 0) => S.sfx(type, t, { gain, pitch, pan });
+    function fly(d, pitch, dyaw, options = {}) {
+      W.beats.whip(A, isl, { d, pitch, dyaw, h: 1.45, until: Z - 0.06, rate: 5, ...options });
+    }
+    function pulse(t0, p, color, size, type = 'glass_plink', pitch = 0) {
+      sound(type, t0, 0.32, pitch);
+      W.add({ isl, a: t0, b: t0 + 0.53, at: p, draw(g, t) {
+        const k = W.seg(t, t0, t0 + 0.53);
+        const [x, y, z, scale] = W.P(...p);
+        if (z < 0.5) return;
+        g.save();
+        g.globalAlpha = 1 - k;
+        g.strokeStyle = color;
+        g.lineWidth = 3 + 0.045 * scale * (1 - k);
+        g.beginPath();
+        const r = scale * size * W.E.outCubic(k);
+        g.ellipse(x, y, r, r * 0.48, 0, 0, 2 * Math.PI);
+        g.stroke();
+        g.restore();
+      } });
+    }
+    function burst(t, p, kind = 'sparkle', type = 'glint', r = 1.1) {
+      W.burst({ t, at: p, kind, n: 10, r, isl, life: 0.6 });
+      sound(type, t, 0.36);
+    }
+    function crowd(cells, t0, s, options = {}) {
+      return W.beats.crowd({ cells, t0, isl, s, b: end, step, gain: 0.32, ...options });
+    }
+    function move(st, from, to, k) {
+      st.x = W.lerp(from[0], to[0], k);
+      st.z = W.lerp(from[2], to[2], k);
+    }
+    function steps(t0, count, pan) {
+      for (let j = 0; j < count; j++) sound('step', t0 + j * step, 0.42, j % 2 ? 2 : 0, pan);
+      return t => {
+        const k = W.seg(t, t0, t0 + count * step);
+        return 0.14 * Math.abs(Math.sin(k * Math.PI * count));
+      };
+    }
+    return { A, Z, isl, island, at, beat, step, end, yaw, sound, fly, pulse, burst, crowd, move, steps };
+  };
+});

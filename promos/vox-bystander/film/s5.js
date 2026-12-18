@@ -1,39 +1,65 @@
-// s5.js — line 5 of vox-bystander (style E ミニチュア3D, shared engine: promos/studio/engine/e, reference API.md).
-// Role of line 5 in the 8-line arc: Twist / weighing: ところが / でも / それでも. Stop the world (freeze), weigh two things (scale).
-// Music: stop -> break (FILM.music or W.beats.freeze).
-// Rules (API.md §Scene rules): times only from S.L / S.kw / W.kwOr, snapped with S.q (S.B = 0.5 s); camera keys only inside [A, Z];
-// every visual hit has an S.sfx on the same frame; no Math.random (S.rng); drawables may live from A - 0.1 to Z + 0.6;
-// own text stays inside x 60-1000, y 500-1490; kanji you draw on the canvas must be preloaded (FILM.glyphs or window.GLYPHS below).
-// Recipes for this line are at the bottom (all recipes: s1-s8; index in DESIGN.md). Copy one into build(), change the keyword and positions.
-window.GLYPHS = (window.GLYPHS || []).concat([]);
 window.SCENES = window.SCENES || [];
 window.SCENES.push({
   name: 's5', lines: [5],
   build(S, W) {
-    const N = 5;
-    const w = W.win(N), { A, Z, i } = w, L = S.L, D = S.D, B = S.B, q = S.q;   // A/Z: this line's window; i: 0-based line index
-    const { E, clamp, lerp, seg, pulse, hop, P } = W;
-    const isl = W.ISL[w.isl];                          // this line's island (FILM.lineIslands)
-    const at = (u, v, h = 0) => W.loc(isl, u, v, h);   // island-local point: u right, v toward its front camera, h up
-    W.beats.arrive(5);                      // DEFAULT: whip to this line's island at A (+ whoosh) and orbit until Z. Delete when you key your own camera.
-
-    // ---- your beats here (copy recipes from below) ----
+    const { A, Z, isl, island, at, beat, step, yaw, crowd, move, steps, pulse, burst, sound } = W.street(5);
+    const stop = beat('ところが'), street = beat('町の'), camera = beat('防犯カメラ');
+    const conflict = beat('ケンカ'), help = beat('誰か'), part = beat('止めに');
+    W.cam.key(A, W.cam.frame(island, { d: 12, pitch: 32, h: 1.1, dyaw: 0 }), stop - A, 'outExpo');
+    sound('whoosh', A, 0.4);
+    W.beats.bubble({ a: stop, b: street, at: at(0, 0, 2.58), kind: '？', r: 0.51 });
+    W.beats.freeze(stop, street, { stop: false, sat: 0.1 });
+    W.cam.key(street, W.cam.frame(island, { d: 14, pitch: 43, h: 0.6, dyaw: -18 }), 0.6, 'inOutSine');
+    W.cam.orbit(street + 0.6, help, 6, 0.22);
+    W.cam.key(help, W.cam.frame(island, { d: 10, pitch: 16, h: 1.25, dyaw: 8 }), 0.64, 'inOutCubic');
+    W.cam.orbit(help + 0.64, Z, -6, 0.2);
+    crowd([[-2.7,-1], [2.7,-1], [-2.65,1.85], [2.65,1.85], [-1.52,-2.4], [1.52,-2.4]], street, 0.96,
+      { mood(st, m) { st.yaw = yaw + Math.atan2(-m.u, -m.v); } });
+    crowd([[-0.74,0], [0.74,0]], A, 1.27, {
+      step: step / 2, look: k => ({ body: k ? W.PAL.orange : W.PAL.sky }),
+      mood(st, m, t) {
+        const side = Math.sign(m.u);
+        const k = W.E.inOutCubic(W.seg(t, part, part + 0.5));
+        move(st, m.base, at(side * 1.85, 0), k);
+        st.yaw -= side * 1.35;
+        st.lean = [-side * (0.16 + 0.08 * Math.sin(t * 17)) * (1 - k), 0];
+        st.mouth = k > 0.7 ? 'flat' : 'wavy';
+      },
+    });
+    const stride = steps(help, 5, -0.15);
+    crowd([[0,-2.5]], camera + 3 * step, 1.26, {
+      look: () => ({ body: W.PAL.mint, sprout: true }),
+      mood(st, m, t) {
+        const k = W.E.inOutSine(W.seg(t, help, help + 5 * step));
+        move(st, m.base, at(0, 0.25), k);
+        st.y += stride(t);
+        st.hands = [-1,1].map(side => W.local(st, side * (0.38 + 0.59 * k), 0.5 + 0.77 * k, 0.1));
+      },
+    });
+    // Recording corners track the change from distant surveillance to an eye-level view.
+    W.add({ a: camera, b: help, layer: 'front', draw(g, t) {
+      g.save();
+      g.globalAlpha = W.seg(t, camera, camera + 0.15) * (1 - W.seg(t, help - 0.22, help));
+      g.strokeStyle = 'white';
+      g.lineWidth = 10;
+      for (const x of [92, 964]) for (const y of [572, 1390]) {
+        g.beginPath();
+        g.moveTo(x, y + (y < 900 ? 78 : -78));
+        g.lineTo(x, y);
+        g.lineTo(x + (x < 500 ? 78 : -78), y);
+        g.stroke();
+      }
+      g.fillStyle = '#FF355F';
+      g.beginPath();
+      g.arc(898, 630, 20 + 4 * Math.cos((t - camera) * 2 * Math.PI / S.B), 0, 2 * Math.PI);
+      g.fill();
+      g.restore();
+    } });
+    sound('freeze_shutter', camera, 0.31);
+    for (let t = camera + S.B; t < help; t += S.B) sound('tick', t, 0.28);
+    burst(conflict, at(0, 0, 2.6), 'stars', 'snap_pluck');
+    sound('swish', part);
+    pulse(part + step, at(0, 0, 0.1), '#2FD9A0', 2.4, 'glow');
+    burst(part + 3 * step, at(0, 0, 2.3), 'hearts', 'heart_pop');
   },
 });
-
-/* =====================================================================  RECIPES (copy into build above; each works on its own)
-// ---- R7. Freeze / desaturate moment (the twist)
-//      seen in: vox-obey s5678.js L5 (全員: everything halts, all_stop, music 'stop'); lab-iso (freeze_hit + grey). End your orbit at tF.
-    const tF = q(W.kwOr(i, 'ところが', w.t0), 4), tGo = q(tF + 3 * B, 4);
-    W.beats.freeze(tF, tGo, { sat: 0.12, resume: 'break' });   // grey + flash + freeze_hit + snap zoom + music 'stop' at tF, 'break' at tGo
-    W.beats.bubble({ a: tF + B / 2, b: tGo, at: at(0, 0, 3.4), kind: '！', r: 0.42 });
-    // per object instead of the whole picture: most W.draw.* take sat: 0..1, a peg state takes st.sat (vox-obey s1234.js ~310)
-
-// ---- R8. Balance scale tilt
-//      seen in: vox-loss s345.js ~490-570 (the scale slams to 2倍 and wobbles; scale_slam + punch/shake), s678.js ~119-140
-    const t1 = q(W.kwOr(i, '失う', A + 0.8), 4), t2 = q(W.kwOr(i, '得る', t1 + 1), 4), t3 = q(W.kwOr(i, '二倍', t2 + 1), 4);
-    const sc = W.beats.scale({ at: at(0, 0.2, 0), s: 1.2, a: A + 0.2, b: Z + 0.6, isl: w.isl,
-      keys: [[t1, 0.12], [t2, -0.1], [t3, 0.45]],              // [time, tilt rad]: + = the left pan (0) goes down; 0.45 = a full slam
-      pans: (g, k, pc, t) => W.draw.coin(g, [pc[0], pc[1] + 0.3, pc[2]], { r: 0.3 + 0.15 * k, n: [0, 0.3, 1] }) });
-    // sc.geom(t).pans[0] = world point of the left pan (hang tags / pegs on it); sc.tilt(t)
-*/

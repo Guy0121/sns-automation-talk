@@ -1,38 +1,47 @@
-// s7.js — line 7 of vox-bystander (style E ミニチュア3D, shared engine: promos/studio/engine/e, reference API.md).
-// Role of line 7 in the 8-line arc: Answer: つまり答えは… in silence, then THE big drop on the answer word. Biggest visual of the film.
-// Music: stop at L7 start, drop on the answer word.
-// Rules (API.md §Scene rules): times only from S.L / S.kw / W.kwOr, snapped with S.q (S.B = 0.5 s); camera keys only inside [A, Z];
-// every visual hit has an S.sfx on the same frame; no Math.random (S.rng); drawables may live from A - 0.1 to Z + 0.6;
-// own text stays inside x 60-1000, y 500-1490; kanji you draw on the canvas must be preloaded (FILM.glyphs or window.GLYPHS below).
-// Recipes for this line are at the bottom (all recipes: s1-s8; index in DESIGN.md). Copy one into build(), change the keyword and positions.
-window.GLYPHS = (window.GLYPHS || []).concat([]);
 window.SCENES = window.SCENES || [];
 window.SCENES.push({
   name: 's7', lines: [7],
   build(S, W) {
-    const N = 7;
-    const w = W.win(N), { A, Z, i } = w, L = S.L, D = S.D, B = S.B, q = S.q;   // A/Z: this line's window; i: 0-based line index
-    const { E, clamp, lerp, seg, pulse, hop, P } = W;
-    const isl = W.ISL[w.isl];                          // this line's island (FILM.lineIslands)
-    const at = (u, v, h = 0) => W.loc(isl, u, v, h);   // island-local point: u right, v toward its front camera, h up
-    W.beats.arrive(7);                      // DEFAULT: whip to this line's island at A (+ whoosh) and orbit until Z. Delete when you key your own camera.
-
-    // ---- your beats here (copy recipes from below) ----
+    const { A, Z, isl, island, at, beat, step, fly, crowd, move, steps, pulse, burst, sound } = W.street(7);
+    const drop = beat('責任'), split = beat('分かれる'), turn = beat('でも'), unite = beat('助け合う');
+    fly(9.4, 14, -10, { until: drop, h: 1.3 });
+    crowd([[0, 0.4]], A + step, 1.36, {
+      look: () => ({ body: W.PAL.hero, sprout: true }),
+      mood(st, m, t) {
+        st.eyes = t > turn ? 'happy' : 'dot';
+        st.mouth = t > turn ? 'grin' : 'flat';
+        st.y += W.hop(t - unite, 0.46, 0.52);
+      },
+    });
+    W.cam.key(drop, W.cam.frame(island, { d: 14.6, pitch: 13, dyaw: 6, h: 1.9 }), 0.5, 'outExpo');
+    W.cam.orbit(drop + S.B, turn, -5, 0.2);
+    W.beats.hit(drop, 3.2);
+    sound('impact_boom', drop, 0.1);
+    const titleHits = W.beats.letters({ isl, sound: false, at: at(-1.9, -0.7, 2.55), text: '責任が', t0: drop, step,
+      size: 0.92, cols: ['#FF5168','#FF9B54'], out: turn });
+    titleHits.forEach((t, k) => sound('block', t, 0.22, k * 2));
+    sound('swish', turn);
+    W.beats.letters({ isl, at: at(1.425, -0.7, 2.55), text: '分かれる', t0: split,
+      size: 0.92, cols: ['#856CEF','#519BFF'], out: turn + step });
+    const gather = beat('人は');
+    const walk = steps(gather, 6, 0);
+    crowd([[-1.3,0.4],[1.3,0.4],[-2.5,-0.6],[2.5,-0.6],[-1.3,-1.3],[1.3,-1.3]], split + step, 1.03, {
+      mood(st, m, t) {
+        const spread = W.E.inOutCubic(W.seg(t, m.tPop, m.tPop + 0.7));
+        const k = spread * (1 - W.E.inOutSine(W.seg(t, gather, gather + 6 * step)));
+        move(st, m.base, at(m.u * 1.65, m.v), k);
+        st.y += walk(t);
+        st.yaw += Math.sign(m.u) * (1.5 * k - 0.6);
+        st.eyes = t > unite ? 'happy' : 'dot';
+      },
+    });
+    W.cam.key(turn, W.cam.frame(island, { d: 16, pitch: 21, dyaw: -12, h: 1.68 }), 0.55, 'inOutCubic');
+    W.cam.orbit(turn + 0.55, unite, 6, 0.3);
+    pulse(beat('危ない'), at(0, 0, 0.1), '#FF5168', 4.2, 'heartbeat');
+    W.cam.key(unite, W.cam.frame(island, { d: 12.6, pitch: 13, dyaw: 3, h: 1.6 }), Z - unite, 'outCubic');
+    W.beats.word3d({ isl, text: '助け合う', a: unite, b: Z + 0.45, at: at(0, -0.4, 3.05),
+      confetti: false, h: 1.12, side: W.PAL.mint, k: 2.6, sound: false });
+    burst(unite, at(-1.9, 0, 1.8), 'hearts', 'heart_pop', 1.2);
+    burst(unite + step, at(1.8, 0, 2.2), 'sparkle', 'sparkle');
   },
 });
-
-/* =====================================================================  RECIPES (copy into build above; each works on its own)
-// ---- R11. Camera language: orbit, punch, shake, push-in
-//      seen in: vox-obey DESIGN.md 'Camera language'; vox-loss s678.js ~263 (big drop: shake 18 + punch 0.06), s345.js ~197 (shake 9 + punch 0.025)
-    W.cam.orbit(A + 0.6, Z - 0.05, 6, 0.3);                     // always moving: 5-9 deg/s while a beat plays (whisper: 3-4)
-    const tAns = q(W.kwOr(i, '大きい', w.t0 + 0.9), 4);
-    W.cam.key(tAns - 0.1, { d: W.cam.frame(isl).d * 0.78, pitch: 22 }, 0.3, 'outExpo');   // push-in on the slam (partial keys are fine)
-    W.beats.hit(tAns, 3);                                        // punch + shake + flash (k: 1 small, 2 medium, 3 huge)
-    // by hand: W.cam.punch(t, 0.03, 0.12); W.cam.shake(t, 12, 0.1, 0.012); W.flash(t, 0.3, 0.07); every hit needs its S.sfx on the same t
-
-// ---- R14. The answer moment (big drop): word + letters + confetti on one hit
-//      seen in: vox-loss s678.js ~241-290 (大きい: blocks + scale slam + stamps + drop), vox-obey s5678.js L7 (ずっと先まで: text3d + road lighting)
-    const tDrop = q(W.kwOr(i, '大きい', w.t0 + 0.9), 4);       // the 'drop' cue of FILM.music must sit on the same word
-    W.beats.word3d({ text: '大きい', at: at(0, -0.6, 3.6), h: 1.6, a: tDrop, b: Z + 0.4, isl: w.isl, k: 3 });
-    W.burst({ t: tDrop + B, at: at(0, 0, 1.5), kind: 'stars', n: 14, r: 3, isl: w.isl }); S.sfx('glow', tDrop + B, { gain: 0.6 });
-*/
