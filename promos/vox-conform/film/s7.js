@@ -119,8 +119,8 @@ window.SCENES.push({
     const SC = [0, 2, 4, 7, 9, 12];
     S.sfx('whoosh', A, { dur: 0.5, pitch: -2, sub: true, gain: 0.9 });
     S.sfx('heartbeat', q(tGap - 0.55, 4), { gain: 0.55 });
-    S.sfx('impact_boom', tDrop, { gain: 1.0 }); S.sfx('bloom', tDrop, { gain: 0.6 }); S.sfx('stamp', tDrop, { gain: 0.6 });
-    T1.forEach((t, k) => S.sfx('block', t, { pitch: SC[k], gain: 1.0, pan: (k - 2.5) * 0.12 }));
+    S.sfx('impact_boom', tDrop, { gain: 0.18 });
+    T1.forEach((t, k) => S.sfx('block', t, { pitch: SC[k], gain: k === 0 ? 0.22 : 0.8, pan: (k - 2.5) * 0.12 }));
     S.sfx('stamp', tKo, { gain: 0.8 }); S.sfx('impact_small', tKo, { gain: 0.6 }); S.sfx('glance', tKo + 0.05, { pitch: -5, gain: 0.45 });
     S.sfx('heart_pop', tMik, { gain: 0.6, pan: 0.2 }); S.sfx('glow', tMik + 0.05, { gain: 0.55 });
     T2.forEach((t, k) => S.sfx('block', t, { pitch: 12 + [0, 2, 4, 7][k], gain: 0.95, pan: 0.15 + k * 0.08 }));

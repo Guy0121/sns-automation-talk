@@ -225,7 +225,7 @@ window.SCENES.push({
     S.sfx('boing', tStr, { gain: 0.35 }); S.sfx('flip_tag', tStr + 0.04, { gain: 0.75 }); S.sfx('coin_poof', tStr + 0.02, { gain: 0.3 });
     S.sfx('wall_rise', tAw - 0.02, { gain: 0.6, pan: 0.35 });
     S.sfx('spin_up', tAw + 0.25, { gain: 0.5, pan: 0.35 });
-    S.sfx('scale_slam', tBig, { gain: 0.95, pan: 0.3 }); S.sfx('impact_boom', tBig, { gain: 0.55 }); S.cue('hit', tBig, { vel: 0.9 });
-    S.sfx('coin_bounce', tHer, { pitch: -3, gain: 0.6, pan: 0.3 }); S.sfx('sparkle', tHer + 0.05, { gain: 0.5, pan: 0.3 });
+    S.sfx('scale_slam', tBig, { gain: 0.23, pan: 0.3 }); S.sfx('impact_boom', tBig, { gain: 0.13 }); S.cue('hit', tBig, { vel: 0.9 });
+    S.sfx('coin_bounce', tHer, { pitch: -3, gain: 0.22, pan: 0.3 }); S.sfx('sparkle', tHer + 0.05, { gain: 0.5, pan: 0.3 });
   },
 });

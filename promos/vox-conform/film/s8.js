@@ -1,32 +1,71 @@
-// s8.js — line 8 of vox-conform (style E ミニチュア3D, shared engine: promos/studio/engine/e, reference API.md).
-// Role of line 8 in the 8-line arc: Takeaway + loop: what the viewer can do (a question to ask themselves); fly home to the hero; settle on CAM0 at D.
-// Music: outro that loops into the whisper intro.
-// Rules (API.md §Scene rules): times only from S.L / S.kw / W.kwOr, snapped with S.q (S.B = 0.5 s); camera keys only inside [A, Z];
-// every visual hit has an S.sfx on the same frame; no Math.random (S.rng); drawables may live from A - 0.1 to Z + 0.6;
-// own text stays inside x 60-1000, y 500-1490; kanji you draw on the canvas must be preloaded (FILM.glyphs or window.GLYPHS below).
-// Recipes for this line are at the bottom (all recipes: s1-s8; index in DESIGN.md). Copy one into build(), change the keyword and positions.
-window.GLYPHS = (window.GLYPHS || []).concat([]);
+// The question from the opening becomes a spoken objection, then two replies.
+window.GLYPHS = (window.GLYPHS || []).concat(['ちがうと思う']);
 window.SCENES = window.SCENES || [];
 window.SCENES.push({
   name: 's8', lines: [8],
   build(S, W) {
-    const N = 8;
-    const w = W.win(N), { A, Z, i } = w, L = S.L, D = S.D, B = S.B, q = S.q;   // A/Z: this line's window; i: 0-based line index
-    const { E, clamp, lerp, seg, pulse, hop, P } = W;
-    const isl = W.ISL[w.isl];                          // this line's island (FILM.lineIslands)
-    const at = (u, v, h = 0) => W.loc(isl, u, v, h);   // island-local point: u right, v toward its front camera, h up
-    W.beats.arrive(8);                      // DEFAULT: whip home + orbit; replace with your own camera
-    W.beats.home();                         // KEEP (or key W.cam.CAM0 yourself): the last frame must equal frame 0 (the loop)
+    const { A, i, isl } = W.win(8);
+    const at = (u, v, h) => W.loc(isl, u, v, h);
+    const beat = word => S.q(S.kw(i, word), 4);
+    const step = S.B / 4;
+    const doubt = beat('違う'), first = beat('最初'), speak = beat('言う');
+    const turn = beat('あなた'), echo = beat('一言'), reply = beat('味方');
+    const exit = S.q(S.D - 1.5, 4);
+    const { beats, cam } = W;
+    beats.whip(A, isl, { d: 10.8, pitch: 13, dyaw: -15, h: 1.85, until: turn });
+    beats.hero(doubt, first, { pose: 'think', mouth: 'flat', look: 0.2 });
+    beats.bubble({ a: doubt, b: first, at: at(0.88, 0, 3.75), kind: '？' });
+    beats.hero(first, exit, { pose: 'wave', eyes: 'happy', mouth: 'grin',
+      face: 'camera', hops: [first, echo, reply + S.B], glow: 0.32 });
+    beats.say('ちがうと思う', { a: speak, b: echo, style: 'bubble', size: 66,
+      at: at(0, 0, 3.54), col: '#23234A' });
 
-    // ---- your beats here (copy recipes from below) ----
+    function shine(t, x, h, kind, sound) {
+      W.burst({ t, at: at(x, 0, h), kind, n: 7, r: 0.9, life: 0.52, isl });
+      S.sfx(sound, t, { pan: x / 6, gain: 0.34 });
+    }
+    shine(first + step, 0.86, 3.1, 'stars', 'glint');
+    shine(speak + step, -1.38, 3.6, 'sparkle', 'sparkle');
+    shine(speak + S.B, 1.38, 3.6, 'sparkle', 'glint');
+
+    // Little points of light carry the message outwards on the sixteenths.
+    cam.key(turn, cam.frame(W.ISL[isl], { d: 12.7, pitch: 17, dyaw: 9, h: 1.6 }), 0.65, 'inOutCubic');
+    cam.orbit(turn + 0.65, S.D - 1.3, -6, 0.25);
+    S.sfx('swish', turn, { dur: 0.55, gain: 0.42 });
+    const notes = ['G5', 'B5', 'D6', 'E6'];
+    notes.forEach((note, k) => {
+      const t = echo + k * step;
+      const x = (k % 2 ? -1 : 1) * (1.05 + 0.36 * k);
+      W.burst({ t, at: at(x, 0, 2.25 + k * 0.15), kind: 'stars', n: 4, r: 0.48, isl });
+      S.sfx('bub', t, { note, gain: 0.36, pan: x / 5 });
+    });
+    beats.crowd({
+      isl, cells: [[2.15, -0.2], [-2.15, -0.2]], s: 1.14,
+      t0: beat('誰か'), step: S.B / 2, out: exit,
+      look: k => ({ style: k + 2, body: W.hex(k ? '#FFB832' : '#19B99C') }),
+      mood(st, m, t) {
+        const lift = reply + m.k * S.B;
+        const k = W.E.outCubic(W.seg(t, lift, lift + 0.22));
+        const side = Math.sign(m.u);
+        st.yaw = -side * (0.66 - 0.53 * k);
+        st.y += W.hop(t - lift, 0.34, 0.37);
+        st.eyes = k > 0.5 ? 'happy' : 'dot';
+        st.mouth = k > 0.5 ? 'grin' : 'o';
+        const rest = W.restHand(st, m.peg, side);
+        const high = W.local(st, side * st.s * 0.58, st.s * 1.75, 0.12);
+        const hand = rest.map((v, j) => W.lerp(v, high[j], k));
+        st.hands = side > 0 ? [null, hand] : [hand, null];
+        return st;
+      },
+    });
+    [1, -1].forEach((side, k) => {
+      const t = reply + k * S.B;
+      beats.hit(t, 1.1);
+      S.sfx('boing', t, { gain: 0.38, pan: side * 0.4 });
+      shine(t + step, side * 2.72, 2.7, 'stars', 'glint');
+      shine(t + 2 * step, side * 1.52, 3.25, 'hearts', 'heart_pop');
+      shine(exit, side * 2.15, 0.3, 'dust', 'coin_poof');
+    });
+    beats.home();
   },
 });
-
-/* =====================================================================  RECIPES (copy into build above; each works on its own)
-// ---- R12. Loop ending to the opening shot
-//      seen in: vox-loss s678.js ~391 (W.cam.key(tCam, W.cam.CAM0, D - tCam, 'inOutSine')); vox-obey s5678.js L8 (hero blends back into idle before D)
-    W.beats.home({ dur: 1.25 });       // = W.cam.key(D - 1.25, W.cam.CAM0, 1.25, 'inOutSine'): no orbit / add / shake after D - 1.25
-    // the hero must be back in W.hero.idle(t) at D: end every W.hero.override before D - 0.3 (W.beats.hero blends out by itself);
-    // nothing new may appear in the last ~0.5 s; the 'outro' cue (FILM.music) ends on the chord that starts the intro.
-    // Check: python3 promos/studio/make.py sheet <slug> 0,<D - 0.02>: the two frames must look the same (vox-obey: mean diff 1.8/255).
-*/
