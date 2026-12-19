@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Copy a rendered Vox short into queue/ for the private-upload workflow.
+"""Copy a rendered Vox short into queue/ for the YouTube workflow.
 
   python3 scripts/enqueue_video.py <slug> --title "題名"
 
 Reads promos/<slug>/out/<slug>.mp4, checks 1080x1920 and < 100 MB, writes
 queue/<YYYY-MM-DD>-<slug>/{video.mp4,meta.json} (re-encoded with x264 crf 26 when the source is over 30 MB). It does NOT commit or push:
-a committed queue item is uploaded (private) on the next scheduled run and stays in this
+a committed queue item is uploaded (private by default) on the next publish run and stays in this
 public repository's history, so only enqueue what the owner asked to upload.
 """
 import argparse
@@ -51,6 +51,7 @@ def main(argv=None):
     ap.add_argument("slug")
     ap.add_argument("--title", required=True)
     ap.add_argument("--date", help="YYYY-MM-DD (default: today, JST)")
+    ap.add_argument("--slot", choices=["12:00", "17:00"], help="daily public release time (JST)")
     ap.add_argument("--privacy", choices=["private", "public"], default="private", help="written to meta.json (default private)")
     ap.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
@@ -65,6 +66,21 @@ def main(argv=None):
     if probe(src) != (1080, 1920):
         sys.exit("ERROR: video must be 1080x1920")
     date = a.date or datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
+        ap.error("expected --date YYYY-MM-DD")
+    try:
+        datetime.fromisoformat(date)
+    except ValueError:
+        ap.error("invalid date")
+    meta = build_meta(a.slug, a.title)
+    meta["privacy"] = a.privacy
+    if a.slot:
+        if a.privacy != "public":
+            ap.error("--slot requires --privacy public")
+        meta["publish_at"] = f"{date}T{a.slot}:00+09:00"
+        for p in (root / "queue").glob("*/meta.json"):
+            if json.loads(p.read_text()).get("publish_at") == meta["publish_at"]:
+                sys.exit(f"ERROR: slot already taken by {p.parent.name}")
     dest = root / "queue" / f"{date}-{a.slug}"
     if dest.exists():
         sys.exit(f"ERROR: {dest} already exists")
@@ -75,11 +91,9 @@ def main(argv=None):
                         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(dest / "video.mp4")], check=True)
     else:
         shutil.copyfile(src, dest / "video.mp4")
-    meta = build_meta(a.slug, a.title)
-    meta["privacy"] = a.privacy
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Queued (not committed): {dest.relative_to(root)}")
-    print("Reminder: committing + pushing this uploads it (private) on the next run.")
+    print("Target:", meta["privacy"], meta.get("publish_at", "on upload"))
 
 
 if __name__ == "__main__":

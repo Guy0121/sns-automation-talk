@@ -11,10 +11,60 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE, STATE = ROOT / "queue", ROOT / "state"
+JST = timezone(timedelta(hours=9))
+
+
+def release_time(job, meta):
+    if "publish_at" not in meta:
+        return None
+    stamp = meta["publish_at"]
+    valid = [f"{job.name[:10]}T{hour}:00:00+09:00" for hour in (12, 17)]
+    if meta.get("privacy") != "public" or stamp not in valid:
+        sys.exit(f"ERROR: {job.name}: invalid daily slot or privacy")
+    return datetime.fromisoformat(stamp)
+
+
+def upload_status(job, meta, now):
+    release = release_time(job, meta)
+    status = {"privacyStatus": "public" if meta.get("privacy") == "public" else "private",
+              "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
+              "containsSyntheticMedia": bool(meta.get("syntheticMedia", False))}
+    if release and release > now:
+        status.update(privacyStatus="private", publishAt=release.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return status
+
+
+def read_status(yt, job, vid):
+    status = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+    print(f"{job.name}: video ID {vid}, privacy={status['privacyStatus']}, publishAt={status.get('publishAt')}")
+    return status
+
+
+def record_upload(yt, job, meta, vid, recovered=False):
+    state = {"status": "uploaded", "video_id": vid}
+    if recovered:
+        state["recovered"] = True
+    save_state(job.name, state)  # Keep the ID even if the status lookup fails.
+    status = read_status(yt, job, vid)
+    state["privacy"] = status["privacyStatus"]
+    save_state(job.name, state)
+    release = release_time(job, meta)
+    if release:
+        actual = status.get("publishAt")
+        if state["privacy"] == "private" and actual and datetime.fromisoformat(actual.replace("Z", "+00:00")) == release:
+            state.update(status="scheduled", publish_at=meta["publish_at"])
+            save_state(job.name, state)
+        elif state["privacy"] != "public" or datetime.now(JST) < release:
+            sys.exit(f"ERROR: {job.name}: YouTube release time or visibility mismatch. Check Studio, do not re-upload.")
+    elif meta.get("privacy") != "public" and state["privacy"] != "private":
+        sys.exit("ERROR: video is not private!")
+    elif meta.get("privacy") == "public" and state["privacy"] != "public":
+        print(f"WARNING: {job.name} is not public. Check Studio.")
 
 
 def pending():
@@ -53,7 +103,7 @@ def publish_one(yt, job, meta, video):
     uploads = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     for it in yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute().get("items", []):
         if marker in it["snippet"].get("description", ""):
-            save_state(job.name, {"status": "uploaded", "video_id": it["snippet"]["resourceId"]["videoId"], "recovered": True})
+            record_upload(yt, job, meta, it["snippet"]["resourceId"]["videoId"], recovered=True)
             print(f"{job.name}: already on channel; state recovered. No upload.")
             return
     save_state(job.name, {"status": "started"})
@@ -61,8 +111,7 @@ def publish_one(yt, job, meta, video):
         "snippet": {"title": meta["title"], "description": f"{meta.get('description', '')}\n\n{marker}",
                     "tags": meta.get("tags", []), "categoryId": str(meta.get("categoryId", "22")),
                     "defaultLanguage": meta.get("language", "ja")},
-        "status": {"privacyStatus": meta.get("privacy", "private") if meta.get("privacy") in ("private", "public") else "private", "selfDeclaredMadeForKids": bool(meta.get("madeForKids", False)),
-                   "containsSyntheticMedia": bool(meta.get("syntheticMedia", False))},
+        "status": upload_status(job, meta, datetime.now(JST)),
     }
     req = yt.videos().insert(part="snippet,status", body=body, notifySubscribers=False,
                              media_body=MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))
@@ -76,15 +125,8 @@ def publish_one(yt, job, meta, video):
             (STATE / f"{job.name}.json").unlink(missing_ok=True)
         raise
     vid = resp["id"]
-    priv = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
-    save_state(job.name, {"status": "uploaded", "video_id": vid, "privacy": priv})
-    print(f"Uploaded {job.name}: video ID {vid}, privacy={priv}")
+    record_upload(yt, job, meta, vid)
     print(f"Studio: https://studio.youtube.com/video/{vid}/edit")
-    want = meta.get("privacy", "private")
-    if want == "private" and priv != "private":
-        sys.exit("ERROR: video is not private!")
-    if want == "public" and priv != "public":
-        print(f"WARNING: {job.name} was requested public but YouTube set it to {priv} (an unaudited API project can be locked to private; the owner can change it in Studio).")
 
 
 def main():
@@ -94,12 +136,25 @@ def main():
     args = ap.parse_args()
 
     jobs = []
+    checks = []
+    slots = {}
+    now = datetime.now(JST)
     for d in pending():
+        release = release_time(d, json.loads((d / "meta.json").read_text()))
+        if release:
+            if release in slots:
+                sys.exit(f"ERROR: duplicate slot: {slots[release]} and {d.name}")
+            slots[release] = d.name
         st = load_state(d.name) or {}
         if st.get("video_id"):
+            if args.dry_run and release and release.date() == now.date():
+                checks.append((d, st["video_id"]))
             continue
         if st.get("status") == "started":
             sys.exit(f"ERROR: {d.name}: previous insert outcome uncertain. Check Studio, then fix state/{d.name}.json by hand.")
+        if release and (release.date() < now.date() or (release.hour == 12 and now >= release.replace(hour=17))):
+            print(f"Expired slot: {d.name}, skipping.")
+            continue
         jobs.append(d)
     jobs = jobs[:max(args.max, 1)]
     if not jobs and not args.dry_run:
@@ -109,7 +164,7 @@ def main():
     for d, meta, _ in items:
         print(f"Next item: {d.name} (title: {meta['title']})")
     if not items:
-        print("Queue empty (dry run: verifying channel only).")
+        print("No pending uploads.")
 
     from googleapiclient.errors import HttpError
     sys.path.insert(0, str(Path(__file__).parent))
@@ -119,6 +174,8 @@ def main():
         yt = build_youtube()
         cid, ch_title = verify_channel(yt)
         print(f"Channel verified: {ch_title} ({cid})")
+        for job, vid in checks:
+            read_status(yt, job, vid)
         if args.dry_run or not items:
             print("Dry run: no upload.")
             return

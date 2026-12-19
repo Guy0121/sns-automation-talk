@@ -34,8 +34,8 @@ python3 promos/studio/make.py qa <slug>                       # 合格まで
 
 ## 6. 投稿の準備
 1. `scripts/make_vox_handover.py` の `WORKS` の末尾に 1 項目足す（形は直前の項目：`("<slug>", "film", "<題名>", "<作った日・枠・柱の実験・出典・答え・注意>")`）。`python3 scripts/make_vox_handover.py`（見本の縮小版 mp4 と `docs/vox-handover/WORKS.md` ができる）。
-2. `python3 scripts/enqueue_video.py <slug> --title "<題名>" --privacy public`（`queue/<日付>-<slug>/video.mp4` と `meta.json`。毎日の 3 本は公開、それ以外は非公開が既定）。
-3. `queue/*/<slug>/meta.json` の `description` に**出典（論文名・年）と「図は模式図」「音声・音楽・映像は AI／プログラムで生成」**、`tags` を書く。
+2. `python3 scripts/enqueue_video.py <slug> --title "<題名>" --privacy public --date YYYY-MM-DD --slot 12:00`（夕方は `--slot 17:00`。日付は JST。日次以外は非公開が既定）。
+3. `queue/<日付>-<slug>/meta.json` の `description` に**出典（論文名・年）と「図は模式図」「音声・音楽・映像は AI／プログラムで生成」**、`tags` を書く。
 4. `docs/runbooks/daily-vox.md` の「## 実績」に 1 行（日付・枠・slug・題名・何が特別か・遅れたか）。
 5. push 前：`git grep -n '^<<<<<<<'`、`python3 -c "import ast; ast.parse(open('scripts/gemini_38_flash_narration.py').read())"`、`python3 -m unittest discover -s tests -v`（**全部通ること**）。
 
@@ -44,17 +44,13 @@ python3 promos/studio/make.py qa <slug>                       # 合格まで
 git add promos/<slug> queue/<日付>-<slug> scripts/make_vox_handover.py docs && git commit … && git pull --no-rebase origin main && git push origin main
 gh api -X POST repos/<owner>/<repo>/actions/workflows/saru-youtube-publish.yml/dispatches -f ref=main -f 'inputs[dry_run]=false' -f 'inputs[max_items]=1'
 # dry_run を指定しないと投稿されない（既定は試運転）。実行の完了を待ち、git pull
-cat state/<日付>-<slug>.json        # {"status": "uploaded", "video_id": "...", "privacy": "public"} を確かめる
+cat state/<日付>-<slug>.json        # 動画 ID と scheduled / private / publish_at または uploaded / public を確認
 ```
-投稿後に `video_id` を `daily-vox.md` の実績へ。YouTube が非公開に固定した場合は実際の公開状態を報告する。
+予約後に `video_id` と予約時刻を `daily-vox.md` の実績へ。公開時刻に同じ main で dry_run=true とし、該当 ID の privacy=public をログで確認する。YouTube が非公開に固定した場合は実際の公開状態を報告する。
 
-## 8. 作りかけの作品を仕上げる（`WIP.md` のある作品）
-いま `promos/vox-conform`（場面は 1〜7 行目まで完成、**8 行目が未完成**）と `promos/vox-bystander`（場面は未着手。テンプレートのまま）。ナレーションは生成済みなので**再生成しない**。
-1. `WIP.md` を読む。`git pull`。`bash promos/studio/fetch_vendor.sh`。
-2. `film/DESIGN.md` のビートシートで足りない行を確かめ、`film/s*.js` を STYLE-E.md の手順で書く（vox-conform は `s8.js`、vox-bystander は `config.js` と `s1.js〜s8.js` と `sound.py` の PLAN）。台本と物語の案は `promos/<slug>/PLAN.md` と各 `narration-request.json`。
-3. §5 → §6 → §7。仕上げたら `WIP.md` を**消す**（テストが「WORKS と見本が要る」を要求するため、項目を足す）。
-4. 時刻：vox-conform は D ≈ 43.3 秒、vox-bystander は D ≈ 47.3 秒（`film/phrases.json`）。
+## 8. 作りかけの作品
+既存の WIP.md、PLAN.md、音声を確認して続きから着手する。公開済みの vox-conform と vox-bystander は再生成しない。
 
 ## 9. 使用量の上限・中断
 - 5 時間・週の使用量の上限に当たると、AI は止まる。書き出し（Python・Node）は AI の上限とは別に動く。上限が戻ったら、同じ作業を続ける（`git status` で未 commit の作業を確かめる）。
-- 毎日の枠（JST 11:07・16:07・18:07 の定期実行、投稿ワークフローの拾い 12:00・17:00・19:00）に間に合わなくても、仕上げてから投稿し、遅れを報告する（`AGENTS.md` と `daily-vox.md`）。
+- JST 12:00・17:00 に各 1 本。遅れは報告し、次の枠に持ち越して自動投稿しない（daily-vox.md）。

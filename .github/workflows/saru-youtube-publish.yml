@@ -1,9 +1,9 @@
-# 本番: 退屈しない猿 — キューの先頭から最大3本を投稿（meta.json の privacy が public なら公開、既定は非公開）
+# 退屈しない猿 — 通常は1回1本。日次の公開は YouTube の publishAt を使う。
 name: Saru YouTube Publish (private)
 
 on:
   schedule:
-    - cron: "0 3,8,10 * * *"   # 毎日 JST 12:00・17:00・19:00（1回に最大1本。昼1・夜2の投稿の取りこぼしを拾う、2026-12-14 夕方〜）
+    - cron: "0 3,8 * * *"   # 既定ブランチでのみ JST 12:00・17:00。main は明示的に dispatch する。
   workflow_dispatch:
     inputs:
       dry_run:
