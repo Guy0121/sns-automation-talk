@@ -117,6 +117,8 @@ WORKS = [
      "2026-12-18 夜2。E ミニチュア3D。インターホン実験（Darley & Latané 1968）での個人の報告率と、街頭の争い（Philpot ら 2020）で誰かが介入した場面の割合を区別する。責任が分かれる様子を光で示し、最後に一人を指名して冒頭の広場に戻る。"),
     ("vox-dirty-key", "film", "うんこがついた手、何持ってた？",
      "2026-12-19 臨時枠。E ミニチュア3D。ホテルの接客に抜き打ちの記憶クイズを仕込んだ。Fernandes ら（2021）実験3で、全体では汚れた手に載った物がより多く思い出された。チョコと下痢の説明で効果が変わるかは不明。受付、鍵、無料サービスは寸劇。"),
+    ("vox-one-star", "film", "「一生忘れません」なぜ星ひとつ？",
+     "2026-12-20 改訂版。E ミニチュア3D。星ひとつの口コミを起点に、新人が心理学の研究を接客に応用するまでを追う。Fernandes ら（2021）実験3の、両群を合わせた汚れた手と清潔な手の比較。ホテルと口コミは創作。公開済みの旧版とは別に保存。"),
 ]
 
 
@@ -162,9 +164,16 @@ def section(slug, film, theme, notes):
     lines = nr.get("lines", [])
     L = [f"## {slug} — {theme}", "", notes, ""]
     L += ["| 項目 | 値 |", "|---|---|"]
-    L += [f"| 書き出しに使った film | `promos/{slug}/{film}/`（`make.py render {slug}` は既定 `film`。机版は `--film film2`） |",
-          f"| 台本・画像の依頼 | `promos/{slug}/narration-request.json`（{nr.get('request_id')}）、`promos/{slug}/image-request.json`（{ir.get('request_id')}） |",
-          f"| 生成物（コミット済み） | `promos/{slug}/narration/narration.wav`、`promos/{slug}/generated-images/` |"]
+    L.append(f"| 書き出しに使った film | `promos/{slug}/{film}/`（`make.py render {slug}` は既定 `film`。机版は `--film film2`） |")
+    requests = f"`promos/{slug}/narration-request.json`（{nr.get('request_id')}）"
+    assets = f"`promos/{slug}/narration/narration.wav`"
+    if ir:
+        requests += f"、`promos/{slug}/image-request.json`（{ir.get('request_id')}）"
+    if (base / "generated-images").is_dir():
+        assets += f"、`promos/{slug}/generated-images/`"
+    L += [f"| 台本・画像の依頼 | {requests} |", f"| 生成物（コミット済み） | {assets} |"]
+    if (PREV / f"{slug}-1080p.mp4").exists():
+        L.append(f"| 完成版 | [1080×1920](previews/{slug}-1080p.mp4) |")
     if qa:
         L.append(f"| 検査（`make.py qa`） | {qa['duration']:.1f} 秒、{qa['width']}×{qa['height']}、{qa['fps']} fps、{qa['loudness_lufs']} LUFS、ピーク {qa['true_peak_dbfs']} dBFS、{'合格' if qa.get('pass') else '不合格'} |")
     else:
