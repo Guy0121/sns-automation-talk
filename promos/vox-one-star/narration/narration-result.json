@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-one-star-v1",
+  "project": "vox-one-star",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "一人で語る、ホテルの短いコメディ。落ち着いた低めの声でテンポよく、場面が浮かぶように明瞭に。星、ひとつ、と真顔で落とす。支配人は張り切る。実験の説明ははっきり、問いの後に一拍。これだ、で新人がひらめく。最後のお客様、お部屋の鍵でございます、は丁寧に明るく。続く先に大浴場へどうぞ、からは客の冷静なツッコミに切り替え、一拍空けて、あなたが、と低く短く言い切る。",
+  "request_sha256": "dd4e90534255634fe9b7d9747bde6ab3ea9085f9f2ac1782619ed195cf14a35e",
+  "narration_sha256": "9ac2d42c2608b7a8b2b77744e5357dd25508c1b409c071088223236c6ff403f3",
+  "generated_audio_seconds": 51.6,
+  "wav_seconds": 51.6,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 54,
+  "monthly_reserved_after_request": 4093.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-20T05:14:52+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
