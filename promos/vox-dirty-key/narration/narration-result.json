@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-dirty-key-v1",
+  "project": "vox-dirty-key",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "上品なホテルのフロント係が、ありえないことを大真面目に言うコメディ。低めの落ち着いた声で、明瞭にテンポよく。説明も接客も同じ声色。最後の問いのあと一拍だけ待ち、鍵です、と短く即答。最後まで笑わず丁寧に。",
+  "request_sha256": "c894264c1a28dd442ed7768325c6c35cadc5aa3a4fadb32948d5ba35050a0b2e",
+  "narration_sha256": "7235b6d77344d517d220c170bd1d1bbbcda58ccaa3fe948d6701d84128dee307",
+  "generated_audio_seconds": 53.9,
+  "wav_seconds": 53.9,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 54,
+  "monthly_reserved_after_request": 4039.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-19T22:01:50+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
