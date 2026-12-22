@@ -1,8 +1,7 @@
 # 毎日の心理学ショート 2 本（日本時間の昼と夕方）
 
 - **実装した**　毎日 JST 12:00・17:00 に各1本を予約公開する。制作は09:00・14:00に開始する。2026-12-22 に制作・公開確認の報告先を同じ既存チャットへ切り替えた。
-- **検査した**　新しい定期実行2件の有効化・報告先・時刻と、旧2件の停止を確認した。時差変換、重複拒否、予約確認と不一致時の動画ID保存はテスト済み。 12月22日夕方は既存チャットの定期実行で制作を始め、YouTubeが17時の予約を受理した。12月22日の昼は既存チャットの定期実行からYouTubeの公開状態を確認した。
-- **未了**　12月22日17時枠の定刻公開をYouTube APIで確認する。
+- **検査した**　新しい定期実行2件の有効化・報告先・時刻と、旧2件の停止を確認した。時差変換、重複拒否、予約確認と不一致時の動画ID保存はテスト済み。 12月22日夕方は既存チャットの定期実行で制作から予約まで進み、17:01 JST に YouTube API で公開を確認した。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51005773036)。12月22日の昼は既存チャットの定期実行からYouTubeの公開状態を確認した。
 
 各枠の開始時に最新の main の queue・state・進行中の Actions・各 PLAN.md の対象日と時刻を照合し、同じ枠の作業を再開する。既存の予約・投稿・結果不明の再送は禁止。過去の枠を後の枠に足さない。制作の仕様は `docs/studio-kit/` を優先し、旧机コラージュの例は参考に限る。
 予算（オーナー承認、チャットの引用は `scripts/gemini_*` のコメント）：2026-12 は画像 420 枚・15 ドル、音声 7,200 秒（2026-12-17 にオーナー承認で 5,600 → 7,200：「上げていいよ。今後は聞かないで。勝手に上げて」）。1 日の目安は 2 本で、画像 ≤10 枚、音声 ≤150 秒（1 本あたり 画像 ≤5、音声 ≤75 秒）。**上限は、足りなくなったときだけ必要な分（その月だけ）上げてよい（オーナー 2026-12-17「今後は聞かないで。勝手に上げて」）。引用をコミットのコメントに書き、報告に載せる。理由なく上げない。**
@@ -78,7 +77,7 @@
 「今後は勝手に投稿までしてください。絶対に勝手にやめないでね」。定期実行では確認を待たず、手順 0〜8 を投稿まで進める（守ることと予算の上限は変わらない）。
 
 ## 実績
-- 2026-12-22 17:00 JST　`vox-pay-per-view`（サルはどんな写真に課金する？）。E ミニチュア3Dで写真と引き換えのジュース量を比較。45.85秒、60fps。qa 合格、check.py FAIL なし。字幕登場時の警告1件は該当コマを目視。[検査と目視時刻](../../promos/vox-pay-per-view/DESIGN.md)。YouTubeが17:00 JSTの公開予約を受理。[動画](https://www.youtube.com/shorts/QjbRPREFtNc)（動画ID `QjbRPREFtNc`）。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/50983887920)。
+- 2026-12-22 17:00 JST　`vox-pay-per-view`（サルはどんな写真に課金する？）。E ミニチュア3Dで写真と引き換えのジュース量を比較。45.85秒、60fps。qa 合格、check.py FAIL なし。字幕登場時の警告1件は該当コマを目視。[検査と目視時刻](../../promos/vox-pay-per-view/DESIGN.md)。17:01 JST に YouTube API で公開を確認。[動画](https://www.youtube.com/shorts/QjbRPREFtNc)（動画ID `QjbRPREFtNc`、privacy=public）。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51005773036)。
 - 2026-12-22 12:00 JST　`vox-one-star`（「一生忘れません」なぜ星ひとつ？）。オーナー依頼でホテルの改訂版を投稿。E ミニチュア3D、45.119秒、60fps。qa 合格、check.py 全6項目PASS。[目視時刻と検査結果](../../promos/vox-one-star/DESIGN.md)。12:01 JST に YouTube API で公開を確認。[動画](https://www.youtube.com/shorts/DR4f3DSNJMs)（動画ID `DR4f3DSNJMs`、privacy=public）。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/50959039521)。
 - 2026-12-19 臨時枠　`vox-dirty-key`（うんこがついた手、何持ってた？）。E ミニチュア3Dの受付で抜き打ちの記憶クイズ。45.823 秒、60 fps、−14.3 LUFS、ピーク −3.5 dBTP。qa 合格、check.py 全6項目 PASS。字幕の時刻と比較の札の重なりを修正。0〜45.8 秒を1.5秒ごとと各行の前後ほか計66コマ、書き出し後も15コマ目視。聴感は未確認。定期枠の外で[公開済み](https://www.youtube.com/shorts/gQsFfplTyB8)（video_id gQsFfplTyB8、privacy=public）。
 - 2026-12-18 夜2：`vox-bystander`（人が多いと、なぜ誰も助けないのか）。E ミニチュア3D。実験での報告率を柱で比較し、街頭での介入を防犯カメラの構図で見せた。予定の19時を過ぎて完成。公開（video_id FWZG6sku53k）。
