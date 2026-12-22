@@ -1,0 +1,54 @@
+{
+  "lines": [
+    [
+      0.39,
+      5.14
+    ],
+    [
+      5.57,
+      10.14
+    ],
+    [
+      10.71,
+      15.28
+    ],
+    [
+      15.83,
+      21.95
+    ],
+    [
+      22.69,
+      28.43
+    ],
+    [
+      28.99,
+      32.91
+    ],
+    [
+      33.71,
+      39.1
+    ],
+    [
+      39.95,
+      43.45
+    ]
+  ],
+  "D": 45.85,
+  "audio_offset": -0.35,
+  "tight": {
+    "rate": 1.15,
+    "file": "build/vo_tight.wav"
+  },
+  "chars_per_second": [
+    6.32,
+    6.78,
+    6.56,
+    4.9,
+    4.88,
+    7.14,
+    6.12,
+    9.14
+  ],
+  "method": "continuous-atempo-then-manual-phrase-alignment",
+  "source": "narration/narration.wav"
+}
