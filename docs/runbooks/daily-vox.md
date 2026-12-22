@@ -78,7 +78,7 @@
 「今後は勝手に投稿までしてください。絶対に勝手にやめないでね」。定期実行では確認を待たず、手順 0〜8 を投稿まで進める（守ることと予算の上限は変わらない）。
 
 ## 実績
-- 2026-12-22 12:00 JST　`vox-one-star`（「一生忘れません」なぜ星ひとつ？）。オーナー依頼でホテルの改訂版を投稿。E ミニチュア3D、45.119秒、60fps。qa 合格、check.py 全6項目PASS。[目視時刻と検査結果](../../promos/vox-one-star/DESIGN.md)。YouTubeへ予約送信するためキューに登録。
+- 2026-12-22 12:00 JST　`vox-one-star`（「一生忘れません」なぜ星ひとつ？）。オーナー依頼でホテルの改訂版を投稿。E ミニチュア3D、45.119秒、60fps。qa 合格、check.py 全6項目PASS。[目視時刻と検査結果](../../promos/vox-one-star/DESIGN.md)。YouTubeへのアップロードと予約受理を確認。[動画](https://www.youtube.com/shorts/DR4f3DSNJMs)（動画ID `DR4f3DSNJMs`、12:00 JSTに公開予定）。
 - 2026-12-19 臨時枠　`vox-dirty-key`（うんこがついた手、何持ってた？）。E ミニチュア3Dの受付で抜き打ちの記憶クイズ。45.823 秒、60 fps、−14.3 LUFS、ピーク −3.5 dBTP。qa 合格、check.py 全6項目 PASS。字幕の時刻と比較の札の重なりを修正。0〜45.8 秒を1.5秒ごとと各行の前後ほか計66コマ、書き出し後も15コマ目視。聴感は未確認。定期枠の外で[公開済み](https://www.youtube.com/shorts/gQsFfplTyB8)（video_id gQsFfplTyB8、privacy=public）。
 - 2026-12-18 夜2：`vox-bystander`（人が多いと、なぜ誰も助けないのか）。E ミニチュア3D。実験での報告率を柱で比較し、街頭での介入を防犯カメラの構図で見せた。予定の19時を過ぎて完成。公開（video_id FWZG6sku53k）。
 - 2026-12-18 夜1：`vox-conform`（人は、なぜ周りに合わせてしまうのか）。E ミニチュア3D。線の比較実験から、最初に手を上げる人に二人が続く場面へ。予定の17時を過ぎて完成。公開（video_id Smex-woyc0Q）。
