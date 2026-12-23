@@ -44,8 +44,8 @@
 ### 12月23日 夕方の未練予報
 
 - **実装した**　[元カレのSNS、見た翌日もつらい？](../../promos/vox-ex-weather/PLAN.md) をEの全8場面で制作。パフェ二つの写真と天気予報を、元恋人のSNSを自分から見に行った日と翌日のつらさに関する日記調査につなげた。
-- **検査した**　[字幕・目視・音量検査](../../promos/vox-ex-weather/DESIGN.md)。43.962秒、60fps、qa合格、check.py全6項目PASS。字幕283字と台本が一致。[動画 h-Pd9LJ4osY](https://www.youtube.com/shorts/h-Pd9LJ4osY) を2026-12-23 17:00 JSTに予約。14:38 JST に YouTube API で privacy=private、publishAt=2026-12-23T08:00:00Z を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51257911138)。
-- **未了**　試聴と17時の一般公開は未確認。
+- **検査した**　[字幕・目視・音量検査](../../promos/vox-ex-weather/DESIGN.md)。43.962秒、60fps、qa合格、check.py全6項目PASS。字幕283字と台本が一致。[動画 h-Pd9LJ4osY](https://www.youtube.com/shorts/h-Pd9LJ4osY) を2026-12-23 17:00 JSTに予約。14:38 JST に YouTube API で privacy=private、publishAt=2026-12-23T08:00:00Z を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51257911138)。17:01:33 JST に YouTube API で同じ動画IDの公開（privacy=public）を確認。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51281643397)。
+- **未了**　試聴は未確認。
 
 ### 12月23日 昼の法廷マンガ
 
