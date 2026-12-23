@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-mic-thief-v1",
+  "project": "vox-mic-thief",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "一人で読む法廷コメディ。真顔で淡々と、子音を明瞭に、少し速めに。冒頭の会話は食い気味に割り込み、はい、そこまで、でぴたりと止める。どっちを選ぶ、で一拍。数字ははっきり。最後の裁判長は低く短いツッコミ。全行で声質と音域を保つ。",
+  "request_sha256": "b3167a1d75b441a5596118269c92f75db4fc70651907ee9ffed305859f259e50",
+  "narration_sha256": "aeec2564c165771d74a3612b6f54a7a8dd0b50b6b7e2db526a7701e8b25949f2",
+  "generated_audio_seconds": 52.19,
+  "wav_seconds": 52.19,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 54,
+  "monthly_reserved_after_request": 4199.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-23T09:08:04+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
