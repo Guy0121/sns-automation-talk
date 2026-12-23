@@ -10,7 +10,7 @@
 
 - **実装した**　音声依頼前に、構成の候補、初稿、読み返して直す箇所、改稿版を残す。毎回同じ構成に固定しない。
 - **検査した**　[ホテルの例](../studio-kit/examples/星ひとつのホテル.md)で、数を尋ねて比較で答えていた前作を見直した。今回は比較の問いを二択で出し、答えが新人の行動につながるようにした。
-- **未了**　次の定時制作での実施確認。視聴維持率への効果は未測定。
+- **未了**　視聴維持率への効果は未測定。
 
 ## 手順（上から順に。1 本ずつ）
 0. `git pull origin main`。道具をそろえる（コンテナが作り直されると消えるので毎回）：`python3 -m pip install -q scipy`、`bash promos/vox-shorts/fetch_fonts.sh`（`fonts/` は git 対象外）、`bash promos/studio/fetch_vendor.sh`（2026-12-17〜 C・D・E の型）。`docs/vox-handover/README.md`（ルール）、`docs/runbooks/vox-desk-spec.md`（作り方）、`docs/runbooks/gemini-images.md`、`docs/runbooks/gemini-narration.md`、`docs/vox-handover/TOPICS.md` を読む。
@@ -77,6 +77,7 @@
 「今後は勝手に投稿までしてください。絶対に勝手にやめないでね」。定期実行では確認を待たず、手順 0〜8 を投稿まで進める（守ることと予算の上限は変わらない）。
 
 ## 実績
+- 2026-12-23 12:00 JST　`vox-mic-thief`（自分の話をするために、いくら損した？）。[構成三案と改稿](../../promos/vox-mic-thief/PLAN.md)。D マンガの法廷で、自分の話をする価値を報酬の二択で見せる。44.171秒、60fps。qa 合格、check.py 全6項目 PASS。[目視時刻と修正](../../promos/vox-mic-thief/DESIGN.md)。投稿待ち。予約・公開は未確認。
 - 2026-12-22 17:00 JST　`vox-pay-per-view`（サルはどんな写真に課金する？）。E ミニチュア3Dで写真と引き換えのジュース量を比較。45.85秒、60fps。qa 合格、check.py FAIL なし。字幕登場時の警告1件は該当コマを目視。[検査と目視時刻](../../promos/vox-pay-per-view/DESIGN.md)。17:01 JST に YouTube API で公開を確認。[動画](https://www.youtube.com/shorts/QjbRPREFtNc)（動画ID `QjbRPREFtNc`、privacy=public）。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51005773036)。
 - 2026-12-22 12:00 JST　`vox-one-star`（「一生忘れません」なぜ星ひとつ？）。オーナー依頼でホテルの改訂版を投稿。E ミニチュア3D、45.119秒、60fps。qa 合格、check.py 全6項目PASS。[目視時刻と検査結果](../../promos/vox-one-star/DESIGN.md)。12:01 JST に YouTube API で公開を確認。[動画](https://www.youtube.com/shorts/DR4f3DSNJMs)（動画ID `DR4f3DSNJMs`、privacy=public）。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/50959039521)。
 - 2026-12-19 臨時枠　`vox-dirty-key`（うんこがついた手、何持ってた？）。E ミニチュア3Dの受付で抜き打ちの記憶クイズ。45.823 秒、60 fps、−14.3 LUFS、ピーク −3.5 dBTP。qa 合格、check.py 全6項目 PASS。字幕の時刻と比較の札の重なりを修正。0〜45.8 秒を1.5秒ごとと各行の前後ほか計66コマ、書き出し後も15コマ目視。聴感は未確認。定期枠の外で[公開済み](https://www.youtube.com/shorts/gQsFfplTyB8)（video_id gQsFfplTyB8、privacy=public）。
