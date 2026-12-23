@@ -44,8 +44,8 @@
 ### 12月23日 昼の法廷マンガ
 
 - **実装した**　[自分の話をするために、いくら損した？](../../promos/vox-mic-thief/PLAN.md) をDの全8場面で制作した。マイクの横取りをオチで繰り返し、金額の選択と実験で手放した割合をつなげた。
-- **検査した**　[原典・台本・映像検査](../../promos/vox-mic-thief/DESIGN.md)。44.171秒、60fps、qa合格、check.py全6項目PASS。目視済み。
-- **未了**　12時枠の予約・公開の確認。音の試聴と視聴者の反応は未確認。
+- **検査した**　[原典・台本・映像検査](../../promos/vox-mic-thief/DESIGN.md)。44.171秒、60fps、qa合格、check.py全6項目PASS。目視済み。[動画](https://www.youtube.com/shorts/PSW5_SOkjEk)（動画ID `PSW5_SOkjEk`）を12:00 JSTに予約。09:45 JST に YouTube API の privacy=private と publishAt=2026-12-23T03:00:00Z を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51211192548)。
+- **未了**　12時枠の公開確認。音の試聴と視聴者の反応は未確認。
 
 ### 台本の見直し
 
