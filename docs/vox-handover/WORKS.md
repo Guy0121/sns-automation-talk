@@ -458,8 +458,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-bsen/film/`（`make.py render vox-bsen` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-bsen/narration-request.json`（vox-bsen-v1）、`promos/vox-bsen/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-bsen/narration/narration.wav`、`promos/vox-bsen/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-bsen/narration-request.json`（vox-bsen-v1） |
+| 生成物（コミット済み） | `promos/vox-bsen/narration/narration.wav` |
 | 検査（`make.py qa`） | 82.7 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.2 dBFS、合格 |
 | 音声の実測 | 89.3 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -545,8 +545,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-crash2/film/`（`make.py render vox-crash2` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-crash2/narration-request.json`（vox-crash-v1）、`promos/vox-crash2/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-crash2/narration/narration.wav`、`promos/vox-crash2/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-crash2/narration-request.json`（vox-crash-v1） |
+| 生成物（コミット済み） | `promos/vox-crash2/narration/narration.wav` |
 | 検査（`make.py qa`） | 78.0 秒、1080×1920、30/1 fps、-14.1 LUFS、ピーク -1.3 dBFS、合格 |
 | 音声の実測 | 84.27 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -658,8 +658,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-copy2/film/`（`make.py render vox-copy2` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-copy2/narration-request.json`（vox-copy-v1）、`promos/vox-copy2/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-copy2/narration/narration.wav`、`promos/vox-copy2/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-copy2/narration-request.json`（vox-copy-v1） |
+| 生成物（コミット済み） | `promos/vox-copy2/narration/narration.wav` |
 | 検査（`make.py qa`） | 67.8 秒、1080×1920、30/1 fps、-14.0 LUFS、ピーク -1.3 dBFS、合格 |
 | 音声の実測 | 80.29 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -1208,8 +1208,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-jam/film/`（`make.py render vox-jam` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-jam/narration-request.json`（vox-jam-v1）、`promos/vox-jam/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-jam/narration/narration.wav`、`promos/vox-jam/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-jam/narration-request.json`（vox-jam-v1） |
+| 生成物（コミット済み） | `promos/vox-jam/narration/narration.wav` |
 | 検査（`make.py qa`） | 47.5 秒、1080×1920、60/1 fps、-14.5 LUFS、ピーク -3.3 dBFS、合格 |
 | 音声の実測 | 55.67 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -1234,8 +1234,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-loss/film/`（`make.py render vox-loss` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-loss/narration-request.json`（vox-loss-v1）、`promos/vox-loss/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-loss/narration/narration.wav`、`promos/vox-loss/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-loss/narration-request.json`（vox-loss-v1） |
+| 生成物（コミット済み） | `promos/vox-loss/narration/narration.wav` |
 | 検査（`make.py qa`） | 43.6 秒、1080×1920、60/1 fps、-14.2 LUFS、ピーク -3.2 dBFS、合格 |
 | 音声の実測 | 50.75 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -1260,8 +1260,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-obey/film/`（`make.py render vox-obey` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-obey/narration-request.json`（vox-obey-v1）、`promos/vox-obey/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-obey/narration/narration.wav`、`promos/vox-obey/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-obey/narration-request.json`（vox-obey-v1） |
+| 生成物（コミット済み） | `promos/vox-obey/narration/narration.wav` |
 | 検査（`make.py qa`） | 45.2 秒、1080×1920、60/1 fps、-14.4 LUFS、ピーク -3.4 dBFS、合格 |
 | 音声の実測 | 53.7 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -1286,8 +1286,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-mere/film/`（`make.py render vox-mere` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-mere/narration-request.json`（vox-mere-v1）、`promos/vox-mere/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-mere/narration/narration.wav`、`promos/vox-mere/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-mere/narration-request.json`（vox-mere-v1） |
+| 生成物（コミット済み） | `promos/vox-mere/narration/narration.wav` |
 | 検査（`make.py qa`） | 39.3 秒、1080×1920、60/1 fps、-14.5 LUFS、ピーク -3.2 dBFS、合格 |
 | 音声の実測 | 46.88 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -1312,8 +1312,8 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-handsome/film/`（`make.py render vox-handsome` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-handsome/narration-request.json`（vox-handsome-v1）、`promos/vox-handsome/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-handsome/narration/narration.wav`、`promos/vox-handsome/generated-images/` |
+| 台本・画像の依頼 | `promos/vox-handsome/narration-request.json`（vox-handsome-v1） |
+| 生成物（コミット済み） | `promos/vox-handsome/narration/narration.wav` |
 | 検査（`make.py qa`） | 45.8 秒、1080×1920、60/1 fps、-14.6 LUFS、ピーク -1.8 dBFS、合格 |
 | 音声の実測 | 53.72 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
@@ -1338,9 +1338,9 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-conform/film/`（`make.py render vox-conform` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-conform/narration-request.json`（vox-conform-v1）、`promos/vox-conform/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-conform/narration/narration.wav`、`promos/vox-conform/generated-images/` |
-| 検査（`make.py qa`） | 43.3 秒、1080×1920、60/1 fps、-14.6 LUFS、ピーク -3.4 dBFS、合格 |
+| 台本・画像の依頼 | `promos/vox-conform/narration-request.json`（vox-conform-v1） |
+| 生成物（コミット済み） | `promos/vox-conform/narration/narration.wav` |
+| 検査（`make.py qa`） | 43.3 秒、1080×1920、60/1 fps、-14.7 LUFS、ピーク -3.4 dBFS、合格 |
 | 音声の実測 | 50.64 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-conform.mp4](previews/vox-conform.mp4)（720×1280、確認用の縮小版） |
@@ -1364,9 +1364,9 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-bystander/film/`（`make.py render vox-bystander` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-bystander/narration-request.json`（vox-bystander-v1）、`promos/vox-bystander/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-bystander/narration/narration.wav`、`promos/vox-bystander/generated-images/` |
-| 検査（`make.py qa`） | 47.3 秒、1080×1920、60/1 fps、-14.4 LUFS、ピーク -3.3 dBFS、合格 |
+| 台本・画像の依頼 | `promos/vox-bystander/narration-request.json`（vox-bystander-v1） |
+| 生成物（コミット済み） | `promos/vox-bystander/narration/narration.wav` |
+| 検査 | 記録なし |
 | 音声の実測 | 54.48 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-bystander.mp4](previews/vox-bystander.mp4)（720×1280、確認用の縮小版） |
@@ -1390,9 +1390,9 @@
 | 項目 | 値 |
 |---|---|
 | 書き出しに使った film | `promos/vox-dirty-key/film/`（`make.py render vox-dirty-key` は既定 `film`。机版は `--film film2`） |
-| 台本・画像の依頼 | `promos/vox-dirty-key/narration-request.json`（vox-dirty-key-v1）、`promos/vox-dirty-key/image-request.json`（None） |
-| 生成物（コミット済み） | `promos/vox-dirty-key/narration/narration.wav`、`promos/vox-dirty-key/generated-images/` |
-| 検査（`make.py qa`） | 45.8 秒、1080×1920、60/1 fps、-14.3 LUFS、ピーク -3.5 dBFS、合格 |
+| 台本・画像の依頼 | `promos/vox-dirty-key/narration-request.json`（vox-dirty-key-v1） |
+| 生成物（コミット済み） | `promos/vox-dirty-key/narration/narration.wav` |
+| 検査 | 記録なし |
 | 音声の実測 | 53.9 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-dirty-key.mp4](previews/vox-dirty-key.mp4)（720×1280、確認用の縮小版） |
@@ -1419,7 +1419,7 @@
 | 台本・画像の依頼 | `promos/vox-one-star/narration-request.json`（vox-one-star-v1） |
 | 生成物（コミット済み） | `promos/vox-one-star/narration/narration.wav` |
 | 完成版 | [1080×1920](previews/vox-one-star-1080p.mp4) |
-| 検査（`make.py qa`） | 45.1 秒、1080×1920、60/1 fps、-14.3 LUFS、ピーク -3.4 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 51.6 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-one-star.mp4](previews/vox-one-star.mp4)（720×1280、確認用の縮小版） |
@@ -1445,7 +1445,7 @@
 | 書き出しに使った film | `promos/vox-pay-per-view/film/`（`make.py render vox-pay-per-view` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-pay-per-view/narration-request.json`（vox-pay-per-view-v1） |
 | 生成物（コミット済み） | `promos/vox-pay-per-view/narration/narration.wav` |
-| 検査（`make.py qa`） | 45.9 秒、1080×1920、60/1 fps、-14.3 LUFS、ピーク -3.5 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 49.58 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-pay-per-view.mp4](previews/vox-pay-per-view.mp4)（720×1280、確認用の縮小版） |
@@ -1471,7 +1471,7 @@
 | 書き出しに使った film | `promos/vox-mic-thief/film/`（`make.py render vox-mic-thief` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-mic-thief/narration-request.json`（vox-mic-thief-v1） |
 | 生成物（コミット済み） | `promos/vox-mic-thief/narration/narration.wav` |
-| 検査（`make.py qa`） | 44.2 秒、1080×1920、60/1 fps、-14.5 LUFS、ピーク -3.4 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 52.19 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-mic-thief.mp4](previews/vox-mic-thief.mp4)（720×1280、確認用の縮小版） |
@@ -1497,7 +1497,7 @@
 | 書き出しに使った film | `promos/vox-ex-weather/film/`（`make.py render vox-ex-weather` は既定 `film`。机版は `--film film2`） |
 | 台本・画像の依頼 | `promos/vox-ex-weather/narration-request.json`（vox-ex-weather-v1） |
 | 生成物（コミット済み） | `promos/vox-ex-weather/narration/narration.wav` |
-| 検査（`make.py qa`） | 44.0 秒、1080×1920、60/1 fps、-14.2 LUFS、ピーク -3.0 dBFS、合格 |
+| 検査 | 記録なし |
 | 音声の実測 | 53.84 秒（声 Charon） |
 | 画像 | 0 枚、約 0.00 ドル（なし） |
 | 見本 | [previews/vox-ex-weather.mp4](previews/vox-ex-weather.mp4)（720×1280、確認用の縮小版） |
@@ -1513,3 +1513,30 @@
 6. でも、つらいから見たのかも。では、一晩寝たら、どうだったんでしょう。
 7. 答えは、翌日も雨。見に行った次の日も、別れのつらさは強めでした。
 8. あ、続報です。元カレが一言。「二つとも俺が食った」。じゃあ、写真、誰が撮ったの？
+
+## vox-split-bill — 割り勘だと、なぜ高いものを頼んでしまうのか
+
+2026-12-24 昼。E ミニチュア3D（共通エンジン）。六人の食事で会計の方法を変えると、割り勘では注文が増え全員の会計が上がった（Gneezy, Haruvy & Yafe 2004。**要旨を確認。一人あたりの金額は本文未確認のため使わない**）。事前に聞くと多くは自分の分だけ払いたいと答えた（二次資料、要旨ベースと画面に表示）。仕組みは、頼んだ分の代金が六人で割られ自分には六分の一しか返らないため（標準的な説明として「考えられています」）。ステーキ・皿の山・コイン・レシートは説明のための創作。答え「得は自分のもの、損は六人で分ける」、最後は「自分の分だけにしませんか」と言ってみる。最後に最初の構図へ戻るループ。この枠は昼の枠を前日のうちに確保して作った（旧い定期実行から、オーナーの「これまでは忘れてこれから作れば」で）。
+
+| 項目 | 値 |
+|---|---|
+| 書き出しに使った film | `promos/vox-split-bill/film/`（`make.py render vox-split-bill` は既定 `film`。机版は `--film film2`） |
+| 台本・画像の依頼 | `promos/vox-split-bill/narration-request.json`（vox-split-bill-v1） |
+| 生成物（コミット済み） | `promos/vox-split-bill/narration/narration.wav` |
+| 検査（`make.py qa`） | 42.4 秒、1080×1920、60/1 fps、-14.7 LUFS、ピーク -3.4 dBFS、合格 |
+| 音声の実測 | 48.99 秒（声 Charon） |
+| 画像 | 0 枚、約 0.00 ドル（なし） |
+| 見本 | [previews/vox-split-bill.mp4](previews/vox-split-bill.mp4)（720×1280、確認用の縮小版） |
+| 使った部品 | — |
+
+台本（ナレーションの全文）:
+
+1. 割り勘と言われた瞬間、メニューの一番高い所を探していませんか。
+2. 六人の食事で、お金の払い方だけを変えて、何を頼むか調べた実験がありました。
+3. 自分の分だけ払う時より、みんなで割る時のほうが、一人ひとりが多く頼みました。
+4. 全員が少しずつ頼みすぎて、結局、全員の会計が上がったのです。
+5. ところが、先に聞かれると、多くの人は、自分の分だけ払うほうがいいと答えました。
+6. 頼んで増えた代金は、六人で割られます。自分に返るのは、六分の一だけだと考えられています。
+7. つまり答えは、得は自分のもの、損は六人で分けるから。みんなが同じ計算をします。
+8. だから割り勘の前に、一言。自分の分だけにしませんか、と言ってみてください。
+

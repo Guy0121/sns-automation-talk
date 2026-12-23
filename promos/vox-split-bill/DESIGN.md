@@ -1,82 +1,62 @@
-# vox-split-bill — 「TODO 問い」 (style E ミニチュア3D)
+# vox-split-bill — 「割り勘だと、なぜ高いものを頼んでしまうのか」 (style E ミニチュア3D)
 
-Fill this in BEFORE writing scenes; keep it true while you work. Engine reference: `promos/studio/engine/e/API.md`.
-Worked examples: `promos/kit-demo-e` (made from this template), `promos/vox-loss/DESIGN.md`, `promos/vox-obey/DESIGN.md` (published films).
+Engine reference: `promos/studio/engine/e/API.md`. Worked examples: `promos/kit-demo-e`, `promos/vox-loss/DESIGN.md`, `promos/vox-obey/DESIGN.md`.
+Research and plan: `PLAN.md` (source: Gneezy, Haruvy & Yafe 2004, abstract only; the sketch with the menu and the plates is an illustration, not the experiment).
 
-One sentence: TODO (the question, the surprising answer, what the viewer should do).
+One sentence: 割り勘では「得は自分のもの、損は六人で分ける」ので全員が頼みすぎて全員の会計が上がる。だから割り勘の前に「自分の分だけにしませんか」と言ってみる。
 
-## Narration (8 lines, ~40–50 s, line 1 whispered)
+## Narration (8 lines, 42.4 s, line 1 whispered; timing in `film/phrases.json`)
 
 | # | role | text (exactly what the voice says) | chars |
 |---|---|---|---|
-| 1 | hook (whisper): a claim/question about the viewer, ≤ 40 chars | TODO | |
-| 2 | setup: the study / the situation (who did what) | TODO | |
-| 3 | result: the first number | TODO | |
-| 4 | meaning / escalation (a second study, a bigger version) | TODO | |
-| 5 | twist: ところが / でも / それでも | TODO | |
-| 6 | explanation / honest caveat (反論もあり) | TODO | |
-| 7 | answer: つまり答えは、<short answer>。+ the condition | TODO | |
-| 8 | takeaway: something to ask yourself; ends so line 1 can follow (loop) | TODO | |
+| 1 | hook (whisper) | 割り勘と言われた瞬間、メニューの一番高い所を探していませんか。 | 31 |
+| 2 | setup | 六人の食事で、お金の払い方だけを変えて、何を頼むか調べた実験がありました。 | 36 |
+| 3 | result | 自分の分だけ払う時より、みんなで割る時のほうが、一人ひとりが多く頼みました。 | 38 |
+| 4 | meaning | 全員が少しずつ頼みすぎて、結局、全員の会計が上がったのです。 | 29 |
+| 5 | twist | ところが、先に聞かれると、多くの人は、自分の分だけ払うほうがいいと答えました。 | 38 |
+| 6 | explanation | 頼んで増えた代金は、六人で割られます。自分に返るのは、六分の一だけだと考えられています。 | 43 |
+| 7 | answer | つまり答えは、得は自分のもの、損は六人で分けるから。みんなが同じ計算をします。 | 38 |
+| 8 | takeaway | だから割り勘の前に、一言。自分の分だけにしませんか、と言ってみてください。 | 36 |
 
-Rules that the checker (`make.py check`) enforces: 8 lines, line 1 ≤ 40 characters, at most 3 numbers on screen, 35–58 s, every
-spoken word in the captions (FILM.captions), no speech stretch > 3.5 s without an SFX, text inside x 60–1000 / y 220–1520, loop.
+Numbers on screen: only 「6人」「1/6」 (captions) and decorative price tags with no readable text. No amounts of money.
 
-## Why it does not get boring (keep all of these)
+## Why it does not get boring (kept)
 
-- A new visual idea on every narration phrase (~every 1.5–2 s): pop, swap, slam, whip, number, letter. Never a still camera.
-- Each line lives on its own island; the camera whips there at the line start (A) with a whoosh, and orbits 5–9°/s while it plays.
-- Every visual hit lands on a keyword, snapped to the 120 BPM grid (`S.q`), with its sound on the same frame (and a punch for big ones).
-- Numbers become objects (towers, crowds split 7:3, a scale that slams), not text.
-- Energy curve: whisper → groove → build → the twist STOPS everything (silence, grey) → explanation → silence → THE big drop on
-  the answer word (biggest visual + first tonic chord of the score) → gentle outro that loops into the whisper.
-- The last frame equals frame 0 (camera on CAM0, hero idle): the Short loops seamlessly.
+- A new visual idea on every phrase: board pop, finger slide, coin eyes, sweat; sign flip, six pops, plates; table pan, plate stacks, bubbles; plates, receipt, heads, arrow.
+- Each line on its own island; whip at A with a whoosh; orbit 3–6°/s; small camera keys on the keywords (`W.cam.key`), punches on every hit.
+- Energy: whisper → groove (L2) → groove2 (L3) → build (L4) → twist in silence (L5, config `stop`/`break`) → riser → silence → the drop on 「得は自分」 → outro that loops into the whisper.
+- Frame 0 = last frame: CAM0, hero idle, nothing in his hands; the menu board of line 1 only exists from 言われた to the hand-off; every prop of L2–L4 ends at Z + 0.6.
 
-## Beat sheet (one row per beat; times = keywords, never seconds)
+## Beat sheet (times = keywords; lines 1–4 written and rendered, lines 5–8 planned for the other builder)
 
 | line | island / camera | keyword → what happens on screen | sound (S.sfx) | music cue |
 |---|---|---|---|---|
-| 1 | plaza, CAM0 close + slow orbit 3–4°/s | TODO 「…」 → hero … | TODO | intro (auto) |
-| 2 | TODO, whip at A | TODO | whoosh + TODO | groove (auto) |
-| 3 | TODO | TODO | TODO | groove2 (auto) |
-| 4 | TODO | TODO | TODO | build (bright: auto) |
-| 5 | TODO | TODO (freeze / scale) | TODO | stop / break |
-| 6 | TODO | TODO | TODO | riser at the end |
-| 7 | TODO | silence, then on 「TODO」 THE big drop: TODO | TODO | stop, drop (word) |
-| 8 | home (plaza), fly in, settle on CAM0 at D | TODO | TODO | outro |
+| 1 | plaza, CAM0 close, slow orbit 4°/s + a push to the board (tx 0.8) | 言われた: the menu board (6 price-tag cards, wood) rises beside the hero, he turns; メニュー…一番高い: his finger slides up the list and stops on the gold top card (sparkles); 探して: gold coins in his eyes; ませんか: eyes sad, sweat drop | wall_rise, bub, lamp_run (finger), tuned_pop + glint, coin_catch, bub/glance (guilty) | intro (auto) |
+| 2 | class (= the restaurant), whip tight on the table, orbit 4°/s, pull-up on 払い方, push-in on 実験 | 六人: six diners pop in, one per 1/16; 払い方: the bill sign flips 自分で払う → みんなで割る, back on 変えて; 頼む: six plates land, one per 1/16; 実験: a happy hop wave along the row + sparkles | whoosh, wall_rise, bub per diner, card_flip_tick + tuned_pop, plate_clink (G6…G7), boing wave, app_ping | groove (auto) |
+| 3 | market, wide on both tables → pan left (自分の分だけ) → pan right (みんなで割る) → push-in (一人ひとり) | left table: six calm diners, one plate each; right table: six diners, then on 多く頼みました 21 plates stack up round-robin (one per 1/32), each diner's thought bubble shows a price tag with the arrow growing | whoosh, plate_clink per plate (rising notes), price_tick, tuned_pop at the end | groove2 (auto) |
+| 4 | stage, whip tight on the table, tilt up/back (pitch 27) for the receipt | 全員が: diners + their stacks from line 3; 頼みすぎ: +1 plate each, one per 1/16, sweat drops; 会計が上がった: a receipt unrolls off the table front and across the floor (coral total bar), lands → all six hold their heads + chunky red ↑ arrow | whoosh, plate_clink, receipt_print (film-only SFX) + calendar_flip + price_tick, impact_small + boing + stamp + hit, glance wave, buzzer_wrong (low) | build (auto) |
+| 5 | scale — twist (other builder) | stop in silence on ところが; colour drops; six paddles 「自分の分だけ」 on 自分の分だけ; a ？ over the table | freeze_hit … | stop (config L5), break on 先に聞かれると |
+| 6 | tiny islet (other builder) | one big coin splits into six on 六人で割られます; five fly away, one returns on 六分の一 | … | riser at the end (config) |
+| 7 | scale (other builder) | silence, then on 「得は自分」 the biggest hit: 3D 得は自分 / 損は六人, six diners do the same calculation | … | stop, drop (word 得は自分) |
+| 8 | plaza (other builder) | hero raises his hand first; one diner joins on 言ってみて; CAM0 return | … | outro |
 
-## Recipes (copy-paste blocks at the bottom of the scene files)
+## Props and helpers made for this film (`film/props.js`)
 
-| recipe | file | what |
-|---|---|---|
-| R1 whip to an island + whoosh | s2.js | `W.beats.whip` |
-| R2 pop-in crowd on the beat | s2.js | `W.beats.crowd` |
-| R3 number tower counting up | s3.js | `W.beats.tower` |
-| R4 chunky 3D word / number | s3.js | `W.beats.word3d` |
-| R5 3D letters, one per 1/8 beat | s4.js | `W.beats.letters` |
-| R6 tag / stamp / speech bubble | s4.js | `W.beats.say` |
-| R6b reaction bubble (！ ？ … x) | s1.js | `W.beats.bubble` |
-| R7 freeze / desaturate (the twist) | s5.js | `W.beats.freeze` |
-| R8 balance scale tilt | s5.js | `W.beats.scale` |
-| R9 ghost / alpha copy | s6.js | `W.beats.ghost`, `W.withAlpha` |
-| R10 hero pose / hold / hop | s1.js | `W.beats.hero` |
-| R11 camera orbit / punch / shake / push-in | s7.js | `W.cam.*`, `W.beats.hit` |
-| R12 loop ending to the opening shot | s8.js | `W.beats.home` |
-| R13 day/night cycles (time passes) | s6.js | `W.sky.cycle` |
-| R14 the answer moment (big drop) | s7.js | `W.beats.word3d` + burst |
+`W.diners` (the same six pegs everywhere), `W.dinerRow` (pop in a row with fixed pegs), `W.draw.menuBoard` / `W.menuPt` / `W.menuArt`, `W.draw.table` (`onTop` draws the plates), `W.draw.plateStack` (fractional count = the top plate grows in), `W.draw.billSign` (flips between two faces), `W.draw.receipt` (strip falling off the table, curving onto the floor), `W.draw.tagBubble`, `W.draw.sweat`, `W.draw.eyeCoins`, `W.draw.bigArrow`. Film-only SFX in `sound.py`: `plate_clink`, `receipt_print`.
 
-## Look (only what differs from the engine defaults; see config.js)
+## Look
 
-- Islands / lineIslands: TODO (default ring: plaza → class → market → stage → scale → tiny → scale → plaza)
-- Hero: TODO (default coral peg with a sprout on the plaza)
-- Palette changes: TODO (none)
-- Score: `sound.py` PLAN = TODO ("bright" playful G major | "tension" uneasy E minor)
+- Islands: the default ring. `class` is the restaurant (wood floor; the school desks/college are dropped), `market` two tables, `stage` one table + receipt. lineIslands unchanged.
+- Hero: default coral peg with a sprout; in line 1 he stands next to the menu board.
+- Diners: blue, purple, orange, green, pink, yellow bodies (fixed), same order on every island.
+- Palette: engine defaults. Score: `sound.py` PLAN `bright` (G major), `tail_swell` on.
 
-## Sources (shown bottom-left, FILM.sources)
+## Sources (bottom-left)
 
-- TODO Author (year) — lines n–m
+- Gneezy, Haruvy & Yafe (2004)（要旨ベース）— lines 2–7
 
 ## Implemented / checked / not done
 
-- Implemented: TODO
-- Checked: TODO (sheets looked at; `make.py render`, `make.py qa` numbers: LUFS, true peak, frames; `make.py check` table)
-- Not done: listening (Claude cannot hear the mix)
+- Implemented: `config.js` (captions for all 8 lines, music map, source), `props.js`, `sound.py` (+2 SFX), `s1.js`–`s4.js` (lines 1–4).
+- Checked: sheets of lines 1–4 rendered and looked at over 3 review rounds (framing of every line, plates hidden by the painter order → fixed with `onTop`, SFX density of line 1 raised from 9 to ~20); no page errors; `make.py check` (2026-12-23, with the other builder's files in place): story / text / motion / loop PASS, sync WARN only on lines 7–8 (not mine), audio WARN = no render yet; the two film-only SFX render to non-empty arrays; `python3 -m unittest discover -s tests` OK (49).
+- Not done: lines 5–8 (other builder), full render, `make.py check` / `qa`, listening (Claude cannot hear the mix).

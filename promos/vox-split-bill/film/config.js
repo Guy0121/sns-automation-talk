@@ -1,72 +1,81 @@
-// vox-split-bill — film config for the shared E engine (ミニチュア3D). ALL film-specific settings live here; never edit promos/studio/engine/e.
-// Reference: promos/studio/engine/e/API.md (§Config lists every key with its default). Worked example: promos/kit-demo-e/film/config.js.
-// Exact reproduction of a published film with this file: promos/kit-regress-e/film/config.js (vox-obey).
-// Every key is optional; delete what you do not change. Colours are '#RRGGBB' strings.
+// vox-split-bill — film config for the shared E engine (ミニチュア3D). Reference: promos/studio/engine/e/API.md §3.
+// Restaurant story: plaza (hook, hero + menu board) -> class island turned into the restaurant (6 pegs at a long table) -> market (two
+// tables side by side) -> stage (receipt strip) -> scale (twist: paddles) -> tiny islet (coin split) -> scale (answer) -> plaza (loop).
 window.FILM = {
-  title: 'TODO 問いのタイトル',
+  title: '割り勘だと、なぜ高いものを頼んでしまうのか',
 
-  // ---- islands: the stage. Default = the ring of 6 islands used by vox-loss and vox-obey (centre 0,0,-30, radius 30; each island's
-  // front camera looks inward, so the others float behind). Keep the ring unless the story needs fewer/more places.
-  //   name, x, y, z (world units; the hero is ~2.4 tall), r (radius 3..10), yaw (deg: direction its front camera looks FROM),
-  //   cliff: coral | orange | pink | sunny | teal | sky (+ FILM.cliffs), top: grass | plaza | wood | check | rings | stone,
-  //   trees / bushes (counts; default from r), sets: built-in set pieces fence | planters | lamps | desks | college (API.md §Set pieces)
+  // islands: the default ring. 'class' is the restaurant (wood floor, long table drawn by props.js; the school desks/college are dropped).
   islands: [
     { name: 'plaza', x: 0, y: 0, z: 0, r: 8.5, yaw: 0, cliff: 'coral', top: 'plaza', sets: [{ kind: 'fence', gap: 50 }, { kind: 'planters' }, { kind: 'lamps' }] },
-    { name: 'class', x: 26, y: 3, z: -15, r: 9, yaw: 60, cliff: 'orange', top: 'wood', trees: 6, sets: [{ kind: 'desks' }, { kind: 'college' }] },
+    { name: 'class', x: 26, y: 3, z: -15, r: 9, yaw: 60, cliff: 'orange', top: 'wood', trees: 5 },
     { name: 'market', x: 26, y: -1, z: -45, r: 8.5, yaw: 120, cliff: 'pink', top: 'check' },
     { name: 'stage', x: 0, y: 2, z: -60, r: 7.5, yaw: 180, cliff: 'sunny', top: 'rings' },
     { name: 'scale', x: -26, y: 4, z: -45, r: 9.5, yaw: 240, cliff: 'teal', top: 'stone' },
     { name: 'tiny', x: -38, y: 1.5, z: -46.2, r: 3.2, yaw: 240, cliff: 'sky', top: 'grass', trees: 1, bushes: 2 },
   ],
-  // island of each line (8 lines). Tour one way round the ring (ぐるぐる) and come home on the last line (the loop).
   lineIslands: ['plaza', 'class', 'market', 'stage', 'scale', 'tiny', 'scale', 'plaza'],
 
-  // ---- the hero (always drawn at home; scenes change him with W.hero.override / W.beats.hero). false = no hero.
-  //   look: body / skin / hair colours, style 1..3 (hair), s (size, 1.55), sprout (leaf on his head), coat / glasses / headset (props)
   hero: { island: 'plaza', u: 0, v: 0, yaw: 0, look: { body: '#FF5A5F', skin: '#FFE0C6', hair: '#2B2440', style: 1, s: 1.55, sprout: true } },
-  // panel: { at: [-1.0, 0, 0.82], n: 30 },   // optional: vox-obey's 30-button console in front of the hero (W.panel)
 
-  // ---- frame 0 AND the last frame (the loop). Default = close and low on the hero. yaw/pitch deg, d distance, t* target, f focal px.
+  // frame 0 AND the last frame: close and low on the hero (he holds the menu board in L1 and L8; idle in frame 0)
   cam0: { yaw: -8, pitch: 12, d: 8.4, f: 1750, tx: 0, ty: 1.45, tz: 0, roll: 0 },
 
-  // ---- palette overrides (any key of W.PAL; API.md §Palette), crowd colours, extra cliff colours
-  palette: {
-    // skyTop: '#5DBEFF', skyMid: '#B4E6FF', skyBot: '#FFD9EE', grass: '#7EE0B5', hero: '#FF5A5F', navy: '#23234A',
-  },
-  // bodies: ['#5CC8FF', '#A68BFF', ...],   skins: [...],   hairs: [...],   cliffs: { mint: ['#9FF0C8', '#5FD6A0'] },
+  palette: {},
 
-  // ---- captions: FILM.captions[i] = pages of line i (0-based); page = rows; row = { t: shown text, src: narration substring it reads
-  // (default t; null = shares the previous row's span), size: px (60-132; the key word of the line 90-132), hi: [substrings in coral] }.
-  // Shown text may use digits for kanji numbers (t: '3人に2人', src: '三人に二人'). A line left out gets automatic pages (drafts only).
-  // Example (vox-obey line 1):
-  //   [[{ t: 'あなたも、', size: 66 }, { t: '白衣の人に頼まれたら、', size: 66, hi: ['白衣の人'] }],
-  //    [{ t: 'たぶん', size: 62 }, { t: '最後のボタンまで押す。', size: 82, hi: ['最後のボタン'] }]],
+  // ---- captions (all 8 lines). 6人 / 1/6 are the only numbers (narration: 六人, 六分の一).
   captions: [
-    // line 1 …, line 2 …, (one entry per line)
+    // L1
+    [[{ t: '割り勘と言われた瞬間、', size: 70, hi: ['割り勘'] }],
+      [{ t: 'メニューの', size: 74 }, { t: '一番高い所を', size: 100, hi: ['一番高い'] }, { t: '探していませんか。', size: 78, hi: ['探して'] }]],
+    // L2
+    [[{ t: '6人の食事で、', src: '六人の食事で、', size: 96, hi: ['6人'] }],
+      [{ t: 'お金の', size: 72 }, { t: '払い方だけを', size: 100, hi: ['払い方'] }, { t: '変えて、', size: 76 }],
+      [{ t: '何を頼むか', size: 74 }, { t: '調べた実験が', size: 92, hi: ['実験'] }, { t: 'ありました。', size: 68 }]],
+    // L3
+    [[{ t: '自分の分だけ', size: 90, hi: ['自分の分'] }, { t: '払う時より、', size: 72 }],
+      [{ t: 'みんなで割る', size: 98, hi: ['みんなで割る'] }, { t: '時のほうが、', size: 72 }],
+      [{ t: '一人ひとりが', size: 76 }, { t: '多く頼みました。', size: 100, hi: ['多く'] }]],
+    // L4
+    [[{ t: '全員が', size: 84, hi: ['全員'] }, { t: '少しずつ頼みすぎて、', size: 70, hi: ['頼みすぎ'] }],
+      [{ t: '結局、', size: 74 }, { t: '全員の会計が', size: 94, hi: ['会計'] }, { t: '上がったのです。', size: 90, hi: ['上がった'] }]],
+    // L5 (the twist)
+    [[{ t: 'ところが、', size: 118, hi: ['ところが'] }],
+      [{ t: '先に聞かれると、', size: 84 }, { t: '多くの人は、', size: 76 }],
+      [{ t: '自分の分だけ', size: 104, hi: ['自分の分だけ'] }, { t: '払うほうがいいと', size: 72 }, { t: '答えました。', size: 72 }]],
+    // L6
+    [[{ t: '頼んで増えた代金は、', size: 68, hi: ['増えた'] }],
+      [{ t: '6人で', src: '六人で', size: 112, hi: ['6人'] }, { t: '割られます。', size: 92, hi: ['割られ'] }],
+      [{ t: '自分に返るのは、', size: 74 }, { t: '1/6', src: '六分の一', size: 128, hi: ['1/6'] }, { t: 'だけだと考えられています。', size: 58 }]],
+    // L7 (answer)
+    [[{ t: 'つまり答えは、', size: 84 }],
+      [{ t: '得は自分のもの、', size: 96, hi: ['得は自分'] }],
+      [{ t: '損は6人で分けるから。', src: '損は六人で分けるから。', size: 84, hi: ['損は6人'] }],
+      [{ t: 'みんなが', size: 78 }, { t: '同じ計算を', size: 100, hi: ['同じ計算'] }, { t: 'します。', size: 72 }]],
+    // L8
+    [[{ t: 'だから割り勘の前に、', size: 76, hi: ['割り勘'] }, { t: '一言。', size: 124, hi: ['一言'] }],
+      [{ t: '自分の分だけに', size: 92, hi: ['自分の分だけ'] }, { t: 'しませんか、', size: 76 }],
+      [{ t: 'と言ってみて', size: 90, hi: ['言ってみて'] }, { t: 'ください。', size: 80 }]],
   ],
-  caption: { y: 232, ink: '#23234A', hi: '#FF4F5E' },     // card top (px) and colours
+  caption: { y: 232, ink: '#23234A', hi: '#FF4F5E' },
 
-  // ---- sources (one at a time, bottom-left pill). from/to = lines (1-based) during which it shows.
   sources: [
-    // { text: 'Author (2011)', from: 2, to: 3 },
+    { text: 'Gneezy, Haruvy & Yafe (2004)（要旨ベース）', from: 2, to: 7, dIn: 0.3 },
   ],
-  // every kanji your scenes DRAW on the canvas (3D words, tags) that is not in the narration/captions: preload here
-  glyphs: '',
+  // every character DRAWN on the canvas / in tags that is not in the narration or captions
+  glyphs: '自分で払うみんなで割る全員会計↑得損円',
 
-  // ---- music skeleton (score: ../sound.py PLAN). The preset's line map gives intro (L1) -> groove (L2) -> groove2 (L3) [-> build (L4)
-  // -> full (L5) for "bright"]. These cues add the story turns; a scene that emits the same cue (S.cue) within ±0.75 s wins.
-  //   { cue, line (1-based), word (optional keyword of that line), at (s offset), edge: 'start' | 'end', div (grid: 4 = 16th, 2 = 8th, 1 = beat) }
+  // ---- music: preset 'bright' (intro L1 -> groove L2 -> groove2 L3 -> build L4 -> full L5 by the preset). Our twist is LINE 5 (ところが):
+  // silence at its start, tense half-time under L5-L6, riser into the answer, silence, THE drop on 「得は自分」.
   music: [
-    { cue: 'stop', line: 6, at: -0.06 },                    // the twist line opens in silence (ところが / でも)
-    { cue: 'break', line: 6, at: 0.75, div: 2 },            // tense half-time under the twist (word: '<twist keyword>')
+    { cue: 'stop', line: 5, at: -0.06 },                    // ところが… in silence
+    { cue: 'break', line: 5, word: '先に聞かれると', div: 2 },  // tense half-time under the honest answer
     { cue: 'riser', line: 6, edge: 'end', at: -1.6, div: 2 }, // ~1.6 s riser into the answer
     { cue: 'stop', line: 7, at: -0.08 },                    // つまり答えは… in silence
-    { cue: 'drop', line: 7, at: 0.9 },                      // THE big drop on the answer word (set word: '<answer keyword>')
-    { cue: 'answer', line: 7, at: 0.9 },                    // informational (same time as the drop)
+    { cue: 'drop', line: 7, word: '得は自分' },               // THE big drop (L7 scene's letters land on it)
+    { cue: 'answer', line: 7, word: '得は自分' },
     { cue: 'outro', line: 8, at: -0.25, div: 2 },           // gentle tail that loops into the whisper intro
   ],
 
-  // ---- camera on lines no scene claims (whip to the line's island, slow orbit, a soft pop per phrase), post-processing knobs
   idle: { dyaw: 16, pitch: 27, whip: 0.6, rate: 7, accents: true },
   post: { grain: 0.045, vignette: 0.22, focusY: 960, focusHalf: 400 },
 };
