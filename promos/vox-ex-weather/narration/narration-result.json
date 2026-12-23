@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-ex-weather-v1",
+  "project": "vox-ex-weather",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "真顔で自分の失恋を中継する天気予報士の一人芝居。はっきり、やや速めのニュース調。未練の天気予報です、で急に仕事の声に。翌日も雨、は短く言い切る。最後の速報だけ弾んで、じゃあ、で我に返り、誰が撮ったの、と疑う。SNSはエスエヌエスと読む。全行で同じ声色と音域を守る。",
+  "request_sha256": "be632f8b08a74e648ba254b0c14c983ad4215f49504be6d244c75ac58a927c04",
+  "narration_sha256": "83716516de02c9ea8ca0e7bc053ba1c43b6aa18c47527483190ea1bcbb23d3a6",
+  "generated_audio_seconds": 53.84,
+  "wav_seconds": 53.84,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 54,
+  "monthly_reserved_after_request": 4253.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-23T14:05:39+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}

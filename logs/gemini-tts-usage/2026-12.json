@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
   "hard_limit_audio_seconds": 7200,
-  "reserved_audio_seconds": 4199.0,
+  "reserved_audio_seconds": 4253.0,
   "requests": [
     {
       "request_id": "vox-sky-v1",
@@ -884,6 +884,20 @@
       "generated_at_jst": "2026-12-23T09:08:04+09:00",
       "generated_audio_seconds": 52.19,
       "narration_sha256": "aeec2564c165771d74a3612b6f54a7a8dd0b50b6b7e2db526a7701e8b25949f2"
+    },
+    {
+      "request_id": "vox-ex-weather-v1",
+      "run_key": "promo:vox-ex-weather",
+      "request_sha256": "be632f8b08a74e648ba254b0c14c983ad4215f49504be6d244c75ac58a927c04",
+      "reserved_audio_seconds": 54,
+      "model": "gemini-3.8-flash-tts",
+      "voice": {
+        "NARRATOR": "Charon"
+      },
+      "status": "completed",
+      "generated_at_jst": "2026-12-23T14:05:39+09:00",
+      "generated_audio_seconds": 53.84,
+      "narration_sha256": "83716516de02c9ea8ca0e7bc053ba1c43b6aa18c47527483190ea1bcbb23d3a6"
     }
   ]
 }
