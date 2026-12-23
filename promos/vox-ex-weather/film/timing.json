@@ -1,0 +1,56 @@
+{
+  "lines": [
+    [
+      0.35,
+      6.65
+    ],
+    [
+      7.35,
+      11.787
+    ],
+    [
+      12.067,
+      16.188
+    ],
+    [
+      16.468,
+      21.338
+    ],
+    [
+      21.618,
+      25.966
+    ],
+    [
+      26.246,
+      30.793
+    ],
+    [
+      31.073,
+      35.752
+    ],
+    [
+      36.032,
+      41.562
+    ]
+  ],
+  "D": 43.962,
+  "audio_offset": 0,
+  "tight": {
+    "rate": 1.15,
+    "gap_min": 0.12,
+    "gap_max": 0.28,
+    "file": "build/vo_tight.wav"
+  },
+  "chars_per_second": [
+    4.92,
+    6.99,
+    7.77,
+    7.19,
+    7.13,
+    6.38,
+    5.98,
+    5.97
+  ],
+  "method": "dp-char-count+tighten+manual-line-boundary",
+  "source": "narration/narration.wav"
+}
