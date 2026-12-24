@@ -80,7 +80,7 @@
     g.restore();
   }
   function s3(g, t) {
-    const pull = seg(t, 6.28, 7.05, E.io3), z = mix(1.60, .92, pull), cx = mix(520, 560, pull), cy = mix(1000, 1010, pull);
+    const pull = seg(t, 6.28, 7.05, E.io3), z = mix(1.46, .92, pull), cx = mix(520, 560, pull), cy = mix(1000, 1010, pull);
     room(g); g.save(); g.translate(500, mix(980, 1010, pull)); g.scale(z, z); g.translate(-cx, -cy);
     g.fillStyle = '#1a1510'; g.fillRect(-900, 1440, 3000, 900); g.fillStyle = 'rgba(231,219,195,.10)'; g.fillRect(-900, 1440, 3000, 4);
     const v1 = mix(.02, .97, seg(t, 5.46, 6.0, E.back)), jj = t > 5.9 ? noise(t * 26, 1) * .03 : 0, v2 = .015 + Math.abs(noise(t * 7, 6)) * .035; radio(g, t, { m1: v1, m2: v2, j1: jj, lamp: .35 + .65 * (.5 + .5 * Math.sin(t * 6)), dt: 9, glow: .95 });

@@ -7,6 +7,7 @@
   python3 promos/studio/styles/styles.py render <film> [...]     60 fps の全コマ → 音の合成 → out/<film>.mp4 → qa
   python3 promos/studio/styles/styles.py remix <film> [...]      音だけ作り直す
   python3 promos/studio/styles/styles.py preview [<film> ...]    見本（6 コマの一覧 jpg と 540p の小さな mp4）→ previews/
+  python3 promos/studio/styles/styles.py reel                    out/ の 16 本に番号の札を付けて 1 本に → out/reel.mp4（100 MB 未満）
   python3 promos/studio/styles/styles.py qa [<film> ...]         尺・解像度・音量・文字のはみ出しと重なり・動きの停滞
 """
 import json, re, subprocess, sys
@@ -137,6 +138,36 @@ def preview(film):
     run("ffmpeg", "-loglevel", "error", "-y", "-ss", "0.7", "-i", v, "-vf", "fps=1/1.3,scale=270:480,tile=6x1", "-frames:v", "1", "-q:v", "4", d / f"{film}.jpg")
 
 
+ORDER = ["P01", "P02", "P03", "P04", "R10", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "A05", "A15"]   # 先に見てほしい順
+LABEL_FONT = "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf"
+
+
+def reel():
+    from PIL import Image, ImageDraw, ImageFont
+    S = json.loads(run("node", "-e", "console.log(JSON.stringify(require('./registry.js')))", cap=True))
+    names = {f.split("-")[0]: f for f in films()}
+    d = BUILD / "reel"
+    d.mkdir(parents=True, exist_ok=True)
+    font = ImageFont.truetype(LABEL_FONT, 40)
+    args, fc = [], []
+    for n, sid in enumerate(ORDER):
+        v = OUT / f"{names[sid]}.mp4"
+        if not v.exists():
+            raise SystemExit(f"先に render してください: {names[sid]}")
+        im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        g = ImageDraw.Draw(im)
+        s = f"{n + 1:>2}/16  {sid}  {S[sid]['name']}"
+        g.rounded_rectangle((28, 24, 28 + g.textlength(s, font=font) + 44, 92), 14, fill=(0, 0, 0, 215), outline=(255, 255, 255, 190), width=2)
+        g.text((50, 58), s, font=font, fill=(255, 255, 255, 255), anchor="lm")
+        im.save(d / f"{sid}.png")
+        args += ["-i", v, "-i", d / f"{sid}.png"]
+        fc.append(f"[{2 * n}:v][{2 * n + 1}:v]overlay=0:0,setsar=1[v{n}];[{2 * n}:a]aresample=48000,apad,atrim=0:8[a{n}]")
+    fc.append("".join(f"[v{n}][a{n}]" for n in range(len(ORDER))) + f"concat=n={len(ORDER)}:v=1:a=1[v][a]")
+    run("ffmpeg", "-loglevel", "error", "-y", *args, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-r", "60",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", OUT / "reel.mp4")
+    print(OUT / "reel.mp4", round((OUT / "reel.mp4").stat().st_size / 1e6, 1), "MB")
+
+
 def main():
     cmd, a = (sys.argv[1:2] or ["list"])[0], sys.argv[2:]
     if cmd == "list":
@@ -144,6 +175,8 @@ def main():
         print("films:", " ".join(films()))
     elif cmd == "sheet":
         sheet(*a)
+    elif cmd == "reel":
+        reel()
     elif cmd == "new":
         new(*a)
     elif cmd == "preview":

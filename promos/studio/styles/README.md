@@ -16,6 +16,7 @@ python3 promos/studio/styles/styles.py new P02 regret                # ひな形
 python3 promos/studio/styles/styles.py sheet P02-regret 0,1,2,3,4,5,6,7.9   # 静止画を並べて目で見る（約 5 秒）
 python3 promos/studio/styles/styles.py render P02-regret             # 60 fps で書き出し → 音 → 検査（約 70 秒）
 python3 promos/studio/styles/styles.py preview P02-regret            # 見本を previews/ に
+python3 promos/studio/styles/styles.py reel                           # 16 本を番号札つきで 1 本に（out/reel.mp4）
 python3 -m unittest tests.test_studio_styles
 ```
 
