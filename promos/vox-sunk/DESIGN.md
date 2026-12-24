@@ -1,22 +1,25 @@
-# vox-sunk — 「TODO 問い」 (style E ミニチュア3D)
+# vox-sunk — 「元を取ろうとして、なぜ損を重ねるのか」 (style E ミニチュア3D)
 
 Fill this in BEFORE writing scenes; keep it true while you work. Engine reference: `promos/studio/engine/e/API.md`.
 Worked examples: `promos/kit-demo-e` (made from this template), `promos/vox-loss/DESIGN.md`, `promos/vox-obey/DESIGN.md` (published films).
 
-One sentence: TODO (the question, the surprising answer, what the viewer should do).
+One sentence: 食べ放題で苦しいのに皿を取り続けるのは、払った分が惜しくて、もう戻らないお金を取り返そうとするから（サンクコスト）。迷ったら「今日が初めてでも、お金を払ってこれをやりますか」と聞く。
 
 ## Narration (8 lines, ~40–50 s, line 1 whispered)
 
 | # | role | text (exactly what the voice says) | chars |
 |---|---|---|---|
-| 1 | hook (whisper): a claim/question about the viewer, ≤ 40 chars | TODO | |
-| 2 | setup: the study / the situation (who did what) | TODO | |
-| 3 | result: the first number | TODO | |
-| 4 | meaning / escalation (a second study, a bigger version) | TODO | |
-| 5 | twist: ところが / でも / それでも | TODO | |
-| 6 | explanation / honest caveat (反論もあり) | TODO | |
-| 7 | answer: つまり答えは、<short answer>。+ the condition | TODO | |
-| 8 | takeaway: something to ask yourself; ends so line 1 can follow (loop) | TODO | |
+| 1 | hook (whisper) | もう苦しいのに、元を取ろうと、まだ食べ放題の皿を取っていませんか。 | 31 |
+| 2 | setup: the study | 劇場の年間チケットを、三つの値段のどれかで、ランダムに売った実験がありました。 | 38 |
+| 3 | result | 割引なしで買った人のほうが、そのあと、劇場にたくさん通いました。 | 31 |
+| 4 | meaning | 同じ劇なのに、高く払った人ほど、行かないと損だと感じたと考えられています。 | 36 |
+| 5 | twist (ところが) | ところが、時間や手間をつぎ込んだだけだと、この効果は弱いという研究もあります。 | 38 |
+| 6 | explanation | 払ったお金は戻らないのに、払ったという事実だけが、次の判断を引っ張るのです。 | 37 |
+| 7 | answer | つまり答えは、払った分が惜しくて、もう戻らないお金を、取り返そうとするから。 | 37 |
+| 8 | takeaway (loops into 1) | だから迷ったら聞いてみて。今日が初めてでも、お金を払ってこれをやりますか。 | 36 |
+
+Timing (film/phrases.json, D = 38.91 s): L1 0.35–4.10, L2 4.38–8.50, L3 8.78–12.49, L4 12.77–17.09, L5 17.37–21.61, L6 21.89–26.34, L7 26.62–31.30, L8 31.58–36.51.
+On screen: no amounts of money and no digits (the only number is the source pill 「Arkes & Blumer (1985)」, lines 2–7). Prices are sizes of ticket cards.
 
 Rules that the checker (`make.py check`) enforces: 8 lines, line 1 ≤ 40 characters, at most 3 numbers on screen, 35–58 s, every
 spoken word in the captions (FILM.captions), no speech stretch > 3.5 s without an SFX, text inside x 60–1000 / y 220–1520, loop.
@@ -35,14 +38,14 @@ spoken word in the captions (FILM.captions), no speech stretch > 3.5 s without a
 
 | line | island / camera | keyword → what happens on screen | sound (S.sfx) | music cue |
 |---|---|---|---|---|
-| 1 | plaza, CAM0 close + slow orbit 3–4°/s | TODO 「…」 → hero … | TODO | intro (auto) |
-| 2 | TODO, whip at A | TODO | whoosh + TODO | groove (auto) |
-| 3 | TODO | TODO | TODO | groove2 (auto) |
-| 4 | TODO | TODO | TODO | build (bright: auto) |
-| 5 | TODO | TODO (freeze / scale) | TODO | stop / break |
-| 6 | TODO | TODO | TODO | riser at the end |
-| 7 | TODO | silence, then on 「TODO」 THE big drop: TODO | TODO | stop, drop (word) |
-| 8 | home (plaza), fly in, settle on CAM0 at D | TODO | TODO | outro |
+| 1 (s1, whisper) | plaza = buffet corner; CAM0 + 3.5°/s orbit, slow push-in at 元を取ろう | 苦しい → belly bulges (squash), face goes green, sweat drop, gulp; 元を取ろう → he turns, two reaches at the tall plate stack fall short, sign 「元を取る」 on its gantry swings; 食べ放題 → four plates of food pop on the counter (one per 16th); 皿を取って → he takes the top plate, the stack wobbles (clink ×3), 「！」 | inflate + boing, gulp, tuned_pop + swish, bub ×4, lift, mug_place, plate_clink ×3 | intro (auto) |
+| 2 (s2) | class = small theatre; whip (A), push to boards at 三つ, closer at どれか | 劇場 → stage + red curtains + ticket booth rise; チケット → a big gold ticket (price tag) stamps in; 三つの値段 → three ticket boards (large / medium / small) rise, one per word; どれか → a die is tossed and bounces; ランダム → it lands; 売った → nine pegs pop in one per 16th, each gets a ticket of a random size; 実験 → 「？」 | trapdoor + wall_rise, stamp, mug_place ×3 (E5 G5 B5), coin_bounce ×3, bub ×9, app_ping, sel | groove (auto) |
+| 3 (s3) | market; whip, push in on たくさん (all queues + door stay in view) | 割引なし → 8 gold-ticket pegs pop in (right queue); 買った → 4 grey-ticket pegs (left queue); そのあと → the theatre door swings open, marquee bulbs chase; たくさん → gold pegs stream through the door (one per 1/8 beat), grey trickle (two); 通いました → the dot towers: gold climbs high, grey stays short (no digits) | bub, spot_on + wall_rise, tuned_pop per entry, price_tick per dot | groove2 (auto) |
+| 4 (s4) | stage island; whip, push in on the coin | 同じ劇なのに → two identical mini stages, two pegs (gold ticket / grey ticket), 「＝」; 高く払った → a heavy coin drops on the gold peg's feet (squash, thud, shake, chain to her ankle); 行かないと → she holds the ticket and stares, sweat; 損 → thought bubble with a seat, red X slams; 感じた/考えられ → 「…」, the grey peg relaxes | coin_drop, bag_thud + impact_small, buzzer_wrong, question_ping, bub | build (auto) |
+| 5 (s5, other builder) | scale island | twist: music stops on ところが, colour drops, time-and-effort blocks (clock, gear) on a pedestal, thin rubber band vs the coin rope, cold drizzle | stop, `cold_drizzle` (film SFX) | stop at ところが, break under 時間や手間 |
+| 6 (s6, other builder) | tiny islet | buried coin marker, rope pulls the hero's ankle | tug | riser at the end |
+| 7 (s7, other builder) | scale | silence, then on 払った分 THE big drop: 「元を取りたい」「もう戻らない」, six pegs reach for plates | drop | stop, drop (word 払った分) |
+| 8 (s8, other builder) | home (plaza), fly in, settle on CAM0 at D | plate back on the counter, relieved shrug, 「今日が初めてでも？」, sits; frame = frame 0 | | outro |
 
 ## Recipes (copy-paste blocks at the bottom of the scene files)
 
@@ -66,17 +69,25 @@ spoken word in the captions (FILM.captions), no speech stretch > 3.5 s without a
 
 ## Look (only what differs from the engine defaults; see config.js)
 
-- Islands / lineIslands: TODO (default ring: plaza → class → market → stage → scale → tiny → scale → plaza)
-- Hero: TODO (default coral peg with a sprout on the plaza)
-- Palette changes: TODO (none)
-- Score: `sound.py` PLAN = TODO ("bright" playful G major | "tension" uneasy E minor)
+- Islands / lineIslands: the default ring, with changes: plaza = buffet corner (fence + lamps + the film set piece `buffet`: a counter at x 1.45, dishes, a short plate stack and ONE tall plate stack driven by `W.buffet`), class = a bare wooden stage floor (no desks/college; the stage, curtains and ticket booth are drawn by s2), market = the theatre entrance (door facade drawn by s3). lineIslands: plaza, class, market, stage, scale, tiny, scale, plaza (line 5 = the scale island for the "time and effort" blocks, line 6 = the tiny islet, line 7 = the scale island again).
+- Hero: default coral peg with the sprout on the plaza. `W.fullHero(st, t, k)` (props.js) adds the stuffed look (belly, squash, green face, sweat) for s1 and for s8's deflation.
+- cam0: default with tx 0.55 (the counter is at the hero's right).
+- Palette changes: none.
+- Score: `sound.py` PLAN = "bright" (a playful buffet), `line_sections` L2 groove, L3 groove2, L4 build (L5 is the twist: `stop` at ところが, `break` under 時間や手間 = cold half-time, `riser` out of line 6, `stop` before つまり答えは, THE drop on 払った分, `outro` on line 8), `tail_swell` on. Film SFX: `plate_clink`, `cold_drizzle` (the twist's small cold shower, dur 1.6), `gulp`.
+- Film props (props.js): plate, plateStack, dish, counter, signBoard, ticket (with a gold tag), stageSet, theatreDoor, dice, clockIcon, gearIcon, drop; buffet set piece; header documents the options.
 
 ## Sources (shown bottom-left, FILM.sources)
 
-- TODO Author (year) — lines n–m
+- Arkes & Blumer (1985) — lines 2–7 (劇場の年間チケット実験)。台本の事実は PLAN.md の「研究（確認した範囲）」の範囲だけ。
 
 ## Implemented / checked / not done
 
-- Implemented: TODO
-- Checked: TODO (sheets looked at; `make.py render`, `make.py qa` numbers: LUFS, true peak, frames; `make.py check` table)
-- Not done: listening (Claude cannot hear the mix)
+- Implemented: config.js, props.js, sound.py, s1–s4 (this stage); s5–s8 by the other builder.
+- Checked: sheets of lines 1–4 looked at (frames listed in the stage report); no page errors in the sheet renders; text inside the caption bounds on every frame looked at.
+- Not done: full render / `make.py check` / `make.py qa` (not run at this stage), listening (Claude cannot hear the mix).
+
+## 統合・仕上げ（2026-12-24）
+- 実装した: s1〜s8 を一本にまとめて通しで確認。1.5 秒ごと 26 枚と各行の頭 ±0.3 秒 21 枚のシートで見た。s8 の「今日が初めてでも？」吹き出しが字幕カードと重なっていた（check.py の text FAIL）ので、床の高さに下げた。
+- 実装した: 音量。初回の書き出しは -15.4 LUFS で FAIL だった。SFX は自分のピークで正規化されるため、`freeze_hit` を 0.30、`whoosh` を 0.22 に下げ、`MIX sfx` を 1.15 に上げた。音楽を上げると「声との差」が FAIL するので音楽は 0.55 のまま。
+- 検査した: `make.py qa vox-sunk` は pass（story / text / motion / loop / sync PASS、audio は WARN のみ）。-14.9 LUFS、true peak -1.6 dBFS、1080x1920、60 fps。書き出しは 2 回。
+- 未了: 実際に耳で聞いていない（`plate_clink` / `cold_drizzle` / `gulp` を含む）。audio WARN は「SFX が声より最大 15 dB 大きい瞬間」（カメラの切り替えと一部の効果音）。-14.9 LUFS は下限 -15 の近く。

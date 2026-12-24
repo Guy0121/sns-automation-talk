@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;background:#111}#gl{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="gl"></canvas>
+<script src="registry.js"></script><script src="core/core.js"></script><script src="core/post.js"></script><script src="core/figure.js"></script><script src="core/cutout.js"></script><script src="core/ink.js"></script>
+<script>const id = new URLSearchParams(location.search).get('film'); const s = document.createElement('script'); s.src = 'films/' + id + '.js'; s.onload = () => STY.boot(id); s.onerror = () => { window.__initError = 'no film ' + id; }; document.body.appendChild(s);</script>
+</body></html>

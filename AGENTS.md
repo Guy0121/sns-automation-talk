@@ -4,6 +4,7 @@
 - **動画を作る・直す前に `docs/studio-kit/README.md` を読む**（2026-12-18〜。別の AI が同じ品質で作り直すための一式：台本・絵コンテ・E ミニチュア3D の作り方・音・パイプライン・検査・見本）。**その次に `docs/vox-handover/README.md` を読む**（作品一覧、守るルール、いまの状態、作り方の最短手順）。続きは README が示す物だけ読む。
 - **台本の推敲（2026-12-20）**　構成を複数試し、初稿で話が飛ぶ箇所と直し方、改稿版を残す。音声を頼む前に [手順](docs/studio-kit/STORY.md) と [検査例・未確認事項](docs/runbooks/daily-vox.md#台本の見直し) を確認する。
 - **動画の改善（2026-12-24 オーナー指示）**：冒頭 2 秒で結論・意外な事実を言い切る／尺は 30〜40 秒（8 行・230〜270 字）。詳細は `docs/runbooks/daily-vox.md` 1.34。
+- **映像スタイル 16 種の基盤（2026-12-24）**　`promos/studio/styles/`。ID（R01〜R10・A05・A15・P01〜P04）で見た目を切り替える 8 秒の試作。作る前に `promos/studio/styles/README.md`、仕様は同じ場所の `SPEC.md`、見本は `previews/`。オーナーが型を選ぶまで、毎日の投稿には使わない。
 - **有料の生成は GitHub Actions だけ**。依頼ファイル（`promos/<slug>/image-request*.json`、`narration-request*.json`）を main に push して起動する。**1 回の push に 1 依頼**。`make.py` は無料の処理だけ。
 - **投稿は `queue/<id>/video.mp4` ＋ `meta.json` 経由**（`docs/runbooks/saru-youtube.md`）。2026-12-20 から心理学ショートは毎日 JST 12:00・17:00 各 1 本、オーナー承認で自動公開（`--privacy public --slot 12:00` または `--privacy public --slot 17:00`）。`docs/runbooks/daily-vox.md` を参照。それ以外は非公開が既定で、依頼された作品だけ queue に入れる。
 - 3Dショートは、動画をYouTubeへ直接送る `Saru private 3D Short` を使う。毎日の3Dショートはオーナー承認により日本時間17:00を目標に公開で投稿する。手順は `docs/runbooks/saru-youtube.md`。

@@ -35,6 +35,7 @@
 | E の再現の証明 | `promos/kit-regress-e`（共通エンジン＋vox-obey の場面ファイルそのまま。公開版と 24 コマで画素の差 0.0） |
 | C の見本（全編） | `promos/vox-mere`（`film/world.js`、`util.js`、`s12/s345/s678.js`、`sound.py`、`DESIGN.md`） |
 | 3 型の 6 秒の見本 | `promos/lab-iso`（E）、`promos/lab-paper`（C）、`promos/lab-manga`（D）。比較動画は `promos/studio/lab/`（`lab.py reel`） |
+| **16 種の映像スタイル**（2026-12-24、選考中） | `promos/studio/styles/`（`README.md`・`SPEC.md`・`registry.js`・`previews/`）。8 秒の試作用で、下の手順とは別の道具 |
 | 運用の約束 | `AGENTS.md`、`docs/runbooks/daily-vox.md`（毎日の手順、1.31 の型の選び方）、`docs/vox-handover/NEXT-PLAN.md`（話題の順と 2.5 章の 5 つの確認）、`docs/runbooks/saru-youtube.md`（投稿） |
 
 ## 4. 15 手順のクイックスタート（E の 1 本。コマンドは全部この順で動く）
