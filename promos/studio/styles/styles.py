@@ -138,6 +138,7 @@ def preview(film):
     v = OUT / f"{film}.mp4"
     run("ffmpeg", "-loglevel", "error", "-y", "-i", v, "-vf", "scale=540:960,fps=30", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "1800k", "-bufsize", "3600k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", d / f"{film}.mp4")
     run("ffmpeg", "-loglevel", "error", "-y", "-ss", "0.7", "-i", v, "-vf", "fps=1/1.3,scale=270:480,tile=6x1", "-frames:v", "1", "-q:v", "4", d / f"{film}.jpg")
+    run("ffmpeg", "-loglevel", "error", "-y", "-ss", "1.2", "-i", v, "-frames:v", "1", "-vf", "scale=360:640", "-q:v", "5", d / f"{film}-poster.jpg")
 
 
 ORDER = ["P01", "P02", "P03", "P04", "R10", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "A05", "A15"]   # 先に見てほしい順

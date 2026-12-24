@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>映像スタイル16種の比較</title>
+<meta name="claude:search" content="縦型ショート動画の映像スタイル16種を、8秒の試作動画で並べて見比べるページ。再生して、気に入ったものに印を付け、選んだ番号をまとめてコピーできる。白地に動画の一覧が並ぶギャラリー、比較表。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121314);--ink:light-dark(#141516,#f3f3f1);--sub:light-dark(#5a5d61,#a9adb2);--line:light-dark(#dcdee0,#33363a);--pick:light-dark(#c8232c,#ff5a61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;padding-bottom:104px}
+header,main{max-width:1240px;margin:auto;padding:0 16px}
+header{padding-top:36px}h1{font-size:clamp(30px,6vw,48px);line-height:1.12;font-weight:900;margin:0 0 10px}
+header p{margin:0;max-width:62ch;color:var(--sub)}
+h2{font-size:22px;font-weight:900;margin:40px 0 14px}
+.g{display:grid;gap:28px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+@media(max-width:560px){.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}}
+article{display:flex;flex-direction:column}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;display:block;outline:0 solid var(--pick)}
+article.on video{outline-width:5px}
+h3{font-size:17px;line-height:1.35;font-weight:900;margin:12px 0 4px}h3 b{margin-inline-end:.4em}
+article p{font-size:14px;line-height:1.55;color:var(--sub);margin:0 0 10px;flex:1}
+button{font:inherit;font-weight:900;min-height:44px;border-radius:8px;border:2px solid var(--line);background:none;color:inherit;cursor:pointer;padding:0 14px}
+button:focus-visible,video:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:light-dark(#fff,#121314)}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line)}
+footer div{max-width:1240px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#s{font-size:15px}#c{flex:none;background:var(--ink);color:var(--bg);border-color:var(--ink)}#c:disabled{opacity:.35;cursor:default}
+</style></head><body>
+<header><h1>映像スタイル16種の比較</h1><p>どれも8秒です。題材はP04以外すべて「行列」にそろえました。ナレーションはまだ入っていません。効果音と曲があるので、音を出して見てください。</p></header>
+<main id="m"></main>
+<footer><div><span id="s" aria-live="polite">気に入ったものに印を付けてください</span><button id="c" disabled>選んだ番号をコピー</button></div></footer>
+<script>{
+const G=[['先に見てほしい5本',[['P01','人間研究ラジオ','架空の古い放送。同調盤、原稿用紙、計器','P01-queue'],['P02','紙面が動く心理学','ティールと黄色の切り抜きコラージュ','P02-queue'],['P03','深夜の人間観察','ブラウン管の深夜番組。最後にひと落ち','P03-queue'],['P04','本音翻訳機','言葉と本音のずれを笑いにする。題材は「気にしてない」','P04-honne'],['R10','ミニマル','点と線と短い言葉だけ','R10-queue']]],
+['残りの11本',[['R01','観察と変形','カップの向きだけで同調を見せる','R01-queue'],['R02','あなたが被験者','二択を考えてから、結果を見る','R02-queue'],['R03','心理の比喩','灯りと輪郭で、大人向けに静かに語る','R03-queue'],['R04','素朴な落書き','間と無表情で笑わせる','R04-queue'],['R05','数理モーション','点とグラフで分かれ目を見せる','R05-queue'],['R06','思考地図','描き足した絵が、最後に輪になる','R06-queue'],['R07','物語アニメ','切り紙の絵本。夜の町が海になる','R07-queue'],['R08','幾何学の世界','行列を星の引力にたとえる','R08-queue'],['R09','調査報道','証拠を並べ、印を付け、結論へ','R09-queue'],['A05','手描き図解','ペンで描き、消しゴムで条件を変える','A05-queue'],['A15','ピクトグラム','同じ24人で条件を比べる','A15-queue']]]];
+const $=i=>document.getElementById(i),P=new Set;try{JSON.parse(localStorage.getItem('pick')||'[]').forEach(x=>P.add(x))}catch{}
+$('m').innerHTML=G.map(([h,L])=>`<section><h2>${h}</h2><div class="g">${L.map(([i,n,d,f])=>`<article data-i="${i}"><video controls playsinline preload="none" poster="previews/${f}-poster.jpg" src="previews/${f}.mp4" aria-label="${i} ${n}"></video><h3><b>${i}</b>${n}</h3><p>${d}</p><button aria-pressed="false" id="b-${i}">印を付ける</button></article>`).join('')}</div></section>`).join('');
+const V=[...document.querySelectorAll('video')];V.forEach(v=>v.addEventListener('play',()=>V.forEach(o=>o!==v&&o.pause())));
+const R=()=>{document.querySelectorAll('article').forEach(a=>{const o=P.has(a.dataset.i),b=a.querySelector('button');a.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.textContent=o?'選択中':'印を付ける'});const L=[...P];$('s').textContent=L.length?'選択中：'+L.join('、'):'気に入ったものに印を付けてください';$('c').disabled=!L.length;try{localStorage.setItem('pick',JSON.stringify(L))}catch{}};
+$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.closest('article').dataset.i;P.has(i)?P.delete(i):P.add(i);R()});
+$('c').addEventListener('click',async()=>{const t='気に入ったスタイル：'+[...P].join('、');try{await navigator.clipboard.writeText(t);$('c').textContent='コピーしました'}catch{$('s').textContent=t}setTimeout(()=>$('c').textContent='選んだ番号をコピー',1800)});
+R()}</script></body></html>
