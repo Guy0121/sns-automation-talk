@@ -44,7 +44,7 @@
 ### 12月24日 夕方の検索履歴
 
 - **実装した**　[検索した答え、なぜ忘れる？](../../promos/vox-search-archive/PLAN.md) をEの8場面で制作。書類が残る棚と消える箱で実験を説明し、消去係員がまた検索する寸劇を添えた。音楽と効果音はSoundの素材を使った。
-- **検査した**　[字幕・目視・音量検査](../../promos/vox-search-archive/DESIGN.md)。47.522秒、60fps。qa合格、check.py全6項目PASS。字幕305字の全文一致と、最長静止0.12秒を確認。予約照合前。
+- **検査した**　[字幕・目視・音量検査](../../promos/vox-search-archive/DESIGN.md)。47.522秒、60fps。qa合格、check.py全6項目PASS。字幕305字の全文一致と、最長静止0.12秒を確認。[動画 h-segsMQyoU](https://www.youtube.com/shorts/h-segsMQyoU) を2026-12-24 17:00 JSTに予約。14:39:48 JST に YouTube API で privacy=private、publishAt=2026-12-24T08:00:00Z を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/51519412940)。
 - **未了**　音声の試聴と17時の一般公開は未確認。
 
 ### 12月23日 夕方の未練予報
