@@ -13,6 +13,7 @@ GitHub リポジトリ Guy0121/sns-automation-talk（main ブランチ。公開�
 道具の説明は promos/studio/README.md。毎回 `bash promos/studio/fetch_vendor.sh`（GSAP とフォントを取る。git 対象外）。
 
 ■ 品質の基準
+2026-12-24 のオーナー指示：冒頭 2 秒で結論か意外な事実を言い切る（問いかけだけにしない）、尺は 30〜40 秒（8 行・230〜270 字）。docs/runbooks/daily-vox.md 1.34。
 公開済みの 3 本（動画 ID：vox-loss 4mZkSBWIjxc、vox-obey EnT4uERA7jg、vox-handsome V4pwGXbCVU4、C の vox-mere qysjaCkbNY8）と同じ質。
 常に何かが動く（0.5 秒超の静止なし）、行ごとに島（場面）とカメラが変わる、キーワードに絵と効果音を同じコマで合わせる（S.q の 120BPM の格子）、
 ひっくり返しで止めて答えで最大の演出、最後の絵が最初の絵に戻る。文字は台本を 1 字残さず字幕に出す。
