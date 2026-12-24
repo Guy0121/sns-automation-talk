@@ -10,7 +10,7 @@
   function runSim(g, t, t0, S, info) {
     const dt = .165; let na = 0, nb = 3; const heads = []; 
     for (let q = 0; q < 3; q++) { const p0 = slot(1, q); FIG.pic(g, p0[0], p0[1] + 100, 104, INK, {}); }
-    for (let i = 0; i < M; i++) { const w = S[M].w[i], b = t0 + i * dt, k = seg(t, b, b + .42, E.io3); if (w) nb++; else na++; const q = slot(w, w ? nb - 1 : na - 1); if (k <= 0) continue; const sx = 500, sy = 1560, x = mix(sx, q[0], E.out2(k)), y = mix(sy, q[1] + 100, k) - Math.sin(k * Math.PI) * 60, land = seg(t, b + .40, b + .62, E.lin); FIG.pic(g, x, y, 104, w ? CO : TL, { lean: Math.sin(k * Math.PI) * (w ? .16 : -.16), sq: Math.sin(land * Math.PI) * .10 }); if (k > 0 && k < .55) heads.push([i, x, y]); }
+    for (let i = 0; i < M; i++) { const w = S[M].w[i], b = t0 + i * dt, k = seg(t, b, b + .42, E.io3); if (w) nb++; else na++; const q = slot(w, w ? nb - 1 : na - 1); if (k <= 0) continue; const sx = 500, sy = 1410, x = mix(sx, q[0], E.out2(k)), y = mix(sy, q[1] + 100, k) - Math.sin(k * Math.PI) * 60, land = seg(t, b + .40, b + .62, E.lin); FIG.pic(g, x, y, 104 * clamp(k * 3), w ? CO : TL, { lean: Math.sin(k * Math.PI) * (w ? .16 : -.16), sq: Math.sin(land * Math.PI) * .10 }); if (k > 0 && k < .55) heads.push([i, x, y]); }
     let ca = 0, cb = 3; for (let i = 0; i < M; i++) if (t > t0 + i * dt + .38) S[M].w[i] ? cb++ : ca++;
     return [ca, cb];
   }
