@@ -1,0 +1,36 @@
+{
+  "request_id": "vox-search-archive-v1",
+  "project": "vox-search-archive",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "style": "検索履歴を扱う丁寧な係員と、その声のまま実験を紹介する一人芝居。語尾は軽く、大はしゃぎせず淡々と。二行目の妖怪で少し困る。途中の説明は明瞭でやや速め。『何だっけ』『ええと』は同じ癖が戻った感じ。括弧や三点リーダーは読み上げず、行間以外に長い無音は入れない。",
+  "request_sha256": "6aa87125c8375b1ae2d729d337984f16ed7871567e8829a1bb5b831bc63d9d35",
+  "narration_sha256": "b8ce71d5d4a9a305da93d9e946fc16d35ffe2690666790b67aa14f747e7e7e35",
+  "generated_audio_seconds": 54.15,
+  "wav_seconds": 54.15,
+  "sample_rate_hz": 48000,
+  "line_ids": [
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08"
+  ],
+  "accepted_request_shape": "voice-list",
+  "attempts": [
+    {
+      "shape": "voice-list",
+      "http_status": 200,
+      "message": ""
+    }
+  ],
+  "reserved_audio_seconds": 57,
+  "monthly_reserved_after_request": 4365.0,
+  "monthly_hard_limit_seconds": 7200,
+  "generated_at_jst": "2026-12-24T14:08:03+09:00",
+  "timings": [],
+  "timings_source": "measure_from_wav"
+}
