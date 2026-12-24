@@ -75,6 +75,8 @@ def qa(film):
         prev = now
         for i, a in enumerate(T):
             x0, y0, x1, y1 = a["box"]
+            if x1 <= 0 or y1 <= 0 or x0 >= 1080 or y0 >= 1920:          # 画面の外で待っている文字は見えないので数えない
+                continue
             if x0 < SAFE[0] or y0 < SAFE[1] or x1 > SAFE[2] or y1 > SAFE[3]:
                 run_.setdefault(("範囲外", a["s"]), []).append((s["t"], a["box"]))
             if a["px"] < 28:
