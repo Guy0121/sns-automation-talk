@@ -1,7 +1,7 @@
 """映像スタイルの音の土台（2026-12-25〜）。生楽器の音源（SoundFont、MIT）＋ CC0 の実録音 ＋ 合成音 → バスごとの処理 → 声に合わせたダッキング → 仕上げ。
 
   m = Mix(spec)                       spec = timing.build() の結果（D, bpm, beat, ev{名前: [秒…]}, phrases[{t0,t1,text}], cuts[…]）
-  m.bus('piano', 'music', gain=-6, fx=[...], send={'hall': -14}, pan=0)     バスを作る（group は music / sfx / amb）
+  m.bus('piano', 'music', level=-20, fx=[...], send={'hall': -14}, pan=0)     バスを作る（group は music / sfx / amb）
   m.play('piano', PRG['grand'], [(秒, 音名か MIDI 番号, 長さ秒, 強さ 1..127), …])   生楽器。font='ms'（既定、MuseScore General HQ）か 'fluid'
   m.kit('drums', [(秒, KIT['kick'], 強さ), …], kit=0)                         ドラム。kit: 0 標準 8 部屋 16 強い 24 電子 25 808 32 ジャズ 40 ブラシ 48 オーケストラ
   m.foley('sfx', '名前', 秒, gain=dB, pan=-1..1, rate=再生速度, cut=(始,終), fade=(入,出), dur=秒に伸縮, rev=False)   audio/foley/<名前>.flac
@@ -109,7 +109,7 @@ def ir(name):
         m, s = h.mean(1, keepdims=True), (h[:, :1] - h[:, 1:]) / 2
         h = np.concatenate([m + s * width, m - s * width], 1)
         h = signal.sosfilt(signal.butter(2, 180, "highpass", fs=SR, output="sos"), h, axis=0)   # 低域は濁るので残響に入れない
-        _ir[name] = h / np.sqrt((h ** 2).sum(0).mean())
+        _ir[name] = h / np.sqrt((h ** 2).sum(0).mean()) * .56
     return _ir[name]
 
 
@@ -162,6 +162,13 @@ def true_peak(x):
     return 20 * np.log10(np.abs(signal.resample_poly(x, 4, 1, axis=0)).max() + 1e-9)
 
 
+def limit(x, ceil_db=-1.6, look=.004, rel=.09):
+    """先読みリミッター（pedalboard の Limiter は音量を勝手に持ち上げるので使わない）。4 倍で山を見る"""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    pk = np.abs(signal.resample_poly(x, 4, 1, axis=0)).max(1); pk = pk[: len(pk) // 4 * 4].reshape(-1, 4).max(1); pk = np.pad(pk, (0, len(x) - len(pk))); g = np.minimum(1, db(ceil_db) / (pk + 1e-9)); n = int(look * SR) | 1
+    g = minimum_filter1d(g, n * 2 + 1); a = math.exp(-1 / (rel * SR)); y = signal.lfilter([1 - a], [1, -a], (1 - g)[::1]); d = np.maximum(1 - g, y); return x * (1 - uniform_filter1d(d, n))[:, None]
+
+
 VOICE = {  # 声の仕上げ。型の世界に合わせる
     "clean": ["lowcut80"], "warm": ["lowcut80", "vwarm"], "close": ["lowcut80", "vclose"], "radio": ["radio"], "tv": ["tv"], "bright": ["lowcut80", "vbright"], "deep": ["lowcut80", "vdeep"],
 }
@@ -191,9 +198,10 @@ class Mix:
     def ph(s, k):
         p = s.spec["phrases"][k]; return p["t0"], p["t1"]
 
-    def bus(s, name, group="music", gain=0, fx=(), send=None, pan=0, duck=None, width=1.0):
-        """duck: 声が出ている間に下げる dB（music 既定 -7、amb -5、sfx -2）"""
-        s.B[name] = dict(group=group, gain=gain, fx=list(fx), send=send or {}, pan=pan, duck={"music": -7, "amb": -5, "sfx": -2}[group] if duck is None else duck, width=width, ride=[], x=np.zeros((s.L, 2))); return name
+    def bus(s, name, group="music", gain=0, fx=(), send=None, pan=0, duck=None, width=1.0, level=None):
+        """level: そのバスの仕上がりの大きさ（LUFS。例 主役の曲 -20、支え -25、効果音 -21、空気 -38）。書けば素材の大小に関係なく揃う（gain より先に合わせる）。
+        duck: 声が出ている間に下げる dB（music 既定 -7、amb -5、sfx -2）"""
+        s.B[name] = dict(group=group, gain=gain, fx=list(fx), send=send or {}, pan=pan, duck={"music": -7, "amb": -5, "sfx": -2}[group] if duck is None else duck, width=width, level=level, ride=[], x=np.zeros((s.L, 2))); return name
 
     def _add(s, name, x, t, g=1.0):
         b = s.B[name]["x"]; i = int(round(t * SR)); x = stereo(x)
@@ -236,13 +244,16 @@ class Mix:
     def render(s, voice=None, voice_fx="clean", voice_space=("studio", -24), target=-14.0, tp=-1.6, voice_gain=0.0):
         L = s.L; key = np.zeros(L); vo = np.zeros((L, 2))
         if voice is not None:
-            v = stereo(voice)[:L]; v = v / (np.abs(v).max() + 1e-9) * .5; v = fx(v, VOICE[voice_fx]); v = deess(v); v = fx(v, [pb.Compressor(-24, 3.2, 4, 90), pb.Compressor(-14, 2, 20, 200)]); v *= db(-17.5 - lufs(v)); v = fx(v, [pb.Limiter(-3, 60)])
+            v = stereo(voice)[:L]; v = v / (np.abs(v).max() + 1e-9) * .5; v = fx(v, VOICE[voice_fx]); v = deess(v); v = fx(v, [pb.Compressor(-24, 3.2, 4, 90), pb.Compressor(-14, 2, 20, 200)]); v *= db(-17.5 - lufs(v)); v = limit(v, -4)
             vo[: len(v)] = v * db(voice_gain); wet = space(vo, voice_space[0]); vo = vo + wet * db(voice_space[1])
             e = np.abs(vo).max(1); e = signal.lfilter([1 - math.exp(-1 / (.006 * SR))], [1, -math.exp(-1 / (.006 * SR))], e); hold = int(.16 * SR)
             on = (e > db(-38)).astype(float); on = signal.fftconvolve(on, np.ones(hold) / hold)[: L]; key = np.clip(on * 2, 0, 1); k = int(.05 * SR); key = np.convolve(key, np.ones(k) / k, "same")
         sends, stems = {}, {"voice": vo}
         for n, b in s.B.items():
-            x = fx(b["x"], b["fx"]) * db(b["gain"])
+            x = fx(b["x"], b["fx"])
+            if b["level"] is not None and np.abs(x).max() > 1e-6:
+                x = x * db(b["level"] - lufs(x[: s.N]))
+            x = x * db(b["gain"])
             if b["width"] != 1:
                 m, d = x.mean(1, keepdims=True), (x[:, :1] - x[:, 1:]) / 2 * b["width"]; x = np.concatenate([m + d, m - d], 1)
             if b["pan"]:
@@ -262,7 +273,7 @@ class Mix:
         x = fx(x, [pb.HighpassFilter(28), pb.Compressor(-16, 1.8, 25, 180)])[: s.N]
         f = int(.12 * SR); x[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
         for _ in range(4):                                # 音量を合わせ、山を抑える（数回で収束する）
-            x = x * db(target - lufs(x)); x = fx(x, [pb.Limiter(tp - .6, 80)])
+            x = x * db(target - lufs(x)); x = limit(x, tp)
         over = true_peak(x) - tp
         if over > 0:
             x *= db(-over)
@@ -279,5 +290,5 @@ def report(m, x, stems):
     r["bands_dB"] = {f"{a}-{b}": round(10 * np.log10(S[(F >= a) & (F < b)].sum() / tot + 1e-9), 1) for a, b in ((20, 80), (80, 250), (250, 800), (800, 2500), (2500, 6000), (6000, 16000))}
     w = int(.05 * SR); e = np.sqrt((mono[: len(mono) // w * w].reshape(-1, w) ** 2).mean(1)); r["quietest_dB"] = round(20 * np.log10(e.min() + 1e-6), 1); r["silent_s"] = round(float((e < db(-50)).sum() * .05), 2)
     r["stereo_corr"] = round(float(np.corrcoef(x[:, 0], x[:, 1])[0, 1]), 2)
-    on = np.array(sorted(t for t, _ in m.hits)) if m.hits else np.array([-9.]); r["events_without_sound"] = [f"{k}@{t:.2f}" for k, L in m.spec["ev"].items() for t in L if np.abs(on - t).min() > .07 and not k.startswith("_")]
+    on = np.array(sorted(t for t, _ in m.hits)) if m.hits else np.array([-9.]); r["events_without_sound"] = [f"{k}@{t:.2f}" for k, L in m.spec["ev"].items() for t in ((q[0] if isinstance(q, list) else q) for q in L) if np.abs(on - t).min() > .07]
     return r

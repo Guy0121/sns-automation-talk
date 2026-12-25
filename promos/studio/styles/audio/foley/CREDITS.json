@@ -1,0 +1,499 @@
+{
+ "bassdrum": {
+  "freesound_id": "151812",
+  "title": "Orch 002 boom.wav",
+  "uploader": "Karma-Ron",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "blow": {
+  "freesound_id": "406645",
+  "title": "Blowing Out Candle_bigger breath.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "boom_far": {
+  "freesound_id": "336007",
+  "title": "Multiple Deep Explosions (Noisy rec)",
+  "uploader": "Rudmer_Rotteveel",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "bowl_bell": {
+  "freesound_id": "346328",
+  "title": "Bright Tibetan Bell Ding B Note - cleaner",
+  "uploader": "isteak",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "breath_rise": {
+  "freesound_id": "208824",
+  "title": "Breath Riser",
+  "uploader": "JoeyCorlett",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "cards_flip": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "chalk": {
+  "freesound_id": "398491",
+  "title": "writing - chalk - center 01.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:4"
+ },
+ "chime_single": {
+  "freesound_id": "398496",
+  "title": "wind chimes - single 04.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "clock1": {
+  "freesound_id": "408741",
+  "title": "Alarm clock ticking.wav",
+  "uploader": "straget",
+  "license": "CC0 1.0",
+  "cut": "0.42:0.62"
+ },
+ "clock2": {
+  "freesound_id": "408741",
+  "title": "Alarm clock ticking.wav",
+  "uploader": "straget",
+  "license": "CC0 1.0",
+  "cut": "1.42:1.62"
+ },
+ "coin": {
+  "freesound_id": "184738",
+  "title": "CoinDrop1.wav",
+  "uploader": "NickMorris",
+  "license": "CC0 1.0",
+  "cut": "0.95:1.6"
+ },
+ "cork": {
+  "freesound_id": "434143",
+  "title": "Cork pop.wav",
+  "uploader": "mfearnley",
+  "license": "CC0 1.0",
+  "cut": "3.42:3.75"
+ },
+ "crumple1": {
+  "freesound_id": "82375",
+  "title": "paper crush short 4.wav",
+  "uploader": "gynation",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "crumple2": {
+  "freesound_id": "82373",
+  "title": "paper crush short 2.wav",
+  "uploader": "gynation",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "deck": {
+  "freesound_id": "412550",
+  "title": "deck of cards.wav",
+  "uploader": "hmilleo",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "door_slide": {
+  "freesound_id": "191947",
+  "title": "glass-door-slide02.flac",
+  "uploader": "Aiyumi",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "drop1": {
+  "freesound_id": "156907",
+  "title": "Water drop",
+  "uploader": "Elfman-Rox",
+  "license": "CC0 1.0",
+  "cut": "0.1:0.45"
+ },
+ "drop2": {
+  "freesound_id": "156907",
+  "title": "Water drop",
+  "uploader": "Elfman-Rox",
+  "license": "CC0 1.0",
+  "cut": "1.05:1.4"
+ },
+ "drop3": {
+  "freesound_id": "156907",
+  "title": "Water drop",
+  "uploader": "Elfman-Rox",
+  "license": "CC0 1.0",
+  "cut": "2.0:2.35"
+ },
+ "drop4": {
+  "freesound_id": "156907",
+  "title": "Water drop",
+  "uploader": "Elfman-Rox",
+  "license": "CC0 1.0",
+  "cut": "3.05:3.45"
+ },
+ "eraser1": {
+  "freesound_id": "271470",
+  "title": "Pencil erasing.wav",
+  "uploader": "bdunis4",
+  "license": "CC0 1.0",
+  "cut": "0.3:1.5"
+ },
+ "eraser2": {
+  "freesound_id": "180943",
+  "title": "eraser.aiff",
+  "uploader": "jc144940",
+  "license": "CC0 1.0",
+  "cut": "0.7:3.2"
+ },
+ "glass_clink": {
+  "freesound_id": "104815",
+  "title": "clinking glass.aiff",
+  "uploader": "TheWah",
+  "license": "CC0 1.0",
+  "cut": "0.2:0.44"
+ },
+ "kettle": {
+  "freesound_id": "171248",
+  "title": "KettleBoiling",
+  "uploader": "Oddworld",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "knock": {
+  "freesound_id": "144943",
+  "title": "Knock_1.wav",
+  "uploader": "Adam_N",
+  "license": "CC0 1.0",
+  "cut": "0.18:0.55"
+ },
+ "lid": {
+  "freesound_id": "33919",
+  "title": "lid02.wav",
+  "uploader": "Necrosensual",
+  "license": "CC0 1.0",
+  "cut": "0.0:1.8"
+ },
+ "marker1": {
+  "freesound_id": "46629",
+  "title": "quick lines with marker on paper.wav",
+  "uploader": "123jorre456",
+  "license": "CC0 1.0",
+  "cut": "0.14:0.72"
+ },
+ "marker2": {
+  "freesound_id": "46629",
+  "title": "quick lines with marker on paper.wav",
+  "uploader": "123jorre456",
+  "license": "CC0 1.0",
+  "cut": "0.94:1.44"
+ },
+ "marker_long": {
+  "freesound_id": "377124",
+  "title": "Marker Lines.WAV",
+  "uploader": "TubbsMedia",
+  "license": "CC0 1.0",
+  "cut": "0.4:2.0"
+ },
+ "murmur": {
+  "freesound_id": "260121",
+  "title": "Indoor adult murmur, small group.wav",
+  "uploader": "SpliceSound",
+  "license": "CC0 1.0",
+  "cut": "0:12"
+ },
+ "needle": {
+  "freesound_id": "431770",
+  "title": "LP Start #1",
+  "uploader": "musicvision31",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "pencil_long1": {
+  "freesound_id": "17859",
+  "title": "drawing3.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "3.28:4.82"
+ },
+ "pencil_long2": {
+  "freesound_id": "17860",
+  "title": "drawing4.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "5.70:7.24"
+ },
+ "pencil_long3": {
+  "freesound_id": "17857",
+  "title": "drawing1.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "11.28:12.44"
+ },
+ "pencil_long4": {
+  "freesound_id": "17859",
+  "title": "drawing3.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "2.07:3.30"
+ },
+ "pencil_mid1": {
+  "freesound_id": "387926",
+  "title": "Pencil Drawing on Paper",
+  "uploader": "rylandbrooks",
+  "license": "CC0 1.0",
+  "cut": "0.01:1.01"
+ },
+ "pencil_mid2": {
+  "freesound_id": "257517",
+  "title": "Scribble_long_strokes.wav",
+  "uploader": "waldram",
+  "license": "CC0 1.0",
+  "cut": "6.73:7.64"
+ },
+ "pencil_mid3": {
+  "freesound_id": "278159",
+  "title": "pencil_strokes.mp3",
+  "uploader": "sirrealist2",
+  "license": "CC0 1.0",
+  "cut": "3.32:3.98"
+ },
+ "pencil_mid4": {
+  "freesound_id": "17860",
+  "title": "drawing4.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "13.80:14.60"
+ },
+ "pencil_mid5": {
+  "freesound_id": "17857",
+  "title": "drawing1.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "5.47:6.36"
+ },
+ "pencil_short1": {
+  "freesound_id": "365891",
+  "title": "writing_pencil_2.aif",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "2.18:2.80"
+ },
+ "pencil_short2": {
+  "freesound_id": "365891",
+  "title": "writing_pencil_2.aif",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "2.85:3.46"
+ },
+ "pencil_short3": {
+  "freesound_id": "387927",
+  "title": "Pencil Drawing on Paper - Closer Aspect",
+  "uploader": "rylandbrooks",
+  "license": "CC0 1.0",
+  "cut": "12.24:12.90"
+ },
+ "pencil_short4": {
+  "freesound_id": "17857",
+  "title": "drawing1.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "4.70:5.38"
+ },
+ "pencil_short5": {
+  "freesound_id": "387927",
+  "title": "Pencil Drawing on Paper - Closer Aspect",
+  "uploader": "rylandbrooks",
+  "license": "CC0 1.0",
+  "cut": "6.96:7.58"
+ },
+ "pencil_short6": {
+  "freesound_id": "17860",
+  "title": "drawing4.wav",
+  "uploader": "sukaton",
+  "license": "CC0 1.0",
+  "cut": "11.71:12.26"
+ },
+ "pops": {
+  "freesound_id": "212974",
+  "title": "Pop.wav",
+  "uploader": "AnthonyRox",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "ratchet": {
+  "freesound_id": "386203",
+  "title": "Ratchet - Vlc - Tighten 1",
+  "uploader": "ldezem",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "scissors": {
+  "freesound_id": "397608",
+  "title": "Scissors cutting paper 1",
+  "uploader": "swordofkings128",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "shopbell": {
+  "freesound_id": "192761",
+  "title": "Ryuuzan_shop_door_bell00.wav",
+  "uploader": "ryuuzan",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "shutter": {
+  "freesound_id": "151792",
+  "title": "Focal TLR 35mm Camera - 1/15sec Shutter (WAV)",
+  "uploader": "JamesMontour",
+  "license": "CC0 1.0",
+  "cut": "0.72:1.18"
+ },
+ "snap": {
+  "freesound_id": "364721",
+  "title": "finger-snap-mono-01.wav",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "0.48:0.9"
+ },
+ "springload": {
+  "freesound_id": "418229",
+  "title": "Spring loaded release",
+  "uploader": "KieranKeegan",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "step_sneaker": {
+  "freesound_id": "405114",
+  "title": "WoodType_1_Footstep_Sneakers.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "tear1": {
+  "freesound_id": "416495",
+  "title": "Papertear32.wav",
+  "uploader": "sirplus",
+  "license": "CC0 1.0",
+  "cut": "0.05:0.85"
+ },
+ "tear2": {
+  "freesound_id": "416495",
+  "title": "Papertear32.wav",
+  "uploader": "sirplus",
+  "license": "CC0 1.0",
+  "cut": "1.24:1.92"
+ },
+ "tear_long": {
+  "freesound_id": "389806",
+  "title": "Tearing Paper.wav",
+  "uploader": "krnash",
+  "license": "CC0 1.0",
+  "cut": "0.8:2.95"
+ },
+ "toyratchet": {
+  "freesound_id": "376195",
+  "title": "toy ratchet.wav",
+  "uploader": "monotraum",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "type_burst": {
+  "freesound_id": "360601",
+  "title": "Typewriter snippet 03",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "type_slow": {
+  "freesound_id": "406241",
+  "title": "Typewriter keys_slow_near_mono.wav",
+  "uploader": "_stubb",
+  "license": "CC0 1.0",
+  "cut": "0.05:3.0"
+ },
+ "underline": {
+  "freesound_id": "428338",
+  "title": "Underlining Stroke on Paper",
+  "uploader": "zembacraftworks",
+  "license": "CC0 1.0",
+  "cut": "0.2:0.72"
+ },
+ "vinyl_start": {
+  "freesound_id": "431776",
+  "title": "Noisy LP Start #1",
+  "uploader": "musicvision31",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "whoosh_air": {
+  "freesound_id": "402204",
+  "title": "Simple Swoosh_27.wav",
+  "uploader": "s-cheremisinov",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "whoosh_blade": {
+  "freesound_id": "389690",
+  "title": "Small Knife Whoosh.wav",
+  "uploader": "meggiepie",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "whoosh_long": {
+  "freesound_id": "402238",
+  "title": "Simple Swoosh_04.wav",
+  "uploader": "s-cheremisinov",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "whoosh_low": {
+  "freesound_id": "402196",
+  "title": "Simple Swoosh_16.wav",
+  "uploader": "s-cheremisinov",
+  "license": "CC0 1.0",
+  "cut": "0.04:0.5"
+ },
+ "whoosh_mid": {
+  "freesound_id": "402203",
+  "title": "Simple Swoosh_28.wav",
+  "uploader": "s-cheremisinov",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "whoosh_quick": {
+  "freesound_id": "402209",
+  "title": "Simple Swoosh_30.wav",
+  "uploader": "s-cheremisinov",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "whoosh_short": {
+  "freesound_id": "402197",
+  "title": "Simple Swoosh_17.wav",
+  "uploader": "s-cheremisinov",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "wind_soft": {
+  "freesound_id": "337692",
+  "title": "Soft Wind Blowing.wav",
+  "uploader": "Aeonemi",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "windup": {
+  "freesound_id": "171233",
+  "title": "clock / music-box spring mechanism wind-up",
+  "uploader": "OrbitalChiller",
+  "license": "CC0 1.0",
+  "cut": null
+ }
+}
