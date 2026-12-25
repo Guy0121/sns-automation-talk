@@ -50,7 +50,9 @@ def squeeze(x, most=.26):
 
 
 def conform(film, var, path, conf):
-    x, sr = sf.read(path, always_2d=True); x = signal.resample_poly(x.mean(1), SR, sr) if sr != SR else x.mean(1); L = FILMS[film]["lines"]; seg, gaps = split(x, [l[1] for l in L]); parts = []
+    x, sr = sf.read(path, always_2d=True); x = signal.resample_poly(x.mean(1), SR, sr) if sr != SR else x.mean(1); L = FILMS[film]["lines"]; c = HERE / "voice" / "takes" / "cuts.json"; c = json.loads(c.read_text()).get(f"{film}-{var}") if c.exists() and Path(path).parent.name == "takes" else None; parts = []
+    if c: E = [c["start"]] + [q[1] for q in c["cuts"]]; F = [q[0] for q in c["cuts"]] + [c["end"]]; seg = [(max(0, u - .03), min(len(x) / SR, w + .09)) for u, w in zip(E, F)]; gaps = [round(q[1] - q[0], 2) for q in c["cuts"]]      # voice/cuts.py：文字起こしで決めた境目
+    else: seg, gaps = split(x, [l[1] for l in L])
     P = [squeeze(x[int(a * SR):int(b * SR)], conf.get("maxpause", .2)) for a, b in seg]; want = sum(len([c for c in l[1] if c not in "、。？！…・ "]) for l in L) / conf["rate"]
     auto = min(1.25, max(1, sum(map(len, P)) / SR / (want * 1.08)))              # 配役の rate より遅い読みは、音の高さを変えずに 1.25 倍まで速める
     for p, l in zip(P, L):
