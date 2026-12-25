@@ -1,0 +1,91 @@
+{
+"mode": "speak",
+"request_id": "day-1226",
+"format": "flac",
+"clips": [
+{
+"id": "average",
+"voice": "ja-jp-concierge-6",
+"style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
+"est": 45,
+"lines": [
+{
+"text": "あなたは、ご自分を、平均より上だと思っておいでです。",
+"style": "bold opening statement, amused, straight to the listener"
+},
+{
+"text": "ある調査で、運転の腕前を尋ねますと、九割を超える学生が、真ん中より上だと答えました。",
+"style": "reporting a curious fact, stress the number"
+},
+{
+"text": "はて。九割が上では、どうにも勘定が合いません。",
+"style": "puzzled, comic doubt"
+},
+{
+"text": "人が腕前を比べるとき、見ているのは、ご自分の出来ばかり。",
+"style": "explaining, leaning in"
+},
+{
+"text": "運転はできる。だから自分は上。皆さまもできることは、お忘れです。",
+"style": "mock pride, then a dry aside"
+},
+{
+"text": "その証拠に、難しい芸当を尋ねますと、今度は、自分は下だと申します。",
+"style": "playful reveal, voice sinking at the end"
+},
+{
+"text": "つまり答えは、自惚れというより、他人を勘定に入れ忘れるから。",
+"style": "clear, conclusive, weighty"
+},
+{
+"text": "お聴きのあなたは、ええ、もちろん、平均より上でございましょう。",
+"style": "gentle irony, a smile in the voice"
+}
+]
+},
+{
+"id": "gorilla",
+"voice": "ja-jp-techagent-6",
+"style": "flat, factual crime report, cold; fast-paced, no long pauses",
+"est": 45,
+"lines": [
+{
+"text": "目の前を、ゴリラが歩いた。およそ半分が、気づかなかった。",
+"style": "flat shocking fact, short sentences"
+},
+{
+"text": "映像の中で、白い服の人たちが、ボールを回している。課題は、パスの数を数えること。",
+"style": "neutral case description"
+},
+{
+"text": "途中で、着ぐるみのゴリラが現れ、胸を叩き、去っていく。",
+"style": "stating evidence, no emotion"
+},
+{
+"text": "見終わった人に尋ねる。何か、変わったことは。",
+"style": "interrogation tone, pause before the question"
+},
+{
+"text": "専門家も、例外ではない。肺の画像を調べる医師に、ゴリラの絵を混ぜた。",
+"style": "colder, new evidence"
+},
+{
+"text": "二十四人のうち、二十人が見落とした。",
+"style": "clipped, stress the numbers"
+},
+{
+"text": "目は、そこを見ていた。だが、注意は、別の仕事で使い切っていた。",
+"style": "low, explaining the cause"
+},
+{
+"text": "つまり答えは、人は、探している物しか見えないから。",
+"style": "verdict, final"
+},
+{
+"text": "では確認する。いま、画面の隅を歩いたのは、何だ。",
+"style": "quiet, direct question to the viewer"
+}
+]
+}
+]
+}
