@@ -14,7 +14,7 @@
   const bowl = (g, s) => { g.save(); g.scale(s, s); g.fillStyle = GO; g.beginPath(); g.arc(0, -6, 74, 0, Math.PI); g.closePath(); g.fill(); g.fillStyle = LT; g.beginPath(); g.ellipse(0, -8, 78, 21, 0, 0, 7); g.fill(); g.fillStyle = CO; g.beginPath(); g.ellipse(0, -8, 62, 14, 0, 0, 7); g.fill(); g.fillStyle = LT; g.beginPath(); g.arc(-20, -11, 11, 0, 7); g.fill(); g.fillStyle = GO; g.beginPath(); g.arc(-20, -11, 5, 0, 7); g.fill(); g.fillStyle = TQ; g.fillRect(12, -20, 26, 8); g.fillStyle = GO; rr(g, -30, 60, 60, 14, 6); g.fill(); g.restore(); };
   const rings = (g, x, y, r, t, n, a, col = '26,183,174') => { for (let i = 0; i < n; i++) { const u = 1 - ((t * .55 + i / n) % 1); g.strokeStyle = `rgba(${col},${a * (1 - u) * Math.min(1, u * 6)})`; g.lineWidth = 7; g.beginPath(); g.arc(x, y, r * (1.12 + u * 1.15), 0, 7); g.stroke(); } };
   const HD = (g, t, a, b, s1, s2, c2 = GO) => { if (t < a || t > b) return; const k = seg(t, a, a + .24, E.back), k2 = seg(t, a + .1, a + .34, E.back), o = 1 - seg(t, b - .12, b); fade(g, Math.min(1, k * 2) * o, () => text(g, s1, 90, 220 + (1 - k) * 50, { f: F, size: 90, fill: LT, ls: -2, k: 'head' })); fade(g, Math.min(1, k2 * 2) * o, () => text(g, s2, 88, 350 + (1 - k2) * 50, { f: F, size: 112, fill: c2, ls: -4, k: 'head' })); };
-  const SB = [[-.3, 2.1, '人は、列のある店に引き寄せられる。'], [2.35, 4.15, '並ぶ人は、次の人への手がかりになる。'], [4.5, 6.15, '近くを通っただけで、進路が変わる。'], [6.45, 8.2, '列の長さは、味の大きさではない。']];
+  const SB = [[-.3, 2.1, '行列には、引力があります。'], [2.35, 4.15, '一人ふえるたびに、重くなって、'], [4.5, 6.15, '通りすがりの人まで、曲がっていく。'], [6.45, 8.2, 'でも中身は、どちらも同じ大きさ。']];
   STY.film({ id: 'R08-queue', style: 'R08', topic: '行列', D: 8, setup: A.setup,
     draw(g, t) {
       g.drawImage(A.sky, 0, 0); const cx = 500, cy = 1010;

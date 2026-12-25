@@ -45,7 +45,7 @@
   }
   const room = (g) => { const b = g.createRadialGradient(520, 900, 100, 520, 900, 1250); b.addColorStop(0, '#4a4136'); b.addColorStop(.55, '#2b251f'); b.addColorStop(1, '#14110e'); g.fillStyle = b; g.fillRect(-200, -200, W + 400, H + 400); };
   // 字幕：無声映画の下段のような、明朝の一行と細い罫
-  const SUBS = [[-.3, 2.2, '人間には、奇妙な習性がございます。'], [2.5, 5.05, '他人の選択を、良し悪しの手掛かりにする。'], [5.3, 6.6, '列が長くとも、味は分かりません。'], [6.8, 8.1, '架空放送「人間研究ラヂオ」']];
+  const SUBS = [[-.3, 2.2, '人間には、奇妙な習性がございます。'], [2.5, 5.05, '他人の選択を、良し悪しの手掛かりにする。'], [5.3, 6.6, 'ところが、列の長さで、味は分かりません。'], [6.8, 8.1, '架空放送「人間研究ラヂオ」']];
   const subs = (g, t) => SUBS.forEach(([a, b, s]) => { if (t < a || t > b) return; const k = Math.min(seg(t, a, a + .24, E.out3), 1 - seg(t, b - .12, b, E.in2)), y = 1562; g.save(); g.globalAlpha = k; g.fillStyle = 'rgba(24,20,16,.90)'; g.fillRect(70, y - 46, 850, 92); g.fillStyle = SEP; g.fillRect(70, y - 46, 850, 3); g.fillRect(70, y + 43, 850, 3); text(g, s, 495, y, { f: MF, w: 600, size: 40, fill: SEP, align: 'center', k: 'sub' }); g.restore(); });
   const WY = 868;
   function s1(g, t) {

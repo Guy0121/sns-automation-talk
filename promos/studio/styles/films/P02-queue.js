@@ -59,7 +59,7 @@
   const person = (g, i, x, y, s, t, o = {}) => { const b = Math.floor(t * 8 + i * 1.7) % 2; at(g, x, y, (hash(i * 3.1 + Math.floor(t * 8 + i)) - .5) * .018, [-s, s], () => g.drawImage(A.ppl[i % 8][b], -138, -438)); };
   const meSpr = (g, c, x, y, s, r = 0, flip = -1) => at(g, x, y, r, [flip * s, s], () => g.drawImage(c, -155, -444));
   // 字幕：黒い細い紙に、その場面の語りだけ
-  const SUBS = [[-.3, 1.98, '同じ味でも、つい行列の店を選んでしまう。'], [2.12, 4.02, '知らない店では、先に選んだ人が手がかり。'], [4.22, 6.05, '人が列を見て、並び、また列が長くなる。'], [6.30, 8.0, 'でも、列の長さは味の証明ではない。']];
+  const SUBS = [[-.3, 1.98, '同じ味でも、つい、列のある店へ。'], [2.12, 4.02, '味がわからないから、先に並んだ人を見る。'], [4.22, 6.05, '列が、列を呼ぶ。これが、社会的証明。'], [6.30, 8.0, 'でもそれ、おいしさの証明じゃない。']];
   function subs(g, t) { SUBS.forEach(([a, b, s], i) => { if (t < a || t > b) return; const k = seg(t, a, a + .22, E.out4), o = seg(t, b - .12, b, E.in3); g.save(); g.beginPath(); g.rect(0, 1500, 60 + 900 * k + 30, 160); g.clip(); at(g, 510, 1575 + o * 90, -.006, 1, () => { blit(g, A.sub[i], 0, 0); text(g, s, 0, 0, { f: SF, w: 700, size: 40, fill: CREAM, align: 'center', k: 'sub' }); }); g.restore(); }); }
   const marker = (g, x, y, w, h, k, seed = 1) => { if (k <= 0) return; g.save(); g.beginPath(); g.rect(x - 30, y - h, (w + 60) * k, h * 2); g.clip(); g.fillStyle = YEL; for (let j = 0; j < 3; j++) { g.beginPath(); const yy = y - h / 2 + j * h / 3; g.moveTo(x - 14 + hash(seed + j) * 14, yy + 4); g.lineTo(x + w + 8 + hash(seed + j + 5) * 16, yy - 3 + hash(j) * 6); g.lineTo(x + w + 12 - hash(seed + j + 8) * 16, yy + h / 3 + 5); g.lineTo(x - 10 - hash(seed + j + 3) * 10, yy + h / 3 + 6); g.closePath(); g.fill(); } g.restore(); };
 

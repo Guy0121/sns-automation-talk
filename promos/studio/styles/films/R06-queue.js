@@ -31,6 +31,6 @@
       D([S(curve([[640, 1740], [1000, 1716], [1340, 1734], [1640, 1710]]), OR, 20, 150, 6)], 7.3, 7.5, OR);
       pen(g, tip, tc, 1 / Math.max(.6, z)); g.restore();
       if (t > 6.7) fade(g, seg(t, 6.9, 7.2), () => text(g, '人の選択を手がかりにする＝社会的証明', 500, 1530, { f: KF, w: 600, size: 44, fill: INKC, align: 'center', k: 'sub' }));
-      const SB = [[0, 1.95, '店の前に、列ができている。'], [2.5, 3.95, '通りかかった人の目に入る。'], [4.6, 5.95, 'その人も、列の一部になる。']]; SB.forEach(([a, b, s]) => { if (t < a || t > b) return; fade(g, Math.min(a ? seg(t, a, a + .2) : 1, 1 - seg(t, b - .15, b)), () => text(g, s, 500, 1530, { f: KF, w: 600, size: 50, fill: INKC, align: 'center', k: 'sub' })); });
+      const SB = [[0, 1.95, '店の前に、列がある。'], [2.4, 3.95, '通りかかった人が、それを見る。'], [4.4, 5.95, 'そして、また並ぶ。']]; SB.forEach(([a, b, s]) => { if (t < a || t > b) return; fade(g, Math.min(a ? seg(t, a, a + .2) : 1, 1 - seg(t, b - .15, b)), () => text(g, s, 500, 1530, { f: KF, w: 600, size: 50, fill: INKC, align: 'center', k: 'sub' })); });
     } });
 })();

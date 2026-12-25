@@ -16,7 +16,7 @@
   };
   const osd = (g, t, tc, tag) => { g.save(); g.globalAlpha = .92; const o = { f: DF, w: 400, size: 38, fill: WHITE, k: 'osd' }; if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = RED; g.beginPath(); g.arc(112, 152, 12, 0, 7); g.fill(); } text(g, tag, 138, 152, o); text(g, tc, 930, 152, Object.assign({}, o, { align: 'right' })); g.restore(); };
   // 字幕：縁取りのある白、短い黒帯。深夜番組の下テロップ
-  const SUBS = [[-.3, 2.05, '並ぶ人の多くは、まだ食べていない。'], [2.2, 3.95, 'それでも、次の人が後ろにつく。'], [4.1, 5.95, '他人の行動を、判断の手がかりにする。'], [6.2, 8.1, '待ち合わせだった、のかもしれない。']];
+  const SUBS = [[-.3, 2.05, 'この人たちは、まだ、味を知らない。'], [2.25, 3.95, 'それでも、列は伸びていく。'], [4.08, 5.95, '見ているのは、店ではなく、前の人。'], [6.18, 6.94, '最初の一人は、'], [6.98, 8.1, 'ただ、立っていただけかもしれない。']];
   const subs = (g, t) => SUBS.forEach(([a, b, s]) => { if (t < a || t > b) return; const k = seg(t, a, a + .16, E.out3); fade(g, k, () => { const w = C.measure(g, s, { f: GF, w: 900, size: 44 }); g.fillStyle = 'rgba(4,6,14,.78)'; g.fillRect(490 - (w / 2 + 34) * k, 1532, (w + 68) * k, 82); g.fillStyle = RED; g.fillRect(490 - (w / 2 + 34) * k, 1532, 8, 82); text(g, s, 494, 1573, { f: GF, w: 900, size: 44, fill: WHITE, align: 'center', k: 'sub' }); }); });
   function store(g, x, y, lit, t, sign) {                               // 店（左端、足元 y）。窓の光が道に落ちる
     const w = 400, h = 520; g.save(); g.translate(x, y);
