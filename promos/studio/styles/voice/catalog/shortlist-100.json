@@ -1,0 +1,67 @@
+{
+"P01-queue": {
+"A": "ja-jp-concierge-6",
+"B": "ja-jp-csagent-7",
+"C": "ja-jp-advisor-7"
+},
+"P02-queue": {
+"A": "ja-jp-techagent-9",
+"B": "ja-jp-storyteller-10",
+"C": "ja-jp-podcaster-9"
+},
+"P03-queue": {
+"A": "ja-jp-storyteller-4",
+"B": "ja-jp-techagent-12",
+"C": "ja-jp-techagent-6"
+},
+"P04-honne": {
+"A": "ja-jp-training-1",
+"B": "ja-jp-techagent-4",
+"C": "ja-jp-podcaster-6"
+},
+"R10-queue": {
+"A": "ja-jp-advisor-10",
+"B": "ja-jp-concierge-7",
+"C": "ja-jp-commercial-7"
+},
+"R02-queue": {
+"A": "ja-jp-csagent-10",
+"B": "ja-jp-concierge-10",
+"C": "ja-jp-assistant-9"
+},
+"R03-queue": {
+"A": "ja-jp-commercial-3",
+"B": "ja-jp-storyteller-6",
+"C": "ja-jp-training-6"
+},
+"R04-queue": {
+"A": "ja-jp-assistant-6",
+"B": "ja-jp-assistant-12",
+"C": "ja-jp-storyteller-8"
+},
+"R05-queue": {
+"A": "ja-jp-commercial-5",
+"B": "ja-jp-techagent-1",
+"C": "ja-jp-concierge-12"
+},
+"R06-queue": {
+"A": "ja-jp-training-3",
+"B": "ja-jp-csagent-8",
+"C": "ja-jp-assistant-7"
+},
+"R08-queue": {
+"A": "ja-jp-storyteller-12",
+"B": "ja-jp-concierge-3",
+"C": "ja-jp-techagent-11"
+},
+"R09-queue": {
+"A": "ja-jp-csagent-1",
+"B": "ja-jp-podcaster-5",
+"C": "ja-jp-training-8"
+},
+"A05-queue": {
+"A": "ja-jp-advisor-12",
+"B": "ja-jp-concierge-5",
+"C": "ja-jp-commercial-6"
+}
+}

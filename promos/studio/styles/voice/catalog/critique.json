@@ -1,0 +1,1802 @@
+{
+"ja-jp-advisor-1": {
+"voice": "ja-jp-advisor-1",
+"sex": "男",
+"age": "40代",
+"timbre": "深みと張りがある重厚な低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"SPACE",
+"LECTURE",
+"MYST"
+],
+"flaw": "少し堅く軽快さや若さに欠ける"
+},
+"ja-jp-advisor-10": {
+"voice": "ja-jp-advisor-10",
+"sex": "男",
+"age": "40代",
+"timbre": "艶と渋みのある柔らかい低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 9,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"MYST",
+"DOCU",
+"QUIET"
+],
+"flaw": "テンポがやや遅く重め"
+},
+"ja-jp-advisor-11": {
+"voice": "ja-jp-advisor-11",
+"sex": "女",
+"age": "40代",
+"timbre": "息混じりで落ち着いたしっとり低め声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 8,
+"fits": [
+"NIGHT",
+"QUIET",
+"POEM",
+"DOCU"
+],
+"flaw": "声量が控えめで派手さに欠ける"
+},
+"ja-jp-advisor-12": {
+"voice": "ja-jp-advisor-12",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく軽やかで息を含んだ優しい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"FRIEND",
+"TRIVIA",
+"TEACHER",
+"SCIFI"
+],
+"flaw": "重厚感や迫力には欠ける"
+},
+"ja-jp-advisor-2": {
+"voice": "ja-jp-advisor-2",
+"sex": "女",
+"age": "30代",
+"timbre": "ハリと知性のある明瞭な中音",
+"accent": "標準語",
+"natural": 10,
+"charisma": 8,
+"acting": 9,
+"clarity": 10,
+"fits": [
+"DOCU",
+"LECTURE",
+"TRIVIA",
+"TEACHER"
+],
+"flaw": "やや優等生的で癖が少ない"
+},
+"ja-jp-advisor-3": {
+"voice": "ja-jp-advisor-3",
+"sex": "男",
+"age": "30代",
+"timbre": "柔らかく穏やかなソフトな中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"QUIET",
+"MATH",
+"SCIFI"
+],
+"flaw": "抑揚が控えめで印象が薄め"
+},
+"ja-jp-advisor-4": {
+"voice": "ja-jp-advisor-4",
+"sex": "女",
+"age": "30代",
+"timbre": "明るく張りのある軽快で澄んだ声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"REPORT",
+"FRIEND"
+],
+"flaw": "深みや重厚感、情緒はやや弱め"
+},
+"ja-jp-advisor-5": {
+"voice": "ja-jp-advisor-5",
+"sex": "女",
+"age": "30代",
+"timbre": "澄んで上品な柔らかく落ち着いた中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"QUIET",
+"TEACHER",
+"LECTURE"
+],
+"flaw": "エネルギー感や押し出しは弱め"
+},
+"ja-jp-commercial-1": {
+"voice": "ja-jp-commercial-1",
+"sex": "女",
+"age": "30代",
+"timbre": "明るく澄んだ滑らかな中音",
+"accent": "標準語",
+"natural": 10,
+"charisma": 8,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"TEACHER",
+"QUIZ",
+"FRIEND"
+],
+"flaw": ""
+},
+"ja-jp-commercial-2": {
+"voice": "ja-jp-commercial-2",
+"sex": "男",
+"age": "40代",
+"timbre": "艶と深みのある色っぽい低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"DOCU",
+"MYST",
+"SPACE"
+],
+"flaw": ""
+},
+"ja-jp-commercial-3": {
+"voice": "ja-jp-commercial-3",
+"sex": "女",
+"age": "30代",
+"timbre": "息混じりで柔らかな中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"QUIET",
+"POEM",
+"WHISPER"
+],
+"flaw": "やや間が長く弱めの発声"
+},
+"ja-jp-commercial-4": {
+"voice": "ja-jp-commercial-4",
+"sex": "男",
+"age": "40代",
+"timbre": "芯があり張りのある中低音",
+"accent": "標準語",
+"natural": 10,
+"charisma": 8,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"DOCU",
+"NEWS",
+"LECTURE",
+"SPACE"
+],
+"flaw": ""
+},
+"ja-jp-commercial-5": {
+"voice": "ja-jp-commercial-5",
+"sex": "男",
+"age": "30代",
+"timbre": "爽やかで抜けの良い中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"SPACE",
+"DOCU",
+"TRIVIA",
+"MATH"
+],
+"flaw": "少し綺麗にまとまりすぎ"
+},
+"ja-jp-commercial-6": {
+"voice": "ja-jp-commercial-6",
+"sex": "女",
+"age": "20代",
+"timbre": "澄んで可愛らしい高めの声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"FRIEND",
+"TRIVIA",
+"KID",
+"TEACHER"
+],
+"flaw": "やや軽く幼い印象がある"
+},
+"ja-jp-commercial-7": {
+"voice": "ja-jp-commercial-7",
+"sex": "女",
+"age": "30代",
+"timbre": "落ち着きと知性のある中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"NIGHT",
+"LECTURE",
+"QUIET"
+],
+"flaw": "抑揚が控えめでやや平坦"
+},
+"ja-jp-concierge-1": {
+"voice": "ja-jp-concierge-1",
+"sex": "女",
+"age": "30代",
+"timbre": "滑らかで品のある明るい中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"NEWS",
+"REPORT",
+"TEACHER",
+"QUIZ"
+],
+"flaw": "少しよそ行きで硬い印象"
+},
+"ja-jp-assistant-2": {
+"voice": "ja-jp-assistant-2",
+"sex": "男",
+"age": "30代後半",
+"timbre": "低く温かく落ち着いたバリトン",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 6,
+"clarity": 9,
+"fits": [
+"DOCU",
+"NIGHT",
+"SPACE",
+"LECTURE"
+],
+"flaw": "やや無難で引っ掛かりが弱い"
+},
+"ja-jp-assistant-3": {
+"voice": "ja-jp-assistant-3",
+"sex": "男",
+"age": "40代",
+"timbre": "深く少しハスキーで重みのある声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"MYST",
+"DOCU",
+"NIGHT",
+"COLD"
+],
+"flaw": "語尾がやや弱くこもる"
+},
+"ja-jp-assistant-4": {
+"voice": "ja-jp-assistant-4",
+"sex": "女",
+"age": "30代",
+"timbre": "明るく明瞭で凛とした中音域",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"TEACHER",
+"NEWS",
+"QUIZ"
+],
+"flaw": "やや優等生的で堅い"
+},
+"ja-jp-assistant-5": {
+"voice": "ja-jp-assistant-5",
+"sex": "女",
+"age": "30代後半",
+"timbre": "低く柔らかく息を含んだ静かな声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 6,
+"clarity": 8,
+"fits": [
+"QUIET",
+"NIGHT",
+"POEM",
+"WHISPER"
+],
+"flaw": "声量が控えめでやや平坦"
+},
+"ja-jp-assistant-6": {
+"voice": "ja-jp-assistant-6",
+"sex": "男",
+"age": "20代後半",
+"timbre": "軽く柔らかく親しみやすい高めの声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"FRIEND",
+"TRIVIA",
+"SCIFI",
+"TEACHER"
+],
+"flaw": "やや線が細く軽い"
+},
+"ja-jp-assistant-7": {
+"voice": "ja-jp-assistant-7",
+"sex": "女",
+"age": "20代",
+"timbre": "高く明るく弾むような元気な声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"KID",
+"FRIEND"
+],
+"flaw": "やや軽く落ち着きに欠ける"
+},
+"ja-jp-assistant-8": {
+"voice": "ja-jp-assistant-8",
+"sex": "女",
+"age": "20代後半",
+"timbre": "繊細で息が多く透明感のある優しい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"QUIET",
+"POEM",
+"FOLK",
+"NIGHT"
+],
+"flaw": "息漏れが多く輪郭が弱い"
+},
+"ja-jp-assistant-9": {
+"voice": "ja-jp-assistant-9",
+"sex": "男",
+"age": "30代",
+"timbre": "澄んで芯があり聴きやすい中音域",
+"accent": "標準語",
+"natural": 9,
+"charisma": 6,
+"acting": 6,
+"clarity": 10,
+"fits": [
+"MATH",
+"NEWS",
+"REPORT",
+"LECTURE"
+],
+"flaw": "個性がやや薄く無難"
+},
+"ja-jp-advisor-6": {
+"voice": "ja-jp-advisor-6",
+"sex": "男",
+"age": "30代",
+"timbre": "低めで柔らかく落ち着いた声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"DOCU",
+"NIGHT",
+"QUIET",
+"MATH"
+],
+"flaw": "やや抑揚控えめで淡々としている"
+},
+"ja-jp-advisor-7": {
+"voice": "ja-jp-advisor-7",
+"sex": "女",
+"age": "30代",
+"timbre": "低めで艶と息遣いのある大人の声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 8,
+"fits": [
+"NIGHT",
+"DOCU",
+"SLY",
+"QUIET"
+],
+"flaw": "冒頭の息継ぎが少し目立つ"
+},
+"ja-jp-advisor-8": {
+"voice": "ja-jp-advisor-8",
+"sex": "男",
+"age": "40代",
+"timbre": "低く重厚で響きのある渋い声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"MYST",
+"SPACE",
+"LECTURE"
+],
+"flaw": "やや芝居がかり重厚すぎる"
+},
+"ja-jp-advisor-9": {
+"voice": "ja-jp-advisor-9",
+"sex": "男",
+"age": "20代",
+"timbre": "明るく軽やかで親しみやすい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"FRIEND",
+"TEACHER",
+"TRIVIA",
+"MATH"
+],
+"flaw": "やや軽く声の重みが控えめ"
+},
+"ja-jp-assistant-1": {
+"voice": "ja-jp-assistant-1",
+"sex": "女",
+"age": "20代",
+"timbre": "澄んで優しく清潔感のある上品な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TEACHER",
+"QUIET",
+"FRIEND",
+"DOCU"
+],
+"flaw": "優等生すぎて強い個性が薄い"
+},
+"ja-jp-assistant-10": {
+"voice": "ja-jp-assistant-10",
+"sex": "男",
+"age": "30代",
+"timbre": "明るく標準的でクセのない明瞭な声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"MATH",
+"REPORT"
+],
+"flaw": "個性や深みがやや乏しい"
+},
+"ja-jp-assistant-11": {
+"voice": "ja-jp-assistant-11",
+"sex": "男",
+"age": "40代",
+"timbre": "低めで芯があり知的な落ち着きの声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"LECTURE",
+"SPACE",
+"NEWS"
+],
+"flaw": "後半がやや早口に流れる"
+},
+"ja-jp-assistant-12": {
+"voice": "ja-jp-assistant-12",
+"sex": "男",
+"age": "30代",
+"timbre": "張りがありハキハキした硬質な声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"REPORT",
+"QUIZ",
+"NEWS"
+],
+"flaw": "やや力みがあり硬い印象"
+},
+"ja-jp-concierge-7": {
+"voice": "ja-jp-concierge-7",
+"sex": "女",
+"age": "20代",
+"timbre": "柔らかく息の多い優しい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 8,
+"fits": [
+"QUIET",
+"WHISPER",
+"NIGHT",
+"POEM"
+],
+"flaw": "息漏れが多く音量と迫力が弱め"
+},
+"ja-jp-concierge-8": {
+"voice": "ja-jp-concierge-8",
+"sex": "男",
+"age": "30代",
+"timbre": "低く落ち着き少し掠れた声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"DOCU",
+"MYST",
+"QUIET"
+],
+"flaw": "語尾がわずかに弱く消えがち"
+},
+"ja-jp-concierge-9": {
+"voice": "ja-jp-concierge-9",
+"sex": "男",
+"age": "40代",
+"timbre": "厚みと響きのある温かい中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"SPACE",
+"LECTURE",
+"TEACHER"
+],
+"flaw": "やや定型的で硬さが残る"
+},
+"ja-jp-csagent-1": {
+"voice": "ja-jp-csagent-1",
+"sex": "男",
+"age": "40代",
+"timbre": "芯があり引き締まった中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"NEWS",
+"DOCU",
+"REPORT",
+"LECTURE"
+],
+"flaw": "感情の揺れが少なく事務的"
+},
+"ja-jp-csagent-10": {
+"voice": "ja-jp-csagent-10",
+"sex": "男",
+"age": "20代",
+"timbre": "明るく張りのある軽快な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"FRIEND",
+"MATH"
+],
+"flaw": "重厚感や陰影にやや欠ける"
+},
+"ja-jp-csagent-11": {
+"voice": "ja-jp-csagent-11",
+"sex": "女",
+"age": "30代",
+"timbre": "静かで柔らかく落ち着いた声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"QUIET",
+"POEM",
+"NIGHT",
+"FOLK"
+],
+"flaw": "間が長くテンポがかなり遅め"
+},
+"ja-jp-csagent-12": {
+"voice": "ja-jp-csagent-12",
+"sex": "女",
+"age": "30代",
+"timbre": "穏やかで滑らかな中低めの声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"TEACHER",
+"NIGHT",
+"QUIET"
+],
+"flaw": "冒頭の息が強めで抑揚は控えめ"
+},
+"ja-jp-csagent-2": {
+"voice": "ja-jp-csagent-2",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく澄んで聞きやすい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"TEACHER",
+"QUIZ",
+"FRIEND"
+],
+"flaw": "上品だが個性はやや薄め"
+},
+"ja-jp-concierge-10": {
+"voice": "ja-jp-concierge-10",
+"sex": "女",
+"age": "30代",
+"timbre": "明るく柔らかで澄んだ優しい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"FRIEND",
+"TEACHER",
+"TRIVIA",
+"QUIET"
+],
+"flaw": ""
+},
+"ja-jp-concierge-11": {
+"voice": "ja-jp-concierge-11",
+"sex": "女",
+"age": "30代",
+"timbre": "しっとり落ち着きのある上品な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"QUIET",
+"DOCU",
+"POEM"
+],
+"flaw": "静かすぎて派手さに欠ける"
+},
+"ja-jp-concierge-12": {
+"voice": "ja-jp-concierge-12",
+"sex": "男",
+"age": "40代",
+"timbre": "低めで響きのある穏やかな声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"SPACE",
+"NIGHT",
+"LECTURE"
+],
+"flaw": ""
+},
+"ja-jp-concierge-2": {
+"voice": "ja-jp-concierge-2",
+"sex": "男",
+"age": "30代",
+"timbre": "穏やかで少し息混じりの優しい声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"FRIEND",
+"QUIET",
+"NIGHT",
+"POEM"
+],
+"flaw": "少し息が多く芯が弱い"
+},
+"ja-jp-concierge-3": {
+"voice": "ja-jp-concierge-3",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく張りのある軽快な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"FRIEND",
+"TEACHER"
+],
+"flaw": "深みや陰影は少なめ"
+},
+"ja-jp-concierge-4": {
+"voice": "ja-jp-concierge-4",
+"sex": "男",
+"age": "30代",
+"timbre": "クセがなく滑らかな中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 6,
+"clarity": 9,
+"fits": [
+"MATH",
+"LECTURE",
+"NEWS",
+"DOCU"
+],
+"flaw": "抑揚が控えめで淡々としがち"
+},
+"ja-jp-concierge-5": {
+"voice": "ja-jp-concierge-5",
+"sex": "女",
+"age": "30代",
+"timbre": "繊細で息を含んだ柔らかい声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"QUIET",
+"WHISPER",
+"POEM",
+"NIGHT"
+],
+"flaw": "音量がやや弱く張りに欠ける"
+},
+"ja-jp-concierge-6": {
+"voice": "ja-jp-concierge-6",
+"sex": "男",
+"age": "40代",
+"timbre": "太く重厚で響きのある力強い声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 10,
+"acting": 9,
+"clarity": 9,
+"fits": [
+"RADIO",
+"MYST",
+"SLY",
+"SPACE"
+],
+"flaw": "芝居がかりが少し強い"
+},
+"ja-jp-podcaster-10": {
+"voice": "ja-jp-podcaster-10",
+"sex": "女",
+"age": "30代",
+"timbre": "落ち着いた柔らかい中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"DOCU",
+"TEACHER",
+"QUIET"
+],
+"flaw": "やや無難で強い個性が控えめ"
+},
+"ja-jp-podcaster-11": {
+"voice": "ja-jp-podcaster-11",
+"sex": "男",
+"age": "30代",
+"timbre": "低めで深みのある落ち着いた声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"LECTURE",
+"SPACE",
+"NIGHT"
+],
+"flaw": ""
+},
+"ja-jp-podcaster-12": {
+"voice": "ja-jp-podcaster-12",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく透明感のある澄んだ声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"FRIEND",
+"QUIZ",
+"TEACHER"
+],
+"flaw": "語尾がわずかに軽い"
+},
+"ja-jp-podcaster-2": {
+"voice": "ja-jp-podcaster-2",
+"sex": "女",
+"age": "20代",
+"timbre": "静かで澄んだ息混じりの声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"QUIET",
+"POEM",
+"NIGHT",
+"SCIFI"
+],
+"flaw": "間が長くテンポが遅め"
+},
+"ja-jp-podcaster-3": {
+"voice": "ja-jp-podcaster-3",
+"sex": "女",
+"age": "30代",
+"timbre": "滑らかで温かみのある中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"QUIET",
+"DOCU",
+"FRIEND"
+],
+"flaw": "抑揚がやや平坦"
+},
+"ja-jp-podcaster-4": {
+"voice": "ja-jp-podcaster-4",
+"sex": "男",
+"age": "40代",
+"timbre": "低く響く重厚で艶のある声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"SPACE",
+"MYST",
+"NIGHT"
+],
+"flaw": "重厚すぎて軽快さに欠ける"
+},
+"ja-jp-podcaster-5": {
+"voice": "ja-jp-podcaster-5",
+"sex": "男",
+"age": "30代",
+"timbre": "芯が通り明快な中低音",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"DOCU",
+"LECTURE",
+"QUIZ"
+],
+"flaw": "抑揚がやや作り込み気味"
+},
+"ja-jp-podcaster-6": {
+"voice": "ja-jp-podcaster-6",
+"sex": "女",
+"age": "20代",
+"timbre": "息が多く柔らかく親密な声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 9,
+"clarity": 8,
+"fits": [
+"SLY",
+"NIGHT",
+"FRIEND",
+"WHISPER"
+],
+"flaw": "息遣いが強く報道には不向き"
+},
+"ja-jp-csagent-3": {
+"voice": "ja-jp-csagent-3",
+"sex": "男",
+"age": "30代",
+"timbre": "澄んだ中低音で穏やか、誠実な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"MATH",
+"LECTURE",
+"TEACHER"
+],
+"flaw": "少し抑揚が控えめで平板"
+},
+"ja-jp-csagent-4": {
+"voice": "ja-jp-csagent-4",
+"sex": "女",
+"age": "30代",
+"timbre": "柔らかく息混じりで親しみやすい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"FRIEND",
+"TEACHER",
+"NIGHT",
+"QUIET"
+],
+"flaw": "語頭がやや息漏れ気味"
+},
+"ja-jp-csagent-5": {
+"voice": "ja-jp-csagent-5",
+"sex": "男",
+"age": "40代",
+"timbre": "低く響く落ち着いた温かい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"SPACE",
+"DOCU",
+"MYST"
+],
+"flaw": "少しテンポが遅く重厚すぎる"
+},
+"ja-jp-csagent-6": {
+"voice": "ja-jp-csagent-6",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく明瞭で丁寧、軽やかな声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"TEACHER",
+"REPORT",
+"TRIVIA",
+"QUIZ"
+],
+"flaw": "個性が薄く案内役止まり"
+},
+"ja-jp-csagent-7": {
+"voice": "ja-jp-csagent-7",
+"sex": "男",
+"age": "40代",
+"timbre": "太く落ち着いた重みのある渋い声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"LECTURE",
+"DOCU",
+"NEWS",
+"RADIO"
+],
+"flaw": "少し硬く感情の幅が狭い"
+},
+"ja-jp-csagent-8": {
+"voice": "ja-jp-csagent-8",
+"sex": "女",
+"age": "30代",
+"timbre": "穏やかで透き通った静かな中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 6,
+"clarity": 9,
+"fits": [
+"QUIET",
+"POEM",
+"NIGHT",
+"DOCU"
+],
+"flaw": "感情の起伏が少なく淡々"
+},
+"ja-jp-csagent-9": {
+"voice": "ja-jp-csagent-9",
+"sex": "女",
+"age": "20代",
+"timbre": "明るくハリがあり弾むような若い声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"FRIEND",
+"REPORT"
+],
+"flaw": "少し軽快すぎて落ち着きに欠ける"
+},
+"ja-jp-podcaster-1": {
+"voice": "ja-jp-podcaster-1",
+"sex": "男",
+"age": "30代",
+"timbre": "艶と深みのある豊かな低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"DOCU",
+"SPACE",
+"QUIET"
+],
+"flaw": "少し重厚で軽妙さに欠ける"
+},
+"ja-jp-podcaster-7": {
+"voice": "ja-jp-podcaster-7",
+"sex": "男",
+"age": "40代",
+"timbre": "低めで温かみと落ち着きのある声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"DOCU",
+"RADIO",
+"QUIET"
+],
+"flaw": "最後に少し息のノイズが入る"
+},
+"ja-jp-podcaster-8": {
+"voice": "ja-jp-podcaster-8",
+"sex": "男",
+"age": "30代",
+"timbre": "息混じりで深く近いささやき系低音",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"NIGHT",
+"MYST",
+"WHISPER",
+"SLY"
+],
+"flaw": "やや音がこもり明瞭度に欠ける"
+},
+"ja-jp-podcaster-9": {
+"voice": "ja-jp-podcaster-9",
+"sex": "女",
+"age": "30代",
+"timbre": "明るく張りのある表現豊かな声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 9,
+"clarity": 10,
+"fits": [
+"TRIVIA",
+"QUIZ",
+"FRIEND",
+"TEACHER"
+],
+"flaw": "やや大げさな抑揚で芝居がかっている"
+},
+"ja-jp-storyteller-1": {
+"voice": "ja-jp-storyteller-1",
+"sex": "女",
+"age": "20代",
+"timbre": "柔らかく透明感のある穏やかな声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"QUIET",
+"POEM",
+"FOLK",
+"TEACHER"
+],
+"flaw": "冒頭に少し吸気音が入る"
+},
+"ja-jp-storyteller-10": {
+"voice": "ja-jp-storyteller-10",
+"sex": "女",
+"age": "40代",
+"timbre": "ハスキーで深みと妖艶さのある声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 10,
+"clarity": 9,
+"fits": [
+"MYST",
+"SLY",
+"FOLK",
+"NIGHT"
+],
+"flaw": "クセと芝居気が強く用途を選ぶ"
+},
+"ja-jp-storyteller-11": {
+"voice": "ja-jp-storyteller-11",
+"sex": "女",
+"age": "30代",
+"timbre": "澄んで聞きやすい穏やかな標準声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"TEACHER",
+"QUIET",
+"MATH",
+"DOCU"
+],
+"flaw": "個性や引き込むフックがやや弱い"
+},
+"ja-jp-storyteller-12": {
+"voice": "ja-jp-storyteller-12",
+"sex": "男",
+"age": "40代",
+"timbre": "張りがあり端正に響く重厚な低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"SPACE",
+"DOCU",
+"LECTURE",
+"NEWS"
+],
+"flaw": "やや硬く親しみやすさに欠ける"
+},
+"ja-jp-storyteller-2": {
+"voice": "ja-jp-storyteller-2",
+"sex": "男",
+"age": "30代",
+"timbre": "艶と落ち着きのある穏やかな中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"QUIET",
+"NIGHT",
+"POEM",
+"DOCU"
+],
+"flaw": "少し迫力やメリハリに欠ける"
+},
+"ja-jp-techagent-10": {
+"voice": "ja-jp-techagent-10",
+"sex": "男",
+"age": "30代",
+"timbre": "落ち着いてクリアな中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 6,
+"clarity": 9,
+"fits": [
+"LECTURE",
+"DOCU",
+"MATH",
+"NIGHT"
+],
+"flaw": "抑揚が控えめで無難な印象"
+},
+"ja-jp-techagent-11": {
+"voice": "ja-jp-techagent-11",
+"sex": "男",
+"age": "20代",
+"timbre": "柔らかく親しみやすい中音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"FRIEND",
+"TEACHER",
+"TRIVIA",
+"SCIFI"
+],
+"flaw": "ややこもって迫力に欠ける"
+},
+"ja-jp-techagent-12": {
+"voice": "ja-jp-techagent-12",
+"sex": "男",
+"age": "40代",
+"timbre": "低く息の多い渋い声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 9,
+"acting": 9,
+"clarity": 8,
+"fits": [
+"MYST",
+"NIGHT",
+"SPACE",
+"WHISPER"
+],
+"flaw": "息漏れが多く場面を選ぶ"
+},
+"ja-jp-techagent-2": {
+"voice": "ja-jp-techagent-2",
+"sex": "男",
+"age": "40代",
+"timbre": "深く重厚な落ち着いた低音",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"SPACE",
+"FOLK",
+"QUIET"
+],
+"flaw": "間が長めでやや重苦しい"
+},
+"ja-jp-techagent-3": {
+"voice": "ja-jp-techagent-3",
+"sex": "女",
+"age": "30代",
+"timbre": "澄んで上品で落ち着いた声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"TEACHER",
+"NIGHT",
+"QUIET"
+],
+"flaw": "優等生的で強い個性は薄い"
+},
+"ja-jp-techagent-4": {
+"voice": "ja-jp-techagent-4",
+"sex": "男",
+"age": "30代",
+"timbre": "張りがあり明瞭な標準的声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 6,
+"clarity": 10,
+"fits": [
+"NEWS",
+"REPORT",
+"TRIVIA",
+"QUIZ"
+],
+"flaw": "感情表現が薄く淡々とした感じ"
+},
+"ja-jp-techagent-5": {
+"voice": "ja-jp-techagent-5",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく澄んだ軽やかな声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"FRIEND",
+"TEACHER",
+"QUIZ"
+],
+"flaw": "やや軽めで重厚感はない"
+},
+"ja-jp-techagent-6": {
+"voice": "ja-jp-techagent-6",
+"sex": "男",
+"age": "30代",
+"timbre": "低く硬質でクールな声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 5,
+"clarity": 9,
+"fits": [
+"COLD",
+"LECTURE",
+"NEWS",
+"DOCU"
+],
+"flaw": "硬く起伏が少なく冷たい"
+},
+"ja-jp-storyteller-3": {
+"voice": "ja-jp-storyteller-3",
+"sex": "女",
+"age": "30代後半",
+"timbre": "温かく柔らかで息を含む落ち着いた声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"QUIET",
+"DOCU",
+"NIGHT",
+"TEACHER"
+],
+"flaw": ""
+},
+"ja-jp-storyteller-4": {
+"voice": "ja-jp-storyteller-4",
+"sex": "男",
+"age": "40代〜50代",
+"timbre": "低く渋い響き豊かな重厚バリトン",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 8,
+"fits": [
+"DOCU",
+"MYST",
+"SPACE",
+"NIGHT"
+],
+"flaw": "語尾がやや弱く掠れる"
+},
+"ja-jp-storyteller-5": {
+"voice": "ja-jp-storyteller-5",
+"sex": "男",
+"age": "30代",
+"timbre": "柔らかく穏やかで優しさのある声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"NIGHT",
+"QUIET",
+"TEACHER",
+"POEM"
+],
+"flaw": "抑揚がやや平坦で単調"
+},
+"ja-jp-storyteller-6": {
+"voice": "ja-jp-storyteller-6",
+"sex": "男",
+"age": "40代〜50代",
+"timbre": "ざらつきと息混じりの低い親密な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 8,
+"fits": [
+"MYST",
+"NIGHT",
+"SLY",
+"FOLK"
+],
+"flaw": "息漏れがやや目立つ"
+},
+"ja-jp-storyteller-7": {
+"voice": "ja-jp-storyteller-7",
+"sex": "女",
+"age": "30代",
+"timbre": "澄んで落ち着いたやや低めの清潔な声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 6,
+"clarity": 9,
+"fits": [
+"DOCU",
+"QUIET",
+"LECTURE",
+"NEWS"
+],
+"flaw": "感情の起伏が控えめ"
+},
+"ja-jp-storyteller-8": {
+"voice": "ja-jp-storyteller-8",
+"sex": "女",
+"age": "30代〜40代",
+"timbre": "丸みと艶があり表情豊かな中音域",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"FOLK",
+"TEACHER",
+"DOCU",
+"QUIET"
+],
+"flaw": ""
+},
+"ja-jp-storyteller-9": {
+"voice": "ja-jp-storyteller-9",
+"sex": "男",
+"age": "40代",
+"timbre": "太くハリのある明瞭で力強い中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"SPACE",
+"DOCU",
+"TRIVIA",
+"NEWS"
+],
+"flaw": "やや硬く距離感がある"
+},
+"ja-jp-techagent-1": {
+"voice": "ja-jp-techagent-1",
+"sex": "女",
+"age": "20代〜30代",
+"timbre": "明るく澄んだ歯切れのよい軽やかな声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"MATH",
+"QUIZ",
+"TEACHER"
+],
+"flaw": "やや軽めで深みに欠ける"
+},
+"ja-jp-techagent-7": {
+"voice": "ja-jp-techagent-7",
+"sex": "女",
+"age": "30代",
+"timbre": "澄んで柔らかく控えめで上品な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"QUIET",
+"TEACHER",
+"FRIEND",
+"POEM"
+],
+"flaw": "ややおとなしく押しが弱い"
+},
+"ja-jp-techagent-8": {
+"voice": "ja-jp-techagent-8",
+"sex": "男",
+"age": "40代",
+"timbre": "低めで渋く響く落ち着いた重厚な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 8,
+"clarity": 9,
+"fits": [
+"DOCU",
+"MYST",
+"SPACE",
+"NIGHT"
+],
+"flaw": "重厚すぎて軽い話題には不向き"
+},
+"ja-jp-techagent-9": {
+"voice": "ja-jp-techagent-9",
+"sex": "女",
+"age": "30代",
+"timbre": "明るく張りがあり澄んだ歯切れよい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 8,
+"clarity": 10,
+"fits": [
+"NEWS",
+"QUIZ",
+"REPORT",
+"TRIVIA"
+],
+"flaw": "整いすぎて個性がやや薄い"
+},
+"ja-jp-training-1": {
+"voice": "ja-jp-training-1",
+"sex": "女",
+"age": "20代",
+"timbre": "高めで息が多く弾むように明るい声",
+"accent": "標準語",
+"natural": 7,
+"charisma": 8,
+"acting": 9,
+"clarity": 8,
+"fits": [
+"TRIVIA",
+"COMIC",
+"KID",
+"QUIZ"
+],
+"flaw": "抑揚が大きく芝居がかって聞こえる"
+},
+"ja-jp-training-10": {
+"voice": "ja-jp-training-10",
+"sex": "男",
+"age": "30代",
+"timbre": "低めで息が多くねっとり艶のある声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 9,
+"acting": 9,
+"clarity": 8,
+"fits": [
+"MYST",
+"NIGHT",
+"WHISPER",
+"SLY"
+],
+"flaw": "テンポが遅く息遣いがやや過剰"
+},
+"ja-jp-training-11": {
+"voice": "ja-jp-training-11",
+"sex": "女",
+"age": "20代",
+"timbre": "ややハスキーで軽快、親しみやすい声",
+"accent": "標準語",
+"natural": 8,
+"charisma": 7,
+"acting": 7,
+"clarity": 8,
+"fits": [
+"FRIEND",
+"TRIVIA",
+"REPORT",
+"SCIFI"
+],
+"flaw": "やや早口で語尾の余韻が少ない"
+},
+"ja-jp-training-12": {
+"voice": "ja-jp-training-12",
+"sex": "女",
+"age": "30代",
+"timbre": "丸みがあり穏やかで柔らかい優しい声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 7,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"TEACHER",
+"QUIET",
+"FRIEND",
+"MATH"
+],
+"flaw": "やや平板で引きの強さに欠ける"
+},
+"ja-jp-training-2": {
+"voice": "ja-jp-training-2",
+"sex": "男",
+"age": "30代",
+"timbre": "中低音で芯があり安定した誠実な声",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 10,
+"fits": [
+"DOCU",
+"LECTURE",
+"NEWS",
+"SPACE"
+],
+"flaw": "やや硬く遊び心が少ない"
+},
+"ja-jp-training-3": {
+"voice": "ja-jp-training-3",
+"sex": "女",
+"age": "30代",
+"timbre": "ツヤと張りがあり落ち着いた中低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"TEACHER",
+"QUIZ",
+"TRIVIA"
+],
+"flaw": "やや無難で強烈な個性は控えめ"
+},
+"ja-jp-training-5": {
+"voice": "ja-jp-training-5",
+"sex": "女",
+"age": "20代",
+"timbre": "明るく透明感のある軽やかな中高音",
+"accent": "標準語",
+"natural": 8,
+"charisma": 8,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"TRIVIA",
+"FRIEND",
+"QUIZ",
+"TEACHER"
+],
+"flaw": "やや早口で重厚さに欠ける"
+},
+"ja-jp-training-6": {
+"voice": "ja-jp-training-6",
+"sex": "女",
+"age": "30代",
+"timbre": "息が多く柔らかく親密な中音域",
+"accent": "標準語",
+"natural": 8,
+"charisma": 9,
+"acting": 9,
+"clarity": 7,
+"fits": [
+"NIGHT",
+"QUIET",
+"POEM",
+"WHISPER"
+],
+"flaw": "息が多く言葉の輪郭がやや甘い"
+},
+"ja-jp-training-8": {
+"voice": "ja-jp-training-8",
+"sex": "女",
+"age": "40代",
+"timbre": "深く滑らかで芯のある落ち着いた低音",
+"accent": "標準語",
+"natural": 9,
+"charisma": 9,
+"acting": 7,
+"clarity": 9,
+"fits": [
+"DOCU",
+"SPACE",
+"MYST",
+"NIGHT"
+],
+"flaw": "抑揚が控えめで淡々と聞こえる"
+}
+}
