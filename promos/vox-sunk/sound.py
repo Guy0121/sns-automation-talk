@@ -19,14 +19,25 @@ PLAN = {
 }
 
 
+# 語りに被って声より大きかった効果音（check.py の指摘、2026-12-25）を、その区間だけ下げる：(始, 終, 倍率)
+VOICE_CLEAR = [(.40, .78, .16), (3.1, 3.32, .22), (4.82, 5.12, .14), (17.28, 17.57, .22), (23.0, 23.27, .08), (26.5, 26.77, .25), (27.0, 27.27, .4), (27.65, 28.75, .10), (29.0, 29.55, .5), (29.55, 29.88, .2)]
+
+
+def clear_voice(events):
+    for e in events:
+        for a, b, g in VOICE_CLEAR:
+            if a <= e["t"] <= b and not e.get("_c"): e["gain"] = e.get("gain", 1) * g; e["_c"] = 1
+
+
 def music(m, events):
+    clear_voice(events)
     return E.score(m, events, PLAN)
 
 
 SFX = dict(E.SFX)            # 56 recipes (E.SFX_DOC) + the 39 built into audio.py (E.BUILTIN_SFX)
 GAIN = dict(E.GAIN)
 MIX = dict(E.MIX)            # {"music": .55, "sfx": .58, "duck_db": -10}
-MIX.update({"music": .55, "sfx": 1.15})   # sfx lifted: the bus is normalised to its own peak, see GAIN below
+MIX.update({"music": .55, "sfx": .85})   # sfx lifted: the bus is normalised to its own peak, see GAIN below
 
 # film-only SFX: a function ev -> mono or stereo numpy array at 48 kHz (or (array, preroll_s)); give it a GAIN. Helpers from audio.py:
 # from audio import *   (noise, lpf, hpf, bpf, partials, bells, glock, osc_saw, pan2, put, SR, hz ...)
