@@ -1,5 +1,5 @@
 """出来た音を、音を聞ける Gemini に講評させる依頼（gemini_voice_lab.py の listen）。python3 audio/review_req.py <request_id> > voice/req-….json
-型ごとに A/B/C と前の版（previews/ の音。オーナーが『低い』と言った版。P01 だけは好評）を、どれがどれか分からない名前で並べる。答えは audio/review-key.json"""
+型ごとに A/B/C と前の版（previews/ の音。オーナーが『低い』と言った版。P01 だけは好評）を、どれがどれか分からない名前で並べる。答えは audio/review-key.json。先に BED=1 python3 variants.py mix all で声なしの音を作る"""
 import sys, json, random, subprocess, zlib
 from pathlib import Path
 H = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(H))
@@ -7,7 +7,7 @@ from narr.cast import CAST
 from narr.films import FILMS
 rid = sys.argv[1]; D = H / "voice" / rid / "in"; D.mkdir(parents=True, exist_ok=True); key, items = {}, []
 for f in CAST:
-    L = [("old", H / "previews" / f"{f}.mp4")] + [(v, H / "build" / f"{f}-{v}" / "mix.wav") for v in "ABC"]; random.Random(zlib.crc32((rid + f).encode())).shuffle(L); files = []; w = {}
+    L = [("old", H / "previews" / f"{f}.mp4")] + [(v, H / "build" / f"{f}-{v}" / "bed.wav") for v in "ABC"]; random.Random(zlib.crc32((rid + f).encode())).shuffle(L); files = []; w = {}
     for n, (v, p) in zip("wxyz", L):
         o = D / f"{f}_{n}.mp3"; subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(p), "-vn", "-ac", "2", "-ar", "44100", "-b:a", "112k", "-map_metadata", "-1", str(o)], check=True); files.append(str(o.relative_to(H.parents[2]))); w[n] = v
     key[f] = w; story = "".join(l[1] for l in FILMS[f]["lines"])

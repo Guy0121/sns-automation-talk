@@ -34,12 +34,14 @@ def score(film):
 
 def mix(film, v, stems=False):
     import engine as e, ears
-    s = spec(film, v); b = HERE / "build" / f"{film}-{v}"; m = e.Mix(s); getattr(score(film), v)(m); vo = sf.read(b / "voice.wav")[0] if not s["provisional"] else None; o = getattr(m, "master", {})
+    s = spec(film, v); b = HERE / "build" / f"{film}-{v}"; m = e.Mix(s); getattr(score(film), v)(m); bed = __import__("os").environ.get("BED"); vo = sf.read(b / "voice.wav")[0] if not s["provisional"] and not bed else None; o = getattr(m, "master", {})
     ghost = vo is None and __import__("os").environ.get("GHOST")
     if ghost:                                              # 声が無い間の試し：公開済みの別の語りを同じ時刻に置き、声との釣り合いだけを見る（mix.wav は書かない）
         g, sr = sf.read(HERE.parents[1] / "vox-sunk" / "narration" / "narration.wav"); vo = np.zeros(m.L); q = 5.3
         for p in s["phrases"]: n = int((p["t1"] - p["t0"]) * sr); i = int(p["t0"] * sr); vo[i:i + n] = g[int(q * sr):int(q * sr) + n]; q += 3.1
-    x, st = m.render(vo, voice_fx=CAST[film][v]["fx"], **o); ghost or sf.write(b / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["ears"] = None if ghost else ears.score((x, 48000)); r["var"] = f"{film}-{v}" + ("(ghost)" if ghost else "")
+    x, st = m.render(vo, voice_fx=CAST[film][v]["fx"], **o); 
+    if bed: sf.write(b / "bed.wav", x, 48000, subtype="PCM_16"); print(film, v, "bed"); return        # BED=1：声なしの曲と効果音だけ（聞き比べ用）。mix.wav は触らない
+    ghost or sf.write(b / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["ears"] = None if ghost else ears.score((x, 48000)); r["var"] = f"{film}-{v}" + ("(ghost)" if ghost else "")
     if stems or __import__("os").environ.get("STEMS"):
         for k, y in st.items(): sf.write(b / f"stem_{k}.wav", y[: m.N], 48000)
     r["stems_LUFS"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if np.abs(y).max() > 1e-5}
