@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 4919.0,
+ "reserved_audio_seconds": 5456.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -2824,446 +2824,483 @@
   {
    "request_id": "takes--P01-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "d99da542eaeb3335f2ed0d52811018eaae9b3fbf6c22c8e20dd2016fbbf8cad5",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "c0be0973892fb3e808e2f08a011adb49333526e61dcb775d82dbc457bc0d075c",
+   "reserved_audio_seconds": 17,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-advisor-7"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 16.78
   },
   {
    "request_id": "takes--P02-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "54aa9117fb424c4d0c1adfa4a3d084a66c22731b6266e91181cbe94e77c97f4f",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "f1aa6d85ec2e26a30461effdb2414d461e5980787294b7f2f9183caedf32aa37",
+   "reserved_audio_seconds": 14,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-concierge-1"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 13.56
   },
   {
    "request_id": "takes--P02-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "655386b73dbabb536d9b70b7a3029e61212c1f1edd3d7927bf5ae41e6bf5f68a",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "18bd11008ebd6e1cd3e2ede47a85dad0e2ce910928d69a70be115f69db0f8240",
+   "reserved_audio_seconds": 21,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-storyteller-10"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 20.58
   },
   {
    "request_id": "takes--P02-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "dd5c0a406b65d9715e98569fa4964421e1d083cd9a6fee33922409df3d56ea2e",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "f57d8ae7132af0ddfe7e9baebf9469106727b40be18e3bc89621469ecf0c7401",
+   "reserved_audio_seconds": 15,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-podcaster-9"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 14.06
   },
   {
    "request_id": "takes--P03-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "af9224d243d299f6035ac572a60db5b2e51043bc98ae281ce4468e65e4af6ee0",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "b4e68f9fff12085579d9945bc8a54a3ae63674bfca0e30421332e77373be0cad",
+   "reserved_audio_seconds": 18,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-storyteller-4"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 17.73
   },
   {
    "request_id": "takes--P03-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "a3c5ac5ca1527cd594c3bafa4864a3d0e0fc3cfad7e47cc462637839e95b8a0d",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "184251b4b81b435e2fa0cdb2aceb853ae8d7a956fcee22661bc24549cd548689",
+   "reserved_audio_seconds": 17,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-techagent-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 16.08
   },
   {
    "request_id": "takes--P03-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "4389376ecc01dc41ffe212e0cd3062a75b4b239951cf30f5e80899afc902d18b",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "eef10397c4b1f5347c09a78b04fcc9aa0351bc863ac3acc2dcd9413f0871e6b2",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-techagent-6"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.44
   },
   {
    "request_id": "takes--P04-honne-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "e4bfc84071243488c39b34d4c49fe39090de82362044ccec08f296088881364b",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "9f128c779c85d0c4b970635dc64a44d9c62d03223527484e2cd40c71d30ff03e",
+   "reserved_audio_seconds": 19,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-training-1"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 18.98
   },
   {
    "request_id": "takes--P04-honne-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "bea815b8fe5529252dd8d02a7493fc13fc8f98be63810486e474838688358cc4",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "555b1ad340c90567b9e4eb5c56b7c4b1ed45e9431d58fff78bd156c421181fd9",
+   "reserved_audio_seconds": 24,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-techagent-4"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 23.31
   },
   {
    "request_id": "takes--P04-honne-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "6e29cf4f75774959cea788b22ba9a2cfdcac751d9467d718518bfe6339d9c8e2",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "d9a3a3e88d66218a1d74b5a207efc07ae4b0213cd7c658fded5e55bccac1a873",
+   "reserved_audio_seconds": 18,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-podcaster-6"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 17.56
   },
   {
    "request_id": "takes--R10-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "3cb2d918633ca1f8325599610ea51bc4bf4694a48d24ba5fa7fcfdf75edb4ad2",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "5194c21cbc8cc0a17d0aa3c498390f34eb7f2a91eae2ff483d6a8227fff2a8db",
+   "reserved_audio_seconds": 13,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-advisor-10"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 12.27
   },
   {
    "request_id": "takes--R10-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "95512c3baac59b017b744e490e8a973f25991d95c91fb83cda568da7a92069ab",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "42680f5d27722d4e73a05e57d3ba4b93dfdfb0cf915476db882d8c17fb3795a5",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-concierge-7"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.66
   },
   {
    "request_id": "takes--R10-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "477606714c4f88e1156aebeac626c46397068bdda189fa2847d5bf48b0b1a748",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "47bfb33cf938dcece6339187a963d3e1857003a6f2b4755cfbe680a1d3c2f03a",
+   "reserved_audio_seconds": 11,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-advisor-5"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 10.93
   },
   {
    "request_id": "takes--R02-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "c6c4de20aa6a64f6eea65acbddf4fa78b88177f60948bfefce5ccdf332f2148f",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "cccb1dfd2a4b0395dc69f6313461bbd1928cccd1beb5876f5422113a82124e6c",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-csagent-9"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.53
   },
   {
    "request_id": "takes--R02-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "4979ce3e570a06c3b1de47ffe0924688343d12cdd86a698cfc618f6209c71805",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "a98c79eba8048bd1d50b67b68d16e70434f62ee263e0a20c97c8e59cb50a6949",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-training-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.31
   },
   {
    "request_id": "takes--R02-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "c257e3e6c2caebe7f4f6b9f56f3d0344ab2a3585b30fea9a9ee78863342e6985",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "0c712fae2928f86521e82017ba45df5c76716a28feb8d1ac021fb80b86328620",
+   "reserved_audio_seconds": 10,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-assistant-9"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 9.48
   },
   {
    "request_id": "takes--R03-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "23a2c9902087d256b17c4f38fcd193b3cc0bb24062ca799455fa191db58d343e",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "820a243332b5038d0f546c7264a7be5b2c948c3beb4fe4d5e544181356af0404",
+   "reserved_audio_seconds": 17,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-commercial-3"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 16.61
   },
   {
    "request_id": "takes--R03-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "5721d23a7c2c32fc27f6fbcc7e49fce1f000f3be894af452c4d42b04f6ea08f9",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "2e503c1b1cc7c272d1972606cc5be4cf241d5bd3845c76756afe790ebd2a9d0c",
+   "reserved_audio_seconds": 14,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-podcaster-1"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 13.9
   },
   {
    "request_id": "takes--R03-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "9a57156be75d47752da1dbd708605474e5e14e4f2aaec0d2d668353dc03d81f3",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "f2caa55c6376a8299838c0da529b63184e6d241d353d38b0cb972e02d8085752",
+   "reserved_audio_seconds": 14,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-training-6"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 13.6
   },
   {
    "request_id": "takes--R04-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "1af8907ff5cc622c5069bc5877f8644392b9555012cd50ae8ad7bc0a8c1991ca",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "95217cac37c0da1eeb6091b7af1ad7e71fb155a1342718280b3610df70a6b249",
+   "reserved_audio_seconds": 15,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-techagent-10"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 14.49
   },
   {
    "request_id": "takes--R04-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "5e578b422caa453f1db6b30533b15cc19ba50683dda01c6fd81ed90606915637",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "df206126c3e0f28abdc184082d8bee3686f7c5334108d25a1ee9af8cd483ffe5",
+   "reserved_audio_seconds": 15,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-assistant-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 14.58
   },
   {
    "request_id": "takes--R04-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "08c192adf697e12de7a16a45be2fe747202a197bd513e7c14646d17e659afe59",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "af9001df13c9fdf5082b53278c99de6483db0d2e642c7213fa98b8a548c21a0f",
+   "reserved_audio_seconds": 18,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-storyteller-8"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 17.74
   },
   {
    "request_id": "takes--R05-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "2ef0ef95f95f7b54623ed0d6bc8b506ae7a7ffde5abe8f7bb16f8f651be70878",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "5bce3ec91813864bbf72822fdd4021ba7790a8c5aeb50ea7a9e7dc3f019051b5",
+   "reserved_audio_seconds": 16,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-commercial-5"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 15.9
   },
   {
    "request_id": "takes--R05-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "de7f1192a5d83bbf36b70ffa17ac7c6b3a2baa3a7c91b5c404a3eb2db2a923ff",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "88ccc4ea1c6670109aeb1eb6d9c6fac9c210bf11ba96b6b716ff707d9aa1718a",
+   "reserved_audio_seconds": 13,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-training-5"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 12.18
   },
   {
    "request_id": "takes--R05-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "6f206ec04accf3d3991fba3c24572c16dccc94fdf5dbfa67b2bc967d1c312c4d",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "95342d65dcfc441f2b4cf34f6726978a9928ae044ec512935ef2d505ef6f98e1",
+   "reserved_audio_seconds": 21,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-concierge-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 20.42
   },
   {
    "request_id": "takes--R06-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "3f00eaddd65d90b0ff277b302fab5328c2ba6d3e83b6d20509d271176a166a92",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "bf3fb353f3d4f827b09cae01ccd89493d179a63e94488a6752413b887ea08d8d",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-csagent-4"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.39
   },
   {
    "request_id": "takes--R06-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "5e0f8808dafb2e439685eddf799ca9cb74d0ffe3f1ec9e8fa261e92c16cb23cc",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "a44bac4134e21cd44ba84dfd41332c95d89a4ce3949ca9aed75d19271fbf56a4",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-csagent-8"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.62
   },
   {
    "request_id": "takes--R06-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "9560c6ca2408a6b3c086b3b749b347a7dfb08c17fc93d79c196877e0390f231a",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "52e6d913f02b8446da0881639444935d060b275cb04bec3f593ed9e7ccf5f383",
+   "reserved_audio_seconds": 10,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-assistant-7"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 9.93
   },
   {
    "request_id": "takes--R08-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "abf7bd4f43f5736adbe5a43376440aa746ae26f50ef2e66004aca364a265e499",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "aa9f2cdaac26d0640497b35a7119eb0bed386841ce5e7c3f3dd8287b5d2e0529",
+   "reserved_audio_seconds": 15,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-storyteller-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 14.88
   },
   {
    "request_id": "takes--R08-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "fdba1eb3f75b2d10a5c63f101263c212f7dd6156a5d8ff3475f7a0ea7bfa723d",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "0c38c4c61af97386e3a9efd881e02df9d34c89cecdbbc5be7313f8ef80a0a7af",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-podcaster-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.47
   },
   {
    "request_id": "takes--R08-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "9a52277d39a5895b8ddfe6485ae10be400e2a0a5ffde58d2b20b783796fc67be",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "972d0c21b0fe0c66d3b60d1cf64e0d8104bb4c8721bf489e8622a8ffd2555839",
+   "reserved_audio_seconds": 14,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-assistant-6"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 13.09
   },
   {
    "request_id": "takes--R09-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "1baa26550419f0b067d786bafdb864aa54065f63ed6d0a8a38551a42787b4fc0",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "4d14685611f34fe45d4eaa9609b884c6fbf6ca9d032f3f32a5867b3a1a06355d",
+   "reserved_audio_seconds": 12,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-csagent-1"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 11.16
   },
   {
    "request_id": "takes--R09-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "ddc786ee5debc12fac69e5b91014e21099486ba2e6bdd19246b1d6f9fb496e84",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "3e345c09e6fc04f29d3e7b1a24b3bdc9afd5dfa7b49e4b6b77bc52b7556059da",
+   "reserved_audio_seconds": 10,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-training-11"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 9.54
   },
   {
    "request_id": "takes--R09-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "1287916a814ff8dd0d8b1dc7537fea51f922a51748ab6fd564c8e2a686d37667",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "83966135225006ced65c09ffc0d4918cb32857fbdf963a7265b030e113a9187c",
+   "reserved_audio_seconds": 17,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-advisor-2"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 16.43
   },
   {
    "request_id": "takes--A05-queue-A",
    "run_key": "voicelab:takes",
-   "request_sha256": "c23ff61cd6ebac9a5576555d5aa35ad2522947c1c9ff5af2979e7c46d8098633",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "c634b5c65c8f2fbbace865baed39069cbf3a5513bc1c82d3f91368efe9d57355",
+   "reserved_audio_seconds": 11,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-advisor-12"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 10.07
   },
   {
    "request_id": "takes--A05-queue-B",
    "run_key": "voicelab:takes",
-   "request_sha256": "93827b2a30878a8c2b994737c6de91f1b5d779cb5eda8a7bb913fd6145be9c0a",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "791aee3f8d38f4e5558ead7e64b112abe2f8ff7e56a2f0d2ee55b63049acced1",
+   "reserved_audio_seconds": 14,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-concierge-5"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 13.17
   },
   {
    "request_id": "takes--A05-queue-C",
    "run_key": "voicelab:takes",
-   "request_sha256": "eb53c852ccd9116ed609719c1e5c5a9d2f27013d1e28682b53e5dbd649755dc4",
-   "reserved_audio_seconds": 0,
+   "request_sha256": "415da0dc16eff648a2309e353e6146edfb38a6bc8a0f56b963c28e6218ce815a",
+   "reserved_audio_seconds": 10,
    "model": "gemini-3.8-flash-tts",
    "voice": {
     "NARRATOR": "ja-jp-commercial-6"
    },
-   "status": "rejected_no_audio",
-   "generated_at_jst": "2026-12-25T15:21:50+09:00"
+   "status": "completed",
+   "generated_at_jst": "2026-12-25T17:06:01+09:00",
+   "generated_audio_seconds": 9.16
   }
  ]
 }
