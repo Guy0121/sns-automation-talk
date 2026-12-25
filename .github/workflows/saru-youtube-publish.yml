@@ -58,5 +58,8 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain state)" ]; then
             git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state && git commit -m "Record saru publish state" && git push
+            git add state && git commit -m "Record saru publish state"
+            # Another push can land between checkout and here; the video is already up, so the record must not be lost.
+            for i in 1 2 3 4 5; do git push && exit 0; sleep $((i * 3)); git pull --rebase; done
+            exit 1
           fi
