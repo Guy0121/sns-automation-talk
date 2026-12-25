@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""見比べページ：型ごとに 3 パターンを並べる。page.py <out.html> <動画の置き場の相対パス> [--novoice]"""
+"""見比べページ：型ごとに 3 パターンを並べる。page.py <out.html> <動画の置き場の相対パス> [--novoice]　置き場には P01A.mp4（out/web/P01-queue-A.mp4 の写し）と P01.jpg を置く"""
 import html, json, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE / "narr")]
@@ -41,7 +41,7 @@ def main(out, base, novoice):
         k = f.split("-")[0]; C = []
         for v, c in CAST[f].items():
             voice = f"<dt>声</dt><dd>{e(T[c['voice']]['timbre'])}</dd>" if not novoice else ""; star = "<small>Geminiの1位</small>" if top[f] == v else ""
-            C.append(f'<article data-i="{k}-{v}"><video controls playsinline preload="none" poster="{base}/{f}-{v}.jpg" src="{base}/{f}-{v}.mp4" aria-label="{k} {v}"></video><h3>{v}　{e(c["label"])}{star}</h3><dl>{voice}<dt>音</dt><dd>{e(H[f, v])}</dd></dl><button aria-pressed="false" id="b-{k}-{v}">印を付ける</button></article>')
+            C.append(f'<article data-i="{k}-{v}"><video controls playsinline preload="none" poster="{base}/{k}.jpg" src="{base}/{k}{v}.mp4" aria-label="{k} {v}"></video><h3>{v}　{e(c["label"])}{star}</h3><dl>{voice}<dt>音</dt><dd>{e(H[f, v])}</dd></dl><button aria-pressed="false" id="b-{k}-{v}">印を付ける</button></article>')
         S.append(f'<section><h2><b>{k}</b>{e(REG[k]["name"])}</h2><div class="g">{"".join(C)}</div></section>')
     t = "映像スタイル13種の音くらべ"; intro = "13の型それぞれに、声・演技・曲・効果音を変えた3パターンがあります。音を出して見比べ、気に入ったものに印を付けてください。「音」の説明と1位は、名前を伏せてGeminiに聞かせた結果です。" + ("ナレーションはまだ入っていません。曲と効果音だけの版です。" if novoice else "")
     Path(out).write_text(f'<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><title>{t}</title>\n<meta name="claude:search" content="縦型ショート動画の映像スタイル13種を、声・曲・効果音を変えた3パターンずつ並べて見比べるページ。再生して印を付け、選んだ番号をまとめてコピーできる。動画の比較ギャラリー。">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">\n<style>\n{CSS}\n</style></head><body>\n<header><h1>{t}</h1><p>{intro}</p></header>\n<main>\n' + "\n".join(S) + f'\n</main>\n<footer><div><span id="s" aria-live="polite">気に入ったものに印を付けてください</span><button id="c" disabled>選んだ番号をコピー</button></div></footer>\n<script>\n{JS}\n</script></body></html>\n', encoding="utf-8")
