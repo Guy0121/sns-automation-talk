@@ -5,38 +5,42 @@ from engine import *
 
 
 # ---------------------------------------------------------------- 鉛筆
+# 46 種の候補を Gemini に名前を伏せて聞かせて選んだ線（audio/pencil-key*.json、voice/pencil-pick*/）。滑らかさ 8、心地よさ 7、鉛筆らしさ 6。
+# 前の作り（低い帯域を均した物）は「風」（滑らかさ 2・鉛筆らしさ 1）、録音そのままは「シャッ」「砂利」に聞こえた
 _tex = {}
+PEN = ("pencil_mid1", "pencil_short5")                      # 単体でいちばん鉛筆に近かった二つの録音
 
 
-def texture(name, lp=4600):
-    """鉛筆の録音を「なめらかな質感」にする：250〜lp Hz だけ残し、細かい粒（4 ミリ秒の山）をゆっくりした大きさ（60 ミリ秒）へ均す"""
-    if (name, lp) not in _tex:
-        x = load_foley(name).mean(1); x = signal.sosfilt(signal.butter(3, [250, lp], "bandpass", fs=SR, output="sos"), x); s = lambda y, k: np.sqrt(signal.sosfiltfilt(signal.butter(1, 1 / k / 6.28, fs=SR, output="sos"), y ** 2).clip(1e-12)); a, b = s(x, .003), s(x, .06)
-        k = b > .35 * b.max(); x = (x / (a + .15 * b))[k]; x = np.clip(x, -2.6, 2.6); _tex[name, lp] = x / x.std()
-    return _tex[name, lp]
+def bp(x, a, b, o=2): return signal.sosfilt(signal.butter(o, [a, b], "bandpass", fs=SR, output="sos"), x)
 
 
-def stroke(d, seed=0, lp=4600, lo=1300, hi=4000, peak=.42, wob=.10):
-    """一筆の「スーーッ」。筆の速さ（ゆっくり入り、peak で最も速く、ゆっくり抜ける）が、大きさと明るさの両方を動かす。7 割が実録音、3 割が帯域を絞った息のような雑音"""
-    n = int(d * SR); u = np.arange(n) / n; R = np.random.default_rng(seed + 40); v = np.where(u < peak, .5 - .5 * np.cos(np.pi * u / peak), (.5 + .5 * np.cos(np.pi * (u - peak) / (1 - peak))) ** .8); v = v * (1 + wob * np.interp(u, np.linspace(0, 1, 7), R.uniform(-1, 1, 7)))
-    out = np.zeros((n, 2)); g = int(.16 * SR); h = np.hanning(g)
+def texture(name):                                         # 録音の大きさの波を平らにした「紙の目」
+    if name not in _tex:
+        x = load_foley(name).mean(1); e = np.sqrt(signal.sosfiltfilt(signal.butter(1, 1 / .02 / 6.28, fs=SR, output="sos"), x ** 2).clip(1e-12)); x = (x / (e + .05 * e.max()))[e > .4 * np.percentile(e, 95)]; _tex[name] = x / x.std()
+    return _tex[name]
+
+
+def stroke(d, seed=0, lo=1500, hi=8000, peak=.35, real=.45, tooth=.15, bright=.5):
+    """一筆の「スーーッ」。本物の粒（real）と、録音の音色だけを写した息を混ぜ、筆の速さ（ゆっくり入り、peak で最も速く、ゆっくり抜ける）で大きさと明るさを動かす"""
+    n = int(d * SR); R = np.random.default_rng(seed + 13); u = np.arange(n) / n; v = np.where(u < peak, np.sin(np.pi / 2 * np.minimum(1, u / peak)) ** .8, np.cos(np.pi / 2 * np.clip((u - peak) / (1 - peak), 0, 1)).clip(0) ** .9) * (1 + .08 * np.interp(u, np.linspace(0, 1, 6), R.uniform(-1, 1, 6)))
+    P = 0
+    for q in PEN: f, w = signal.welch(texture(q), SR, nperseg=2048); P = P + w / w.sum()
+    air = np.fft.irfft(np.fft.rfft(R.standard_normal(n)) * np.sqrt(np.interp(np.fft.rfftfreq(n, 1 / SR), f, P)), n); out = np.zeros((n, 2)); g = int(.09 * SR); h = np.hanning(g)
     for c in (0, 1):
         y = np.zeros(n + 2 * g)
-        for k, i in enumerate(range(0, n + g, g // 4)):    # 長い窓で少しずつずらして重ねる：引き伸ばしの濁りが出ない
-            x = texture(("pencil_mid1", "pencil_long1", "pencil_mid3", "pencil_mid2")[(k + c) % 4], lp); j = R.integers(0, len(x) - g); y[i:i + g] += x[j:j + g] * h
-        y = y[g // 2:g // 2 + n]; z = signal.sosfilt(signal.butter(2, [500, 3000], "bandpass", fs=SR, output="sos"), R.standard_normal(n)); out[:, c] = .7 * y / y.std() + .3 * z / z.std()
-    mid = out.mean(1, keepdims=True); out = mid + (out - mid) * .45                       # 左右は少しだけ違う
-    fc = lo + (hi - lo) * np.clip(v, 0, 1); y = np.zeros_like(out); L = [signal.sosfilt(signal.butter(2, f, fs=SR, output="sos"), out, axis=0) for f in (lo, (lo * hi) ** .5, hi)]; p = np.clip((fc - lo) / (hi - lo), 0, 1) * 2
-    for i, q in enumerate(L): y += q * np.clip(1 - np.abs(p - i), 0, 1)[:, None]
-    y *= (np.clip(v, 0, 1.2) ** .85)[:, None]; return y * .12
+        for k, i in enumerate(range(0, n + g, g // 2)): t = texture(PEN[k % 2]); j = R.integers(0, max(1, len(t) - g)); w = t[j:j + g]; y[i:i + len(w)] += w * h[:len(w)]
+        y = y[g // 2:g // 2 + n]; out[:, c] = real * y / y.std() + (1 - real) * air / air.std()
+    mid = out.mean(1, keepdims=True); out = mid + (out - mid) * .5; ph = np.cumsum(150 * (.5 + .8 * v) / SR); t = signal.sosfilt(signal.butter(1, 900, fs=SR, output="sos"), R.standard_normal(n)); am = (1 + tooth * (.5 * np.sin(2 * np.pi * ph) + .5 * t / t.std()))[:, None]
+    out = np.stack([bp(out[:, c] * am[:, 0], lo, hi) for c in (0, 1)], 1); H = signal.sosfilt(signal.butter(1, 3500, "highpass", fs=SR, output="sos"), out, axis=0); out = (out + H * (bright * (v - .4) * 1.5)[:, None]) * (v ** 1.1)[:, None]; k = int(.004 * SR); out[:k] *= np.linspace(0, 1, k)[:, None]
+    return out / np.sqrt((out ** 2).mean()) * .05
 
 
 def move(x, p0, p1, turn=0):
     u = np.arange(len(x)) / len(x); q = p0 + (p1 - p0) * u if not turn else .8 * np.sin(u * 2 * np.pi - .6); q = (q + 1) * np.pi / 4; return x * np.stack([np.cos(q), np.sin(q)], 1) * 1.414
 
 
-def pencils(m, level=-26, lp=4600, lo=1300, hi=4000, cross=True, home=0):
-    m.bus("pencil", "sfx", level=level, fx=[pb.HighpassFilter(250), pb.LowpassFilter(5200)], send={"room": -13, "hall": -15}, duck=-1.5); K = dict(lp=lp, lo=lo, hi=hi); g = 0
+def pencils(m, level=-26, lo=1500, hi=8000, cross=True, home=0):
+    m.bus("pencil", "sfx", level=level, fx=[pb.HighpassFilter(400)], send={"room": -16, "hall": -22}, duck=-1.5); K = dict(lo=lo, hi=hi); g = 0
     def draw(a, z, gain, p0, p1, seed, turn=0, peak=.42): m.put("pencil", move(stroke(z - a, seed, peak=peak, **K), p0, p1, turn), a, gain, hit="pencil")
     a, z = m.ev("first_dot"); draw(a - .02, z, 0, -.45, .2, 1, peak=.38)                    # 最初の一点：長い「スーーッ」
     a, z = m.ev("circle_line"); draw(a, z + .25, -1, 0, 0, 3, turn=1, peak=.5)              # ひと筆の円：左右をぐるりと回る
@@ -97,7 +101,7 @@ def A(m):
 
 
 def B(m):
-    f, w, c, s, x, st, h = scene(m); B = m.beat; pencils(m, -26.5, lp=3900, lo=1000, hi=3300, home=1)                        # 濃い鉛筆：少し低く丸い
+    f, w, c, s, x, st, h = scene(m); B = m.beat; pencils(m, -26.5, lo=1200, hi=7000, home=1)                        # 濃い鉛筆：少し低く丸い
     m.bus("harp", "music", level=-20.5, fx=[pb.HighpassFilter(80), pb.PeakFilter(300, -3, .8), pb.LowpassFilter(9000)], send={"hall": -6, "church": -14}, pan=-.12, duck=-4.5); m.bus("cel", "music", level=-24.5, fx=[pb.LowpassFilter(8000)], send={"church": -4}, pan=.2, duck=-3.5); m.bus("str", "music", level=-26, fx=[pb.HighpassFilter(170), pb.PeakFilter(400, -3, .7), pb.LowpassFilter(5200)], send={"church": -6}, duck=-5, width=1.3); m.bus("pad", "music", level=-28, fx=[pb.HighpassFilter(80), pb.PeakFilter(350, -3, .8)], send={"church": -8}, duck=-4, width=1.3)
     airpad(m, "pad", [(0, c, ["E3", "B3"], 0), (c, s, ["C3", "G3"], 0), (s, st - .05, ["A2", "E3"], 0), (st + .02, h, ["G2", "D3"], 0), (h, m.D - .4, ["E3", "B3", "F#4"], 0)], 700)
     R = [(f, ["E4", "B4", "F#5"], .34), (c, ["C3", "G3", "E4", "B4", "D5", "G5"], .5), (s, ["A2", "E3", "C4", "G4", "B4"], .5), (st + B * 1.1, ["G3", "D4", "B4", "A4"], .5), (h, ["E3", "B3", "G4", "B4", "F#5", "B5"], .22)]; E = [w, s, st, h, m.D]; N = []
@@ -110,7 +114,7 @@ def B(m):
 
 
 def C(m):
-    f, w, c, s, x, st, h = scene(m); B = m.beat; pencils(m, -26.5, lp=5000, lo=1600, hi=4500, home=-1)                       # 硬い鉛筆：細く、軽い
+    f, w, c, s, x, st, h = scene(m); B = m.beat; pencils(m, -26.5, lo=1900, hi=9000, home=-1)                       # 硬い鉛筆：細く、軽い
     m.bus("vib", "music", level=-20.5, fx=[pb.LowpassFilter(8500), pb.PeakFilter(420, -2, .9)], send={"hall": -6, "church": -15}, pan=-.18, duck=-5); m.bus("mar", "music", level=-26, fx=[pb.LowpassFilter(3200), pb.HighpassFilter(120)], send={"hall": -9}, pan=.3, duck=-5); m.bus("pad", "music", level=-26, fx=[pb.HighpassFilter(110), pb.PeakFilter(380, -3, .8)], send={"church": -7}, duck=-4, width=1.3); m.bus("bass", "music", level=-25.5, fx=[pb.LowpassFilter(1100), pb.HighpassFilter(40)], send={"room": -14}, duck=-3); m.bus("bell", "music", level=-24.5, fx=[pb.HighpassFilter(500)], send={"church": -4}, duck=-3)
     CH = [(0, c, "E2", ["B3", "D4", "F#4"], ["E4", "B4", "D5", "F#5"]), (c, s, "C2", ["B3", "E4", "G4"], ["E4", "G4", "B4", "D5"]), (s, st, "A1", ["C4", "E4", "B4"], ["E4", "A4", "B4", "E5"]), (st, h, "G1", ["B3", "D4", "A4"], ["D4", "A4", "B4", "D5"]), (h, m.D, "E2", ["B3", "D4", "F#4"], ["E4", "B4", "F#5", "B5"])]
     airpad(m, "pad", [(t + (.02 if t else 0), z - (.05 if z == st else .4 if z == m.D else 0), [midi(lo) + 12] + up, 0) for t, z, lo, up, _ in CH], 800); V, M = [], []
