@@ -1,0 +1,185 @@
+{
+"mode": "listen",
+"request_id": "audition-listen",
+"model": "gemini-helium",
+"items": [
+{
+"id": "g00",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-1.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-10.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-11.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-12.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-2.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-3.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-4.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-5.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g01",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-6.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-7.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-8.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-advisor-9.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-1.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-10.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-11.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-12.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g02",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-2.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-3.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-4.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-5.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-6.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-7.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-8.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-assistant-9.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g03",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-1.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-2.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-3.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-4.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-5.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-6.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-commercial-7.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-1.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g04",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-10.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-11.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-12.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-2.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-3.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-4.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-5.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-6.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g05",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-7.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-8.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-concierge-9.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-1.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-10.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-11.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-12.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-2.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g06",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-3.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-4.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-5.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-6.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-7.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-8.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-csagent-9.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-1.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g07",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-10.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-11.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-12.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-2.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-3.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-4.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-5.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-6.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g08",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-7.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-8.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-podcaster-9.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-storyteller-1.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-storyteller-10.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-storyteller-11.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-storyteller-12.mp3",
+"promos/studio/styles/voice/audition-1/ja-jp-storyteller-2.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g09",
+"files": [
+"promos/studio/styles/voice/audition-1/ja-jp-storyteller-3.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-storyteller-4.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-storyteller-5.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-storyteller-6.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-storyteller-7.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-storyteller-8.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-storyteller-9.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-1.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g10",
+"files": [
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-10.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-11.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-12.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-2.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-3.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-4.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-5.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-6.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g11",
+"files": [
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-7.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-8.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-techagent-9.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-1.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-10.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-11.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-12.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-2.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+},
+{
+"id": "g12",
+"files": [
+"promos/studio/styles/voice/audition-2/ja-jp-training-3.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-5.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-6.mp3",
+"promos/studio/styles/voice/audition-2/ja-jp-training-8.mp3"
+],
+"prompt": "あなたは日本のテレビ・ラジオの配役監督です。次の音声は、違う声が同じ一文「人はなぜ、列を見ると、並びたくなるんでしょう。」を読んだオーディションです。各音声を実際に聞き、聞こえたとおりに評価してください。名前からの推測はしないこと。\nJSON の配列だけを返す（前置き・```なし）。各要素：{\"voice\": 音声の見出しの名前, \"sex\": \"男|女|中性\", \"age\": \"聞こえる年代 例 30代\", \"timbre\": \"声質を20字以内\", \"accent\": \"標準語|なまりあり(どこ)\", \"natural\": 1-10 日本語の自然さ, \"charisma\": 1-10 引き込む力, \"acting\": 1-10 表情の豊かさ, \"clarity\": 1-10 聞き取りやすさ, \"fits\": 次の記号から似合う順に最大4つ, \"flaw\": \"欠点を20字以内、無ければ空\"}\n記号：RADIO 昭和の放送／LECTURE 学者の講義／NIGHT 夜の番組／NEWS 切れのよい報道／SLY ひそひそ種明かし／TRIVIA 元気な雑学／MYST 低い怪談・深夜特番／WHISPER ささやき／COLD 冷たい事件報道／COMIC 喜劇／ROBOT 無表情な機械／FRIEND 親友／QUIET 静かな朗読／QUIZ クイズ司会／TEACHER やさしい先生／POEM 詩／DEADPAN 棒読みの笑い／HOT 熱血／FOLK 昔話／MATH 理系の解説／SPACE 壮大な科学番組／SCIFI ゆるいSF／REPORT 記者／DOCU 大人の記録映画／KID 好奇心の子ども"
+}
+]
+}
