@@ -151,7 +151,8 @@ def do_speak(q, out, ledger_root):
     try:
         with ThreadPoolExecutor(4) as ex:
             list(ex.map(one, todo))
-    finally:
+    finally:                                 # 残高切れ（402、課金なし）の行は台帳に残さない。同じ依頼をそのまま出し直せる
+        led["requests"] = [r for r in led["requests"] if not (r["status"] == "rejected_payment_required" and r["request_id"].startswith(q["request_id"] + "--"))]
         dump(lp, led); dump(out / "result.json", res)
 
 

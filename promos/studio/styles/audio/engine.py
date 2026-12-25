@@ -162,6 +162,10 @@ def true_peak(x):
     return 20 * np.log10(np.abs(signal.resample_poly(x, 4, 1, axis=0)).max() + 1e-9)
 
 
+def db_arr(d):
+    return (10 ** (d / 20))[:, None]
+
+
 def limit(x, ceil_db=-1.6, look=.004, rel=.09):
     """先読みリミッター（pedalboard の Limiter は音量を勝手に持ち上げるので使わない）。4 倍で山を見る"""
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
@@ -244,7 +248,7 @@ class Mix:
     def render(s, voice=None, voice_fx="clean", voice_space=("studio", -24), target=-14.0, tp=-1.6, voice_gain=0.0):
         L = s.L; key = np.zeros(L); vo = np.zeros((L, 2))
         if voice is not None:
-            v = stereo(voice)[:L]; v = v / (np.abs(v).max() + 1e-9) * .5; v = fx(v, VOICE[voice_fx]); v = deess(v); v = fx(v, [pb.Compressor(-24, 3.2, 4, 90), pb.Compressor(-14, 2, 20, 200)]); v *= db(-17.5 - lufs(v)); v = limit(v, -4)
+            v = stereo(voice)[:L]; v = v / (np.abs(v).max() + 1e-9) * .5; v = fx(v, VOICE[voice_fx]); v = deess(v); v = fx(v, [pb.Compressor(-24, 3.2, 4, 90), pb.Compressor(-14, 2, 20, 200)]); v *= db(-15.5 - lufs(v)); v = limit(v, -4)
             vo[: len(v)] = v * db(voice_gain); wet = space(vo, voice_space[0]); vo = vo + wet * db(voice_space[1])
             e = np.abs(vo).max(1); e = signal.lfilter([1 - math.exp(-1 / (.006 * SR))], [1, -math.exp(-1 / (.006 * SR))], e); hold = int(.16 * SR)
             on = (e > db(-38)).astype(float); on = signal.fftconvolve(on, np.ones(hold) / hold)[: L]; key = np.clip(on * 2, 0, 1); k = int(.05 * SR); key = np.convolve(key, np.ones(k) / k, "same")
@@ -269,7 +273,18 @@ class Mix:
         wet = sum((space(v, k) for k, v in sends.items()), np.zeros((L, 2)))
         if voice is not None:
             wet = wet * (10 ** (key * -4 / 20))[:, None]
-        stems["space"] = wet; mus = sum(v for k, v in stems.items() if k != "voice"); x = mus + vo
+        stems["space"] = wet
+        if voice is not None:                              # 語りごとに「声が伴奏より 9 dB 上」になるまで、足りない分だけ伴奏を下げる（曲と空間は全部、効果音は半分）
+            bp = signal.butter(2, [300, 5000], "bandpass", fs=SR, output="sos"); f = lambda y: signal.sosfilt(bp, y.mean(1)); V = f(vo); sfx = [n for n, b in s.B.items() if b["group"] == "sfx"]; add = np.zeros(L)
+            for _ in range(3):
+                bed = f(sum(y * db_arr(add * (.5 if n in sfx else 1)) for n, y in stems.items() if n != "voice"))
+                for p in s.spec["phrases"]:
+                    a, z = int(p["t0"] * SR), int(p["t1"] * SR); lack = 9 - 20 * np.log10((V[a:z].std() + 1e-9) / (bed[a:z].std() + 1e-9))
+                    if lack > .3: w = np.zeros(L); w[max(0, a - int(.03 * SR)):z] = 1; add -= np.convolve(w, np.hanning(int(.16 * SR)) / np.hanning(int(.16 * SR)).sum(), "same") * min(lack * 1.15, 8)
+                add = np.maximum(add, -14)
+            for n in list(stems):
+                if n != "voice": stems[n] = stems[n] * db_arr(add * (.5 if n in sfx else 1))
+        mus = sum(v for k, v in stems.items() if k != "voice"); x = mus + vo
         x = fx(x, [pb.HighpassFilter(28), pb.Compressor(-16, 1.8, 25, 180)])[: s.N]
         f = int(.12 * SR); x[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
         for _ in range(4):                                # 音量を合わせ、山を抑える（数回で収束する）
