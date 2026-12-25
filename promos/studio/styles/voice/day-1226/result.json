@@ -1,0 +1,19 @@
+{
+ "request_id": "day-1226",
+ "clips": {
+  "gorilla": {
+   "voice": "ja-jp-techagent-6",
+   "error": {
+    "http": 402,
+    "message": "{\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing"
+   }
+  },
+  "average": {
+   "voice": "ja-jp-concierge-6",
+   "error": {
+    "http": 402,
+    "message": "{\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing"
+   }
+  }
+ }
+}
