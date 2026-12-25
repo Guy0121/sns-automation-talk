@@ -1,0 +1,913 @@
+{
+ "mode": "speak",
+ "request_id": "takes-draft",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "P01-queue-A",
+   "voice": "charon",
+   "style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical",
+   "est": 12,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。"
+    }
+   ]
+  },
+  {
+   "id": "P01-queue-B",
+   "voice": "sadaltager",
+   "style": "dry, scholarly, amused lecture, unhurried",
+   "est": 13,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。"
+    }
+   ]
+  },
+  {
+   "id": "P01-queue-C",
+   "voice": "ja-jp-podcaster-10",
+   "style": "late-night radio host: intimate, soft, smiling",
+   "est": 13,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。"
+    }
+   ]
+  },
+  {
+   "id": "P02-queue-A",
+   "voice": "ja-jp-podcaster-11",
+   "style": "brisk, sharp news-magazine narration with punch on key words",
+   "est": 11,
+   "lines": [
+    {
+     "text": "同じ味でも、つい、列のある店へ。"
+    },
+    {
+     "text": "味がわからないから、先に並んだ人を見る。"
+    },
+    {
+     "text": "列が、列を呼ぶ。これが、社会的証明。"
+    },
+    {
+     "text": "でもそれ、おいしさの証明じゃない。"
+    }
+   ]
+  },
+  {
+   "id": "P02-queue-B",
+   "voice": "algieba",
+   "style": "conspiratorial, low, close to the mic, sly",
+   "est": 12,
+   "lines": [
+    {
+     "text": "同じ味でも、つい、列のある店へ。"
+    },
+    {
+     "text": "味がわからないから、先に並んだ人を見る。"
+    },
+    {
+     "text": "列が、列を呼ぶ。これが、社会的証明。"
+    },
+    {
+     "text": "でもそれ、おいしさの証明じゃない。"
+    }
+   ]
+  },
+  {
+   "id": "P02-queue-C",
+   "voice": "ja-jp-podcaster-12",
+   "style": "energetic, witty, playful trivia host",
+   "est": 11,
+   "lines": [
+    {
+     "text": "同じ味でも、つい、列のある店へ。"
+    },
+    {
+     "text": "味がわからないから、先に並んだ人を見る。"
+    },
+    {
+     "text": "列が、列を呼ぶ。これが、社会的証明。"
+    },
+    {
+     "text": "でもそれ、おいしさの証明じゃない。"
+    }
+   ]
+  },
+  {
+   "id": "P03-queue-A",
+   "voice": "ja-jp-storyteller-4",
+   "style": "low, ominous, slow documentary mystery narration",
+   "est": 13,
+   "lines": [
+    {
+     "text": "この人たちは、まだ、味を知らない。"
+    },
+    {
+     "text": "それでも、列は伸びていく。"
+    },
+    {
+     "text": "見ているのは、店ではなく、"
+    },
+    {
+     "text": "前の人。"
+    },
+    {
+     "text": "最初の一人は、"
+    },
+    {
+     "text": "ただ、立っていただけかもしれない。"
+    }
+   ]
+  },
+  {
+   "id": "P03-queue-B",
+   "voice": "achernar",
+   "style": "whispered ghost story, close, restrained",
+   "est": 14,
+   "lines": [
+    {
+     "text": "この人たちは、まだ、味を知らない。"
+    },
+    {
+     "text": "それでも、列は伸びていく。"
+    },
+    {
+     "text": "見ているのは、店ではなく、"
+    },
+    {
+     "text": "前の人。"
+    },
+    {
+     "text": "最初の一人は、"
+    },
+    {
+     "text": "ただ、立っていただけかもしれない。"
+    }
+   ]
+  },
+  {
+   "id": "P03-queue-C",
+   "voice": "ja-jp-advisor-3",
+   "style": "flat, factual crime report, cold",
+   "est": 12,
+   "lines": [
+    {
+     "text": "この人たちは、まだ、味を知らない。"
+    },
+    {
+     "text": "それでも、列は伸びていく。"
+    },
+    {
+     "text": "見ているのは、店ではなく、"
+    },
+    {
+     "text": "前の人。"
+    },
+    {
+     "text": "最初の一人は、"
+    },
+    {
+     "text": "ただ、立っていただけかもしれない。"
+    }
+   ]
+  },
+  {
+   "id": "P04-honne-A",
+   "voice": "puck",
+   "style": "bouncy comic delivery; big contrast between calm and panicked lines",
+   "est": 13,
+   "lines": [
+    {
+     "text": "全然、気にしてないよ。"
+    },
+    {
+     "text": "翻訳します。"
+    },
+    {
+     "text": "三日前の一言、まだ再生中。"
+    },
+    {
+     "text": "それ、必要？ それ、必要？"
+    },
+    {
+     "text": "本日、二十七回目。"
+    },
+    {
+     "text": "見栄かも。"
+    },
+    {
+     "text": "不安かも。"
+    },
+    {
+     "text": "自分を守るため、かも。"
+    },
+    {
+     "text": "決めつけず、聞いてみよう。"
+    }
+   ]
+  },
+  {
+   "id": "P04-honne-B",
+   "voice": "iapetus",
+   "style": "monotone, flat machine-like interpreter, perfectly serious",
+   "est": 13,
+   "lines": [
+    {
+     "text": "全然、気にしてないよ。"
+    },
+    {
+     "text": "翻訳します。"
+    },
+    {
+     "text": "三日前の一言、まだ再生中。"
+    },
+    {
+     "text": "それ、必要？ それ、必要？"
+    },
+    {
+     "text": "本日、二十七回目。"
+    },
+    {
+     "text": "見栄かも。"
+    },
+    {
+     "text": "不安かも。"
+    },
+    {
+     "text": "自分を守るため、かも。"
+    },
+    {
+     "text": "決めつけず、聞いてみよう。"
+    }
+   ]
+  },
+  {
+   "id": "P04-honne-C",
+   "voice": "ja-jp-assistant-4",
+   "style": "teasing best friend, warm, laughing under the breath",
+   "est": 13,
+   "lines": [
+    {
+     "text": "全然、気にしてないよ。"
+    },
+    {
+     "text": "翻訳します。"
+    },
+    {
+     "text": "三日前の一言、まだ再生中。"
+    },
+    {
+     "text": "それ、必要？ それ、必要？"
+    },
+    {
+     "text": "本日、二十七回目。"
+    },
+    {
+     "text": "見栄かも。"
+    },
+    {
+     "text": "不安かも。"
+    },
+    {
+     "text": "自分を守るため、かも。"
+    },
+    {
+     "text": "決めつけず、聞いてみよう。"
+    }
+   ]
+  },
+  {
+   "id": "R10-queue-A",
+   "voice": "ja-jp-storyteller-9",
+   "style": "quiet, calm, thoughtful, with space between words",
+   "est": 11,
+   "lines": [
+    {
+     "text": "ひとつ、動く。"
+    },
+    {
+     "text": "となりが、ならう。"
+    },
+    {
+     "text": "やがて、流れになる。"
+    },
+    {
+     "text": "なぜ、同じ方へ？"
+    },
+    {
+     "text": "止まると、流れが見える。"
+    }
+   ]
+  },
+  {
+   "id": "R10-queue-B",
+   "voice": "ja-jp-storyteller-11",
+   "style": "intimate, soft, almost a whisper",
+   "est": 11,
+   "lines": [
+    {
+     "text": "ひとつ、動く。"
+    },
+    {
+     "text": "となりが、ならう。"
+    },
+    {
+     "text": "やがて、流れになる。"
+    },
+    {
+     "text": "なぜ、同じ方へ？"
+    },
+    {
+     "text": "止まると、流れが見える。"
+    }
+   ]
+  },
+  {
+   "id": "R10-queue-C",
+   "voice": "kore",
+   "style": "precise, cool, minimal, neutral",
+   "est": 10,
+   "lines": [
+    {
+     "text": "ひとつ、動く。"
+    },
+    {
+     "text": "となりが、ならう。"
+    },
+    {
+     "text": "やがて、流れになる。"
+    },
+    {
+     "text": "なぜ、同じ方へ？"
+    },
+    {
+     "text": "止まると、流れが見える。"
+    }
+   ]
+  },
+  {
+   "id": "R02-queue-A",
+   "voice": "laomedeia",
+   "style": "cheerful quiz show host, inviting, bright",
+   "est": 10,
+   "lines": [
+    {
+     "text": "あなたなら、どっちに入る？"
+    },
+    {
+     "text": "前の人が見えると、みんな同じ店へ。"
+    },
+    {
+     "text": "口コミも見えると、選び方が分かれる。"
+    },
+    {
+     "text": "選び方は、条件で変わるんです。"
+    }
+   ]
+  },
+  {
+   "id": "R02-queue-B",
+   "voice": "ja-jp-tutor-3",
+   "style": "friendly teacher, gentle dry humor",
+   "est": 11,
+   "lines": [
+    {
+     "text": "あなたなら、どっちに入る？"
+    },
+    {
+     "text": "前の人が見えると、みんな同じ店へ。"
+    },
+    {
+     "text": "口コミも見えると、選び方が分かれる。"
+    },
+    {
+     "text": "選び方は、条件で変わるんです。"
+    }
+   ]
+  },
+  {
+   "id": "R02-queue-C",
+   "voice": "rasalgethi",
+   "style": "calm lab observer, neutral and precise",
+   "est": 11,
+   "lines": [
+    {
+     "text": "あなたなら、どっちに入る？"
+    },
+    {
+     "text": "前の人が見えると、みんな同じ店へ。"
+    },
+    {
+     "text": "口コミも見えると、選び方が分かれる。"
+    },
+    {
+     "text": "選び方は、条件で変わるんです。"
+    }
+   ]
+  },
+  {
+   "id": "R03-queue-A",
+   "voice": "vindemiatrix",
+   "style": "tender poetry reading, slow and warm",
+   "est": 12,
+   "lines": [
+    {
+     "text": "みんなと同じは、あたたかい。"
+    },
+    {
+     "text": "でも、少しずつ、輪郭が消える。"
+    },
+    {
+     "text": "離れると、すこし寒い。"
+    },
+    {
+     "text": "だから人は、その境目で迷う。"
+    }
+   ]
+  },
+  {
+   "id": "R03-queue-B",
+   "voice": "ja-jp-tutor-2",
+   "style": "inner monologue, low, weary, honest",
+   "est": 12,
+   "lines": [
+    {
+     "text": "みんなと同じは、あたたかい。"
+    },
+    {
+     "text": "でも、少しずつ、輪郭が消える。"
+    },
+    {
+     "text": "離れると、すこし寒い。"
+    },
+    {
+     "text": "だから人は、その境目で迷う。"
+    }
+   ]
+  },
+  {
+   "id": "R03-queue-C",
+   "voice": "enceladus",
+   "style": "breathy, hushed, fragile",
+   "est": 13,
+   "lines": [
+    {
+     "text": "みんなと同じは、あたたかい。"
+    },
+    {
+     "text": "でも、少しずつ、輪郭が消える。"
+    },
+    {
+     "text": "離れると、すこし寒い。"
+    },
+    {
+     "text": "だから人は、その境目で迷う。"
+    }
+   ]
+  },
+  {
+   "id": "R04-queue-A",
+   "voice": "zubenelgenubi",
+   "style": "deadpan, bored, minimal intonation",
+   "est": 10,
+   "lines": [
+    {
+     "text": "おれは、流されない。"
+    },
+    {
+     "text": "並んだ。"
+    },
+    {
+     "text": "これ、なんの列？"
+    },
+    {
+     "text": "さあ。"
+    },
+    {
+     "text": "さあ？"
+    },
+    {
+     "text": "さあ…。"
+    },
+    {
+     "text": "先頭は、カラーコーン。"
+    },
+    {
+     "text": "…もう少し、待つ。"
+    }
+   ]
+  },
+  {
+   "id": "R04-queue-B",
+   "voice": "fenrir",
+   "style": "overly dramatic sports-anime intensity, then sudden flatness on short lines",
+   "est": 9,
+   "lines": [
+    {
+     "text": "おれは、流されない。"
+    },
+    {
+     "text": "並んだ。"
+    },
+    {
+     "text": "これ、なんの列？"
+    },
+    {
+     "text": "さあ。"
+    },
+    {
+     "text": "さあ？"
+    },
+    {
+     "text": "さあ…。"
+    },
+    {
+     "text": "先頭は、カラーコーン。"
+    },
+    {
+     "text": "…もう少し、待つ。"
+    }
+   ]
+  },
+  {
+   "id": "R04-queue-C",
+   "voice": "ja-jp-assistant-6",
+   "style": "folk-tale storyteller, unhurried, twinkling humor",
+   "est": 11,
+   "lines": [
+    {
+     "text": "おれは、流されない。"
+    },
+    {
+     "text": "並んだ。"
+    },
+    {
+     "text": "これ、なんの列？"
+    },
+    {
+     "text": "さあ。"
+    },
+    {
+     "text": "さあ？"
+    },
+    {
+     "text": "さあ…。"
+    },
+    {
+     "text": "先頭は、カラーコーン。"
+    },
+    {
+     "text": "…もう少し、待つ。"
+    }
+   ]
+  },
+  {
+   "id": "R05-queue-A",
+   "voice": "ja-jp-tutor-4",
+   "style": "curious, clear math explainer, building excitement",
+   "est": 13,
+   "lines": [
+    {
+     "text": "三人の列は、消える。"
+    },
+    {
+     "text": "五人の列は、伸びる。"
+    },
+    {
+     "text": "人が人を呼ぶ度合いを、線にすると、"
+    },
+    {
+     "text": "少ないと、ゼロへ戻る。"
+    },
+    {
+     "text": "分かれ目を超えると、勝手に伸びる。"
+    },
+    {
+     "text": "行列には、分かれ目がある。"
+    }
+   ]
+  },
+  {
+   "id": "R05-queue-B",
+   "voice": "ja-jp-podcaster-2",
+   "style": "fast, excited, nerdy",
+   "est": 11,
+   "lines": [
+    {
+     "text": "三人の列は、消える。"
+    },
+    {
+     "text": "五人の列は、伸びる。"
+    },
+    {
+     "text": "人が人を呼ぶ度合いを、線にすると、"
+    },
+    {
+     "text": "少ないと、ゼロへ戻る。"
+    },
+    {
+     "text": "分かれ目を超えると、勝手に伸びる。"
+    },
+    {
+     "text": "行列には、分かれ目がある。"
+    }
+   ]
+  },
+  {
+   "id": "R05-queue-C",
+   "voice": "ja-jp-podcaster-1",
+   "style": "calm, wise, gently amazed",
+   "est": 15,
+   "lines": [
+    {
+     "text": "三人の列は、消える。"
+    },
+    {
+     "text": "五人の列は、伸びる。"
+    },
+    {
+     "text": "人が人を呼ぶ度合いを、線にすると、"
+    },
+    {
+     "text": "少ないと、ゼロへ戻る。"
+    },
+    {
+     "text": "分かれ目を超えると、勝手に伸びる。"
+    },
+    {
+     "text": "行列には、分かれ目がある。"
+    }
+   ]
+  },
+  {
+   "id": "R06-queue-A",
+   "voice": "sulafat",
+   "style": "warm teacher drawing on paper, conversational",
+   "est": 9,
+   "lines": [
+    {
+     "text": "店の前に、列がある。"
+    },
+    {
+     "text": "通りかかった人が、それを見る。"
+    },
+    {
+     "text": "そして、また並ぶ。"
+    },
+    {
+     "text": "列が、列を育てているんです。"
+    }
+   ]
+  },
+  {
+   "id": "R06-queue-B",
+   "voice": "ja-jp-tutor-1",
+   "style": "quiet librarian, calm, dry humor",
+   "est": 10,
+   "lines": [
+    {
+     "text": "店の前に、列がある。"
+    },
+    {
+     "text": "通りかかった人が、それを見る。"
+    },
+    {
+     "text": "そして、また並ぶ。"
+    },
+    {
+     "text": "列が、列を育てているんです。"
+    }
+   ]
+  },
+  {
+   "id": "R06-queue-C",
+   "voice": "aoede",
+   "style": "adventurous, sparkling, forward momentum",
+   "est": 8,
+   "lines": [
+    {
+     "text": "店の前に、列がある。"
+    },
+    {
+     "text": "通りかかった人が、それを見る。"
+    },
+    {
+     "text": "そして、また並ぶ。"
+    },
+    {
+     "text": "列が、列を育てているんです。"
+    }
+   ]
+  },
+  {
+   "id": "R08-queue-A",
+   "voice": "ja-jp-podcaster-6",
+   "style": "grand science documentary, awe, clear",
+   "est": 11,
+   "lines": [
+    {
+     "text": "行列には、引力があります。"
+    },
+    {
+     "text": "一人ふえるたびに、重くなって、"
+    },
+    {
+     "text": "通りすがりの人まで、曲がっていく。"
+    },
+    {
+     "text": "でも中身は、どちらも同じ大きさ。"
+    }
+   ]
+  },
+  {
+   "id": "R08-queue-B",
+   "voice": "autonoe",
+   "style": "bright, friendly space guide, upbeat",
+   "est": 10,
+   "lines": [
+    {
+     "text": "行列には、引力があります。"
+    },
+    {
+     "text": "一人ふえるたびに、重くなって、"
+    },
+    {
+     "text": "通りすがりの人まで、曲がっていく。"
+    },
+    {
+     "text": "でも中身は、どちらも同じ大きさ。"
+    }
+   ]
+  },
+  {
+   "id": "R08-queue-C",
+   "voice": "ja-jp-training-2",
+   "style": "relaxed, dry humor, conversational",
+   "est": 11,
+   "lines": [
+    {
+     "text": "行列には、引力があります。"
+    },
+    {
+     "text": "一人ふえるたびに、重くなって、"
+    },
+    {
+     "text": "通りすがりの人まで、曲がっていく。"
+    },
+    {
+     "text": "でも中身は、どちらも同じ大きさ。"
+    }
+   ]
+  },
+  {
+   "id": "R09-queue-A",
+   "voice": "orus",
+   "style": "firm investigative anchor, measured urgency",
+   "est": 10,
+   "lines": [
+    {
+     "text": "メニューも、値段も、同じ。"
+    },
+    {
+     "text": "ちがうのは、外の列だけ。"
+    },
+    {
+     "text": "人は迷うと、人を手がかりにする。"
+    },
+    {
+     "text": "列が示すのは、味ではなく、人気です。"
+    }
+   ]
+  },
+  {
+   "id": "R09-queue-B",
+   "voice": "ja-jp-podcaster-5",
+   "style": "reporter muttering notes, quick, dry",
+   "est": 10,
+   "lines": [
+    {
+     "text": "メニューも、値段も、同じ。"
+    },
+    {
+     "text": "ちがうのは、外の列だけ。"
+    },
+    {
+     "text": "人は迷うと、人を手がかりにする。"
+    },
+    {
+     "text": "列が示すのは、味ではなく、人気です。"
+    }
+   ]
+  },
+  {
+   "id": "R09-queue-C",
+   "voice": "gacrux",
+   "style": "mature documentary narrator, composed, slightly ironic",
+   "est": 11,
+   "lines": [
+    {
+     "text": "メニューも、値段も、同じ。"
+    },
+    {
+     "text": "ちがうのは、外の列だけ。"
+    },
+    {
+     "text": "人は迷うと、人を手がかりにする。"
+    },
+    {
+     "text": "列が示すのは、味ではなく、人気です。"
+    }
+   ]
+  },
+  {
+   "id": "A05-queue-A",
+   "voice": "ja-jp-assistant-7",
+   "style": "breezy, friendly, talking while drawing",
+   "est": 10,
+   "lines": [
+    {
+     "text": "列があるだけで、おいしそう。"
+    },
+    {
+     "text": "きっと当たりだ、と思ってしまう。"
+    },
+    {
+     "text": "じゃあ、列を消してみると？"
+    },
+    {
+     "text": "同じ店なのに、不安になる。"
+    }
+   ]
+  },
+  {
+   "id": "A05-queue-B",
+   "voice": "ja-jp-csagent-3",
+   "style": "very soft whisper, ASMR, close to the mic",
+   "est": 12,
+   "lines": [
+    {
+     "text": "列があるだけで、おいしそう。"
+    },
+    {
+     "text": "きっと当たりだ、と思ってしまう。"
+    },
+    {
+     "text": "じゃあ、列を消してみると？"
+    },
+    {
+     "text": "同じ店なのに、不安になる。"
+    }
+   ]
+  },
+  {
+   "id": "A05-queue-C",
+   "voice": "leda",
+   "style": "wide-eyed curiosity, quick and playful",
+   "est": 9,
+   "lines": [
+    {
+     "text": "列があるだけで、おいしそう。"
+    },
+    {
+     "text": "きっと当たりだ、と思ってしまう。"
+    },
+    {
+     "text": "じゃあ、列を消してみると？"
+    },
+    {
+     "text": "同じ店なのに、不安になる。"
+    }
+   ]
+  }
+ ]
+}

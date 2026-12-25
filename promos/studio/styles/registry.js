@@ -1,9 +1,7 @@
 /* 映像スタイル登録簿：STYLE_ID を変えるだけで、色・書体・質感・カメラ・動き・場面の型・つなぎ・字幕・禁止事項が切り替わる。
    色は本企画の初期値で、参考作品の公式カラーではない。post は core/post.js の量。scenes と transitions はそのスタイル固有の型。 */
+// 2026-12-25：R01・R07・A15 はオーナーの指示で削除（復元は git の履歴 a5273cb から）
 const STYLES = {
-  R01: { name: '観察と変形のデザイン実験', learn: '動きだけで気づかせる', fonts: ['900 "Zen Kaku Gothic New"', '700 "Zen Kaku Gothic New"'],
-    palette: { bg: '#F7F3E9', ink: '#1E2524', orange: '#F06D23', teal: '#15857C' }, camera: '固定・正面。寄り引きしない', motion: { ease: 'io3', stagger: [.05, .10], note: '平行移動と 90° 回転。順番に反応する' },
-    scenes: ['ばらばらの集合', '一つが動き順に反応', '整列・分類', '逆条件で崩れる'], transitions: ['同じ物の再配置', '升目への吸着', '色の組分け'], subtitle: '下に小さく一行、枠なし', forbid: ['写真風', 'ノイズ', '場面の差し替え'], post: {} },
   R02: { name: 'あなたが被験者シミュレーション', learn: '選ばせてから結果を見せる', fonts: ['900 "Zen Maru Gothic"', '700 "Zen Maru Gothic"'],
     palette: { bg: '#F8F4EB', teal: '#168F91', coral: '#E76C5E', ink: '#20242D' }, camera: '固定。盤面ごと入れ替える', motion: { ease: 'back', stagger: [.08, .12], note: '人が一手ずつ動く。状態は step(state) だけで決まる' },
     scenes: ['二択のカード', '考える間', '同じ規則で実行', '条件を変えて再実行'], transitions: ['カードがめくれて盤面に', '盤面を並べて比較', '最初の二択へ戻る'], subtitle: 'カードの下、角丸', forbid: ['押せるように見える演出', '架空の統計'], post: {} },
@@ -19,9 +17,6 @@ const STYLES = {
   R06: { name: '成長する一枚の思考地図', learn: '描き足し、最後に俯瞰する', fonts: ['600 "Klee One"', '400 "Yusei Magic"'],
     palette: { bg: '#FAF8F3', ink: '#253039', blue: '#244B7A', orange: '#D97828' }, camera: '次の絵へ横移動 → 最後に引く', motion: { ease: 'io3', stagger: [.05, .12], note: '線が書き順で伸びる' },
     scenes: ['一つ目の絵', 'つながる矢印', '二つ目の絵', '全体の俯瞰'], transitions: ['線をたどる移動', '描いた線の延長', '引きの俯瞰'], subtitle: '絵の近くに短い語', forbid: ['細かい字の羅列', '手の実写'], post: {} },
-  R07: { name: '物語で発見する教育アニメ', learn: '一人の体験から仕組みへ', fonts: ['700 "Kaisei Decol"', '500 "Kaisei Decol"'],
-    palette: { green: '#294D47', cream: '#F8E8C9', vermil: '#D35F40', night: '#23394C' }, camera: '前景・中景・背景の視差', motion: { ease: 'io3', stagger: [.08, .2], note: '頭・手・目の小さな演技' },
-    scenes: ['主人公の悩み', '対立', '心の比喩', '見え方の変化'], transitions: ['形の一致で切り替え', '紙の幕', '昼夜の移り変わり'], subtitle: '絵本の地の文のように下へ', forbid: ['既存作品のキャラ', '主張を三つ以上'], post: { grain: .06, grainSize: 1.8, vig: .35 } },
   R08: { name: '幾何学による豊かな科学世界', learn: '尺度を変えて世界で見せる', fonts: ['900 "M PLUS Rounded 1c"', '800 "M PLUS Rounded 1c"'],
     palette: { navy: '#20204A', turq: '#1AB7AE', coral: '#F27D50', gold: '#FACF45', light: '#F9F3DB' }, camera: '拡大・断面・引き', motion: { ease: 'back', stagger: [.03, .06], note: '部品が組み上がる。記号を繰り返す' },
     scenes: ['世界の不思議', '断面の拡大', '仕組みの機械', '世界へ戻る'], transitions: ['寄って中へ入る', '形の変形', '引いて全景'], subtitle: '濃い角丸の帯', forbid: ['鳥など既存の記号', '焦点を邪魔する粒子'], post: { grain: .012, vig: .35 } },
@@ -34,9 +29,6 @@ const STYLES = {
   A05: { name: '手描き 1 分図解', learn: '描き上がる瞬間に分かる', fonts: ['400 "Yusei Magic"', '600 "Klee One"'],
     palette: { bg: '#FFFFFF', blue: '#244D8C', ink: '#1E2529', orange: '#EB721D' }, camera: '固定。1 場面 1 枚', motion: { ease: 'lin', stagger: '書き順', note: 'ペン先が線の先端を追う。消しゴムで条件を変える' },
     scenes: ['書きかけの問い', '人が一人ずつ', '囲みと矢印', '消して描き直す'], transitions: ['消しゴム', '紙を送る', '線の続き'], subtitle: '手書き見出しが兼ねる', forbid: ['書き順のないフェード', '同時に全部描く'], post: {} },
-  A15: { name: 'ピクトグラム・データエッセイ', learn: '数えられる人で比べる', fonts: ['900 "Zen Kaku Gothic New"', '700 "Zen Kaku Gothic New"', '700 "Space Grotesk"'],
-    palette: { bg: '#FAF6EE', purple: '#4B255B', lilac: '#D9C5DF', yellow: '#F6C649', ink: '#27212C' }, camera: '固定。升目が動く', motion: { ease: 'io3', stagger: [.02, .05], note: '同じ人が席を移る。母数は変えない' },
-    scenes: ['二つの店を同じ尺度で', '一人ずつ加わる', '条件違いを並べる', '意味のラベル'], transitions: ['並べ替え', '升目の組み替え', '色と形の変化'], subtitle: '直接ラベル', forbid: ['偽データ', '母数を変えた比較'], post: {} },
   P01: { name: '人間研究ラジオ', learn: '古い放送の真面目さと心理の落差', fonts: ['400 "Zen Antique Soft"', '600 "Shippori Mincho B1"', '500 "Shippori Mincho B1"', '900 "Noto Serif JP"'],
     palette: { bg: '#201C18', sepia: '#E7DBC3', ink: '#26231E', brass: '#9B9385' }, camera: '計器の接写 → 原稿 → 全景', motion: { ease: 'io3', stagger: [.12, .30], note: '針・活字・コマ送り。24 fps の揺れ' },
     scenes: ['同調盤の接写', '原稿用紙と活字', '計器の比較', '受信機の全景'], transitions: ['波が地面の線になる', '原稿の巻き上げ', '計器からの引き'], subtitle: '明朝、上下に細い罫', forbid: ['実在の局・人物・標章', '強い点滅'], post: { grain: .13, grainSize: 1.9, vig: .95, vigCol: [.16, .13, .10], sat: .55, tint: [1.02, .985, .90], weave: 2.2, flick: .05, lift: .015, bloom: .12 } },

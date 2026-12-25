@@ -1,4 +1,4 @@
-"""映像スタイル基盤（promos/studio/styles）の決まり：16 種の登録、再現性（乱数・実時間なし）、film と音の対応。"""
+"""映像スタイル基盤（promos/studio/styles）の決まり：13 種の登録、再現性（乱数・実時間なし）、film と音の対応。"""
 import json
 import re
 import shutil
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "promos" / "studio" / "styles"
-IDS = {f"R{i:02d}" for i in range(1, 11)} | {"A05", "A15", "P01", "P02", "P03", "P04"}
+IDS = {f"R{i:02d}" for i in (2, 3, 4, 5, 6, 8, 9, 10)} | {"A05", "P01", "P02", "P03", "P04"}      # R01・R07・A15 は 2026-12-25 にオーナーの指示で削除
 
 
 class StudioStyles(unittest.TestCase):
