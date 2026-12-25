@@ -1,0 +1,64 @@
+{
+ "request_id": "takes",
+ "clips": {
+  "P01-queue-C": {
+   "voice": "ja-jp-advisor-7",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 1h38m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "P02-queue-A": {
+   "voice": "ja-jp-concierge-1",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 1h38m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "P01-queue-A": {
+   "voice": "ja-jp-concierge-6",
+   "style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical",
+   "seconds": 15.35,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。",
+     "style": "grand opening, proud"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。",
+     "style": "sudden doubt, eyebrow raised"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。",
+     "style": "direct question, playful challenge"
+    }
+   ]
+  },
+  "P01-queue-B": {
+   "voice": "ja-jp-csagent-7",
+   "style": "dry, scholarly, amused lecture, unhurried",
+   "seconds": 18.37,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。",
+     "style": "as if presenting a specimen"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。",
+     "style": "matter-of-fact definition"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。",
+     "style": "correcting a common mistake"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。",
+     "style": "gentle, amused question"
+    }
+   ]
+  }
+ }
+}
