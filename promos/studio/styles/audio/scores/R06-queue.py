@@ -1,7 +1,7 @@
 """R06 成長する一枚の思考地図。描いた絵は消えず、矢印をたどって進み、引くと輪になっている：列がある → 人が見る → また並ぶ → 列が列を育てる。
 曲も同じ作り：場面ごとに楽器が一つずつ増え、最後は同じ音型が輪のように回る（左右を回る分散和音）。
-A 語りかける先生＝スチールギターの指弾き、ウッドベース、ブラシ。本物の鉛筆とサインペン、紙をずらす音
-B 図書館の静けさ＝フェルトピアノとビブラフォン。黒板のチョーク、遠い柱時計（拍を刻む）、頁
+A 語りかける先生＝ナイロンギターとハープ、ウッドベース、弱いブラシと弦。八分より細かくしない。効果音はカリンバの合図と靴音三歩だけ
+B 図書館の静けさ＝フェルトピアノとビブラフォン。擦れる音は使わず、チェレスタの合図と遠い靴音三歩だけ
 C わくわく探検隊＝ピチカート、木管、ホルン、ティンパニ。地図を広げ、羽根ペンで書き、土の道を歩き、旗がなびく
 時刻は全部 spec から取る。場面の始まりはカメラが動き出す瞬間（拍の裏に来たら、和音がそこで食って入る）。"""
 from engine import *
@@ -93,50 +93,43 @@ def orbit(m, bus, prog, notes, vel=62, div=4, gain=0):      # 輪の上を回る
     m.hits.append((a, "orbit")) if abs(m.b(i0 / div) - a) < .07 else hit(m, *bus[2], a)
 
 
-# ---------------------------------------------------------------- A スチールギターの指弾き
+# ---------------------------------------------------------------- A ナイロンギターとハープの、ゆっくりした語り
 def A(m):
-    b, B = m.b, m.beat; S, N = scenes(m); sw = .03
-    m.bus("gtr", "music", level=-19, fx=[pb.HighpassFilter(80), pb.PeakFilter(260, -2, 1), pb.HighShelfFilter(6000, 2), pb.Compressor(-22, 2, 12, 150)], send={"room": -11, "plate": -18}, pan=-.22, width=1.2, duck=-8); m.bus("mel", "music", level=-19, fx=[pb.HighpassFilter(180), pb.HighShelfFilter(5500, 1.5)], send={"room": -11, "plate": -13}, pan=.2, duck=-8)
-    m.bus("bass", "music", level=-22, fx=[pb.LowpassFilter(3200), pb.Compressor(-20, 2.5, 12, 120)], send={"room": -16}, duck=-3); m.bus("brush", "music", level=-24.5, fx=[pb.HighpassFilter(60)], send={"room": -10, "studio": -18}, duck=-4); m.bus("kal", "music", level=-26, fx=[pb.HighpassFilter(250)], send={"plate": -9}, duck=-6)
-    m.bus("pen", "sfx", level=-26.3, fx=[pb.HighpassFilter(170), pb.HighShelfFilter(6000, -4)], send={"room": -14}); m.bus("desk", "sfx", level=-27, fx=[pb.HighpassFilter(90)], send={"room": -11})
-    G = {"G": ("G2", "D3", ["G3", "B3", "D4", "G4"]), "Em": ("E2", "B2", ["G3", "B3", "D4", "G4"]), "C": ("C3", "G2", ["G3", "D4", "E4", "G4"]), "D": ("D3", "A2", ["A3", "D4", "E4", "A4"]), "G/B": ("B2", "D3", ["G3", "B3", "D4", "G4"]), "Am": ("A2", "E3", ["G3", "C4", "E4", "G4"]), "D/F#": ("F#2", "D3", ["A3", "D4", "F#4", "A4"]), "D7": ("D3", "A2", ["A3", "C4", "F#4", "A4"])}
-    P1 = [("G", "D5/.5 B4/.25 D5/.25 G5!/.75 F#5~/.25"), ("Em", "E5/.5 D5/.25 B4/.25 D5!/1"), ("C", "E5/.5 D5/.25 C5/.25 E5!/.75 G5~/.25"), ("D", "F#5/.5 E5/.25 D5/.25 A4/1")]
-    P2 = [("C", "E5!/.5 G5/.5 F#5/.25 E5/.25 D5/.5"), ("G/B", "D5!/.75 B4/.25 G4/.5 B4/.5"), ("Am", "C5/.5 E5/.25 D5/.25 C5!/.5 A4/.5"), ("D", "A4/.5 D5/.25 E5/.25 F#5!/1")]
-    P3 = [("Em", "G5!/.5 F#5/.25 E5/.25 B4/.5 E5/.5"), ("C", "G5!/.75 E5/.25 D5/.5 E5/.5"), ("G/B", "D5/.5 G5/.25 A5/.25 B5!/1"), ("D", "A5/.5 F#5/.25 E5/.25 D5!/1")]
-    P4 = [("G", "B5!/1 A5/.25 G5/.25 D5/.5"), ("D/F#", "A5!/.75 F#5/.25 D5/.5 F#5/.5"), ("Em", "G5!/.5 B5/.25 A5/.25 G5/.5 E5/.5"), ("C", "E5/.5 G5/.25 A5/.25 G5!/1")]
-    W = [walk(m, a, z, p, e) for (a, z), p, e in zip(S, (P1, P2, P3, P4), (None, None, None, None))]; a4, z4 = S[3]; W[3] = walk(m, a4, N - 1, P4, ("D7", "A5!/.25 F#5/.25 E5/.25 D5/.25")); ALL = [q for w in W for q in w]
-    gt, bs, br = [], [], []
-    for k, (t, L, c, ph) in enumerate(ALL):                 # 親指が低音を交互に、指が上で転がる（場面が進むと音が増える）
-        r, f5, up = G[c]; lv = next(i for i, (a, z) in enumerate(S) if t < z)
-        for o, ns, v in ((0, [r, up[3]], 88), (.5, [up[1]], 60), (.75, [up[2]], 66), (1, [f5], 76), (1.25, [up[3]], 64), (1.5, [up[0]], 58), (1.75, [up[2]], 68)):
-            if o < L - .01 and (lv > 0 or o not in (.75,)): gt += [(b(t + o + (sw if o * 2 % 1 else 0)) + j * .008, u, min(B * (1.6 if o in (0, 1) else .9), b(t + L) - b(t + o) + .03), v + 3 * lv - 4 * j) for j, u in enumerate(ns)]
-        if lv > 0: bs += [(b(t), midi(r) if midi(r) < 48 else midi(r) - 12, B * min(L, .9), 92)] + ([(b(t + 1), midi(f5) - (12 if midi(f5) > 45 else 0), B * .7, 78)] if L > 1 else []) + ([(b(t + 1.5), midi(ALL[k + 1][2] and G[ALL[k + 1][2]][0]) - 1 - (12 if midi(G[ALL[k + 1][2]][0]) > 47 else 0), B * .4, 62)] if L > 1.5 and lv > 1 and k + 1 < len(ALL) else [])
-    for i in range(int(S[0][0] * 4), (N - 1) * 4):          # ブラシ：掃く音と、2・4 拍のたたき。場面 1 は足踏みだけ
-        q = i / 4; lv = next(j for j, (a, z) in enumerate(S) if q < z); t = b(q + (sw if i % 2 else 0))
-        if lv == 0: i % 4 == 2 and br.append((t, KIT["pedal"], 60)); continue
-        br.append((t, KIT["hat"] if lv > 1 else KIT["pedal"], [52, 26, 44, 32][i % 4])) if lv > 1 or i % 2 == 0 else None
-        if i % 8 == 4: br.append((t, KIT["snare"], 76 + 5 * lv))
-        elif i % 8 in (3, 7) and lv > 1: br.append((t, KIT["brush"], 40))
-        if i % 8 in ((0,) if lv < 2 else (0, 5)): br.append((t, KIT["kick"], 74 + 4 * lv - 14 * (i % 8 == 5)))
-    for a, z in S[1:]: br += [(b(a), KIT["ride"], 54)] + [(b(a - .75 + .25 * i), KIT["snare"], 44 + 12 * i) for i in range(3)]
-    me = [n for w, v in zip(W, (74, 80, 84, 92)) for n in tune(m, w, v, swing=sw)]; T = b(N - 1)
-    # 仕上げ：ゆっくり掻き下ろす和音と、机に鉛筆を置く音
-    gt += [(T + j * .028, u, B * 2, 92 - 3 * j) for j, u in enumerate(("G2", "D3", "G3", "B3", "E4", "A4"))]; bs += [(T, "G1", B * .9, 96)]; me += [(T + .17, midi("D5"), B, 84), (T + .2, midi("G5"), B, 78)]; br += [(T, KIT["ride"], 50), (T, KIT["kick"], 70)]; hit(m, "desk", "knock", T + B * .55, -4, rate=1.7, pan=.35)
-    m.play("gtr", PRG["steel"], gt, human=.011); m.play("mel", PRG["steel"], [(t, p, d, v + 4) for t, p, d, v in me], human=.008, seed=3); m.play("mel", PRG["nylon"], [(t, p - 12, d, v - 16) for t, p, d, v in me if t >= b(S[2][0])], human=.01, seed=4, gain=-3); m.play("mel", PRG["glock"], [(t, p, d, v - 22) for t, p, d, v in me if t >= b(S[3][0]) - .05], gain=-12, human=.005)
-    m.play("bass", PRG["upright"], bs, human=.006); m.kit("brush", br, kit=40, human=.004); orbit(m, ("kal", PRG["kalimba"], ("desk", "p04_bub4")), W[3], {c: [midi(u) + 12 for u in v[2]] + [midi(v[2][0]) + 24] for c, v in G.items()}, 58)
-    K = {"W": (("pencil_long1", "pencil_long2", "pencil_long4", "pencil_long1"), 0), "P": (("pencil_mid1", "pencil_mid2", "pencil_mid5", "pencil_short5"), 0), "A": (("r06_arrow1", "r06_arrow2", "r06_arrow3"), 2), "C": (("r06_spiral",), 1), "S": (("pencil_short5",), 1), "U": (("r06_arrow1",), 3)}; strokes(m, "pen", lambda i: K[WHAT[i % 16]])
-    for i, t in enumerate(m.evs("number")): hit(m, "desk", ["cork", "p04_bub3"][i % 2], t, -4, rate=.9 + .1 * i, pan=-.2)
-    for i, (a, z) in enumerate(m.evs("camera")): slide(m, "desk", ["a05_flip3", "a05_flip2", "r06_page1"][i % 3], a, z, [2, 2, 3][i % 3], [(.5, -.5), (-.5, .4), (.5, -.3)][i % 3], [.9, .95, .85][i % 3])
-    for k in ("gtr", "mel", "bass", "kal"): m.ride(k, [(0, 0), (T + B * .4, 0), (m.D, -22)])
-    m.master = dict(target=-14, voice_space=("room", -20))
+    b, B = m.b, m.beat; S, N = scenes(m); T = b(N - 1); R = np.random.default_rng(6)
+    m.bus("gtr", "music", level=-21.5, fx=[pb.HighpassFilter(120), pb.PeakFilter(260, -3, 1), pb.LowpassFilter(7000), pb.Compressor(-22, 2, 14, 160)], send={"room": -12, "plate": -16}, pan=-.22, width=1.15, duck=-6); m.bus("mel", "music", level=-20, fx=[pb.HighpassFilter(220), pb.LowpassFilter(8000)], send={"studio": -11, "hall": -14}, pan=.15, duck=-7)
+    m.bus("bass", "music", level=-24.5, fx=[pb.HighpassFilter(45), pb.LowpassFilter(2400), pb.Compressor(-20, 2, 14, 130)], send={"room": -17}, duck=-3); m.bus("brush", "music", level=-31, fx=[pb.HighpassFilter(320), pb.LowpassFilter(6500)], send={"room": -10}, duck=-4); m.bus("str", "music", level=-28, fx=[pb.HighpassFilter(230), pb.LowpassFilter(3400)], send={"hall": -8}, width=1.3, duck=-7); m.bus("kal", "music", level=-28, fx=[pb.HighpassFilter(300)], send={"plate": -9}, duck=-6)
+    m.bus("cue", "sfx", level=-26, fx=[pb.HighpassFilter(250), pb.LowpassFilter(7000)], send={"plate": -10}, duck=-3); m.bus("foot", "sfx", level=-31, fx=[pb.HighpassFilter(220), pb.HighpassFilter(180), pb.LowpassFilter(3500)], send={"room": -9}, duck=-2)
+    G = {"G": ("G2", ["B3", "D4", "A4"]), "Em": ("E2", ["G3", "D4", "F#4"]), "C": ("C2", ["G3", "D4", "E4"]), "D": ("D2", ["G3", "A3", "E4"]), "Bm": ("B1", ["A3", "D4", "F#4"]), "Am": ("A1", ["G3", "C4", "E4"]), "D7": ("D2", ["F#3", "C4", "E4"])}
+    P1 = [("G", "D5!/1 B4/.5 D5/.5"), ("C", "E5!/1.5 D5~/.5"), ("Em", "B4/1 G4/1")]; P2 = [("C", "-/.5 G5!/1 E5/.5"), ("Bm", "F#5!/1 D5/1"), ("Am", "C5/.5 E5/1.5")]
+    P3 = [("Em", "G5!/1 F#5/.5 E5/.5"), ("C", "G5/.5 A5!/1.5"), ("D", "F#5/1 E5/1")]; P4 = [("G", "B5!/1.5 A5~/.5"), ("Bm", "A5/.5 F#5!/1.5"), ("C", "G5!/1 E5/1"), ("Am", "E5/.5 G5/1.5")]
+    W = [walk(m, a, z, p) for (a, z), p in zip(S[:3], (P1, P2, P3))] + [walk(m, S[3][0], N - 1, P4, ("D7", "A5/.5 F#5~/.5"))]; gt, bs, st, me, br = [], [], [], [], []
+    for lv, w in enumerate(W):                              # 八分より細かくしない。場面ごとに ギター → 低音とブラシ → 弦 と一つずつ増える
+        for t, L, c, ph in w:
+            r, up = G[c]; x = b(t) + R.normal(0, .005) * (t > 0); gt += [(max(0, x), midi(r) + 12, B * L * .95, 66)] + [(b(t + o) + R.normal(.006, .007), u, B * (L - o) * .95, v + 2 * lv + R.normal(0, 4)) for o, u, v in ((.5, up[0], 50), (1, up[1], 58), (1.5, up[2], 52)) if o < L - .01]
+            if lv: bs += [(b(t) + .004, r, B * min(L, 1.4) * .95, 78)]; br += [(b(t + o), KIT["pedal"], v) for o, v in ((.5, 38), (1, 52), (1.5, 36)) if o < L - .01]
+            if lv > 1: st += [(b(t), midi(u) + (0 if midi(u) > 58 else 12), B * L * 1.02, 52 + 4 * lv) for u in up]
+        me += tune(m, w, 72 + 4 * lv, 1.15)
+    me = [(max(0, t + R.normal(.006, .009)), p, d, int(v + 5 * math.sin(t * 1.7))) for t, p, d, v in me]
+    # 合図は少しだけ：番号＝カリンバ二音、また並ぶ＝本物の靴音が三歩、引きの絵＝ハープが静かに上がる、輪＝カリンバがゆっくり回る
+    for i, t in enumerate(m.evs("number")): c = next((q[2] for w in W for q in reversed(w) if q[0] * B <= t + .03 < (q[0] + q[1]) * B), "G"); u = [midi(q) + 24 for q in G[c][1]]; ns = [(t, u[0], .7, 72), (t + .1, u[1], .9, 66)]; m.play("cue", PRG["kalimba"], ns, human=.002); m.play("cue", PRG["celesta"], ns, human=.002, gain=-6); m.hits.append((t, "kalimba"))
+    p2 = m.ph(2); [hit(m, "foot", f"p01_loafer{(1, 2, 6)[i]}", p2[0] + (p2[1] - p2[0]) * .30 + i * B, -2 * i, pan=-.35 + .3 * i, fade=(.002, .1)) for i in range(3)]
+    a, z = m.ev("camera", 2); hp = [(a + (z - a) * .9 * (i / 7) ** .9, u, B * 1.5, 44 + 3 * i) for i, u in enumerate(("D4", "G4", "A4", "B4", "D5", "G5", "A5"))]; m.play("cue", PRG["harp"], hp, human=.004, gain=-2); m.hits += [(q[0], "guitar") for q in m.evs("camera")[:2]] + [(a, "harp")]
+    a, z = m.ev("loop_dots"); m.hits.append((a, "orbit")); k = 0
+    for i in range(math.ceil(a / B * 2), int((N - 1.5) * 2)):  # 八分で左右をゆっくり回る
+        c = next((q[2] for q in reversed(W[3]) if q[0] <= i / 2 + 1e-6), "G"); x = sampled(PRG["kalimba"], [(0, midi(G[c][1][[0, 1, 2, 1][k % 4]]) + 12, B * .8, 54 + 8 * (k % 4 == 0))], tail=1.2, human=0); m.put("kal", x, b(i / 2) + R.uniform(0, .012), 0, pan=.7 * math.sin(k * .8)); k += 1
+    # 仕上げ：ほどいた和音を置いて、響きで終わる
+    gt += [(T + j * .05, u, B * 2, 72 - 3 * j) for j, u in enumerate(("G2", "D3", "B3", "D4", "A4"))]; bs.append((T, "G1", B * 1.6, 74)); me += [(T + .28, midi("D5"), B, 66), (T + .36, midi("G5"), B, 62)]; st += [(T, midi(u), B * 1.4, 50) for u in ("B3", "D4", "G4")]
+    m.play("gtr", PRG["nylon"], gt, human=.004); m.play("mel", PRG["harp"], me, human=.003, seed=3); m.play("mel", PRG["nylon"], me, human=.006, seed=4, gain=-2); m.play("bass", PRG["upright"], bs, human=.006); m.play("str", PRG["slowstr"], st, human=.02); m.kit("brush", br, kit=40, human=.006)
+    for k in ("gtr", "mel", "bass", "str"): m.ride(k, [(0, 0), (T + B * .5, 0), (m.D, -14)])
+    m.master = dict(target=-14.5, voice_space=("room", -20))
 
 
 # ---------------------------------------------------------------- B フェルトピアノとビブラフォン
 def B(m):
     b, B = m.b, m.beat; S, N = scenes(m)
-    m.bus("pno", "music", level=-19, fx=[pb.LowpassFilter(7000), pb.LowShelfFilter(230, 1.5), pb.PeakFilter(420, -4, .9), pb.HighShelfFilter(1800, 3), pb.Compressor(-24, 2, 12, 200)], send={"room": -13, "hall": -12}, width=.85, duck=-5); m.bus("felt", "sfx", level=-40, fx=[pb.LowpassFilter(1800)], duck=-6)
+    m.bus("pno", "music", level=-19, fx=[pb.LowpassFilter(7000), pb.LowShelfFilter(230, 1.5), pb.PeakFilter(420, -4, .9), pb.HighShelfFilter(1800, 3), pb.Compressor(-24, 2, 12, 200)], send={"room": -13, "hall": -12}, width=.85, duck=-5)
     m.bus("vib", "music", level=-21.5, fx=[pb.HighpassFilter(160), pb.PeakFilter(500, -3, .8), pb.HighShelfFilter(2500, 4)], send={"hall": -11, "plate": -14}, pan=.28, duck=-6); m.bus("bass", "music", level=-24, fx=[pb.LowpassFilter(1500)], send={"room": -14}, pan=-.05, duck=-3); m.bus("cel", "music", level=-28, fx=[pb.LowpassFilter(7000)], send={"hall": -7}, duck=-6); m.bus("str", "music", level=-28, fx=[pb.LowpassFilter(3800), pb.HighpassFilter(160)], send={"hall": -6}, width=1.3, duck=-7)
-    m.bus("chalk", "sfx", level=-26, fx=[pb.HighpassFilter(190), pb.HighShelfFilter(5500, 1)], send={"studio": -12, "hall": -22}, pan=-.1); m.bus("clock", "sfx", level=-34, fx=[pb.HighpassFilter(250), pb.LowpassFilter(4200)], send={"hall": -5}, pan=.62, duck=-4); m.bus("page", "sfx", level=-28, fx=[pb.HighpassFilter(150)], send={"studio": -11})
+    m.bus("foot", "sfx", level=-33, fx=[pb.HighpassFilter(200), pb.LowpassFilter(3000)], send={"hall": -9, "room": -10}, duck=-2)
     G = {"F": ("F2", ["A3", "C4", "E4", "G4"]), "Em": ("E2", ["G3", "B3", "D4", "F#4"]), "Dm": ("D2", ["F3", "A3", "C4", "E4"]), "G": ("G2", ["F3", "A3", "B3", "E4"]), "C": ("C2", ["E3", "G3", "B3", "D4"]), "A": ("A2", ["G3", "Bb3", "C#4", "E4"]), "Bb": ("Bb2", ["D4", "F4", "A4", "C5"]), "Gs": ("G2", ["F3", "A3", "C4", "D4"])}
     P1 = [("F", "C5/.5 E5/.5 G5!/1"), ("Em", "-/.5 F#5/.5 D5/1"), ("Dm", "C5/.5 E5/.5 A5!/1")]; P2 = [("Dm", "A4/.5 C5/.5 E5!/.75 F5~/.25"), ("G", "E5/.5 D5/.5 B4!/1"), ("Bb", "D5/.5 F5/.5 A5!/1")]; P3 = [("C", "D5!/.75 E5~/.25 B4/1"), ("A", "C#5/.5 E5/.5 G5/.5 Bb5!/.5"), ("Bb", "A5!/.75 F5~/.25 D5/1")]
     P4 = [("Dm", "A5!/1 G5/.5 F5/.5"), ("G", "E5!/.75 F5~/.25 A5/1"), ("Em", "G5!/1 D5/.5 B4/.5"), ("A", "E5/.5 G5/.5 C#6!/1"), ("F", "C6!/1 A5/.5 G5/.5"), ("Bb", "F5/.5 A5/.5 D6!/1")]; a4 = S[3][0]; e = N - 2
@@ -150,14 +143,11 @@ def B(m):
         if i == 3: ch_ = lambda t: next((q[2] for q in reversed(w) if b(q[0]) <= t + .03), w[0][2]); vb += [(t, max(q for u in G[ch_(t)][1] for q in (midi(u), midi(u) + 12, midi(u) + 24) if q <= p - 3), d, v - 14) for t, p, d, v in n if d > B * .8]   # 旋律の下で、その和音の音だけでハモる
     T = b(e); C_ = b(N - 1); pn += [(T + j * .045, u, B * 1.9, 66 - 2 * j) for j, u in enumerate(("C2", "C3", "G3", "B3", "D4", "E4"))]; vb += [(T + .3, "G5", B * 1.6, 70), (C_, "D6", B, 60)]; bs += [(T, "C2", B * 1.6, 72)]
     m.play("pno", PRG["grand"], pn, cc=[q for t, L, c, ph in ALL for q in ((b(t) + .03, 64, 100), (b(t + L) - .03, 64, 0))] + [(T + .02, 64, 110)], human=.012); m.play("vib", PRG["vibes"], vb, human=.01); m.play("bass", PRG["upright"], bs, human=.01); m.play("str", PRG["slowstr"], st, human=.03)
-    r = np.random.default_rng(5); [m.put("felt", r.standard_normal(int(.05 * SR)) * np.exp(-np.arange(int(.05 * SR)) / SR / .011) * .02 * v / 60, t) for t, p, d, v in pn[::2]]
-    # 柱時計が拍を刻む（遠く）。黒板の線、頁をめくって次の場面へ
-    for k in range(N): m.foley("clock", ["r06_tick", "r06_tock"][k % 2], max(0, b(k) - .013), -2 if k % 2 else 0, 0, [.92, .86, .94, .88][k % 4], cut=(0, .35))
-    K = {"W": (("r06_chalk4", "r06_chalk6", "r06_chalk5", "r06_chalk7"), 0), "P": (("r06_chalk2", "r06_chalk7", "r06_chalk6", "r06_chalk8"), -2), "A": (("r06_chalk5", "r06_chalk4"), 1), "C": (("r06_chalk5",), 1), "S": (("r06_chalk8",), -1), "U": (("r06_chalk4",), 2)}; strokes(m, "chalk", lambda i: K[WHAT[i % 16]])
-    for i, (a, z) in enumerate(m.evs("pen")): i in (0, 4, 5, 9, 13, 15) and hit(m, "chalk", ["r06_chalktap1", "r06_chalktap2"][i % 2], a, -4 - i % 3, rate=1 + .05 * (i % 3), pan=-.2)
-    for i, t in enumerate(m.evs("number")): hit(m, "chalk", ["r06_chalktap2", "r06_chalktap1"][i % 2], t, 1, rate=.8, pan=.15); m.play("cel", PRG["celesta"], [(t, ["G5", "E5"][i % 2], .8, 70), (t + .01, ["C6", "A5"][i % 2], .8, 60)])
-    for i, (a, z) in enumerate(m.evs("camera")): slide(m, "page", ["a05_flip4", "a05_flip3", "a05_flip1"][i % 3], a, z, [2, 1, 1][i % 3], [(.5, -.4), (-.4, .4), (.4, -.4)][i % 3], [.92, .85, .8][i % 3])
-    orbit(m, ("cel", PRG["celesta"], ("chalk", "r06_chalktap1")), W[3] + [(e, 2, "C", None)], {c: [midi(u) + 24 if midi(u) < 60 else midi(u) + 12 for u in v[1]] for c, v in G.items()}, 50, div=3)
+    # 効果音は四種類だけ（擦れる音は置かない）：番号＝チェレスタ、また並ぶ＝遠い木の床の靴音が三歩、カメラ＝ビブラフォンの小さな上り、輪＝チェレスタが回る
+    for i, t in enumerate(m.evs("number")): m.play("cel", PRG["celesta"], [(t, ["G5", "E5"][i % 2], .8, 76), (t + .09, ["C6", "A5"][i % 2], .8, 66)], human=.002); m.hits.append((t, "celesta"))
+    p2 = m.ph(2); [hit(m, "foot", f"p01_loafer{(2, 1, 6)[i]}", p2[0] + (p2[1] - p2[0]) * .35 + i * B * .75, -2 * i, pan=.4 - .25 * i, rate=.96, fade=(.002, .1)) for i in range(3)]; m.hits += [(q[0], "chord") for q in m.evs("camera")]
+    a, z = m.ev("camera", 2); c = next((q[2] for q in reversed(ALL) if b(q[0]) <= a + .05), "F"); m.play("vib", PRG["vibes"], [(a + (z - a) * i / 5, midi(u) + 12, B, 44 + 4 * i) for i, u in enumerate(G[c][1])], human=.004)
+    orbit(m, ("cel", PRG["celesta"], ("foot", "p01_loafer4")), W[3] + [(e, 2, "C", None)], {c: [midi(u) + 24 if midi(u) < 60 else midi(u) + 12 for u in v[1]] for c, v in G.items()}, 50, div=3)
     m.ride("pno", [(0, 0), (C_, 0), (m.D, -16)]); m.ride("vib", [(0, 0), (C_ + B * .4, 0), (m.D, -14)])
     m.master = dict(target=-15.5, voice_space=("studio", -21))
 
