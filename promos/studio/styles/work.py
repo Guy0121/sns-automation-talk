@@ -2,6 +2,7 @@
 """本編（30〜40 秒）を作る道具。1 本＝works/<slug>/（PLAN.md・work.py 台本と出来事・film.js 絵・score.py 曲と効果音）
   work.py req <request_id> <slug> ...   声の依頼（GitHub Actions）→ voice/req-….json に置いて push。声は voice/<request_id>/<slug>.flac に届く
   work.py prep <slug>                   声を語りごとに切り、拍に合わせて並べる → build/w-<slug>/{spec.json,voice.wav}。読み間違いもここで調べる
+  work.py est  <slug>                   声が届く前の仮の時刻で spec.json を作る
   work.py sheet <slug> 0,1.5,…          静止画を並べて目で見る → build/w-<slug>/contact.png
   work.py mix <slug>   work.py render <slug>   work.py qa <slug>   work.py all <slug>
 絵（film.js）と音（score.py）は、どちらも spec.json の時刻（S.t.<行>、S.ev.<出来事>、S.kw('b','九割')）だけで動く。秒を直に書かない"""
@@ -62,6 +63,19 @@ def prep(slug):
     print("D", round(D, 2), "tempo", round(tempo, 2), "cuts", cuts); [print(k["id"], k["t0"], k["t1"], k["text"]) for k in P]
 
 
+def est(slug):
+    """声が届く前の仮の時刻（1 秒 7 字、読点 0.13 秒）。絵と音を先に作るため。声が届いたら prep で置き換わる"""
+    w = work(slug); C = w.C; beat = 60 / C["bpm"]; t, P, cuts = .08, [], []
+    for i, l in enumerate(w.LINES):
+        if i:
+            if l[3]: c = math.ceil((t + C.get("breath", .16)) / beat - 1e-6) * beat; cuts.append(round(c, 4)); t = c + .1
+            else: t += C.get("gap", .2)
+        ch, u = [], t
+        for k in l[1]: ch.append(round(u, 3)); u += .13 if k in "、" else .3 if k in "。？" else 1 / 7 * (1.7 if "\u4e00" <= k <= "\u9fff" else .78)
+        u -= .3; P.append(dict(id=l[0], text=l[1], t0=round(t, 3), t1=round(u, 3), ch=ch)); t = u
+    D = math.ceil((t + C.get("tail", .9)) / beat) * beat; d = B / ("w-" + slug); d.mkdir(parents=True, exist_ok=True); (d / "spec0.json").write_text(json.dumps(dict(film="w-" + slug, title=w.TITLE, bpm=C["bpm"], beat0=0, D=round(D, 4), cuts=cuts, phrases=P, ev={}, provisional=True), ensure_ascii=False)); events(slug); print("仮 D", round(D, 2), "cuts", cuts); [print(k["id"], k["t0"], k["t1"], k["text"]) for k in P]
+
+
 class T:
     """work.py の events(T) に渡す時刻の道具。T.a / T.a1 行の始まり・終わり、T.kw('b','九割')、T.cut(1) 場面の頭（0 始まり）、T.q(t) 半拍に寄せる、T.beat"""
     def __init__(s, S): s.S = S; s.D = S["D"]; s.beat = 60 / S["bpm"]; s.cuts = [0] + S["cuts"]; s.L = {p["id"]: p for p in S["phrases"]}; [setattr(s, k, p["t0"]) or setattr(s, k + "1", p["t1"]) for k, p in s.L.items()]
@@ -72,7 +86,7 @@ class T:
 
 
 def events(slug):
-    d = B / ("w-" + slug); S = json.loads((d / "spec0.json").read_text()); w = work(slug); S["ev"] = {k: (v if isinstance(v, list) else [v]) for k, v in (w.events(T(S)) if hasattr(w, "events") else {}).items()}; (d / "spec.json").write_text(json.dumps(S, ensure_ascii=False)); return S
+    d = B / ("w-" + slug); S = json.loads((d / "spec0.json").read_text()); w = work(slug); S["ev"] = {k: (v if isinstance(v, list) else [v]) for k, v in (w.events(T(S)) if hasattr(w, "events") else {}).items()}; S = json.loads(json.dumps(S)); (d / "spec.json").write_text(json.dumps(S, ensure_ascii=False)); return S
 
 
 def node(slug, *a, **env): subprocess.run(["node", "render.cjs", "w-" + slug, *a], cwd=H, check=True, env=dict(os.environ, **env))
@@ -87,7 +101,7 @@ def sheet(slug, ts):
 
 def mix(slug):
     import engine as e, soundfile as sf
-    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(sf.read(d / "voice.wav")[0], voice_fx=work(slug).C["fx"], **getattr(m, "master", {})); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
+    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(None if S["provisional"] else sf.read(d / "voice.wav")[0], voice_fx=work(slug).C["fx"], **getattr(m, "master", {})); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
 
 
 def render(slug):
@@ -108,4 +122,4 @@ if __name__ == "__main__":
     c, a = sys.argv[1], sys.argv[2:]
     if c == "req": req(a[0], a[1:])
     elif c == "all": prep(a[0]); mix(a[0]); render(a[0]); qa(a[0])
-    else: {"prep": prep, "sheet": sheet, "mix": mix, "render": render, "qa": qa, "events": events}[c](*a)
+    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "qa": qa, "events": events}[c](*a)

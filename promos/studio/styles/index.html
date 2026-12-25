@@ -2,6 +2,15 @@
 <html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css">
 <style>html,body{margin:0;background:#111}#gl{display:block;width:1080px;height:1920px}</style></head>
 <body><canvas id="gl"></canvas>
-<script src="registry.js"></script><script src="core/core.js"></script><script src="core/post.js"></script><script src="core/figure.js"></script><script src="core/cutout.js"></script><script src="core/ink.js"></script>
-<script>const id = new URLSearchParams(location.search).get('film'); const s = document.createElement('script'); s.src = 'films/' + id + '.js'; s.onload = () => STY.boot(id); s.onerror = () => { window.__initError = 'no film ' + id; }; document.body.appendChild(s);</script>
+<script src="registry.js"></script><script src="core/core.js"></script><script src="core/post.js"></script><script src="core/figure.js"></script><script src="core/cutout.js"></script><script src="core/ink.js"></script><script src="core/kit-p01.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('film'), add = src => { window.FILM_SRC = src; const s = document.createElement('script'); s.src = src; s.onload = () => STY.boot(id); s.onerror = () => { window.__initError = 'no film ' + id; }; document.body.appendChild(s); };
+// 本編（w-<slug>）：works/<slug>/film.js を、声の時刻 build/w-<slug>/spec.json と一緒に読む。S.t.a / S.t.a1＝行 a の始まり・終わり、S.kw('b','九割')＝語の時刻、S.ev.<出来事>＝時刻の配列、S.cut[i]＝場面の頭
+if (id.startsWith('w-')) fetch('build/' + id + '/spec.json').then(r => r.json()).then(S => {
+  window.S = S; S.t = {}; S.L = {}; S.phrases.forEach(p => { S.L[p.id] = p; S.t[p.id] = p.t0; S.t[p.id + '1'] = p.t1; }); S.beat = 60 / S.bpm; S.cut = [0, ...S.cuts];
+  S.kw = (k, w, n = 0) => { const p = S.L[k]; let i = -1; for (let q = 0; q <= n; q++) i = p.text.indexOf(w, i + 1); if (i < 0) throw new Error('語が無い ' + k + ' ' + w); return p.ch[i]; };
+  S.q = (t, div = 2) => Math.round(t / (S.beat / div)) * (S.beat / div); add('works/' + id.slice(2) + '/film.js');
+}).catch(e => { window.__initError = String(e); });
+else add('films/' + id + '.js');
+</script>
 </body></html>

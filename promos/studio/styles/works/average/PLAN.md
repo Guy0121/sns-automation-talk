@@ -6,7 +6,7 @@
 
 ## 出典（WebSearch 2026-12-26。抄録・本文の写し・追試の論文で確認）
 - Svenson (1981) Acta Psychologica 47: 143–148。腕前を「中央の運転手より上」とした割合：アメリカの学生 93%、スウェーデンの学生 69%。画面には両方を出す（一つの国だけの数字を一般化しない）。
-- 追試：Koppel ほか系の再現（Meta-Psychology 2023 掲載、lnu.se）で成功。まとめ：Zell ほか (2020) Psychological Bulletin 146: 118–149、124 論文・のべ 95 万人で頑健。
+- 追試：Meta-Psychology 誌（open.lnu.se）の「We are all less risky and more skillful than our fellow drivers」で再現に成功。まとめ：Zell ほか (2020) Psychological Bulletin 146: 118–149、124 論文・のべ 95 万人で頑健。
 - 難しいと逆転：Kruger (1999)、再現 Korbmacher, Kwan & Feldman (2022) Judgment and Decision Making 17: 449–486。
 - 仕組み（自分の出来に目が向き、比べる相手を十分に考えない）は Kruger の説明。ほかに「言葉の意味を自分に都合よく取る」説（Dunning ほか 1989）もあるので、説明欄に「諸説あります」と書く。
 - 曲芸の絵は説明のための創作（元の研究が曲芸だったとは言わない）。

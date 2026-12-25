@@ -123,7 +123,7 @@
     async boot(id) {
       try {
         const f = films[id]; if (!f) throw new Error('film not found: ' + id + ' / ' + Object.keys(films));
-        const spec = STYLES[f.style], src = await (await fetch('films/' + id + '.js')).text() + '0123456789:：.！？…';
+        const spec = STYLES[f.style], src = await (await fetch(window.FILM_SRC || 'films/' + id + '.js')).text() + (window.S && S.phrases ? S.phrases.map(p => p.text).join('') : '') + '0123456789:：.！？…';
         const jp = [...new Set([...src])].join(''), missing = [];
         for (const fn of spec.fonts) { await document.fonts.load(fn.replace(/^(\d+) /, '$1 64px '), jp); if (!document.fonts.check(fn.replace(/^(\d+) /, '$1 64px '), 'あ人')) missing.push(fn); }
         const cv = document.getElementById('gl'), c2 = mk(W, H), g = c2.getContext('2d'); C.main = g; C.spec = spec;
