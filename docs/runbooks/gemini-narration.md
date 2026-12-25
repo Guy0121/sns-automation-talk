@@ -29,5 +29,7 @@
 - その他の失敗：予約が残る（有料の結果が不明）。台帳と実行ログを見て、勝手に再請求しない。
 - **復旧（API を呼ばない）**：音声は生成されたが保存に失敗したときは、`promos/<slug>/narration/recover.json` = `{"request_id", "run_id"（有料の実行）, "reason"}` をコミットして push。ワークフローがその実行の成果物（`<artifact_name>-promo-narration`、保存期間 3 日）を取得し、`scripts/recover_promo_narration.py` が request_id・依頼のバイト列・WAV のハッシュを確かめて `narration.wav`／`narration-result.json` を復元し、台帳の完了記録を一度だけ統合する。
 
+- **HTTP 429「100 requests per day on Tier 1」**：`gemini-3.8-flash-tts` は 1 日 100 回まで（2026-12-25 に確認。日本時間 17:00 ごろに戻る）。課金なし。待つか、AI Studio で Tier を上げる。`scripts/gemini_voice_lab.py` は最初の 1 回で止まり、同じ依頼を出し直すと続きから作る。毎日の投稿と `promos/studio/styles/voice/` の大量生成は同じ枠を使う。
+
 ## 検査の状態（移行時）
 実装した：移行元と同じコード。検査した：`tests/test_promo_narration.py`（オフライン）。**未了：このリポジトリでの実機の有料実行**（シークレット未設定）。

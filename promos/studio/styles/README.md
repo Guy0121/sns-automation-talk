@@ -18,7 +18,7 @@ python3 promos/studio/styles/styles.py new P02 regret                # ひな形
 python3 promos/studio/styles/styles.py sheet P02-regret 0,1,2,3,4,5,6,7.9   # 静止画を並べて目で見る（約 5 秒）
 python3 promos/studio/styles/styles.py render P02-regret             # 60 fps で書き出し → 音 → 検査（約 70 秒）
 python3 promos/studio/styles/styles.py preview P02-regret            # 見本を previews/ に
-python3 promos/studio/styles/styles.py reel                           # 16 本を番号札つきで 1 本に（out/reel.mp4）
+python3 promos/studio/styles/styles.py reel                           # 前の版（声なし）を 1 本に。3 パターン版は variants.py reel
 python3 -m unittest tests.test_studio_styles
 ```
 
@@ -61,6 +61,16 @@ apt-get install -y fluidsynth musescore-general-soundfont-lossless; pip install 
 python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && python3 variants.py video P02-queue
 ```
 
+**声の手順**（`voice/`、`narr/`）
+
+1. 一覧 `voice/catalog/voices.json`。聞いた結果は `critique.json`（Gemini に実際に聞かせた講評）と `features.json`（高さ・抑揚・明るさの計測）
+2. 配役は `narr/cast.py`（声・型の演技）、一文ごとの演技は `narr/act.py`
+3. `python3 voice/takes.py req <request_id> [film-V …] > voice/req-….json` → push（1 回の push に依頼 1 つ）→ `voice/<request_id>/` に届く。録り直しは別の request_id で作り、選んだ物を `voice/takes/` へ写す
+4. `python3 voice/takes.py check`：文字に起こして台本と比べる（読み間違い）
+5. `variants.py prep` → `mix` → `video`、全部つなぐのは `variants.py reel`
+
+**Gemini の声は 1 日 100 回まで**（Tier 1、日本時間 17:00 ごろに戻る。断られた分は課金なし・同じ依頼で続きから）。毎日の投稿のナレーションと共用なので、大量に作る日は先に投稿の分を通す。
+
 声は `voice/takes/<film>-<A|B|C>.flac` に置くと `prep` が使う。無い間は文字数から見積もった仮の時刻で動く。
 
 ## 作品の一覧（題材は P04 以外すべて「行列」。比べやすくするため）
@@ -96,8 +106,9 @@ python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && pytho
 
 - 実装した：3 種の削除、声の全件一覧、オーディションと本番の依頼の仕組み、拍に合わせる時間調整、音の土台、R10 の鉛筆の音 3 パターン。
 - 検査した：依頼の仕組みは通信なしのテスト（二重請求なし・上限で停止・402 の扱い）。R10 は「鉛筆で紙に描く音とやわらかい音楽」と判定（0.44〜0.62、無関係な言葉は 0.12 以下）、出来事と音のずれなし。
-- 作業中：ほかの 12 種の作曲と効果音。
-- 未了：**声**。2026-12-25 に Gemini の前払い残高切れ（HTTP 402、課金なし）で止まっている。補充後に `voice/req-011`・`req-012` を workflow_dispatch で出し直し、配役を決めてから `voice/draft-takes.json` を `req-` に直して push する。耳での確認（Claude は聞けない）。
+- 検査した：100 声の講評（残り 45 声は回数の上限で未録音）。配役は東京の声だけ、39 本すべて別の声。
+- 作業中：本番の声 39 本（2026-12-25 に 2 本。残りは上限が戻ってから）、9 種の音の独立した点検、39 本の書き出し、見比べページ、つないだ動画の非公開投稿。
+- 未了：耳での確認（Claude は聞けない）、オーナーの選択。
 
 ## 前の版（2026-12-24、声なし 8 秒・16 種）
 
