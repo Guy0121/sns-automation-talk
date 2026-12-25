@@ -24,12 +24,12 @@ jobs:
       DISPATCH_PATH: ${{ inputs.request_path }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2 }
+        with: { fetch-depth: 40 }
       - name: Resolve request
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then r="$DISPATCH_PATH"
-          else r="$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'promos/studio/styles/voice/req-*.json' | head -n 1)"; fi
+          else r="$(git diff --name-only --diff-filter=AM '${{ github.event.before }}' HEAD -- 'promos/studio/styles/voice/req-*.json' | head -n 1)"; fi
           [[ "$r" == promos/studio/styles/voice/req-*.json && -f "$r" ]]
           echo "R=$r" >> "$GITHUB_ENV"
           git fetch --no-tags --depth=2 origin main && git reset -q --hard FETCH_HEAD
