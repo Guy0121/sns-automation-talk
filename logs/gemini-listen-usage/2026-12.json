@@ -1,0 +1,72 @@
+{
+ "month": "2026-12",
+ "limit_seconds": 20000,
+ "seconds": 365.8,
+ "requests": [
+  {
+   "id": "audition-listen--g01",
+   "seconds": 29.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g02",
+   "seconds": 27.6,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g03",
+   "seconds": 30.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g00",
+   "seconds": 28.9,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g04",
+   "seconds": 29.4,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g05",
+   "seconds": 29.6,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g06",
+   "seconds": 28.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g07",
+   "seconds": 31.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g08",
+   "seconds": 29.6,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g09",
+   "seconds": 30.3,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g10",
+   "seconds": 27.6,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g11",
+   "seconds": 29.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "audition-listen--g12",
+   "seconds": 14.2,
+   "model": "gemini-helium"
+  }
+ ]
+}

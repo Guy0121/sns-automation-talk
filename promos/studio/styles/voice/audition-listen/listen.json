@@ -1,0 +1,495 @@
+{
+ "request_id": "audition-listen",
+ "items": {
+  "g00": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-1.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-10.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-11.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-12.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-2.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-3.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-4.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-5.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-advisor-1\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"深みと張りがある重厚な低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"SPACE\", \"LECTURE\", \"MYST\"],\n    \"flaw\": \"少し堅く軽快さや若さに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-10\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"艶と渋みのある柔らかい低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 9,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"MYST\", \"DOCU\", \"QUIET\"],\n    \"flaw\": \"テンポがやや遅く重め\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-11\",\n    \"sex\": \"女\",\n    \"age\": \"40代\",\n    \"timbre\": \"息混じりで落ち着いたしっとり低め声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 8,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"POEM\", \"DOCU\"],\n    \"flaw\": \"声量が控えめで派手さに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-12\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく軽やかで息を含んだ優しい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"FRIEND\", \"TRIVIA\", \"TEACHER\", \"SCIFI\"],\n    \"flaw\": \"重厚感や迫力には欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-2\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"ハリと知性のある明瞭な中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 10,\n    \"charisma\": 8,\n    \"acting\": 9,\n    \"clarity\": 10,\n    \"fits\": [\"DOCU\", \"LECTURE\", \"TRIVIA\", \"TEACHER\"],\n    \"flaw\": \"やや優等生的で癖が少ない\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-3\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"柔らかく穏やかなソフトな中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"MATH\", \"SCIFI\"],\n    \"flaw\": \"抑揚が控えめで印象が薄め\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-4\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく張りのある軽快で澄んだ声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 10,\n    \"fits\": [\"TRIVIA\", \"QUIZ\", \"REPORT\", \"FRIEND\"],\n    \"flaw\": \"深みや重厚感、情緒はやや弱め\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-5\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んで上品な柔らかく落ち着いた中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"QUIET\", \"TEACHER\", \"LECTURE\"],\n    \"flaw\": \"エネルギー感や押し出しは弱め\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5245,
+    "total_input_tokens": 1484,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 591
+     },
+     {
+      "modality": "audio",
+      "tokens": 893
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1083,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1083
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2678,
+    "initial_input_tokens": 1484
+   }
+  },
+  "g03": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-1.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-2.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-3.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-4.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-5.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-6.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-commercial-7.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-1.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-commercial-1\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく澄んだ滑らかな中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 10,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"TRIVIA\", \"TEACHER\", \"QUIZ\", \"FRIEND\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-commercial-2\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"艶と深みのある色っぽい低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"DOCU\", \"MYST\", \"SPACE\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-commercial-3\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"息混じりで柔らかな中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"POEM\", \"WHISPER\"],\n    \"flaw\": \"やや間が長く弱めの発声\"\n  },\n  {\n    \"voice\": \"ja-jp-commercial-4\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"芯があり張りのある中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 10,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"DOCU\", \"NEWS\", \"LECTURE\", \"SPACE\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-commercial-5\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"爽やかで抜けの良い中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 10,\n    \"fits\": [\"SPACE\", \"DOCU\", \"TRIVIA\", \"MATH\"],\n    \"flaw\": \"少し綺麗にまとまりすぎ\"\n  },\n  {\n    \"voice\": \"ja-jp-commercial-6\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"澄んで可愛らしい高めの声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"FRIEND\", \"TRIVIA\", \"KID\", \"TEACHER\"],\n    \"flaw\": \"やや軽く幼い印象がある\"\n  },\n  {\n    \"voice\": \"ja-jp-commercial-7\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"落ち着きと知性のある中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"NIGHT\", \"LECTURE\", \"QUIET\"],\n    \"flaw\": \"抑揚が控えめでやや平坦\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-1\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"滑らかで品のある明るい中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"NEWS\", \"REPORT\", \"TEACHER\", \"QUIZ\"],\n    \"flaw\": \"少しよそ行きで硬い印象\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5615,
+    "total_input_tokens": 1514,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 589
+     },
+     {
+      "modality": "audio",
+      "tokens": 925
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1031,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1031
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3070,
+    "initial_input_tokens": 1514
+   }
+  },
+  "g02": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-2.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-3.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-4.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-5.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-6.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-7.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-8.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-9.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-assistant-2\",\n    \"sex\": \"男\",\n    \"age\": \"30代後半\",\n    \"timbre\": \"低く温かく落ち着いたバリトン\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"NIGHT\", \"SPACE\", \"LECTURE\"],\n    \"flaw\": \"やや無難で引っ掛かりが弱い\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-3\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"深く少しハスキーで重みのある声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"MYST\", \"DOCU\", \"NIGHT\", \"COLD\"],\n    \"flaw\": \"語尾がやや弱くこもる\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-4\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく明瞭で凛とした中音域\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"TRIVIA\", \"TEACHER\", \"NEWS\", \"QUIZ\"],\n    \"flaw\": \"やや優等生的で堅い\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-5\",\n    \"sex\": \"女\",\n    \"age\": \"30代後半\",\n    \"timbre\": \"低く柔らかく息を含んだ静かな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 8,\n    \"fits\": [\"QUIET\", \"NIGHT\", \"POEM\", \"WHISPER\"],\n    \"flaw\": \"声量が控えめでやや平坦\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-6\",\n    \"sex\": \"男\",\n    \"age\": \"20代後半\",\n    \"timbre\": \"軽く柔らかく親しみやすい高めの声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"FRIEND\", \"TRIVIA\", \"SCIFI\", \"TEACHER\"],\n    \"flaw\": \"やや線が細く軽い\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-7\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"高く明るく弾むような元気な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"QUIZ\", \"KID\", \"FRIEND\"],\n    \"flaw\": \"やや軽く落ち着きに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-8\",\n    \"sex\": \"女\",\n    \"age\": \"20代後半\",\n    \"timbre\": \"繊細で息が多く透明感のある優しい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"QUIET\", \"POEM\", \"FOLK\", \"NIGHT\"],\n    \"flaw\": \"息漏れが多く輪郭が弱い\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-9\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んで芯があり聴きやすい中音域\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 6,\n    \"acting\": 6,\n    \"clarity\": 10,\n    \"fits\": [\"MATH\", \"NEWS\", \"REPORT\", \"LECTURE\"],\n    \"flaw\": \"個性がやや薄く無難\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5755,
+    "total_input_tokens": 1444,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 586
+     },
+     {
+      "modality": "audio",
+      "tokens": 858
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1061,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1061
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3250,
+    "initial_input_tokens": 1444
+   }
+  },
+  "g01": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-6.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-7.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-8.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-advisor-9.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-1.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-10.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-11.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-assistant-12.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-advisor-6\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"低めで柔らかく落ち着いた声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"DOCU\", \"NIGHT\", \"QUIET\", \"MATH\"],\n    \"flaw\": \"やや抑揚控えめで淡々としている\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-7\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"低めで艶と息遣いのある大人の声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 8,\n    \"fits\": [\"NIGHT\", \"DOCU\", \"SLY\", \"QUIET\"],\n    \"flaw\": \"冒頭の息継ぎが少し目立つ\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-8\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低く重厚で響きのある渋い声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"MYST\", \"SPACE\", \"LECTURE\"],\n    \"flaw\": \"やや芝居がかり重厚すぎる\"\n  },\n  {\n    \"voice\": \"ja-jp-advisor-9\",\n    \"sex\": \"男\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく軽やかで親しみやすい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"FRIEND\", \"TEACHER\", \"TRIVIA\", \"MATH\"],\n    \"flaw\": \"やや軽く声の重みが控えめ\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-1\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"澄んで優しく清潔感のある上品な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TEACHER\", \"QUIET\", \"FRIEND\", \"DOCU\"],\n    \"flaw\": \"優等生すぎて強い個性が薄い\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-10\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく標準的でクセのない明瞭な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"QUIZ\", \"MATH\", \"REPORT\"],\n    \"flaw\": \"個性や深みがやや乏しい\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-11\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低めで芯があり知的な落ち着きの声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"LECTURE\", \"SPACE\", \"NEWS\"],\n    \"flaw\": \"後半がやや早口に流れる\"\n  },\n  {\n    \"voice\": \"ja-jp-assistant-12\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"張りがありハキハキした硬質な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"REPORT\", \"QUIZ\", \"NEWS\"],\n    \"flaw\": \"やや力みがあり硬い印象\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5801,
+    "total_input_tokens": 1492,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 591
+     },
+     {
+      "modality": "audio",
+      "tokens": 901
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1061,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1061
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3248,
+    "initial_input_tokens": 1492
+   }
+  },
+  "g05": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-7.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-8.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-9.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-1.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-10.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-11.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-12.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-2.mp3"
+   ],
+   "text": "[{\"voice\":\"ja-jp-concierge-7\",\"sex\":\"女\",\"age\":\"20代\",\"timbre\":\"柔らかく息の多い優しい声\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":8,\"clarity\":8,\"fits\":[\"QUIET\",\"WHISPER\",\"NIGHT\",\"POEM\"],\"flaw\":\"息漏れが多く音量と迫力が弱め\"},{\"voice\":\"ja-jp-concierge-8\",\"sex\":\"男\",\"age\":\"30代\",\"timbre\":\"低く落ち着き少し掠れた声\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":7,\"clarity\":9,\"fits\":[\"NIGHT\",\"DOCU\",\"MYST\",\"QUIET\"],\"flaw\":\"語尾がわずかに弱く消えがち\"},{\"voice\":\"ja-jp-concierge-9\",\"sex\":\"男\",\"age\":\"40代\",\"timbre\":\"厚みと響きのある温かい中低音\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":7,\"clarity\":9,\"fits\":[\"DOCU\",\"SPACE\",\"LECTURE\",\"TEACHER\"],\"flaw\":\"やや定型的で硬さが残る\"},{\"voice\":\"ja-jp-csagent-1\",\"sex\":\"男\",\"age\":\"40代\",\"timbre\":\"芯があり引き締まった中低音\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":7,\"clarity\":10,\"fits\":[\"NEWS\",\"DOCU\",\"REPORT\",\"LECTURE\"],\"flaw\":\"感情の揺れが少なく事務的\"},{\"voice\":\"ja-jp-csagent-10\",\"sex\":\"男\",\"age\":\"20代\",\"timbre\":\"明るく張りのある軽快な声\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":9,\"acting\":8,\"clarity\":10,\"fits\":[\"TRIVIA\",\"QUIZ\",\"FRIEND\",\"MATH\"],\"flaw\":\"重厚感や陰影にやや欠ける\"},{\"voice\":\"ja-jp-csagent-11\",\"sex\":\"女\",\"age\":\"30代\",\"timbre\":\"静かで柔らかく落ち着いた声\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":8,\"clarity\":9,\"fits\":[\"QUIET\",\"POEM\",\"NIGHT\",\"FOLK\"],\"flaw\":\"間が長くテンポがかなり遅め\"},{\"voice\":\"ja-jp-csagent-12\",\"sex\":\"女\",\"age\":\"30代\",\"timbre\":\"穏やかで滑らかな中低めの声\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":8,\"clarity\":9,\"fits\":[\"DOCU\",\"TEACHER\",\"NIGHT\",\"QUIET\"],\"flaw\":\"冒頭の息が強めで抑揚は控えめ\"},{\"voice\":\"ja-jp-csagent-2\",\"sex\":\"女\",\"age\":\"20代\",\"timbre\":\"明るく澄んで聞きやすい声\",\"accent\":\"標準語\",\"natural\":9,\"charisma\":8,\"acting\":8,\"clarity\":10,\"fits\":[\"TRIVIA\",\"TEACHER\",\"QUIZ\",\"FRIEND\"],\"flaw\":\"上品だが個性はやや薄め\"}]",
+   "usage": {
+    "total_tokens": 5393,
+    "total_input_tokens": 1514,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 599
+     },
+     {
+      "modality": "audio",
+      "tokens": 915
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 648,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 648
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3231,
+    "initial_input_tokens": 1514
+   }
+  },
+  "g04": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-10.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-11.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-12.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-2.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-3.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-4.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-5.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-concierge-6.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-concierge-10\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく柔らかで澄んだ優しい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"FRIEND\", \"TEACHER\", \"TRIVIA\", \"QUIET\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-11\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"しっとり落ち着きのある上品な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"DOCU\", \"POEM\"],\n    \"flaw\": \"静かすぎて派手さに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-12\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低めで響きのある穏やかな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"SPACE\", \"NIGHT\", \"LECTURE\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-2\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"穏やかで少し息混じりの優しい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"FRIEND\", \"QUIET\", \"NIGHT\", \"POEM\"],\n    \"flaw\": \"少し息が多く芯が弱い\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-3\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく張りのある軽快な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 10,\n    \"fits\": [\"TRIVIA\", \"QUIZ\", \"FRIEND\", \"TEACHER\"],\n    \"flaw\": \"深みや陰影は少なめ\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-4\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"クセがなく滑らかな中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 9,\n    \"fits\": [\"MATH\", \"LECTURE\", \"NEWS\", \"DOCU\"],\n    \"flaw\": \"抑揚が控えめで淡々としがち\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-5\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"繊細で息を含んだ柔らかい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"QUIET\", \"WHISPER\", \"POEM\", \"NIGHT\"],\n    \"flaw\": \"音量がやや弱く張りに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-concierge-6\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"太く重厚で響きのある力強い声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 10,\n    \"acting\": 9,\n    \"clarity\": 9,\n    \"fits\": [\"RADIO\", \"MYST\", \"SLY\", \"SPACE\"],\n    \"flaw\": \"芝居がかりが少し強い\"\n  }\n]",
+   "usage": {
+    "total_tokens": 6403,
+    "total_input_tokens": 1508,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 599
+     },
+     {
+      "modality": "audio",
+      "tokens": 909
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1053,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1053
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3842,
+    "initial_input_tokens": 1508
+   }
+  },
+  "g07": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-10.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-11.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-12.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-2.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-3.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-4.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-5.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-6.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-podcaster-10\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"落ち着いた柔らかい中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"DOCU\", \"TEACHER\", \"QUIET\"],\n    \"flaw\": \"やや無難で強い個性が控えめ\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-11\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"低めで深みのある落ち着いた声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"LECTURE\", \"SPACE\", \"NIGHT\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-12\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく透明感のある澄んだ声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"FRIEND\", \"QUIZ\", \"TEACHER\"],\n    \"flaw\": \"語尾がわずかに軽い\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-2\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"静かで澄んだ息混じりの声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"QUIET\", \"POEM\", \"NIGHT\", \"SCIFI\"],\n    \"flaw\": \"間が長くテンポが遅め\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-3\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"滑らかで温かみのある中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"DOCU\", \"FRIEND\"],\n    \"flaw\": \"抑揚がやや平坦\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-4\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低く響く重厚で艶のある声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"SPACE\", \"MYST\", \"NIGHT\"],\n    \"flaw\": \"重厚すぎて軽快さに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-5\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"芯が通り明快な中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"DOCU\", \"LECTURE\", \"QUIZ\"],\n    \"flaw\": \"抑揚がやや作り込み気味\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-6\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"息が多く柔らかく親密な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 9,\n    \"clarity\": 8,\n    \"fits\": [\"SLY\", \"NIGHT\", \"FRIEND\", \"WHISPER\"],\n    \"flaw\": \"息遣いが強く報道には不向き\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5637,
+    "total_input_tokens": 1570,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 603
+     },
+     {
+      "modality": "audio",
+      "tokens": 967
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1052,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1052
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3015,
+    "initial_input_tokens": 1570
+   }
+  },
+  "g06": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-3.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-4.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-5.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-6.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-7.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-8.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-csagent-9.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-1.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-csagent-3\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んだ中低音で穏やか、誠実な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"MATH\", \"LECTURE\", \"TEACHER\"],\n    \"flaw\": \"少し抑揚が控えめで平板\"\n  },\n  {\n    \"voice\": \"ja-jp-csagent-4\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"柔らかく息混じりで親しみやすい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"FRIEND\", \"TEACHER\", \"NIGHT\", \"QUIET\"],\n    \"flaw\": \"語頭がやや息漏れ気味\"\n  },\n  {\n    \"voice\": \"ja-jp-csagent-5\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低く響く落ち着いた温かい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"SPACE\", \"DOCU\", \"MYST\"],\n    \"flaw\": \"少しテンポが遅く重厚すぎる\"\n  },\n  {\n    \"voice\": \"ja-jp-csagent-6\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく明瞭で丁寧、軽やかな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"TEACHER\", \"REPORT\", \"TRIVIA\", \"QUIZ\"],\n    \"flaw\": \"個性が薄く案内役止まり\"\n  },\n  {\n    \"voice\": \"ja-jp-csagent-7\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"太く落ち着いた重みのある渋い声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"LECTURE\", \"DOCU\", \"NEWS\", \"RADIO\"],\n    \"flaw\": \"少し硬く感情の幅が狭い\"\n  },\n  {\n    \"voice\": \"ja-jp-csagent-8\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"穏やかで透き通った静かな中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 9,\n    \"fits\": [\"QUIET\", \"POEM\", \"NIGHT\", \"DOCU\"],\n    \"flaw\": \"感情の起伏が少なく淡々\"\n  },\n  {\n    \"voice\": \"ja-jp-csagent-9\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るくハリがあり弾むような若い声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"QUIZ\", \"FRIEND\", \"REPORT\"],\n    \"flaw\": \"少し軽快すぎて落ち着きに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-1\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"艶と深みのある豊かな低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"DOCU\", \"SPACE\", \"QUIET\"],\n    \"flaw\": \"少し重厚で軽妙さに欠ける\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5785,
+    "total_input_tokens": 1479,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 596
+     },
+     {
+      "modality": "audio",
+      "tokens": 883
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1071,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1071
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3235,
+    "initial_input_tokens": 1479
+   }
+  },
+  "g08": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-7.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-8.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-podcaster-9.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-storyteller-1.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-storyteller-10.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-storyteller-11.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-storyteller-12.mp3",
+    "promos/studio/styles/voice/audition-1/ja-jp-storyteller-2.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-podcaster-7\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低めで温かみと落ち着きのある声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"DOCU\", \"RADIO\", \"QUIET\"],\n    \"flaw\": \"最後に少し息のノイズが入る\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-8\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"息混じりで深く近いささやき系低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"NIGHT\", \"MYST\", \"WHISPER\", \"SLY\"],\n    \"flaw\": \"やや音がこもり明瞭度に欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-podcaster-9\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく張りのある表現豊かな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 9,\n    \"clarity\": 10,\n    \"fits\": [\"TRIVIA\", \"QUIZ\", \"FRIEND\", \"TEACHER\"],\n    \"flaw\": \"やや大げさな抑揚で芝居がかっている\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-1\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"柔らかく透明感のある穏やかな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"QUIET\", \"POEM\", \"FOLK\", \"TEACHER\"],\n    \"flaw\": \"冒頭に少し吸気音が入る\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-10\",\n    \"sex\": \"女\",\n    \"age\": \"40代\",\n    \"timbre\": \"ハスキーで深みと妖艶さのある声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 10,\n    \"clarity\": 9,\n    \"fits\": [\"MYST\", \"SLY\", \"FOLK\", \"NIGHT\"],\n    \"flaw\": \"クセと芝居気が強く用途を選ぶ\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-11\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んで聞きやすい穏やかな標準声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"TEACHER\", \"QUIET\", \"MATH\", \"DOCU\"],\n    \"flaw\": \"個性や引き込むフックがやや弱い\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-12\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"張りがあり端正に響く重厚な低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 10,\n    \"fits\": [\"SPACE\", \"DOCU\", \"LECTURE\", \"NEWS\"],\n    \"flaw\": \"やや硬く親しみやすさに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-2\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"艶と落ち着きのある穏やかな中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"QUIET\", \"NIGHT\", \"POEM\", \"DOCU\"],\n    \"flaw\": \"少し迫力やメリハリに欠ける\"\n  }\n]",
+   "usage": {
+    "total_tokens": 6081,
+    "total_input_tokens": 1503,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 597
+     },
+     {
+      "modality": "audio",
+      "tokens": 906
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1094,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1094
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3484,
+    "initial_input_tokens": 1503
+   }
+  },
+  "g10": {
+   "files": [
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-10.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-11.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-12.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-2.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-3.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-4.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-5.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-6.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-techagent-10\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"落ち着いてクリアな中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 9,\n    \"fits\": [\"LECTURE\", \"DOCU\", \"MATH\", \"NIGHT\"],\n    \"flaw\": \"抑揚が控えめで無難な印象\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-11\",\n    \"sex\": \"男\",\n    \"age\": \"20代\",\n    \"timbre\": \"柔らかく親しみやすい中音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"FRIEND\", \"TEACHER\", \"TRIVIA\", \"SCIFI\"],\n    \"flaw\": \"ややこもって迫力に欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-12\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低く息の多い渋い声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 9,\n    \"acting\": 9,\n    \"clarity\": 8,\n    \"fits\": [\"MYST\", \"NIGHT\", \"SPACE\", \"WHISPER\"],\n    \"flaw\": \"息漏れが多く場面を選ぶ\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-2\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"深く重厚な落ち着いた低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"SPACE\", \"FOLK\", \"QUIET\"],\n    \"flaw\": \"間が長めでやや重苦しい\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-3\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んで上品で落ち着いた声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"TEACHER\", \"NIGHT\", \"QUIET\"],\n    \"flaw\": \"優等生的で強い個性は薄い\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-4\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"張りがあり明瞭な標準的声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 10,\n    \"fits\": [\"NEWS\", \"REPORT\", \"TRIVIA\", \"QUIZ\"],\n    \"flaw\": \"感情表現が薄く淡々とした感じ\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-5\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく澄んだ軽やかな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"FRIEND\", \"TEACHER\", \"QUIZ\"],\n    \"flaw\": \"やや軽めで重厚感はない\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-6\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"低く硬質でクールな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 5,\n    \"clarity\": 9,\n    \"fits\": [\"COLD\", \"LECTURE\", \"NEWS\", \"DOCU\"],\n    \"flaw\": \"硬く起伏が少なく冷たい\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5908,
+    "total_input_tokens": 1446,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 595
+     },
+     {
+      "modality": "audio",
+      "tokens": 851
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1058,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1058
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3404,
+    "initial_input_tokens": 1446
+   }
+  },
+  "g09": {
+   "files": [
+    "promos/studio/styles/voice/audition-1/ja-jp-storyteller-3.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-storyteller-4.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-storyteller-5.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-storyteller-6.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-storyteller-7.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-storyteller-8.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-storyteller-9.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-1.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-storyteller-3\",\n    \"sex\": \"女\",\n    \"age\": \"30代後半\",\n    \"timbre\": \"温かく柔らかで息を含む落ち着いた声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"QUIET\", \"DOCU\", \"NIGHT\", \"TEACHER\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-4\",\n    \"sex\": \"男\",\n    \"age\": \"40代〜50代\",\n    \"timbre\": \"低く渋い響き豊かな重厚バリトン\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 8,\n    \"fits\": [\"DOCU\", \"MYST\", \"SPACE\", \"NIGHT\"],\n    \"flaw\": \"語尾がやや弱く掠れる\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-5\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"柔らかく穏やかで優しさのある声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"TEACHER\", \"POEM\"],\n    \"flaw\": \"抑揚がやや平坦で単調\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-6\",\n    \"sex\": \"男\",\n    \"age\": \"40代〜50代\",\n    \"timbre\": \"ざらつきと息混じりの低い親密な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 8,\n    \"fits\": [\"MYST\", \"NIGHT\", \"SLY\", \"FOLK\"],\n    \"flaw\": \"息漏れがやや目立つ\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-7\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んで落ち着いたやや低めの清潔な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 6,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"QUIET\", \"LECTURE\", \"NEWS\"],\n    \"flaw\": \"感情の起伏が控えめ\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-8\",\n    \"sex\": \"女\",\n    \"age\": \"30代〜40代\",\n    \"timbre\": \"丸みと艶があり表情豊かな中音域\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"FOLK\", \"TEACHER\", \"DOCU\", \"QUIET\"],\n    \"flaw\": \"\"\n  },\n  {\n    \"voice\": \"ja-jp-storyteller-9\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"太くハリのある明瞭で力強い中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 10,\n    \"fits\": [\"SPACE\", \"DOCU\", \"TRIVIA\", \"NEWS\"],\n    \"flaw\": \"やや硬く距離感がある\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-1\",\n    \"sex\": \"女\",\n    \"age\": \"20代〜30代\",\n    \"timbre\": \"明るく澄んだ歯切れのよい軽やかな声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"MATH\", \"QUIZ\", \"TEACHER\"],\n    \"flaw\": \"やや軽めで深みに欠ける\"\n  }\n]",
+   "usage": {
+    "total_tokens": 6119,
+    "total_input_tokens": 1541,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 600
+     },
+     {
+      "modality": "audio",
+      "tokens": 941
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1076,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1076
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3502,
+    "initial_input_tokens": 1541
+   }
+  },
+  "g11": {
+   "files": [
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-7.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-8.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-techagent-9.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-1.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-10.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-11.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-12.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-2.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-techagent-7\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"澄んで柔らかく控えめで上品な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"QUIET\", \"TEACHER\", \"FRIEND\", \"POEM\"],\n    \"flaw\": \"ややおとなしく押しが弱い\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-8\",\n    \"sex\": \"男\",\n    \"age\": \"40代\",\n    \"timbre\": \"低めで渋く響く落ち着いた重厚な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 8,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"MYST\", \"SPACE\", \"NIGHT\"],\n    \"flaw\": \"重厚すぎて軽い話題には不向き\"\n  },\n  {\n    \"voice\": \"ja-jp-techagent-9\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"明るく張りがあり澄んだ歯切れよい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 8,\n    \"clarity\": 10,\n    \"fits\": [\"NEWS\", \"QUIZ\", \"REPORT\", \"TRIVIA\"],\n    \"flaw\": \"整いすぎて個性がやや薄い\"\n  },\n  {\n    \"voice\": \"ja-jp-training-1\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"高めで息が多く弾むように明るい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 7,\n    \"charisma\": 8,\n    \"acting\": 9,\n    \"clarity\": 8,\n    \"fits\": [\"TRIVIA\", \"COMIC\", \"KID\", \"QUIZ\"],\n    \"flaw\": \"抑揚が大きく芝居がかって聞こえる\"\n  },\n  {\n    \"voice\": \"ja-jp-training-10\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"低めで息が多くねっとり艶のある声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 9,\n    \"acting\": 9,\n    \"clarity\": 8,\n    \"fits\": [\"MYST\", \"NIGHT\", \"WHISPER\", \"SLY\"],\n    \"flaw\": \"テンポが遅く息遣いがやや過剰\"\n  },\n  {\n    \"voice\": \"ja-jp-training-11\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"ややハスキーで軽快、親しみやすい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 8,\n    \"fits\": [\"FRIEND\", \"TRIVIA\", \"REPORT\", \"SCIFI\"],\n    \"flaw\": \"やや早口で語尾の余韻が少ない\"\n  },\n  {\n    \"voice\": \"ja-jp-training-12\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"丸みがあり穏やかで柔らかい優しい声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 7,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"TEACHER\", \"QUIET\", \"FRIEND\", \"MATH\"],\n    \"flaw\": \"やや平板で引きの強さに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-training-2\",\n    \"sex\": \"男\",\n    \"age\": \"30代\",\n    \"timbre\": \"中低音で芯があり安定した誠実な声\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 10,\n    \"fits\": [\"DOCU\", \"LECTURE\", \"NEWS\", \"SPACE\"],\n    \"flaw\": \"やや硬く遊び心が少ない\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5454,
+    "total_input_tokens": 1486,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 592
+     },
+     {
+      "modality": "audio",
+      "tokens": 894
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1079,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 1079
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2889,
+    "initial_input_tokens": 1486
+   }
+  },
+  "g12": {
+   "files": [
+    "promos/studio/styles/voice/audition-2/ja-jp-training-3.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-5.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-6.mp3",
+    "promos/studio/styles/voice/audition-2/ja-jp-training-8.mp3"
+   ],
+   "text": "[\n  {\n    \"voice\": \"ja-jp-training-3\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"ツヤと張りがあり落ち着いた中低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"TEACHER\", \"QUIZ\", \"TRIVIA\"],\n    \"flaw\": \"やや無難で強烈な個性は控えめ\"\n  },\n  {\n    \"voice\": \"ja-jp-training-5\",\n    \"sex\": \"女\",\n    \"age\": \"20代\",\n    \"timbre\": \"明るく透明感のある軽やかな中高音\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 8,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"TRIVIA\", \"FRIEND\", \"QUIZ\", \"TEACHER\"],\n    \"flaw\": \"やや早口で重厚さに欠ける\"\n  },\n  {\n    \"voice\": \"ja-jp-training-6\",\n    \"sex\": \"女\",\n    \"age\": \"30代\",\n    \"timbre\": \"息が多く柔らかく親密な中音域\",\n    \"accent\": \"標準語\",\n    \"natural\": 8,\n    \"charisma\": 9,\n    \"acting\": 9,\n    \"clarity\": 7,\n    \"fits\": [\"NIGHT\", \"QUIET\", \"POEM\", \"WHISPER\"],\n    \"flaw\": \"息が多く言葉の輪郭がやや甘い\"\n  },\n  {\n    \"voice\": \"ja-jp-training-8\",\n    \"sex\": \"女\",\n    \"age\": \"40代\",\n    \"timbre\": \"深く滑らかで芯のある落ち着いた低音\",\n    \"accent\": \"標準語\",\n    \"natural\": 9,\n    \"charisma\": 9,\n    \"acting\": 7,\n    \"clarity\": 9,\n    \"fits\": [\"DOCU\", \"SPACE\", \"MYST\", \"NIGHT\"],\n    \"flaw\": \"抑揚が控えめで淡々と聞こえる\"\n  }\n]",
+   "usage": {
+    "total_tokens": 3696,
+    "total_input_tokens": 940,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 502
+     },
+     {
+      "modality": "audio",
+      "tokens": 438
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 541,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 541
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2215,
+    "initial_input_tokens": 940
+   }
+  }
+ }
+}
