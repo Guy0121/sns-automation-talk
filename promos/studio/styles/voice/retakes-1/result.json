@@ -1,0 +1,50 @@
+{
+ "request_id": "retakes-1",
+ "clips": {
+  "P01-queue-A": {
+   "voice": "ja-jp-concierge-6",
+   "style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
+   "seconds": 12.41,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。",
+     "style": "grand opening, proud"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。",
+     "style": "sudden doubt, eyebrow raised"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。",
+     "style": "direct question, playful challenge"
+    }
+   ]
+  },
+  "P01-queue-B": {
+   "voice": "ja-jp-csagent-7",
+   "style": "dry, scholarly, amused lecture, unhurried; steady moving pace, short pauses",
+   "seconds": 17.69,
+   "lines": [
+    {
+     "text": "人間には、奇妙な習性がございます。",
+     "style": "as if presenting a specimen"
+    },
+    {
+     "text": "他人の選択を、良し悪しの手掛かりにする。",
+     "style": "matter-of-fact definition"
+    },
+    {
+     "text": "ところが、列の長さで、味は分かりません。",
+     "style": "correcting a common mistake"
+    },
+    {
+     "text": "その列、ご自分で選びましたか。",
+     "style": "gentle, amused question"
+    }
+   ]
+  }
+ }
+}
