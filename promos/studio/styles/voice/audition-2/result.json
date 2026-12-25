@@ -1,0 +1,590 @@
+{
+ "request_id": "audition-2",
+ "clips": {
+  "ja-jp-storyteller-6": {
+   "voice": "ja-jp-storyteller-6",
+   "style": "",
+   "seconds": 3.72,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-storyteller-4": {
+   "voice": "ja-jp-storyteller-4",
+   "style": "",
+   "seconds": 3.48,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-storyteller-7": {
+   "voice": "ja-jp-storyteller-7",
+   "style": "",
+   "seconds": 3.76,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-storyteller-5": {
+   "voice": "ja-jp-storyteller-5",
+   "style": "",
+   "seconds": 4.01,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-storyteller-8": {
+   "voice": "ja-jp-storyteller-8",
+   "style": "",
+   "seconds": 3.5,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-10": {
+   "voice": "ja-jp-techagent-10",
+   "style": "",
+   "seconds": 3.16,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-storyteller-9": {
+   "voice": "ja-jp-storyteller-9",
+   "style": "",
+   "seconds": 3.61,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-1": {
+   "voice": "ja-jp-techagent-1",
+   "style": "",
+   "seconds": 4.09,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-11": {
+   "voice": "ja-jp-techagent-11",
+   "style": "",
+   "seconds": 2.67,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-12": {
+   "voice": "ja-jp-techagent-12",
+   "style": "",
+   "seconds": 3.67,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-3": {
+   "voice": "ja-jp-techagent-3",
+   "style": "",
+   "seconds": 3.67,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-2": {
+   "voice": "ja-jp-techagent-2",
+   "style": "",
+   "seconds": 4.0,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-6": {
+   "voice": "ja-jp-techagent-6",
+   "style": "",
+   "seconds": 4.3,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-4": {
+   "voice": "ja-jp-techagent-4",
+   "style": "",
+   "seconds": 2.77,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-7": {
+   "voice": "ja-jp-techagent-7",
+   "style": "",
+   "seconds": 3.66,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-9": {
+   "voice": "ja-jp-techagent-9",
+   "style": "",
+   "seconds": 3.65,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-1": {
+   "voice": "ja-jp-training-1",
+   "style": "",
+   "seconds": 3.7,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-10": {
+   "voice": "ja-jp-training-10",
+   "style": "",
+   "seconds": 4.47,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-11": {
+   "voice": "ja-jp-training-11",
+   "style": "",
+   "seconds": 3.39,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-12": {
+   "voice": "ja-jp-training-12",
+   "style": "",
+   "seconds": 2.94,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-2": {
+   "voice": "ja-jp-training-2",
+   "style": "",
+   "seconds": 3.36,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-5": {
+   "voice": "ja-jp-techagent-5",
+   "style": "",
+   "seconds": 3.39,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-5": {
+   "voice": "ja-jp-training-5",
+   "style": "",
+   "seconds": 3.2,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-6": {
+   "voice": "ja-jp-training-6",
+   "style": "",
+   "seconds": 3.86,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-3": {
+   "voice": "ja-jp-training-3",
+   "style": "",
+   "seconds": 3.48,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-8": {
+   "voice": "ja-jp-training-8",
+   "style": "",
+   "seconds": 3.68,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-techagent-8": {
+   "voice": "ja-jp-techagent-8",
+   "style": "",
+   "seconds": 3.99,
+   "lines": [
+    {
+     "text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+    }
+   ]
+  },
+  "ja-jp-training-4": {
+   "voice": "ja-jp-training-4",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h44m17s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-training-7": {
+   "voice": "ja-jp-training-7",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h43m58s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-training-9": {
+   "voice": "ja-jp-training-9",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h43m47s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-1": {
+   "voice": "ja-jp-tutor-1",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h43m37s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-10": {
+   "voice": "ja-jp-tutor-10",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h41m29s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-11": {
+   "voice": "ja-jp-tutor-11",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h41m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-12": {
+   "voice": "ja-jp-tutor-12",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h40m58s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-2": {
+   "voice": "ja-jp-tutor-2",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h40m49s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-3": {
+   "voice": "ja-jp-tutor-3",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h38m40s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-4": {
+   "voice": "ja-jp-tutor-4",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h38m20s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-5": {
+   "voice": "ja-jp-tutor-5",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h38m10s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-6": {
+   "voice": "ja-jp-tutor-6",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h38m or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-7": {
+   "voice": "ja-jp-tutor-7",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h35m51s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-8": {
+   "voice": "ja-jp-tutor-8",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h35m32s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "ja-jp-tutor-9": {
+   "voice": "ja-jp-tutor-9",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h35m21s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Zephyr": {
+   "voice": "Zephyr",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h35m11s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Puck": {
+   "voice": "Puck",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h33m3s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Charon": {
+   "voice": "Charon",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h32m43s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Kore": {
+   "voice": "Kore",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h32m33s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Fenrir": {
+   "voice": "Fenrir",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h32m23s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Leda": {
+   "voice": "Leda",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h30m14s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Orus": {
+   "voice": "Orus",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h29m54s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Aoede": {
+   "voice": "Aoede",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h29m43s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Callirrhoe": {
+   "voice": "Callirrhoe",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h29m34s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Autonoe": {
+   "voice": "Autonoe",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h27m25s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Enceladus": {
+   "voice": "Enceladus",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h27m6s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Iapetus": {
+   "voice": "Iapetus",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h26m54s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Umbriel": {
+   "voice": "Umbriel",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h26m45s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Algieba": {
+   "voice": "Algieba",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h24m37s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Despina": {
+   "voice": "Despina",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h24m17s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Erinome": {
+   "voice": "Erinome",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h24m6s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Algenib": {
+   "voice": "Algenib",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h23m57s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Rasalgethi": {
+   "voice": "Rasalgethi",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h21m48s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Laomedeia": {
+   "voice": "Laomedeia",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h21m28s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Achernar": {
+   "voice": "Achernar",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h21m17s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Alnilam": {
+   "voice": "Alnilam",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h21m8s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Schedar": {
+   "voice": "Schedar",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h19m or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Gacrux": {
+   "voice": "Gacrux",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h18m40s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Pulcherrima": {
+   "voice": "Pulcherrima",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h18m28s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Achird": {
+   "voice": "Achird",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h18m19s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Zubenelgenubi": {
+   "voice": "Zubenelgenubi",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h16m11s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Vindemiatrix": {
+   "voice": "Vindemiatrix",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h15m51s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Sadachbia": {
+   "voice": "Sadachbia",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h15m40s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Sadaltager": {
+   "voice": "Sadaltager",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h15m31s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  },
+  "Sulafat": {
+   "voice": "Sulafat",
+   "error": {
+    "http": 429,
+    "message": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 2h13m22s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   }
+  }
+ }
+}
