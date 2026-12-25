@@ -1,0 +1,47 @@
+{
+"mode": "listen",
+"request_id": "pencil-pick-2",
+"model": "gemini-helium",
+"items": [
+{
+"id": "g0",
+"files": [
+"promos/studio/styles/voice/pencil-pick-2/in/q00.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q03.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q06.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q09.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q12.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q15.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q18.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q21.mp3"
+],
+"prompt": "あなたは映画の音響効果（フォーリー）の専門家です。白い紙の上に、鉛筆でゆっくり一本の線をすっと引く、「スーッ」という静かで気持ちいい音を探しています。各音声（同じ音が二回鳴る）を実際に聞いて厳しく採点してください。JSON の配列だけを返す（前置き・```なし）。各要素：{\"file\": 見出しの名前, \"sounds_like\": \"実際に何の音に聞こえるか 20字以内\", \"pencil\": 1-10 鉛筆で紙に線を引く音に聞こえるか, \"suu\": 1-10 一本の滑らかな「スーッ」か（ガリガリ・プチプチ・往復の書き殴りは低く）, \"pleasant\": 1-10 静かな映像に合う心地よさ, \"flaw\": \"30字以内\"}"
+},
+{
+"id": "g1",
+"files": [
+"promos/studio/styles/voice/pencil-pick-2/in/q01.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q04.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q07.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q10.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q13.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q16.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q19.mp3"
+],
+"prompt": "あなたは映画の音響効果（フォーリー）の専門家です。白い紙の上に、鉛筆でゆっくり一本の線をすっと引く、「スーッ」という静かで気持ちいい音を探しています。各音声（同じ音が二回鳴る）を実際に聞いて厳しく採点してください。JSON の配列だけを返す（前置き・```なし）。各要素：{\"file\": 見出しの名前, \"sounds_like\": \"実際に何の音に聞こえるか 20字以内\", \"pencil\": 1-10 鉛筆で紙に線を引く音に聞こえるか, \"suu\": 1-10 一本の滑らかな「スーッ」か（ガリガリ・プチプチ・往復の書き殴りは低く）, \"pleasant\": 1-10 静かな映像に合う心地よさ, \"flaw\": \"30字以内\"}"
+},
+{
+"id": "g2",
+"files": [
+"promos/studio/styles/voice/pencil-pick-2/in/q02.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q05.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q08.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q11.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q14.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q17.mp3",
+"promos/studio/styles/voice/pencil-pick-2/in/q20.mp3"
+],
+"prompt": "あなたは映画の音響効果（フォーリー）の専門家です。白い紙の上に、鉛筆でゆっくり一本の線をすっと引く、「スーッ」という静かで気持ちいい音を探しています。各音声（同じ音が二回鳴る）を実際に聞いて厳しく採点してください。JSON の配列だけを返す（前置き・```なし）。各要素：{\"file\": 見出しの名前, \"sounds_like\": \"実際に何の音に聞こえるか 20字以内\", \"pencil\": 1-10 鉛筆で紙に線を引く音に聞こえるか, \"suu\": 1-10 一本の滑らかな「スーッ」か（ガリガリ・プチプチ・往復の書き殴りは低く）, \"pleasant\": 1-10 静かな映像に合う心地よさ, \"flaw\": \"30字以内\"}"
+}
+]
+}
