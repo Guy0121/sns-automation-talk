@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import audio as A                                        # 既存の合成の部品（promos/studio/audio.py）
 SR = 48000
-CACHE = Path("/tmp/styles-audio-cache"); CACHE.mkdir(exist_ok=True)
+CACHE = Path("/tmp/styles-audio-cache2"); CACHE.mkdir(exist_ok=True)
 FONTS = {"ms": "/usr/share/sounds/sf2/MuseScore_General_Full.sf2", "fluid": "/usr/share/sounds/sf2/FluidR3_GM.sf2"}
 PRG = dict(grand=0, bright=1, honky=3, rhodes=4, dx=5, harpsi=6, clav=7, celesta=8, glock=9, musicbox=10, vibes=11, marimba=12, xylo=13, bells=14, dulcimer=15, organ=16, perc_organ=17, church=19, reed=20, accordion=21, harmonica=22,
            nylon=24, steel=25, jazzgtr=26, clean=27, muted=28, overdrive=29, harmonics=31, upright=32, fingerbass=33, pickbass=34, fretless=35, slap=36, synbass=38, synbass2=39, violin=40, viola=41, cello=42, contrabass=43, trem=44, pizz=45, harp=46, timpani=47,
@@ -67,8 +67,10 @@ def sampled(prog, notes, font="ms", bank=0, tail=3.0, cc=None, human=.006, seed=
     R = np.random.default_rng(seed)
     ns = [(max(0., t + R.uniform(-human, human)), midi(p), d, int(np.clip(v + R.normal(0, 3 if human else 0), 1, 127))) for t, p, d, v in notes]
     key = CACHE / (hashlib.sha1(json.dumps([prog, ns, font, bank, tail, cc], default=float).encode()).hexdigest() + ".npy")
-    if key.exists():
-        return np.load(key).astype(float)
+    try:
+        y = np.load(key).astype(float) / 32767; key.touch(); return y
+    except Exception:                                      # 無い・書きかけ・満杯で壊れた物は作り直す
+        pass
     with _lock:
         s, sid = _synth(font)
         s.system_reset(); ch = 9 if bank == 128 else 0
@@ -83,8 +85,21 @@ def sampled(prog, notes, font="ms", bank=0, tail=3.0, cc=None, human=.006, seed=
             (s.noteon(ch, a, v) if k == 1 else s.noteoff(ch, a) if k == 0 else s.cc(ch, a, int(v)))
         out.append(s.get_samples(int(tail * SR)))
     x = np.concatenate(out).reshape(-1, 2) / 32768
-    np.save(key, x.astype(np.float32))
-    return x
+    _keep(key, x); return x
+
+
+def _keep(key, x, limit=1.2e9):
+    """演奏の一時保存。16 bit で置き、全体が limit バイトを超えたら古い順に消す（2026-12-25、改稿のたびに増えて満杯になったため）"""
+    import os
+    try:
+        t = key.with_suffix(f".{os.getpid()}.tmp")
+        with open(t, "wb") as f: np.save(f, (np.clip(x, -1, 1) * 32767).astype(np.int16))
+        os.replace(t, key); L = sorted(((q.stat().st_mtime, q.stat().st_size, q) for q in CACHE.glob("*.npy")), reverse=True); n = 0
+        for _, z, q in L:
+            n += z
+            if n > limit: q.unlink(missing_ok=True)
+    except OSError:                                        # 満杯・ほかの実行が同時に消した：保存しないだけで続ける
+        pass
 
 
 # ---------------------------------------------------------------- 響き（帯域ごとに減り方の違う残響を作り、畳み込む）

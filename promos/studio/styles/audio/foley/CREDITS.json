@@ -1,4 +1,361 @@
 {
+ "a05_balloon": {
+  "freesound_id": "324529",
+  "title": "Pop Balloon 3.wav",
+  "uploader": "Adam_N",
+  "license": "CC0 1.0",
+  "cut": "0.53:0.95"
+ },
+ "a05_balloon2": {
+  "freesound_id": "82114",
+  "title": "Balloon-Burst-04-edit.wav",
+  "uploader": "Gniffelbaf",
+  "license": "CC0 1.0",
+  "cut": "0:0.9"
+ },
+ "a05_ballpen": {
+  "freesound_id": "392153",
+  "title": "WritingPen.wav",
+  "uploader": "vsipereck",
+  "license": "CC0 1.0",
+  "cut": "0:12"
+ },
+ "a05_balrub": {
+  "freesound_id": "235535",
+  "title": "balloon rub.wav",
+  "uploader": "simosco",
+  "license": "CC0 1.0",
+  "cut": "0:1.1"
+ },
+ "a05_box1": {
+  "freesound_id": "215476",
+  "title": "CardboardBoxes_05.wav",
+  "uploader": "JoeNovice",
+  "license": "CC0 1.0",
+  "cut": "0.45:0.69"
+ },
+ "a05_box2": {
+  "freesound_id": "215476",
+  "title": "CardboardBoxes_05.wav",
+  "uploader": "JoeNovice",
+  "license": "CC0 1.0",
+  "cut": "0.7:0.9"
+ },
+ "a05_box3": {
+  "freesound_id": "215476",
+  "title": "CardboardBoxes_05.wav",
+  "uploader": "JoeNovice",
+  "license": "CC0 1.0",
+  "cut": "2.4:2.68"
+ },
+ "a05_box4": {
+  "freesound_id": "215476",
+  "title": "CardboardBoxes_05.wav",
+  "uploader": "JoeNovice",
+  "license": "CC0 1.0",
+  "cut": "2.86:3.08"
+ },
+ "a05_cap": {
+  "freesound_id": "337171",
+  "title": "pentax k1000 - lens cap.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "1.12:1.75"
+ },
+ "a05_clap1": {
+  "freesound_id": "432910",
+  "title": "clap.wav",
+  "uploader": "Kyanite_",
+  "license": "CC0 1.0",
+  "cut": "0.08:0.5"
+ },
+ "a05_clap2": {
+  "freesound_id": "262660",
+  "title": "clap-bathroom-01.wav",
+  "uploader": "rhythmpeople",
+  "license": "CC0 1.0",
+  "cut": "0:0.4"
+ },
+ "a05_draw1": {
+  "freesound_id": "91484",
+  "title": "marker.wav",
+  "uploader": "skynproduction",
+  "license": "CC0 1.0",
+  "cut": "0.05:1.3"
+ },
+ "a05_draw2": {
+  "freesound_id": "91484",
+  "title": "marker.wav",
+  "uploader": "skynproduction",
+  "license": "CC0 1.0",
+  "cut": "1.33:2.3"
+ },
+ "a05_draw3": {
+  "freesound_id": "91484",
+  "title": "marker.wav",
+  "uploader": "skynproduction",
+  "license": "CC0 1.0",
+  "cut": "2.7:3.7"
+ },
+ "a05_draw4": {
+  "freesound_id": "91484",
+  "title": "marker.wav",
+  "uploader": "skynproduction",
+  "license": "CC0 1.0",
+  "cut": "4.45:5.7"
+ },
+ "a05_erase1": {
+  "freesound_id": "180943",
+  "title": "eraser.aiff",
+  "uploader": "jc144940",
+  "license": "CC0 1.0",
+  "cut": "4.2:6.9"
+ },
+ "a05_erase2": {
+  "freesound_id": "180943",
+  "title": "eraser.aiff",
+  "uploader": "jc144940",
+  "license": "CC0 1.0",
+  "cut": "5.4:8.4"
+ },
+ "a05_felt1": {
+  "freesound_id": "321138",
+  "title": "Felt tip pen drawing spiral 01.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.05:1.45"
+ },
+ "a05_felt2": {
+  "freesound_id": "321136",
+  "title": "Felt tip pen drawing arrow 01.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.04:0.48"
+ },
+ "a05_felt3": {
+  "freesound_id": "321134",
+  "title": "Felt tip pen drawing arrow 03.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.05:0.62"
+ },
+ "a05_flip1": {
+  "freesound_id": "210320",
+  "title": "20131209_writing on a flipchart_OlympusLS10_xy.wav",
+  "uploader": "Soundscape_Leuphana",
+  "license": "CC0 1.0",
+  "cut": "0.3:1.2"
+ },
+ "a05_flip2": {
+  "freesound_id": "210320",
+  "title": "20131209_writing on a flipchart_OlympusLS10_xy.wav",
+  "uploader": "Soundscape_Leuphana",
+  "license": "CC0 1.0",
+  "cut": "1.4:2.1"
+ },
+ "a05_flip3": {
+  "freesound_id": "210320",
+  "title": "20131209_writing on a flipchart_OlympusLS10_xy.wav",
+  "uploader": "Soundscape_Leuphana",
+  "license": "CC0 1.0",
+  "cut": "2.2:2.95"
+ },
+ "a05_flip4": {
+  "freesound_id": "210320",
+  "title": "20131209_writing on a flipchart_OlympusLS10_xy.wav",
+  "uploader": "Soundscape_Leuphana",
+  "license": "CC0 1.0",
+  "cut": "3.2:4.4"
+ },
+ "a05_inflate1": {
+  "freesound_id": "347387",
+  "title": "balloon_blow_pop_ST.wav",
+  "uploader": "wilhelmsqueek",
+  "license": "CC0 1.0",
+  "cut": "0.72:2.9"
+ },
+ "a05_inflate2": {
+  "freesound_id": "347387",
+  "title": "balloon_blow_pop_ST.wav",
+  "uploader": "wilhelmsqueek",
+  "license": "CC0 1.0",
+  "cut": "9.0:10.7"
+ },
+ "a05_pen1": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "0:1.0"
+ },
+ "a05_pen2": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "1.03:1.85"
+ },
+ "a05_pen3": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "2.36:3.15"
+ },
+ "a05_pen4": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "3.18:4.5"
+ },
+ "a05_pentap": {
+  "freesound_id": "316956",
+  "title": "Pencil Tap on Table",
+  "uploader": "spidervis",
+  "license": "CC0 1.0",
+  "cut": "0:0.4"
+ },
+ "a05_sign1": {
+  "freesound_id": "347150",
+  "title": "Writing,Pen,Signature,Paper.wav",
+  "uploader": "Mediaman57",
+  "license": "CC0 1.0",
+  "cut": "0.27:1.35"
+ },
+ "a05_sign2": {
+  "freesound_id": "347150",
+  "title": "Writing,Pen,Signature,Paper.wav",
+  "uploader": "Mediaman57",
+  "license": "CC0 1.0",
+  "cut": "1.41:2.55"
+ },
+ "a05_sq1": {
+  "freesound_id": "119153",
+  "title": "Squeaking.aif",
+  "uploader": "esperri",
+  "license": "CC0 1.0",
+  "cut": "0.2:0.62"
+ },
+ "a05_sq2": {
+  "freesound_id": "119153",
+  "title": "Squeaking.aif",
+  "uploader": "esperri",
+  "license": "CC0 1.0",
+  "cut": "0.63:1.0"
+ },
+ "a05_sq3": {
+  "freesound_id": "119153",
+  "title": "Squeaking.aif",
+  "uploader": "esperri",
+  "license": "CC0 1.0",
+  "cut": "1.02:1.38"
+ },
+ "a05_sq4": {
+  "freesound_id": "119153",
+  "title": "Squeaking.aif",
+  "uploader": "esperri",
+  "license": "CC0 1.0",
+  "cut": "1.6:2.1"
+ },
+ "a05_sq5": {
+  "freesound_id": "119153",
+  "title": "Squeaking.aif",
+  "uploader": "esperri",
+  "license": "CC0 1.0",
+  "cut": "2.33:2.62"
+ },
+ "a05_sq6": {
+  "freesound_id": "119153",
+  "title": "Squeaking.aif",
+  "uploader": "esperri",
+  "license": "CC0 1.0",
+  "cut": "2.66:3.05"
+ },
+ "a05_tap": {
+  "freesound_id": "427393",
+  "title": "Tap on Wooden Table",
+  "uploader": "zembacraftworks",
+  "license": "CC0 1.0",
+  "cut": "0.1:0.8"
+ },
+ "a05_toy1": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "0.14:2.1"
+ },
+ "a05_toy2": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "2.42:4.6"
+ },
+ "a05_toy3": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "5.02:7.2"
+ },
+ "a05_toy4": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "7.70:9.9"
+ },
+ "a05_toy5": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "10.88:13.0"
+ },
+ "a05_toy6": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "13.77:15.8"
+ },
+ "a05_toy7": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "16.04:17.8"
+ },
+ "a05_toy8": {
+  "freesound_id": "245865",
+  "title": "xylophone piano toy.wav",
+  "uploader": "blukotek",
+  "license": "CC0 1.0",
+  "cut": "17.92:19.8"
+ },
+ "a05_wb1": {
+  "freesound_id": "335956",
+  "title": "marker-whiteboard-squeak01",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "0.15:1.0"
+ },
+ "a05_wb2": {
+  "freesound_id": "335956",
+  "title": "marker-whiteboard-squeak01",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "1.4:2.4"
+ },
+ "a05_wb3": {
+  "freesound_id": "335956",
+  "title": "marker-whiteboard-squeak01",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "2.6:3.3"
+ },
  "bassdrum": {
   "freesound_id": "151812",
   "title": "Orch 002 boom.wav",
@@ -104,6 +461,20 @@
   "license": "CC0 1.0",
   "cut": null
  },
+ "deep_boom": {
+  "freesound_id": "178182",
+  "title": "RussianMeteorite_SFX.flac",
+  "uploader": "jongrubbs",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "deep_water": {
+  "freesound_id": "174788",
+  "title": "120114_04 stones drop bath.WAV",
+  "uploader": "toiletrolltube",
+  "license": "CC0 1.0",
+  "cut": "0.1:2.2"
+ },
  "door_slide": {
   "freesound_id": "191947",
   "title": "glass-door-slide02.flac",
@@ -153,12 +524,117 @@
   "license": "CC0 1.0",
   "cut": "0.7:3.2"
  },
+ "glass_A5": {
+  "freesound_id": "255651",
+  "title": "Wine Glass Hit A5",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "glass_B4": {
+  "freesound_id": "255658",
+  "title": "Wine Glass Hit B4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_Bb4": {
+  "freesound_id": "255659",
+  "title": "Wine Glass Hit Bb4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_C6": {
+  "freesound_id": "255654",
+  "title": "Wine Glass Hit C6",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "glass_D6": {
+  "freesound_id": "255648",
+  "title": "Wine Glass Hit D6",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_E4": {
+  "freesound_id": "255617",
+  "title": "Wine Glass Hit E4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_Eb4": {
+  "freesound_id": "255619",
+  "title": "Wine Glass Hit Eb4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_Eb5": {
+  "freesound_id": "255662",
+  "title": "Wine Glass Hit Eb5",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "glass_F6": {
+  "freesound_id": "255668",
+  "title": "Wine Glass Hit F6",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "glass_Fs4": {
+  "freesound_id": "255624",
+  "title": "Wine Glass Hit F#4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_Fs5": {
+  "freesound_id": "255652",
+  "title": "Wine Glass Hit F#5",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "glass_G4": {
+  "freesound_id": "255622",
+  "title": "Wine Glass Hit G4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "glass_Gs5": {
+  "freesound_id": "255650",
+  "title": "Wine Glass Hit G#5",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": null
+ },
  "glass_clink": {
   "freesound_id": "104815",
   "title": "clinking glass.aiff",
   "uploader": "TheWah",
   "license": "CC0 1.0",
   "cut": "0.2:0.44"
+ },
+ "horn_A3": {
+  "freesound_id": "373261",
+  "title": "F Horn - sustain - A3 (MOHorn_sus_A2_v3_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "horn_D3": {
+  "freesound_id": "373269",
+  "title": "F Horn - sustain - D3 (MOHorn_sus_D2_v4_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
  },
  "kettle": {
   "freesound_id": "171248",
@@ -215,6 +691,1224 @@
   "uploader": "musicvision31",
   "license": "CC0 1.0",
   "cut": null
+ },
+ "p01_bell": {
+  "freesound_id": "345955",
+  "title": "Typewriter bell & carriage reset",
+  "uploader": "knufds",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "p01_carriage": {
+  "freesound_id": "318686",
+  "title": "Typewriter Carriage Return.wav",
+  "uploader": "ramsamba",
+  "license": "CC0 1.0",
+  "cut": "0:1.15"
+ },
+ "p01_chalktap1": {
+  "freesound_id": "378400",
+  "title": "Writing by chalk on the blackboard.wav",
+  "uploader": "13FPanska_Stranska_Michaela",
+  "license": "CC0 1.0",
+  "cut": "4.32:4.62"
+ },
+ "p01_chalktap2": {
+  "freesound_id": "378400",
+  "title": "Writing by chalk on the blackboard.wav",
+  "uploader": "13FPanska_Stranska_Michaela",
+  "license": "CC0 1.0",
+  "cut": "7.02:7.36"
+ },
+ "p01_chalktap3": {
+  "freesound_id": "378400",
+  "title": "Writing by chalk on the blackboard.wav",
+  "uploader": "13FPanska_Stranska_Michaela",
+  "license": "CC0 1.0",
+  "cut": "6.58:6.88"
+ },
+ "p01_chalktap4": {
+  "freesound_id": "378400",
+  "title": "Writing by chalk on the blackboard.wav",
+  "uploader": "13FPanska_Stranska_Michaela",
+  "license": "CC0 1.0",
+  "cut": "9.60:9.95"
+ },
+ "p01_click1": {
+  "freesound_id": "202909",
+  "title": "Flat Button Clicks",
+  "uploader": "Phil25",
+  "license": "CC0 1.0",
+  "cut": "0.41:0.72"
+ },
+ "p01_click2": {
+  "freesound_id": "202909",
+  "title": "Flat Button Clicks",
+  "uploader": "Phil25",
+  "license": "CC0 1.0",
+  "cut": "2.17:2.48"
+ },
+ "p01_click3": {
+  "freesound_id": "202909",
+  "title": "Flat Button Clicks",
+  "uploader": "Phil25",
+  "license": "CC0 1.0",
+  "cut": "5.81:6.12"
+ },
+ "p01_click4": {
+  "freesound_id": "202909",
+  "title": "Flat Button Clicks",
+  "uploader": "Phil25",
+  "license": "CC0 1.0",
+  "cut": "9.43:9.75"
+ },
+ "p01_cloth": {
+  "freesound_id": "411533",
+  "title": "Rubbing hands.wav",
+  "uploader": "happy_boozer",
+  "license": "CC0 1.0",
+  "cut": "0.2:2.5"
+ },
+ "p01_coat1": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "4.0:5.0"
+ },
+ "p01_coat2": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "12.0:13.0"
+ },
+ "p01_crackle": {
+  "freesound_id": "371583",
+  "title": "Vinyl Record Crackle Loop",
+  "uploader": "OwlStorm",
+  "license": "CC0 1.0",
+  "cut": "0:5.1"
+ },
+ "p01_deskthud": {
+  "freesound_id": "146977",
+  "title": "Desk Thud.wav",
+  "uploader": "JWMalahy",
+  "license": "CC0 1.0",
+  "cut": "0.1:0.6"
+ },
+ "p01_horn": {
+  "freesound_id": "261846",
+  "title": "Staten Island Ferry Horn.mp3",
+  "uploader": "nathanvladimirovich",
+  "license": "CC0 1.0",
+  "cut": "0:5.25"
+ },
+ "p01_letter1": {
+  "freesound_id": "341805",
+  "title": "Letter Opening1.wav",
+  "uploader": "achase4u",
+  "license": "CC0 1.0",
+  "cut": "0.26:1.24"
+ },
+ "p01_letter2": {
+  "freesound_id": "341805",
+  "title": "Letter Opening1.wav",
+  "uploader": "achase4u",
+  "license": "CC0 1.0",
+  "cut": "4.0:5.2"
+ },
+ "p01_letter3": {
+  "freesound_id": "341805",
+  "title": "Letter Opening1.wav",
+  "uploader": "achase4u",
+  "license": "CC0 1.0",
+  "cut": "2.3:3.2"
+ },
+ "p01_loafer1": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "0.09:0.42"
+ },
+ "p01_loafer2": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "0.80:1.12"
+ },
+ "p01_loafer3": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "1.40:1.72"
+ },
+ "p01_loafer4": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "2.04:2.34"
+ },
+ "p01_loafer5": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "2.72:3.02"
+ },
+ "p01_loafer6": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "3.41:3.68"
+ },
+ "p01_loafer7": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "4.02:4.36"
+ },
+ "p01_loafer8": {
+  "freesound_id": "168258",
+  "title": "Footsteps on Wood",
+  "uploader": "gmarchisio",
+  "license": "CC0 1.0",
+  "cut": "5.34:5.6"
+ },
+ "p01_page1": {
+  "freesound_id": "382654",
+  "title": "Paper Fluttering.wav",
+  "uploader": "bbrocer",
+  "license": "CC0 1.0",
+  "cut": "13.2:13.75"
+ },
+ "p01_page2": {
+  "freesound_id": "382654",
+  "title": "Paper Fluttering.wav",
+  "uploader": "bbrocer",
+  "license": "CC0 1.0",
+  "cut": "15.0:16.05"
+ },
+ "p01_page3": {
+  "freesound_id": "382654",
+  "title": "Paper Fluttering.wav",
+  "uploader": "bbrocer",
+  "license": "CC0 1.0",
+  "cut": "6.8:7.45"
+ },
+ "p01_page4": {
+  "freesound_id": "382654",
+  "title": "Paper Fluttering.wav",
+  "uploader": "bbrocer",
+  "license": "CC0 1.0",
+  "cut": "8.98:9.45"
+ },
+ "p01_projector": {
+  "freesound_id": "72674",
+  "title": "sewing_machine.wav",
+  "uploader": "j1987",
+  "license": "CC0 1.0",
+  "cut": "2.4:6.2"
+ },
+ "p01_rustle": {
+  "freesound_id": "211246",
+  "title": "PageRustle",
+  "uploader": "Tomoyo Ichijouji",
+  "license": "CC0 1.0",
+  "cut": "0.18:1.95"
+ },
+ "p01_tuning": {
+  "freesound_id": "353884",
+  "title": "Chamber Ensemble Tuning 3.wav",
+  "uploader": "Cunningar0807",
+  "license": "CC0 1.0",
+  "cut": "8.0:14.0"
+ },
+ "p01_type1": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "14.90:15.13"
+ },
+ "p01_type2": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "9.04:9.27"
+ },
+ "p01_type3": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "6.535:6.75"
+ },
+ "p01_type4": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "13.48:13.72"
+ },
+ "p01_type5": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "10.195:10.44"
+ },
+ "p01_type6": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "4.035:4.20"
+ },
+ "p01_type7": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "20.0:20.24"
+ },
+ "p01_type8": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "18.205:18.5"
+ },
+ "p01_type9": {
+  "freesound_id": "360603",
+  "title": "Typewriter snippet 01 mono [loop]",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "16.575:16.85"
+ },
+ "p01_wind": {
+  "freesound_id": "403518",
+  "title": "Egg-Timer_Spring_Wind-up.wav",
+  "uploader": "LamaMakesMusic",
+  "license": "CC0 1.0",
+  "cut": "1.25:2.4"
+ },
+ "p01_woodhit": {
+  "freesound_id": "406276",
+  "title": "hit - wooden 06.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.7"
+ },
+ "p02_crumple": {
+  "freesound_id": "398897",
+  "title": "paper - crumple 02.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0.05:1.2"
+ },
+ "p02_lid1": {
+  "freesound_id": "33925",
+  "title": "lid08.wav",
+  "uploader": "Necrosensual",
+  "license": "CC0 1.0",
+  "cut": "0:1.8"
+ },
+ "p02_lid2": {
+  "freesound_id": "33923",
+  "title": "lid06.wav",
+  "uploader": "Necrosensual",
+  "license": "CC0 1.0",
+  "cut": "0:2.0"
+ },
+ "p02_lift1": {
+  "freesound_id": "347143",
+  "title": "Lidlifted and back.wav",
+  "uploader": "Mediaman57",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.7"
+ },
+ "p02_lift2": {
+  "freesound_id": "347143",
+  "title": "Lidlifted and back.wav",
+  "uploader": "Mediaman57",
+  "license": "CC0 1.0",
+  "cut": "3.0:3.9"
+ },
+ "p02_mark1": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "0:0.6"
+ },
+ "p02_mark2": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "1.03:1.62"
+ },
+ "p02_mark3": {
+  "freesound_id": "351145",
+  "title": "fast and slow marker strokes",
+  "uploader": "MBPiM",
+  "license": "CC0 1.0",
+  "cut": "2.36:2.98"
+ },
+ "p02_news": {
+  "freesound_id": "332112",
+  "title": "newspaper_open_point.wav",
+  "uploader": "rambler52",
+  "license": "CC0 1.0",
+  "cut": "0:3.4"
+ },
+ "p02_pagerub": {
+  "freesound_id": "211246",
+  "title": "PageRustle",
+  "uploader": "Tomoyo Ichijouji",
+  "license": "CC0 1.0",
+  "cut": "0.2:1.7"
+ },
+ "p02_plate": {
+  "freesound_id": "418523",
+  "title": "put_down_a_plate.wav",
+  "uploader": "14FPanskaKremenakova_Marie",
+  "license": "CC0 1.0",
+  "cut": "2.12:2.62"
+ },
+ "p02_rip1": {
+  "freesound_id": "342541",
+  "title": "Fast Paper Rip",
+  "uploader": "sgrowe",
+  "license": "CC0 1.0",
+  "cut": "0.06:0.62"
+ },
+ "p02_rip2": {
+  "freesound_id": "10428",
+  "title": "rustle.paper_Tear_9.aif",
+  "uploader": "batchku",
+  "license": "CC0 1.0",
+  "cut": "0:0.5"
+ },
+ "p02_rip3": {
+  "freesound_id": "10419",
+  "title": "rustle.paper_Tear_10.aif",
+  "uploader": "batchku",
+  "license": "CC0 1.0",
+  "cut": "0:0.76"
+ },
+ "p02_rip4": {
+  "freesound_id": "390877",
+  "title": "PaperRipped01.wav",
+  "uploader": "nickyg11p",
+  "license": "CC0 1.0",
+  "cut": "3.28:3.75"
+ },
+ "p02_scr1": {
+  "freesound_id": "369673",
+  "title": "Record Scratches.wav",
+  "uploader": "filmsndfx",
+  "license": "CC0 1.0",
+  "cut": "0.36:1.0"
+ },
+ "p02_scr2": {
+  "freesound_id": "369673",
+  "title": "Record Scratches.wav",
+  "uploader": "filmsndfx",
+  "license": "CC0 1.0",
+  "cut": "2.66:3.5"
+ },
+ "p02_scr3": {
+  "freesound_id": "369673",
+  "title": "Record Scratches.wav",
+  "uploader": "filmsndfx",
+  "license": "CC0 1.0",
+  "cut": "5.2:6.0"
+ },
+ "p02_scr4": {
+  "freesound_id": "369673",
+  "title": "Record Scratches.wav",
+  "uploader": "filmsndfx",
+  "license": "CC0 1.0",
+  "cut": "7.72:8.3"
+ },
+ "p02_shoe1": {
+  "freesound_id": "405112",
+  "title": "WoodType_1_Footstep_LeatherBoot.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "1.08:1.6"
+ },
+ "p02_shoe2": {
+  "freesound_id": "405112",
+  "title": "WoodType_1_Footstep_LeatherBoot.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "2.12:2.6"
+ },
+ "p02_shoe3": {
+  "freesound_id": "405112",
+  "title": "WoodType_1_Footstep_LeatherBoot.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "3.08:3.6"
+ },
+ "p02_shoe4": {
+  "freesound_id": "405112",
+  "title": "WoodType_1_Footstep_LeatherBoot.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "4.31:4.8"
+ },
+ "p02_shut1": {
+  "freesound_id": "155385",
+  "title": "3 Analog Camera Shutters",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "4.30:4.75"
+ },
+ "p02_shut2": {
+  "freesound_id": "155385",
+  "title": "3 Analog Camera Shutters",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "16.80:17.2"
+ },
+ "p02_shut3": {
+  "freesound_id": "170139",
+  "title": "analog camera wind and shutter click #2",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "2.62:2.95"
+ },
+ "p02_shut4": {
+  "freesound_id": "170139",
+  "title": "analog camera wind and shutter click #2",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "12.55:12.85"
+ },
+ "p02_snap1": {
+  "freesound_id": "364730",
+  "title": "finger-snap-stereo-10.wav",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "0.24:0.75"
+ },
+ "p02_snap2": {
+  "freesound_id": "364728",
+  "title": "finger-snap-stereo-09.wav",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "0.6:1.1"
+ },
+ "p02_snap3": {
+  "freesound_id": "364731",
+  "title": "finger-snap-stereo-12.wav",
+  "uploader": "newagesoup",
+  "license": "CC0 1.0",
+  "cut": "0.2:0.65"
+ },
+ "p02_sole1": {
+  "freesound_id": "406678",
+  "title": "Male dress shoes_fast walk_draggingly slow.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "0.66:1.04"
+ },
+ "p02_sole2": {
+  "freesound_id": "406678",
+  "title": "Male dress shoes_fast walk_draggingly slow.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "1.10:1.44"
+ },
+ "p02_sole3": {
+  "freesound_id": "406678",
+  "title": "Male dress shoes_fast walk_draggingly slow.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "1.80:2.14"
+ },
+ "p02_sole4": {
+  "freesound_id": "406678",
+  "title": "Male dress shoes_fast walk_draggingly slow.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "2.17:2.6"
+ },
+ "p02_staple1": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "0.05:0.46"
+ },
+ "p02_staple2": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "2.55:3.0"
+ },
+ "p02_staple3": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "4.05:4.48"
+ },
+ "p02_staple4": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "1.6:2.05"
+ },
+ "p02_tapepeel": {
+  "freesound_id": "405386",
+  "title": "masking_tape_2.wav",
+  "uploader": "jaguarrrr",
+  "license": "CC0 1.0",
+  "cut": "0.32:1.12"
+ },
+ "p02_tapetear": {
+  "freesound_id": "422727",
+  "title": "S_Tear_Tape.wav",
+  "uploader": "Grubzyy",
+  "license": "CC0 1.0",
+  "cut": "0.52:1.36"
+ },
+ "p02_thump": {
+  "freesound_id": "422419",
+  "title": "Jump end.wav",
+  "uploader": "BehanSean",
+  "license": "CC0 1.0",
+  "cut": "0.1:0.7"
+ },
+ "p02_walk1": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "1.28:1.80"
+ },
+ "p02_walk2": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "2.25:2.75"
+ },
+ "p02_zippo1": {
+  "freesound_id": "202748",
+  "title": "Zippo Lighter ",
+  "uploader": "DapperDaniel",
+  "license": "CC0 1.0",
+  "cut": "0.22:0.7"
+ },
+ "p02_zippo2": {
+  "freesound_id": "202748",
+  "title": "Zippo Lighter ",
+  "uploader": "DapperDaniel",
+  "license": "CC0 1.0",
+  "cut": "4.66:5.1"
+ },
+ "p03_bassharm": {
+  "freesound_id": "47429",
+  "title": "stringharmonics.wav",
+  "uploader": "stomachache",
+  "license": "CC0 1.0",
+  "cut": "0:10"
+ },
+ "p03_boom1": {
+  "freesound_id": "400997",
+  "title": "Deep Thumps.wav",
+  "uploader": "eardeer",
+  "license": "CC0 1.0",
+  "cut": "0.18:0.75"
+ },
+ "p03_boom2": {
+  "freesound_id": "400997",
+  "title": "Deep Thumps.wav",
+  "uploader": "eardeer",
+  "license": "CC0 1.0",
+  "cut": "6.0:6.6"
+ },
+ "p03_boom3": {
+  "freesound_id": "400997",
+  "title": "Deep Thumps.wav",
+  "uploader": "eardeer",
+  "license": "CC0 1.0",
+  "cut": "8.76:9.3"
+ },
+ "p03_bowbell": {
+  "freesound_id": "330136",
+  "title": "Bowed Bell 03.wav",
+  "uploader": "soundjoao",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "p03_breath": {
+  "freesound_id": "430712",
+  "title": "heavy breath",
+  "uploader": "Juandamb",
+  "license": "CC0 1.0",
+  "cut": "0:0.45"
+ },
+ "p03_cloth": {
+  "freesound_id": "396429",
+  "title": "ClothingEquip.mp3",
+  "uploader": "SoundEffEcks",
+  "license": "CC0 1.0",
+  "cut": "0.2:1.7"
+ },
+ "p03_coat1": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "6.0:7.0"
+ },
+ "p03_coat2": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "10.0:11.0"
+ },
+ "p03_contactor": {
+  "freesound_id": "262510",
+  "title": "Gym Lights Powering Up",
+  "uploader": "OBXJohn",
+  "license": "CC0 1.0",
+  "cut": "7.0:9.0"
+ },
+ "p03_creak1": {
+  "freesound_id": "159645",
+  "title": "CHAIR,_WOODEN_SQUEAKS2.wav",
+  "uploader": "rightpurdy",
+  "license": "CC0 1.0",
+  "cut": "0.68:1.0"
+ },
+ "p03_creak2": {
+  "freesound_id": "159645",
+  "title": "CHAIR,_WOODEN_SQUEAKS2.wav",
+  "uploader": "rightpurdy",
+  "license": "CC0 1.0",
+  "cut": "3.8:5.1"
+ },
+ "p03_creakdoor": {
+  "freesound_id": "273466",
+  "title": "Big door creak.wav",
+  "uploader": "jemburyturner",
+  "license": "CC0 1.0",
+  "cut": "2.3:4.6"
+ },
+ "p03_door": {
+  "freesound_id": "406197",
+  "title": "door metal big heavy close kinda slam thud echo offmic.wav",
+  "uploader": "kyles",
+  "license": "CC0 1.0",
+  "cut": "0.05:2.9"
+ },
+ "p03_drip1": {
+  "freesound_id": "388284",
+  "title": "Water drop",
+  "uploader": "matypresidente",
+  "license": "CC0 1.0",
+  "cut": "0.9:1.35"
+ },
+ "p03_drip2": {
+  "freesound_id": "388284",
+  "title": "Water drop",
+  "uploader": "matypresidente",
+  "license": "CC0 1.0",
+  "cut": "6.08:6.5"
+ },
+ "p03_drip3": {
+  "freesound_id": "388284",
+  "title": "Water drop",
+  "uploader": "matypresidente",
+  "license": "CC0 1.0",
+  "cut": "5.5:5.95"
+ },
+ "p03_ff": {
+  "freesound_id": "14117",
+  "title": "30.wav",
+  "uploader": "adcbicycle",
+  "license": "CC0 1.0",
+  "cut": "0:2.4"
+ },
+ "p03_floor": {
+  "freesound_id": "164494",
+  "title": "Creak_floorboard 01.wav",
+  "uploader": "Adam_N",
+  "license": "CC0 1.0",
+  "cut": "0.85:2.0"
+ },
+ "p03_fridge": {
+  "freesound_id": "434344",
+  "title": "Buzzing old fridge",
+  "uploader": "draftcraft",
+  "license": "CC0 1.0",
+  "cut": "0:8"
+ },
+ "p03_heel1": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "0.44:0.72"
+ },
+ "p03_heel2": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "1.08:1.42"
+ },
+ "p03_heel3": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "1.72:2.05"
+ },
+ "p03_heel4": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "2.36:2.70"
+ },
+ "p03_heel5": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "2.97:3.3"
+ },
+ "p03_heel6": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "3.65:3.98"
+ },
+ "p03_heel7": {
+  "freesound_id": "406688",
+  "title": "Walking down hallway_hardwood_quiet heel_medium speed.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "4.30:4.62"
+ },
+ "p03_radio2": {
+  "freesound_id": "67634",
+  "title": "voice_male_radio_get_the_guy_in_the_field_1.flac",
+  "uploader": "qubodup",
+  "license": "CC0 1.0",
+  "cut": "0:0.91"
+ },
+ "p03_rewind": {
+  "freesound_id": "14117",
+  "title": "30.wav",
+  "uploader": "adcbicycle",
+  "license": "CC0 1.0",
+  "cut": "3.4:7.3"
+ },
+ "p03_roger": {
+  "freesound_id": "67656",
+  "title": "voice_male_radio_roger_2.flac",
+  "uploader": "qubodup",
+  "license": "CC0 1.0",
+  "cut": "0:0.38"
+ },
+ "p03_spark1": {
+  "freesound_id": "396240",
+  "title": "Welding_Electric Sparks.wav",
+  "uploader": "weaveofkev",
+  "license": "CC0 1.0",
+  "cut": "1.0:1.6"
+ },
+ "p03_spark2": {
+  "freesound_id": "396240",
+  "title": "Welding_Electric Sparks.wav",
+  "uploader": "weaveofkev",
+  "license": "CC0 1.0",
+  "cut": "0.05:1.0"
+ },
+ "p03_spark3": {
+  "freesound_id": "396240",
+  "title": "Welding_Electric Sparks.wav",
+  "uploader": "weaveofkev",
+  "license": "CC0 1.0",
+  "cut": "3.0:4.3"
+ },
+ "p03_step0": {
+  "freesound_id": "166509",
+  "title": "concrete footstep 1",
+  "uploader": "Yoyodaman234",
+  "license": "CC0 1.0",
+  "cut": "0:0.5"
+ },
+ "p03_switch2": {
+  "freesound_id": "249931",
+  "title": "pressing a light toggle switch",
+  "uploader": "hintringer",
+  "license": "CC0 1.0",
+  "cut": "1.03:1.35"
+ },
+ "p03_vscrape2": {
+  "freesound_id": "119507",
+  "title": "Nasty Violin 6.wav",
+  "uploader": "ingudios",
+  "license": "CC0 1.0",
+  "cut": "0:2.37"
+ },
+ "p03_vscrape3": {
+  "freesound_id": "119506",
+  "title": "Nasty Violin 5.wav",
+  "uploader": "ingudios",
+  "license": "CC0 1.0",
+  "cut": "0:2.89"
+ },
+ "p03_whine": {
+  "freesound_id": "410559",
+  "title": "Old camera flash.wav",
+  "uploader": "MichelleGrobler",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "p04_balloon": {
+  "freesound_id": "324529",
+  "title": "Pop Balloon 3.wav",
+  "uploader": "Adam_N",
+  "license": "CC0 1.0",
+  "cut": "0.53:0.95"
+ },
+ "p04_btn1": {
+  "freesound_id": "202909",
+  "title": "Flat Button Clicks",
+  "uploader": "Phil25",
+  "license": "CC0 1.0",
+  "cut": "0.38:0.72"
+ },
+ "p04_btn2": {
+  "freesound_id": "202909",
+  "title": "Flat Button Clicks",
+  "uploader": "Phil25",
+  "license": "CC0 1.0",
+  "cut": "2.12:2.48"
+ },
+ "p04_bub1": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "0.24:0.55"
+ },
+ "p04_bub2": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "1.35:1.62"
+ },
+ "p04_bub3": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "2.52:2.82"
+ },
+ "p04_bub4": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "4.09:4.36"
+ },
+ "p04_bub5": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "5.51:5.80"
+ },
+ "p04_bub6": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "8.20:8.46"
+ },
+ "p04_bubbles": {
+  "freesound_id": "239044",
+  "title": "more bubbles.flac",
+  "uploader": "arseniiv",
+  "license": "CC0 1.0",
+  "cut": "1.2:4.2"
+ },
+ "p04_card1": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "0.48:0.86"
+ },
+ "p04_card2": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "1.10:1.50"
+ },
+ "p04_card3": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "3.66:4.10"
+ },
+ "p04_card4": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "6.02:6.40"
+ },
+ "p04_chimes": {
+  "freesound_id": "424249",
+  "title": "Wind Chimes Raw",
+  "uploader": "mogalini",
+  "license": "CC0 1.0",
+  "cut": "0.0:4.0"
+ },
+ "p04_clap1": {
+  "freesound_id": "432910",
+  "title": "clap.wav",
+  "uploader": "Kyanite_",
+  "license": "CC0 1.0",
+  "cut": "0.08:0.6"
+ },
+ "p04_ding": {
+  "freesound_id": "221515",
+  "title": "service bell ring",
+  "uploader": "AlaskaRobotics",
+  "license": "CC0 1.0",
+  "cut": "0.24:2.6"
+ },
+ "p04_duck1": {
+  "freesound_id": "201285",
+  "title": "Rubber duck toy squeaking.wav",
+  "uploader": "panmaterac",
+  "license": "CC0 1.0",
+  "cut": "0.14:0.33"
+ },
+ "p04_duck2": {
+  "freesound_id": "201285",
+  "title": "Rubber duck toy squeaking.wav",
+  "uploader": "panmaterac",
+  "license": "CC0 1.0",
+  "cut": "0.34:0.52"
+ },
+ "p04_elastic1": {
+  "freesound_id": "173052",
+  "title": "toy_guitar_elastic_12.wav",
+  "uploader": "sergeeo",
+  "license": "CC0 1.0",
+  "cut": "0.17:1.9"
+ },
+ "p04_elastic3": {
+  "freesound_id": "173048",
+  "title": "toy_guitar_elastic_08.wav",
+  "uploader": "sergeeo",
+  "license": "CC0 1.0",
+  "cut": "0.08:1.6"
+ },
+ "p04_fizz": {
+  "freesound_id": "405425",
+  "title": "open_bottle_gas_1.wav",
+  "uploader": "joseph.larralde",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.9"
+ },
+ "p04_key1": {
+  "freesound_id": "181257",
+  "title": "buttons_calculator.wav",
+  "uploader": "CapsLok",
+  "license": "CC0 1.0",
+  "cut": "0.26:0.50"
+ },
+ "p04_key2": {
+  "freesound_id": "181257",
+  "title": "buttons_calculator.wav",
+  "uploader": "CapsLok",
+  "license": "CC0 1.0",
+  "cut": "0.87:1.12"
+ },
+ "p04_key3": {
+  "freesound_id": "181257",
+  "title": "buttons_calculator.wav",
+  "uploader": "CapsLok",
+  "license": "CC0 1.0",
+  "cut": "1.44:1.66"
+ },
+ "p04_key4": {
+  "freesound_id": "181257",
+  "title": "buttons_calculator.wav",
+  "uploader": "CapsLok",
+  "license": "CC0 1.0",
+  "cut": "2.74:3.0"
+ },
+ "p04_key5": {
+  "freesound_id": "181257",
+  "title": "buttons_calculator.wav",
+  "uploader": "CapsLok",
+  "license": "CC0 1.0",
+  "cut": "3.60:3.80"
+ },
+ "p04_printer": {
+  "freesound_id": "345054",
+  "title": "epson receipt printer5",
+  "uploader": "azumarill",
+  "license": "CC0 1.0",
+  "cut": "0.0:4.5"
+ },
+ "p04_printer2": {
+  "freesound_id": "345053",
+  "title": "epson receipt printer6",
+  "uploader": "azumarill",
+  "license": "CC0 1.0",
+  "cut": "2.0:5.0"
+ },
+ "p04_riffle": {
+  "freesound_id": "256508",
+  "title": "Riffle Card Shuffle",
+  "uploader": "Kodack",
+  "license": "CC0 1.0",
+  "cut": "0.16:2.15"
+ },
+ "p04_ruler": {
+  "freesound_id": "82801",
+  "title": "snapping ruler vibration.aif",
+  "uploader": "payattention",
+  "license": "CC0 1.0",
+  "cut": "0.87:2.0"
+ },
+ "p04_scanner": {
+  "freesound_id": "424390",
+  "title": "scanner preview color.wav",
+  "uploader": "GamerGuy150",
+  "license": "CC0 1.0",
+  "cut": "0.95:4.6"
+ },
+ "p04_servo1": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "2.32:2.86"
+ },
+ "p04_servo2": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "2.95:3.32"
+ },
+ "p04_servo3": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "6.92:7.18"
+ },
+ "p04_servo4": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "8.42:8.92"
+ },
+ "p04_servo5": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "4.70:4.98"
+ },
+ "p04_servo6": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "16.33:16.80"
+ },
+ "p04_servo7": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "21.98:22.50"
+ },
+ "p04_servo8": {
+  "freesound_id": "116608",
+  "title": "MrM_OldAutoFocus_Nikon2020.wav",
+  "uploader": "mrmccormack",
+  "license": "CC0 1.0",
+  "cut": "23.62:24.10"
+ },
+ "p04_snap2": {
+  "freesound_id": "425670",
+  "title": "Fingersnapping.wav",
+  "uploader": "377434",
+  "license": "CC0 1.0",
+  "cut": "0.58:0.9"
+ },
+ "p04_snap3": {
+  "freesound_id": "425670",
+  "title": "Fingersnapping.wav",
+  "uploader": "377434",
+  "license": "CC0 1.0",
+  "cut": "1.22:1.55"
+ },
+ "p04_snap4": {
+  "freesound_id": "425670",
+  "title": "Fingersnapping.wav",
+  "uploader": "377434",
+  "license": "CC0 1.0",
+  "cut": "2.10:2.45"
+ },
+ "p04_squeak1": {
+  "freesound_id": "24731",
+  "title": "SQUEAK3.WAV",
+  "uploader": "propthis",
+  "license": "CC0 1.0",
+  "cut": "0.19:0.48"
+ },
+ "p04_squeak2": {
+  "freesound_id": "24731",
+  "title": "SQUEAK3.WAV",
+  "uploader": "propthis",
+  "license": "CC0 1.0",
+  "cut": "0.50:0.86"
+ },
+ "p04_squeak3": {
+  "freesound_id": "365517",
+  "title": "Pet squeak toy.mp3",
+  "uploader": "Caitlin_100",
+  "license": "CC0 1.0",
+  "cut": "0.22:0.62"
  },
  "pencil_long1": {
   "freesound_id": "17859",
@@ -328,6 +2022,1147 @@
   "license": "CC0 1.0",
   "cut": null
  },
+ "r02_applause": {
+  "freesound_id": "391326",
+  "title": "Light Applause",
+  "uploader": "ojosdedurazno",
+  "license": "CC0 1.0",
+  "cut": "2.0:7.6"
+ },
+ "r02_block1": {
+  "freesound_id": "327817",
+  "title": "wood on wood taps.flac",
+  "uploader": "arseniiv",
+  "license": "CC0 1.0",
+  "cut": "0.02:0.4"
+ },
+ "r02_block2": {
+  "freesound_id": "327817",
+  "title": "wood on wood taps.flac",
+  "uploader": "arseniiv",
+  "license": "CC0 1.0",
+  "cut": "0.6:0.98"
+ },
+ "r02_block3": {
+  "freesound_id": "327817",
+  "title": "wood on wood taps.flac",
+  "uploader": "arseniiv",
+  "license": "CC0 1.0",
+  "cut": "1.49:1.87"
+ },
+ "r02_block4": {
+  "freesound_id": "327817",
+  "title": "wood on wood taps.flac",
+  "uploader": "arseniiv",
+  "license": "CC0 1.0",
+  "cut": "2.08:2.46"
+ },
+ "r02_brick1": {
+  "freesound_id": "398508",
+  "title": "lego 09.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "1.08:1.4"
+ },
+ "r02_brick2": {
+  "freesound_id": "398508",
+  "title": "lego 09.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "2.38:2.72"
+ },
+ "r02_brick3": {
+  "freesound_id": "398508",
+  "title": "lego 09.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "3.54:4.05"
+ },
+ "r02_clapcrowd": {
+  "freesound_id": "138113",
+  "title": "Small Crowd Applause 1",
+  "uploader": "snakebarney",
+  "license": "CC0 1.0",
+  "cut": "0:7"
+ },
+ "r02_clave": {
+  "freesound_id": "368522",
+  "title": "Claves_Oneshot_Smartphone_Recording_03",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": "0:0.38"
+ },
+ "r02_ding": {
+  "freesound_id": "434627",
+  "title": "ding.wav",
+  "uploader": "Dr. Macak",
+  "license": "CC0 1.0",
+  "cut": "0:1.24"
+ },
+ "r02_glassA5": {
+  "freesound_id": "255651",
+  "title": "Wine Glass Hit A5",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r02_glassB4": {
+  "freesound_id": "255658",
+  "title": "Wine Glass Hit B4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r02_glassBb4": {
+  "freesound_id": "255659",
+  "title": "Wine Glass Hit Bb4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r02_glassC6": {
+  "freesound_id": "255654",
+  "title": "Wine Glass Hit C6",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r02_glassE4": {
+  "freesound_id": "255617",
+  "title": "Wine Glass Hit E4",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r02_glassEb5": {
+  "freesound_id": "255662",
+  "title": "Wine Glass Hit Eb5",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r02_glassF6": {
+  "freesound_id": "255668",
+  "title": "Wine Glass Hit F6",
+  "uploader": "spectral9",
+  "license": "CC0 1.0",
+  "cut": "0:1.4"
+ },
+ "r02_latch": {
+  "freesound_id": "244410",
+  "title": "12 V cap Close.wav",
+  "uploader": "961_Studios",
+  "license": "CC0 1.0",
+  "cut": "0.02:0.4"
+ },
+ "r02_magnet1": {
+  "freesound_id": "402142",
+  "title": "opening-closing-cupboard_2.wav",
+  "uploader": "Mickael_Leroi",
+  "license": "CC0 1.0",
+  "cut": "2.0:2.5"
+ },
+ "r02_magnet2": {
+  "freesound_id": "402142",
+  "title": "opening-closing-cupboard_2.wav",
+  "uploader": "Mickael_Leroi",
+  "license": "CC0 1.0",
+  "cut": "2.55:3.1"
+ },
+ "r02_magnet3": {
+  "freesound_id": "402143",
+  "title": "opening-closing-cupboard_1.wav",
+  "uploader": "Mickael_Leroi",
+  "license": "CC0 1.0",
+  "cut": "2.8:3.5"
+ },
+ "r02_ratch1": {
+  "freesound_id": "340577",
+  "title": "Ratchet_Triple_Click_Slow.wav",
+  "uploader": "mickyman5000",
+  "license": "CC0 1.0",
+  "cut": "0.1:0.27"
+ },
+ "r02_ratch2": {
+  "freesound_id": "340577",
+  "title": "Ratchet_Triple_Click_Slow.wav",
+  "uploader": "mickyman5000",
+  "license": "CC0 1.0",
+  "cut": "0.26:0.43"
+ },
+ "r02_ratch3": {
+  "freesound_id": "340577",
+  "title": "Ratchet_Triple_Click_Slow.wav",
+  "uploader": "mickyman5000",
+  "license": "CC0 1.0",
+  "cut": "0.42:0.62"
+ },
+ "r02_register": {
+  "freesound_id": "351304",
+  "title": "Cha Ching.wav",
+  "uploader": "guest",
+  "license": "CC0 1.0",
+  "cut": "0.6:2.2"
+ },
+ "r02_roll": {
+  "freesound_id": "424927",
+  "title": "Drum Roll, Please!",
+  "uploader": "HoBoTrails",
+  "license": "CC0 1.0",
+  "cut": "1.0:6.6"
+ },
+ "r02_tick": {
+  "freesound_id": "418896",
+  "title": "Clock Tick-Tock.wav",
+  "uploader": "Lynx_5969",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.5"
+ },
+ "r02_tock": {
+  "freesound_id": "418896",
+  "title": "Clock Tick-Tock.wav",
+  "uploader": "Lynx_5969",
+  "license": "CC0 1.0",
+  "cut": "1.0:1.5"
+ },
+ "r02_toggle1": {
+  "freesound_id": "249931",
+  "title": "pressing a light toggle switch",
+  "uploader": "hintringer",
+  "license": "CC0 1.0",
+  "cut": "0.66:0.98"
+ },
+ "r02_toggle2": {
+  "freesound_id": "249931",
+  "title": "pressing a light toggle switch",
+  "uploader": "hintringer",
+  "license": "CC0 1.0",
+  "cut": "1.02:1.34"
+ },
+ "r02_toys": {
+  "freesound_id": "271375",
+  "title": "Rummaging Through Wooden Toys v2 - tight micing.wav",
+  "uploader": "rodincoil",
+  "license": "CC0 1.0",
+  "cut": "5.0:8.0"
+ },
+ "r02_wood1": {
+  "freesound_id": "406272",
+  "title": "hit - wooden 02.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.35"
+ },
+ "r02_wood2": {
+  "freesound_id": "406273",
+  "title": "hit - wooden 01.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.35"
+ },
+ "r02_wood3": {
+  "freesound_id": "406275",
+  "title": "hit - wooden 07.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.35"
+ },
+ "r02_wood4": {
+  "freesound_id": "406276",
+  "title": "hit - wooden 06.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.35"
+ },
+ "r02_wood5": {
+  "freesound_id": "406277",
+  "title": "hit - wooden 05.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.17"
+ },
+ "r02_wood6": {
+  "freesound_id": "406278",
+  "title": "hit - wooden 09.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.34"
+ },
+ "r03_breath1": {
+  "freesound_id": "430627",
+  "title": "breath",
+  "uploader": "Juandamb",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r03_breath2": {
+  "freesound_id": "202271",
+  "title": "breathing",
+  "uploader": "dragdark",
+  "license": "CC0 1.0",
+  "cut": "0.5:2.0"
+ },
+ "r03_cloth1": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "4.15:4.80"
+ },
+ "r03_cloth2": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "6.20:6.68"
+ },
+ "r03_cloth3": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "7.98:8.62"
+ },
+ "r03_cloth4": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "9.72:10.25"
+ },
+ "r03_cloth5": {
+  "freesound_id": "208689",
+  "title": "jacket zipping and rustling",
+  "uploader": "Ownederd",
+  "license": "CC0 1.0",
+  "cut": "11.25:12.00"
+ },
+ "r03_snow1": {
+  "freesound_id": "231852",
+  "title": "Walk Snow",
+  "uploader": "alegemaate",
+  "license": "CC0 1.0",
+  "cut": "1.08:1.45"
+ },
+ "r03_snow2": {
+  "freesound_id": "231852",
+  "title": "Walk Snow",
+  "uploader": "alegemaate",
+  "license": "CC0 1.0",
+  "cut": "1.82:2.10"
+ },
+ "r03_snow3": {
+  "freesound_id": "231852",
+  "title": "Walk Snow",
+  "uploader": "alegemaate",
+  "license": "CC0 1.0",
+  "cut": "2.47:2.85"
+ },
+ "r03_snow4": {
+  "freesound_id": "231852",
+  "title": "Walk Snow",
+  "uploader": "alegemaate",
+  "license": "CC0 1.0",
+  "cut": "3.18:3.60"
+ },
+ "r03_snow5": {
+  "freesound_id": "231852",
+  "title": "Walk Snow",
+  "uploader": "alegemaate",
+  "license": "CC0 1.0",
+  "cut": "4.66:5.02"
+ },
+ "r03_snow6": {
+  "freesound_id": "231852",
+  "title": "Walk Snow",
+  "uploader": "alegemaate",
+  "license": "CC0 1.0",
+  "cut": "5.30:5.68"
+ },
+ "r03_soft1": {
+  "freesound_id": "187381",
+  "title": "Foley Snow Footsteps .wav",
+  "uploader": "jamesrodavidson",
+  "license": "CC0 1.0",
+  "cut": "0.17:0.52"
+ },
+ "r03_soft2": {
+  "freesound_id": "187381",
+  "title": "Foley Snow Footsteps .wav",
+  "uploader": "jamesrodavidson",
+  "license": "CC0 1.0",
+  "cut": "1.18:1.48"
+ },
+ "r03_soft3": {
+  "freesound_id": "187381",
+  "title": "Foley Snow Footsteps .wav",
+  "uploader": "jamesrodavidson",
+  "license": "CC0 1.0",
+  "cut": "2.24:2.52"
+ },
+ "r03_soft4": {
+  "freesound_id": "187381",
+  "title": "Foley Snow Footsteps .wav",
+  "uploader": "jamesrodavidson",
+  "license": "CC0 1.0",
+  "cut": "3.36:3.68"
+ },
+ "r03_soft5": {
+  "freesound_id": "187381",
+  "title": "Foley Snow Footsteps .wav",
+  "uploader": "jamesrodavidson",
+  "license": "CC0 1.0",
+  "cut": "4.36:4.66"
+ },
+ "r03_soft6": {
+  "freesound_id": "187381",
+  "title": "Foley Snow Footsteps .wav",
+  "uploader": "jamesrodavidson",
+  "license": "CC0 1.0",
+  "cut": "5.36:5.68"
+ },
+ "r03_wind_gust": {
+  "freesound_id": "407021",
+  "title": "Wind_Arctic_Storm_Breeze-020.wav",
+  "uploader": "erothebest",
+  "license": "CC0 1.0",
+  "cut": "0:6.4"
+ },
+ "r03_wind_low": {
+  "freesound_id": "407013",
+  "title": "Wind_Arctic_Storm_Breeze-001.wav",
+  "uploader": "erothebest",
+  "license": "CC0 1.0",
+  "cut": "0:12"
+ },
+ "r04_cheer": {
+  "freesound_id": "397434",
+  "title": "Crowd Cheer",
+  "uploader": "FoolBoyMedia",
+  "license": "CC0 1.0",
+  "cut": "0.0:6"
+ },
+ "r04_chuckle1": {
+  "freesound_id": "242236",
+  "title": "ShortChuckle1.wav",
+  "uploader": "ehohnke",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r04_clave": {
+  "freesound_id": "368522",
+  "title": "Claves_Oneshot_Smartphone_Recording_03",
+  "uploader": "cabled_mess",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r04_crash": {
+  "freesound_id": "375493",
+  "title": "Cymbals (crash_hit_ff_loose.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0.02:5"
+ },
+ "r04_cricket": {
+  "freesound_id": "400663",
+  "title": "Cricket Chirp",
+  "uploader": "Sojan",
+  "license": "CC0 1.0",
+  "cut": "0.18:1.12"
+ },
+ "r04_ghe": {
+  "freesound_id": "130408",
+  "title": "ghe_7.wav",
+  "uploader": "mmiron",
+  "license": "CC0 1.0",
+  "cut": "0.0:1.2"
+ },
+ "r04_gong": {
+  "freesound_id": "375530",
+  "title": "Gong (gong_hit_ff.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0.05:7"
+ },
+ "r04_mekuri": {
+  "freesound_id": "382654",
+  "title": "Paper Fluttering.wav",
+  "uploader": "bbrocer",
+  "license": "CC0 1.0",
+  "cut": "4.0:5.2"
+ },
+ "r04_na": {
+  "freesound_id": "130422",
+  "title": "na-open.wav",
+  "uploader": "mmiron",
+  "license": "CC0 1.0",
+  "cut": "0.0:1.0"
+ },
+ "r04_plastic2": {
+  "freesound_id": "217390",
+  "title": "Tapping Plastic1.wav",
+  "uploader": "18hiltc",
+  "license": "CC0 1.0",
+  "cut": "0.15:0.48"
+ },
+ "r04_stomp1": {
+  "freesound_id": "334228",
+  "title": "Stomping Ground Super Bassy",
+  "uploader": "oscaraudiogeek",
+  "license": "CC0 1.0",
+  "cut": "1.6:2.3"
+ },
+ "r04_stomp2": {
+  "freesound_id": "334228",
+  "title": "Stomping Ground Super Bassy",
+  "uploader": "oscaraudiogeek",
+  "license": "CC0 1.0",
+  "cut": "3.87:4.6"
+ },
+ "r04_stomp3": {
+  "freesound_id": "334228",
+  "title": "Stomping Ground Super Bassy",
+  "uploader": "oscaraudiogeek",
+  "license": "CC0 1.0",
+  "cut": "6.26:7.0"
+ },
+ "r04_stomp4": {
+  "freesound_id": "334228",
+  "title": "Stomping Ground Super Bassy",
+  "uploader": "oscaraudiogeek",
+  "license": "CC0 1.0",
+  "cut": "8.75:9.5"
+ },
+ "r04_stomp5": {
+  "freesound_id": "334228",
+  "title": "Stomping Ground Super Bassy",
+  "uploader": "oscaraudiogeek",
+  "license": "CC0 1.0",
+  "cut": "11.47:12.2"
+ },
+ "r04_swell": {
+  "freesound_id": "375519",
+  "title": "Cymbals (susp_hit_softmall_roll2_cresc.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0.0:7"
+ },
+ "r04_thunder": {
+  "freesound_id": "399327",
+  "title": "thunder - thunder roll 01.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "2.45:9"
+ },
+ "r04_wood1": {
+  "freesound_id": "406273",
+  "title": "hit - wooden 01.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.5"
+ },
+ "r04_wood2": {
+  "freesound_id": "406272",
+  "title": "hit - wooden 02.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.5"
+ },
+ "r04_wood3": {
+  "freesound_id": "406271",
+  "title": "hit - wooden 03.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.34"
+ },
+ "r04_wood4": {
+  "freesound_id": "406276",
+  "title": "hit - wooden 06.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.5"
+ },
+ "r04_wood5": {
+  "freesound_id": "406277",
+  "title": "hit - wooden 05.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r04_wood6": {
+  "freesound_id": "406278",
+  "title": "hit - wooden 09.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r05_lowstring": {
+  "freesound_id": "234739",
+  "title": "guitar pluck.wav",
+  "uploader": "FenrirFangs",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "r05_pianostring3": {
+  "freesound_id": "148748",
+  "title": "piano_string_hit_medium_1",
+  "uploader": "Daphne_in_Wonderland",
+  "license": "CC0 1.0",
+  "cut": "0:4"
+ },
+ "r05_plunge": {
+  "freesound_id": "174794",
+  "title": "120114_06 stones drop bath.WAV",
+  "uploader": "toiletrolltube",
+  "license": "CC0 1.0",
+  "cut": "0:1.0"
+ },
+ "r05_wood1": {
+  "freesound_id": "406273",
+  "title": "hit - wooden 01.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.5"
+ },
+ "r05_wood2": {
+  "freesound_id": "406275",
+  "title": "hit - wooden 07.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.5"
+ },
+ "r05_wood3": {
+  "freesound_id": "406276",
+  "title": "hit - wooden 06.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.5"
+ },
+ "r05_wood4": {
+  "freesound_id": "406277",
+  "title": "hit - wooden 05.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.17"
+ },
+ "r05_wood5": {
+  "freesound_id": "406278",
+  "title": "hit - wooden 09.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r05_wood6": {
+  "freesound_id": "406271",
+  "title": "hit - wooden 03.wav",
+  "uploader": "Anthousai",
+  "license": "CC0 1.0",
+  "cut": "0:0.16"
+ },
+ "r06_arrow1": {
+  "freesound_id": "321136",
+  "title": "Felt tip pen drawing arrow 01.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.04:1.15"
+ },
+ "r06_arrow2": {
+  "freesound_id": "321135",
+  "title": "Felt tip pen drawing arrow 02.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.08:1.55"
+ },
+ "r06_arrow3": {
+  "freesound_id": "321134",
+  "title": "Felt tip pen drawing arrow 03.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.08:1.9"
+ },
+ "r06_chalk2": {
+  "freesound_id": "365892",
+  "title": "writing_charcoal_board.wav",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "0.56:1.25"
+ },
+ "r06_chalk4": {
+  "freesound_id": "365892",
+  "title": "writing_charcoal_board.wav",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "2.48:3.42"
+ },
+ "r06_chalk5": {
+  "freesound_id": "365892",
+  "title": "writing_charcoal_board.wav",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "3.60:4.62"
+ },
+ "r06_chalk6": {
+  "freesound_id": "365892",
+  "title": "writing_charcoal_board.wav",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "5.85:6.55"
+ },
+ "r06_chalk7": {
+  "freesound_id": "365892",
+  "title": "writing_charcoal_board.wav",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "6.62:7.20"
+ },
+ "r06_chalk8": {
+  "freesound_id": "365892",
+  "title": "writing_charcoal_board.wav",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "8.02:8.40"
+ },
+ "r06_chalktap1": {
+  "freesound_id": "378400",
+  "title": "Writing by chalk on the blackboard.wav",
+  "uploader": "13FPanska_Stranska_Michaela",
+  "license": "CC0 1.0",
+  "cut": "4.32:4.6"
+ },
+ "r06_chalktap2": {
+  "freesound_id": "378400",
+  "title": "Writing by chalk on the blackboard.wav",
+  "uploader": "13FPanska_Stranska_Michaela",
+  "license": "CC0 1.0",
+  "cut": "7.02:7.36"
+ },
+ "r06_flag1": {
+  "freesound_id": "244976",
+  "title": "Wing Flap (Flag Flapping) 4a",
+  "uploader": "ani_music",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r06_flag2": {
+  "freesound_id": "244978",
+  "title": "Wing Flap (Flag Flapping) 2a",
+  "uploader": "ani_music",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r06_flag3": {
+  "freesound_id": "244979",
+  "title": "Wing Flap (Flag Flapping) 1a",
+  "uploader": "ani_music",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r06_map1": {
+  "freesound_id": "332112",
+  "title": "newspaper_open_point.wav",
+  "uploader": "rambler52",
+  "license": "CC0 1.0",
+  "cut": "0.0:1.5"
+ },
+ "r06_page1": {
+  "freesound_id": "211246",
+  "title": "PageRustle",
+  "uploader": "Tomoyo Ichijouji",
+  "license": "CC0 1.0",
+  "cut": "0.2:1.4"
+ },
+ "r06_page2": {
+  "freesound_id": "341805",
+  "title": "Letter Opening1.wav",
+  "uploader": "achase4u",
+  "license": "CC0 1.0",
+  "cut": "0.26:1.24"
+ },
+ "r06_page3": {
+  "freesound_id": "341805",
+  "title": "Letter Opening1.wav",
+  "uploader": "achase4u",
+  "license": "CC0 1.0",
+  "cut": "4.0:5.2"
+ },
+ "r06_parch1": {
+  "freesound_id": "112579",
+  "title": "Old Heavy Parchment.wav",
+  "uploader": "Dredile",
+  "license": "CC0 1.0",
+  "cut": "1.24:2.0"
+ },
+ "r06_parch2": {
+  "freesound_id": "112579",
+  "title": "Old Heavy Parchment.wav",
+  "uploader": "Dredile",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.6"
+ },
+ "r06_pen2": {
+  "freesound_id": "392153",
+  "title": "WritingPen.wav",
+  "uploader": "vsipereck",
+  "license": "CC0 1.0",
+  "cut": "4.93:6.0"
+ },
+ "r06_quill1": {
+  "freesound_id": "365893",
+  "title": "writing_pen.aif",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "0.27:0.95"
+ },
+ "r06_quill2": {
+  "freesound_id": "365893",
+  "title": "writing_pen.aif",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "1.18:2.20"
+ },
+ "r06_quill3": {
+  "freesound_id": "365893",
+  "title": "writing_pen.aif",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "2.71:3.42"
+ },
+ "r06_quill4": {
+  "freesound_id": "365893",
+  "title": "writing_pen.aif",
+  "uploader": "rui_aires",
+  "license": "CC0 1.0",
+  "cut": "3.42:4.40"
+ },
+ "r06_spiral": {
+  "freesound_id": "321138",
+  "title": "Felt tip pen drawing spiral 01.wav",
+  "uploader": "elliottmoo",
+  "license": "CC0 1.0",
+  "cut": "0.07:1.25"
+ },
+ "r06_step1": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "0.30:0.80"
+ },
+ "r06_step2": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "1.28:1.80"
+ },
+ "r06_step3": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "2.25:2.75"
+ },
+ "r06_step4": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "3.18:3.75"
+ },
+ "r06_step5": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "4.15:4.70"
+ },
+ "r06_step6": {
+  "freesound_id": "353799",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "uploader": "monte32",
+  "license": "CC0 1.0",
+  "cut": "5.11:5.75"
+ },
+ "r06_tick": {
+  "freesound_id": "418896",
+  "title": "Clock Tick-Tock.wav",
+  "uploader": "Lynx_5969",
+  "license": "CC0 1.0",
+  "cut": "0.0:0.5"
+ },
+ "r06_tock": {
+  "freesound_id": "418896",
+  "title": "Clock Tick-Tock.wav",
+  "uploader": "Lynx_5969",
+  "license": "CC0 1.0",
+  "cut": "1.0:1.5"
+ },
+ "r08_ball": {
+  "freesound_id": "13959",
+  "title": "7.wav",
+  "uploader": "adcbicycle",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r08_bub1": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "0.2:0.6"
+ },
+ "r08_bub2": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "1.3:1.75"
+ },
+ "r08_bub3": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "2.48:2.95"
+ },
+ "r08_bub4": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "4.05:4.5"
+ },
+ "r08_bub5": {
+  "freesound_id": "168861",
+  "title": "Bubble bursting, popping",
+  "uploader": "ianslattery",
+  "license": "CC0 1.0",
+  "cut": "5.45:5.95"
+ },
+ "r08_china1": {
+  "freesound_id": "138050",
+  "title": "hitting_china_bowl_with_metal_spoon_inside.wav",
+  "uploader": "daboy291",
+  "license": "CC0 1.0",
+  "cut": "2.5:2.75"
+ },
+ "r08_china2": {
+  "freesound_id": "138050",
+  "title": "hitting_china_bowl_with_metal_spoon_inside.wav",
+  "uploader": "daboy291",
+  "license": "CC0 1.0",
+  "cut": "3.0:3.32"
+ },
+ "r08_china3": {
+  "freesound_id": "138050",
+  "title": "hitting_china_bowl_with_metal_spoon_inside.wav",
+  "uploader": "daboy291",
+  "license": "CC0 1.0",
+  "cut": "3.98:4.7"
+ },
+ "r08_cork_squeak": {
+  "freesound_id": "347353",
+  "title": "Squeaky cork pull",
+  "uploader": "Kinoton",
+  "license": "CC0 1.0",
+  "cut": "1.4:3.2"
+ },
+ "r08_pop1": {
+  "freesound_id": "212974",
+  "title": "Pop.wav",
+  "uploader": "AnthonyRox",
+  "license": "CC0 1.0",
+  "cut": "0.48:0.72"
+ },
+ "r08_pop2": {
+  "freesound_id": "212974",
+  "title": "Pop.wav",
+  "uploader": "AnthonyRox",
+  "license": "CC0 1.0",
+  "cut": "1.79:2.05"
+ },
+ "r08_pop3": {
+  "freesound_id": "212974",
+  "title": "Pop.wav",
+  "uploader": "AnthonyRox",
+  "license": "CC0 1.0",
+  "cut": "2.93:3.2"
+ },
+ "r08_pop4": {
+  "freesound_id": "212974",
+  "title": "Pop.wav",
+  "uploader": "AnthonyRox",
+  "license": "CC0 1.0",
+  "cut": "4.05:4.35"
+ },
+ "r08_pop5": {
+  "freesound_id": "212974",
+  "title": "Pop.wav",
+  "uploader": "AnthonyRox",
+  "license": "CC0 1.0",
+  "cut": "5.25:5.55"
+ },
+ "r08_ruler": {
+  "freesound_id": "82801",
+  "title": "snapping ruler vibration.aif",
+  "uploader": "payattention",
+  "license": "CC0 1.0",
+  "cut": "0.88:1.7"
+ },
+ "r08_scrape": {
+  "freesound_id": "390858",
+  "title": "RockScrape03.wav",
+  "uploader": "nickyg11p",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "r08_shell": {
+  "freesound_id": "250133",
+  "title": "Egg cracking.wav",
+  "uploader": "FngerSounds",
+  "license": "CC0 1.0",
+  "cut": "1.05:1.60"
+ },
+ "r09_card1": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "0.45:0.95"
+ },
+ "r09_card2": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "2.1:2.6"
+ },
+ "r09_card3": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "7.5:8.0"
+ },
+ "r09_card4": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "9.46:9.95"
+ },
+ "r09_card5": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "11.2:11.75"
+ },
+ "r09_card6": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "12.84:13.3"
+ },
+ "r09_card7": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "22.5:22.9"
+ },
+ "r09_match1": {
+  "freesound_id": "423809",
+  "title": "Match strike 01",
+  "uploader": "scalywhale",
+  "license": "CC0 1.0",
+  "cut": "0.03:1.2"
+ },
+ "r09_match3": {
+  "freesound_id": "423811",
+  "title": "Match strike 03",
+  "uploader": "scalywhale",
+  "license": "CC0 1.0",
+  "cut": "0:1.0"
+ },
+ "r09_peel1": {
+  "freesound_id": "405586",
+  "title": "Peeling.wav",
+  "uploader": "JohnLaVine333",
+  "license": "CC0 1.0",
+  "cut": "6.9:7.75"
+ },
+ "r09_peel2": {
+  "freesound_id": "369915",
+  "title": "Scotch Tape.wav",
+  "uploader": "Mrthenoronha",
+  "license": "CC0 1.0",
+  "cut": "2.18:2.8"
+ },
+ "r09_peel3": {
+  "freesound_id": "369915",
+  "title": "Scotch Tape.wav",
+  "uploader": "Mrthenoronha",
+  "license": "CC0 1.0",
+  "cut": "0.03:0.7"
+ },
+ "r09_peel4": {
+  "freesound_id": "245194",
+  "title": "duct tape unroll 4",
+  "uploader": "AlaskaRobotics",
+  "license": "CC0 1.0",
+  "cut": "0:0.38"
+ },
+ "r09_shut2": {
+  "freesound_id": "155385",
+  "title": "3 Analog Camera Shutters",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "4.30:4.75"
+ },
+ "r09_shut3": {
+  "freesound_id": "155385",
+  "title": "3 Analog Camera Shutters",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "10.0:10.3"
+ },
+ "r09_shut4": {
+  "freesound_id": "155385",
+  "title": "3 Analog Camera Shutters",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "16.80:17.2"
+ },
+ "r09_shut5": {
+  "freesound_id": "170139",
+  "title": "analog camera wind and shutter click #2",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "2.62:2.95"
+ },
+ "r09_shut6": {
+  "freesound_id": "170139",
+  "title": "analog camera wind and shutter click #2",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "6.95:7.25"
+ },
+ "r09_shut7": {
+  "freesound_id": "170139",
+  "title": "analog camera wind and shutter click #2",
+  "uploader": "jgrzinich",
+  "license": "CC0 1.0",
+  "cut": "12.55:12.85"
+ },
+ "r09_wind1": {
+  "freesound_id": "409094",
+  "title": "Olympus Trip 35.wav",
+  "uploader": "hmilleo",
+  "license": "CC0 1.0",
+  "cut": "0.25:1.2"
+ },
  "ratchet": {
   "freesound_id": "386203",
   "title": "Ratchet - Vlc - Tighten 1",
@@ -398,6 +3233,48 @@
   "license": "CC0 1.0",
   "cut": "0.8:2.95"
  },
+ "timp_Bb2": {
+  "freesound_id": "373919",
+  "title": "Timpani - A#2 (Timpani2_Hit_v4_rr1_Sum.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "timp_Bb2b": {
+  "freesound_id": "373933",
+  "title": "Timpani - A#2 (Timpani2_Hit_v4_rr2_Sum.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "timp_Cs3": {
+  "freesound_id": "373920",
+  "title": "Timpani - C#3 (Timpani3_Hit_v4_rr1_Sum.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "timp_E3": {
+  "freesound_id": "373935",
+  "title": "Timpani - E3 (Timpani4_Hit_v4_rr2_Sum.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "timp_F2": {
+  "freesound_id": "373914",
+  "title": "Timpani - F2 (Timpani1_Hit_v3_rr1_Sum.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
+ "timp_F2b": {
+  "freesound_id": "373928",
+  "title": "Timpani - F2 (Timpani1_Hit_v3_rr2_Sum.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:3"
+ },
  "toyratchet": {
   "freesound_id": "376195",
   "title": "toy ratchet.wav",
@@ -426,12 +3303,229 @@
   "license": "CC0 1.0",
   "cut": "0.2:0.72"
  },
+ "vc_B2": {
+  "freesound_id": "372815",
+  "title": "Cello Section - vibrato sustain - B2 (susvib_B1_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vc_C2": {
+  "freesound_id": "372817",
+  "title": "Cello Section - vibrato sustain - C2 (susvib_C1_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vc_D3": {
+  "freesound_id": "372819",
+  "title": "Cello Section - vibrato sustain - D3 (susvib_D2_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vc_D5": {
+  "freesound_id": "372820",
+  "title": "Cello Section - vibrato sustain - D5 (susvib_D4_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vc_E2": {
+  "freesound_id": "372821",
+  "title": "Cello Section - vibrato sustain - E2 (susvib_E1_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vc_F3": {
+  "freesound_id": "372824",
+  "title": "Cello Section - vibrato sustain - E#3 (susvib_F2_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vcs_A3a": {
+  "freesound_id": "372762",
+  "title": "Cello Section - spiccato - A3 (spic_A2_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_A3b": {
+  "freesound_id": "372788",
+  "title": "Cello Section - spiccato - A3 (spic_A2_v1_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_C2a": {
+  "freesound_id": "372778",
+  "title": "Cello Section - spiccato - C2 (spic_C1_v2_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_C2b": {
+  "freesound_id": "372791",
+  "title": "Cello Section - spiccato - C2 (spic_C1_v1_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_C4a": {
+  "freesound_id": "372766",
+  "title": "Cello Section - spiccato - C4 (spic_C3_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_D3a": {
+  "freesound_id": "372767",
+  "title": "Cello Section - spiccato - D3 (spic_D2_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_D3b": {
+  "freesound_id": "372793",
+  "title": "Cello Section - spiccato - D3 (spic_D2_v1_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_D3c": {
+  "freesound_id": "372806",
+  "title": "Cello Section - spiccato - D3 (spic_D2_v2_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_E2a": {
+  "freesound_id": "372769",
+  "title": "Cello Section - spiccato - E2 (spic_E1_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_E2b": {
+  "freesound_id": "372808",
+  "title": "Cello Section - spiccato - E2 (spic_E1_v2_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_F3a": {
+  "freesound_id": "372771",
+  "title": "Cello Section - spiccato - E#3 (spic_F2_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_G2a": {
+  "freesound_id": "372773",
+  "title": "Cello Section - spiccato - F#2 (spic_G1_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
+ "vcs_G2b": {
+  "freesound_id": "372799",
+  "title": "Cello Section - spiccato - F#2 (spic_G1_v1_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.2"
+ },
  "vinyl_start": {
   "freesound_id": "431776",
   "title": "Noisy LP Start #1",
   "uploader": "musicvision31",
   "license": "CC0 1.0",
   "cut": null
+ },
+ "vla_B5": {
+  "freesound_id": "374454",
+  "title": "Viola Section - vibrato sustain - B5 (ViolaEns_susvib_B4_v2_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:7"
+ },
+ "vla_C5": {
+  "freesound_id": "374443",
+  "title": "Viola Section - vibrato sustain - C5 (ViolaEns_susvib_C4_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:7"
+ },
+ "vla_D3": {
+  "freesound_id": "374444",
+  "title": "Viola Section - vibrato sustain - D3 (ViolaEns_susvib_D2_v1_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:7"
+ },
+ "vla_F4": {
+  "freesound_id": "374462",
+  "title": "Viola Section - vibrato sustain - E#4 (ViolaEns_susvib_F3_v2_1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:7"
+ },
+ "vln_trem_A4": {
+  "freesound_id": "374600",
+  "title": "Violin Section - tremolo - A4 (VlnEns_Trem_A3_v1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vln_trem_E5": {
+  "freesound_id": "374606",
+  "title": "Violin Section - tremolo - E5 (VlnEns_Trem_E4_v1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vsco_belltree": {
+  "freesound_id": "375595",
+  "title": "Bell Tree (bell_tree_metalscrape1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": null
+ },
+ "vsco_chimes_down": {
+  "freesound_id": "375627",
+  "title": "Windchimes (windchimes_desc1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vsco_chimes_up": {
+  "freesound_id": "375626",
+  "title": "Windchimes (windchimes_asc1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:6"
+ },
+ "vsco_cymbal_swell": {
+  "freesound_id": "375519",
+  "title": "Cymbals (susp_hit_softmall_roll2_cresc.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:7"
+ },
+ "vsco_gong_mf": {
+  "freesound_id": "375533",
+  "title": "Gong (gong_hit_mf.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:8"
+ },
+ "vsco_gong_p": {
+  "freesound_id": "375539",
+  "title": "Gong (gong_hit_p.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:8"
  },
  "whoosh_air": {
   "freesound_id": "402204",
