@@ -53,7 +53,9 @@ python3 -m unittest tests.test_studio_styles
 | `audio/ears.py` | 耳の代わりの公開モデル（音が言葉どおりに聞こえるか、出来の目安） |
 | `audio/scores/<film>.py` | 作曲と効果音。**書く前に `audio/GUIDE.md` を読む** |
 | `variants.py` | `prep`（時刻）→ `mix`（音）→ `video`（映像と合体）。`ev` で出来事の一覧 |
-| `page.py` | 見比べページを作る |
+| `page.py` | 見比べページを作る（音の説明は最後の聞き比べの結果から） |
+| `audio/review_req.py` | 前の版と名前を伏せて並べ、Gemini に聞かせる依頼を作る |
+| `voice/takes.py`・`voice/cuts.py`・`voice/check_split.py` | 本番の声の依頼、読み間違いの検査、語りの境目、切り分けの検査 |
 | `voice/`＋`scripts/gemini_voice_lab.py` | 使える声の一覧（`voice/catalog/voices.json`：日本語専用 115 人＋定番 30 人）、オーディション、本番の声。GitHub Actions だけで動く（`voice/req-*.json` を 1 つずつ push） |
 
 ```bash
@@ -66,8 +68,8 @@ python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && pytho
 1. 一覧 `voice/catalog/voices.json`。聞いた結果は `critique.json`（Gemini に実際に聞かせた講評）と `features.json`（高さ・抑揚・明るさの計測）
 2. 配役は `narr/cast.py`（声・型の演技）、一文ごとの演技は `narr/act.py`
 3. `python3 voice/takes.py req <request_id> [film-V …] > voice/req-….json` → push（1 回の push に依頼 1 つ）→ `voice/<request_id>/` に届く。録り直しは別の request_id で作り、選んだ物を `voice/takes/` へ写す
-4. `python3 voice/takes.py check`：文字に起こして台本と比べる（読み間違い）
-5. `variants.py prep` → `mix` → `video`、全部つなぐのは `variants.py reel`
+4. `python3 voice/takes.py check`：文字に起こして台本と比べる（読み間違い）→ `python3 voice/cuts.py`：語りの境目を決める（録り直したら必ず）→ prep の後に `python3 voice/check_split.py`
+5. `variants.py base all`（絵の原板。1 回だけ）→ `prep` → `mix` → `video`、全部つなぐのは `variants.py reel`
 
 **Gemini の声は 1 日 100 回まで**（Tier 1、日本時間 17:00 ごろに戻る。断られた分は課金なし・同じ依頼で続きから）。毎日の投稿のナレーションと共用なので、大量に作る日は先に投稿の分を通す。
 
@@ -104,11 +106,10 @@ python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && pytho
 
 ## 実装した／検査した／未了（2026-12-25）
 
-- 実装した：3 種の削除、声の全件一覧、オーディションと本番の依頼の仕組み、拍に合わせる時間調整、音の土台、R10 の鉛筆の音 3 パターン。
-- 検査した：依頼の仕組みは通信なしのテスト（二重請求なし・上限で停止・402 の扱い）。R10 は「鉛筆で紙に描く音とやわらかい音楽」と判定（0.44〜0.62、無関係な言葉は 0.12 以下）、出来事と音のずれなし。
-- 検査した：100 声の講評（残り 45 声は回数の上限で未録音）。配役は東京の声だけ、39 本すべて別の声。
-- 作業中：本番の声 39 本（2026-12-25 に 2 本。残りは上限が戻ってから）、9 種の音の独立した点検、39 本の書き出し、見比べページ、つないだ動画の非公開投稿。
-- 未了：耳での確認（Claude は聞けない）、オーナーの選択。
+- **実装した**：3 種の削除。声 145 件の一覧と、100 声のオーディション・講評。13 種 × 3 パターンの配役・一文ごとの演技・本番の声（39 本すべて別の声）。生楽器と実録音による曲と効果音。拍と声に合わせた映像。R10 の鉛筆の「スーッ」（46 種の候補から選択）。見比べページ、つないだ動画。
+- **検査した**：声は文字起こしで台本と照合（39 本、読み間違いは見つからず）、切り分けも語りごとに照合。音は、前の版と名前を伏せて Gemini に 3 回聞かせた（`audio/review-1〜3.txt`）。3 回目は 13 種すべてで 3 パターンとも前の版より上。「テレビで流せる仕上がり」の平均は 前の版 2.3、A 6.9、B 6.2、C 6.2。
+- **弱い所**：効果音の点は 4.5〜4.8 で、曲（6.7〜7.5）より低い。3 回目で 5 点以下は P01-B、P03-C、R02-B、R05-C、R06-A、R06-C、R08-B、R09-A、R09-B。同じ音でも回によって 1〜4 点動くので（例：楽譜を変えていない R06-C が 8 → 4）、1 回の点だけで良し悪しを決めない。
+- **未了**：人の耳での確認（Claude は聞けない）、オーナーの選択、残り 45 声のオーディション（回数の上限で未録音）、選んだ型での本編。
 
 ## 前の版（2026-12-24、声なし 8 秒・16 種）
 
