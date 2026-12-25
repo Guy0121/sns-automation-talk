@@ -1,0 +1,119 @@
+{
+ "request_id": "pencil-pick",
+ "items": {
+  "g0": {
+   "files": [
+    "promos/studio/styles/voice/pencil-pick/in/p00.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p03.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p06.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p09.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p12.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p15.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p18.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p21.mp3"
+   ],
+   "text": "[\n  {\"file\": \"p00\", \"sounds_like\": \"紙を鉛筆で素早く引く短いシャッ音\", \"pencil\": 6, \"suu\": 4, \"pleasant\": 5, \"flaw\": \"短く速すぎて、ゆっくり引く「スーッ」に聞こえない。\"},\n  {\"file\": \"p03\", \"sounds_like\": \"風の音やフィルタをかけたノイズ\", \"pencil\": 1, \"suu\": 2, \"pleasant\": 3, \"flaw\": \"低音が太く風のようで、鉛筆が紙を擦る質感が皆無。\"},\n  {\"file\": \"p06\", \"sounds_like\": \"スプレー缶や高域のホワイトノイズ\", \"pencil\": 2, \"suu\": 5, \"pleasant\": 4, \"flaw\": \"芯の摩擦感がなく、ホワイトノイズや霧吹きに近い。\"},\n  {\"file\": \"p09\", \"sounds_like\": \"粗いヤスリや硬い筆圧のガリガリ音\", \"pencil\": 4, \"suu\": 1, \"pleasant\": 2, \"flaw\": \"ガリガリと荒く途切れ、硬い段ボールを削るようで不快。\"},\n  {\"file\": \"p12\", \"sounds_like\": \"荒い紙や金属を鋭くひっかく音\", \"pencil\": 3, \"suu\": 2, \"pleasant\": 2, \"flaw\": \"硬く鋭いザラつきが強く、静かな心地よさがない。\"},\n  {\"file\": \"p15\", \"sounds_like\": \"粗い木やヤスリを断続的にこする音\", \"pencil\": 3, \"suu\": 1, \"pleasant\": 2, \"flaw\": \"粒が粗すぎてガリガリ鳴り、滑らかな線に聞こえない。\"},\n  {\"file\": \"p18\", \"sounds_like\": \"金属やジッパーを素早く引くような音\", \"pencil\": 2, \"suu\": 3, \"pleasant\": 3, \"flaw\": \"鉛筆の温かみがなく、金属的・人工的で短すぎる。\"},\n  {\"file\": \"p21\", \"sounds_like\": \"粗いヤスリや段ボールを削る荒い音\", \"pencil\": 2, \"suu\": 1, \"pleasant\": 1, \"flaw\": \"バリバリと荒く変調しており、静かな鉛筆の音とは別物。\"}\n]",
+   "usage": {
+    "total_tokens": 4601,
+    "total_input_tokens": 1126,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 348
+     },
+     {
+      "modality": "audio",
+      "tokens": 778
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 561,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 561
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2914,
+    "initial_input_tokens": 1126
+   }
+  },
+  "g1": {
+   "files": [
+    "promos/studio/styles/voice/pencil-pick/in/p01.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p04.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p07.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p10.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p13.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p16.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p19.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p22.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"p01\",\n    \"sounds_like\": \"粗い紙を素早く往復して擦る音\",\n    \"pencil\": 4,\n    \"suu\": 1,\n    \"pleasant\": 2,\n    \"flaw\": \"細かいガリガリ往復音で一本の静かな線に聞こえない\"\n  },\n  {\n    \"file\": \"p04\",\n    \"sounds_like\": \"紙を鋭く切るか引っ掻くような音\",\n    \"pencil\": 3,\n    \"suu\": 2,\n    \"pleasant\": 3,\n    \"flaw\": \"短く鋭い金属的な音で、ゆっくりした柔らかさがない\"\n  },\n  {\n    \"file\": \"p07\",\n    \"sounds_like\": \"粗い紙やヤスリをガリガリ擦る音\",\n    \"pencil\": 3,\n    \"suu\": 1,\n    \"pleasant\": 2,\n    \"flaw\": \"断続的なガリガリノイズが粗く、耳障りで滑らかさがない\"\n  },\n  {\n    \"file\": \"p10\",\n    \"sounds_like\": \"ペンや布を軽く滑らせるような音\",\n    \"pencil\": 5,\n    \"suu\": 5,\n    \"pleasant\": 4,\n    \"flaw\": \"高音がシャリつき短く、途中で強弱が波打ちノイズっぽい\"\n  },\n  {\n    \"file\": \"p13\",\n    \"sounds_like\": \"乾いた紙やブラシを素早く払う音\",\n    \"pencil\": 5,\n    \"suu\": 5,\n    \"pleasant\": 4,\n    \"flaw\": \"やや短く息のようなノイズ感が強く、鉛筆の芯感に欠ける\"\n  },\n  {\n    \"file\": \"p16\",\n    \"sounds_like\": \"太いチョークや木を強く往復する音\",\n    \"pencil\": 3,\n    \"suu\": 1,\n    \"pleasant\": 2,\n    \"flaw\": \"低音が重くガリガリした粗い往復音で、繊細さがない\"\n  },\n  {\n    \"file\": \"p19\",\n    \"sounds_like\": \"硬い紙やヤスリをザクザク擦る音\",\n    \"pencil\": 3,\n    \"suu\": 1,\n    \"pleasant\": 2,\n    \"flaw\": \"細かな引っかかりと往復感が強く、静かな線にならない\"\n  },\n  {\n    \"file\": \"p22\",\n    \"sounds_like\": \"発泡スチロールや硬いペン先の音\",\n    \"pencil\": 2,\n    \"suu\": 2,\n    \"pleasant\": 3,\n    \"flaw\": \"短く甲高いキュッとした変化があり、鉛筆らしくない\"\n  }\n]",
+   "usage": {
+    "total_tokens": 4764,
+    "total_input_tokens": 1220,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 352
+     },
+     {
+      "modality": "audio",
+      "tokens": 868
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 680,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 680
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2864,
+    "initial_input_tokens": 1220
+   }
+  },
+  "g2": {
+   "files": [
+    "promos/studio/styles/voice/pencil-pick/in/p02.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p05.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p08.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p11.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p14.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p17.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p20.mp3",
+    "promos/studio/styles/voice/pencil-pick/in/p23.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"p02\",\n    \"sounds_like\": \"粗い紙や刷毛を勢いよく擦る音\",\n    \"pencil\": 4,\n    \"suu\": 5,\n    \"pleasant\": 3,\n    \"flaw\": \"太くザラついた雑音感が強く、静かな鉛筆の繊細さがない\"\n  },\n  {\n    \"file\": \"p05\",\n    \"sounds_like\": \"突起を連続で引っかくビリビリ音\",\n    \"pencil\": 2,\n    \"suu\": 1,\n    \"pleasant\": 1,\n    \"flaw\": \"激しくビリビリと脈打ち、一本の滑らかな線に程遠い\"\n  },\n  {\n    \"file\": \"p08\",\n    \"sounds_like\": \"紙やすりや硬い芯で強く擦る音\",\n    \"pencil\": 5,\n    \"suu\": 4,\n    \"pleasant\": 3,\n    \"flaw\": \"高域が耳に刺さるほどザラザラして、硬く攻撃的\"\n  },\n  {\n    \"file\": \"p11\",\n    \"sounds_like\": \"凹凸面を硬い物でガリガリ擦る音\",\n    \"pencil\": 2,\n    \"suu\": 2,\n    \"pleasant\": 1,\n    \"flaw\": \"細かく途切れてガリガリ鳴り、滑らかさも静けさもない\"\n  },\n  {\n    \"file\": \"p14\",\n    \"sounds_like\": \"乾いた砂紙を素早く払う雑音\",\n    \"pencil\": 3,\n    \"suu\": 3,\n    \"pleasant\": 3,\n    \"flaw\": \"短く勢い任せで、ゆっくり引く繊細さや余韻がない\"\n  },\n  {\n    \"file\": \"p17\",\n    \"sounds_like\": \"鉛筆で往復して雑に塗り潰す音\",\n    \"pencil\": 5,\n    \"suu\": 1,\n    \"pleasant\": 2,\n    \"flaw\": \"往復の描き殴りで途切れ、最後に硬い衝撃音が入る\"\n  },\n  {\n    \"file\": \"p20\",\n    \"sounds_like\": \"粗い凹凸をガリガリ引っかく音\",\n    \"pencil\": 2,\n    \"suu\": 2,\n    \"pleasant\": 1,\n    \"flaw\": \"細かい引っかかりとビリつきが強く、不快にざらつく\"\n  },\n  {\n    \"file\": \"p23\",\n    \"sounds_like\": \"厚紙や木片を重く引きずる音\",\n    \"pencil\": 3,\n    \"suu\": 4,\n    \"pleasant\": 3,\n    \"flaw\": \"低中域が重く硬質で、細い鉛筆の軽やかな抜けがない\"\n  }\n]",
+   "usage": {
+    "total_tokens": 5899,
+    "total_input_tokens": 1154,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 348
+     },
+     {
+      "modality": "audio",
+      "tokens": 806
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 688,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 688
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4057,
+    "initial_input_tokens": 1154
+   }
+  }
+ }
+}
