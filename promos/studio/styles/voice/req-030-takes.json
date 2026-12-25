@@ -6,7 +6,7 @@
 {
 "id": "P01-queue-A",
 "voice": "ja-jp-concierge-6",
-"style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical",
+"style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
 "est": 13,
 "lines": [
 {
@@ -29,7 +29,7 @@
 {
 "id": "P01-queue-B",
 "voice": "ja-jp-csagent-7",
-"style": "dry, scholarly, amused lecture, unhurried",
+"style": "dry, scholarly, amused lecture, unhurried; steady moving pace, short pauses",
 "est": 14,
 "lines": [
 {
@@ -53,7 +53,7 @@
 {
 "id": "P01-queue-C",
 "voice": "ja-jp-advisor-7",
-"style": "late-night radio host: intimate, soft, smiling",
+"style": "late-night radio host: intimate, soft, smiling; steady moving pace, short pauses",
 "est": 14,
 "lines": [
 {
@@ -76,7 +76,7 @@
 {
 "id": "P02-queue-A",
 "voice": "ja-jp-concierge-1",
-"style": "brisk, sharp news-magazine narration with punch on key words",
+"style": "brisk, sharp news-magazine narration with punch on key words; fast-paced, no long pauses",
 "est": 12,
 "lines": [
 {
@@ -99,7 +99,7 @@
 {
 "id": "P02-queue-B",
 "voice": "ja-jp-storyteller-10",
-"style": "conspiratorial, low, close to the mic, sly",
+"style": "conspiratorial, low, close to the mic, sly; steady moving pace, short pauses",
 "est": 13,
 "lines": [
 {
@@ -122,7 +122,7 @@
 {
 "id": "P02-queue-C",
 "voice": "ja-jp-podcaster-9",
-"style": "energetic, witty, playful trivia host",
+"style": "energetic, witty, playful trivia host; fast-paced, no long pauses",
 "est": 12,
 "lines": [
 {
@@ -145,7 +145,7 @@
 {
 "id": "P03-queue-A",
 "voice": "ja-jp-storyteller-4",
-"style": "low, ominous, slow documentary mystery narration",
+"style": "low, ominous, slow documentary mystery narration; steady moving pace, short pauses",
 "est": 15,
 "lines": [
 {
@@ -175,7 +175,7 @@
 {
 "id": "P03-queue-B",
 "voice": "ja-jp-techagent-12",
-"style": "whispered ghost story, close, restrained",
+"style": "whispered ghost story, close, restrained; calm but not slow",
 "est": 16,
 "lines": [
 {
@@ -204,7 +204,7 @@
 {
 "id": "P03-queue-C",
 "voice": "ja-jp-techagent-6",
-"style": "flat, factual crime report, cold",
+"style": "flat, factual crime report, cold; fast-paced, no long pauses",
 "est": 13,
 "lines": [
 {
@@ -233,7 +233,7 @@
 {
 "id": "P04-honne-A",
 "voice": "ja-jp-training-1",
-"style": "bouncy comic delivery; big contrast between calm and panicked lines",
+"style": "bouncy comic delivery; big contrast between calm and panicked lines; fast-paced, no long pauses",
 "est": 16,
 "lines": [
 {
@@ -274,7 +274,7 @@
 {
 "id": "P04-honne-B",
 "voice": "ja-jp-techagent-4",
-"style": "monotone, flat machine-like interpreter, perfectly serious",
+"style": "monotone, flat machine-like interpreter, perfectly serious; fast-paced, no long pauses",
 "est": 16,
 "lines": [
 {
@@ -315,7 +315,7 @@
 {
 "id": "P04-honne-C",
 "voice": "ja-jp-podcaster-6",
-"style": "teasing best friend, warm, laughing under the breath",
+"style": "teasing best friend, warm, laughing under the breath; fast-paced, no long pauses",
 "est": 16,
 "lines": [
 {
@@ -356,7 +356,7 @@
 {
 "id": "R10-queue-A",
 "voice": "ja-jp-advisor-10",
-"style": "quiet, calm, thoughtful, with space between words",
+"style": "quiet, calm, thoughtful, with space between words; calm but not slow",
 "est": 12,
 "lines": [
 {
@@ -381,7 +381,7 @@
 {
 "id": "R10-queue-B",
 "voice": "ja-jp-concierge-7",
-"style": "intimate, soft, almost a whisper",
+"style": "intimate, soft, almost a whisper; calm but not slow",
 "est": 12,
 "lines": [
 {
@@ -407,7 +407,7 @@
 {
 "id": "R10-queue-C",
 "voice": "ja-jp-advisor-5",
-"style": "precise, cool, minimal, neutral",
+"style": "precise, cool, minimal, neutral; steady moving pace, short pauses",
 "est": 11,
 "lines": [
 {
@@ -432,7 +432,7 @@
 {
 "id": "R02-queue-A",
 "voice": "ja-jp-csagent-9",
-"style": "cheerful quiz show host, inviting, bright",
+"style": "cheerful quiz show host, inviting, bright; fast-paced, no long pauses",
 "est": 11,
 "lines": [
 {
@@ -455,7 +455,7 @@
 {
 "id": "R02-queue-B",
 "voice": "ja-jp-training-12",
-"style": "friendly teacher, gentle dry humor",
+"style": "friendly teacher, gentle dry humor; fast-paced, no long pauses",
 "est": 11,
 "lines": [
 {
@@ -478,7 +478,7 @@
 {
 "id": "R02-queue-C",
 "voice": "ja-jp-assistant-9",
-"style": "calm lab observer, neutral and precise",
+"style": "calm lab observer, neutral and precise; fast-paced, no long pauses",
 "est": 11,
 "lines": [
 {
@@ -501,7 +501,7 @@
 {
 "id": "R03-queue-A",
 "voice": "ja-jp-commercial-3",
-"style": "tender poetry reading, slow and warm",
+"style": "tender poetry reading, slow and warm; calm but not slow",
 "est": 13,
 "lines": [
 {
@@ -525,7 +525,7 @@
 {
 "id": "R03-queue-B",
 "voice": "ja-jp-podcaster-1",
-"style": "inner monologue, low, weary, honest",
+"style": "inner monologue, low, weary, honest; calm but not slow",
 "est": 13,
 "lines": [
 {
@@ -549,7 +549,7 @@
 {
 "id": "R03-queue-C",
 "voice": "ja-jp-training-6",
-"style": "breathy, hushed, fragile",
+"style": "breathy, hushed, fragile; calm but not slow",
 "est": 13,
 "lines": [
 {
@@ -572,7 +572,7 @@
 {
 "id": "R04-queue-A",
 "voice": "ja-jp-techagent-10",
-"style": "deadpan, bored, minimal intonation",
+"style": "deadpan, bored, minimal intonation; steady moving pace, short pauses",
 "est": 12,
 "lines": [
 {
@@ -609,7 +609,7 @@
 {
 "id": "R04-queue-B",
 "voice": "ja-jp-assistant-12",
-"style": "overly dramatic sports-anime intensity, then sudden flatness on short lines",
+"style": "overly dramatic sports-anime intensity, then sudden flatness on short lines; fast-paced, no long pauses",
 "est": 11,
 "lines": [
 {
@@ -649,7 +649,7 @@
 {
 "id": "R04-queue-C",
 "voice": "ja-jp-storyteller-8",
-"style": "folk-tale storyteller, unhurried, twinkling humor",
+"style": "folk-tale storyteller, unhurried, twinkling humor; calm but not slow",
 "est": 13,
 "lines": [
 {
@@ -689,7 +689,7 @@
 {
 "id": "R05-queue-A",
 "voice": "ja-jp-commercial-5",
-"style": "curious, clear math explainer, building excitement",
+"style": "curious, clear math explainer, building excitement; fast-paced, no long pauses",
 "est": 14,
 "lines": [
 {
@@ -720,7 +720,7 @@
 {
 "id": "R05-queue-B",
 "voice": "ja-jp-training-5",
-"style": "fast, excited, nerdy",
+"style": "fast, excited, nerdy; fast-paced, no long pauses",
 "est": 13,
 "lines": [
 {
@@ -750,7 +750,7 @@
 {
 "id": "R05-queue-C",
 "voice": "ja-jp-concierge-12",
-"style": "calm, wise, gently amazed",
+"style": "calm, wise, gently amazed; steady moving pace, short pauses",
 "est": 16,
 "lines": [
 {
@@ -779,7 +779,7 @@
 {
 "id": "R06-queue-A",
 "voice": "ja-jp-csagent-4",
-"style": "warm teacher drawing on paper, conversational",
+"style": "warm teacher drawing on paper, conversational; steady moving pace, short pauses",
 "est": 10,
 "lines": [
 {
@@ -801,7 +801,7 @@
 {
 "id": "R06-queue-B",
 "voice": "ja-jp-csagent-8",
-"style": "quiet librarian, calm, dry humor",
+"style": "quiet librarian, calm, dry humor; steady moving pace, short pauses",
 "est": 10,
 "lines": [
 {
@@ -823,7 +823,7 @@
 {
 "id": "R06-queue-C",
 "voice": "ja-jp-assistant-7",
-"style": "adventurous, sparkling, forward momentum",
+"style": "adventurous, sparkling, forward momentum; fast-paced, no long pauses",
 "est": 9,
 "lines": [
 {
@@ -846,7 +846,7 @@
 {
 "id": "R08-queue-A",
 "voice": "ja-jp-storyteller-12",
-"style": "grand science documentary, awe, clear",
+"style": "grand science documentary, awe, clear; steady moving pace, short pauses",
 "est": 11,
 "lines": [
 {
@@ -870,7 +870,7 @@
 {
 "id": "R08-queue-B",
 "voice": "ja-jp-podcaster-12",
-"style": "bright, friendly space guide, upbeat",
+"style": "bright, friendly space guide, upbeat; fast-paced, no long pauses",
 "est": 10,
 "lines": [
 {
@@ -894,7 +894,7 @@
 {
 "id": "R08-queue-C",
 "voice": "ja-jp-assistant-6",
-"style": "relaxed, dry humor, conversational",
+"style": "relaxed, dry humor, conversational; fast-paced, no long pauses",
 "est": 11,
 "lines": [
 {
@@ -917,7 +917,7 @@
 {
 "id": "R09-queue-A",
 "voice": "ja-jp-csagent-1",
-"style": "firm investigative anchor, measured urgency",
+"style": "firm investigative anchor, measured urgency; fast-paced, no long pauses",
 "est": 11,
 "lines": [
 {
@@ -940,7 +940,7 @@
 {
 "id": "R09-queue-B",
 "voice": "ja-jp-training-11",
-"style": "reporter muttering notes, quick, dry",
+"style": "reporter muttering notes, quick, dry; fast-paced, no long pauses",
 "est": 10,
 "lines": [
 {
@@ -964,7 +964,7 @@
 {
 "id": "R09-queue-C",
 "voice": "ja-jp-advisor-2",
-"style": "mature documentary narrator, composed, slightly ironic",
+"style": "mature documentary narrator, composed, slightly ironic; steady moving pace, short pauses",
 "est": 11,
 "lines": [
 {
@@ -987,7 +987,7 @@
 {
 "id": "A05-queue-A",
 "voice": "ja-jp-advisor-12",
-"style": "breezy, friendly, talking while drawing",
+"style": "breezy, friendly, talking while drawing; fast-paced, no long pauses",
 "est": 10,
 "lines": [
 {
@@ -1011,7 +1011,7 @@
 {
 "id": "A05-queue-B",
 "voice": "ja-jp-concierge-5",
-"style": "very soft whisper, ASMR, close to the mic",
+"style": "very soft whisper, ASMR, close to the mic; calm but not slow",
 "est": 12,
 "lines": [
 {
@@ -1034,7 +1034,7 @@
 {
 "id": "A05-queue-C",
 "voice": "ja-jp-commercial-6",
-"style": "wide-eyed curiosity, quick and playful",
+"style": "wide-eyed curiosity, quick and playful; fast-paced, no long pauses",
 "est": 10,
 "lines": [
 {
