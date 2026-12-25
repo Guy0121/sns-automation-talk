@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 920.1,
+ "seconds": 1482.8,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -130,6 +130,71 @@
   },
   {
    "id": "mix-review-1--A05-queue",
+   "seconds": 38.8,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--P01-queue",
+   "seconds": 46.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--P02-queue",
+   "seconds": 47.6,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--P03-queue",
+   "seconds": 46.7,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--P04-honne",
+   "seconds": 53.4,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R10-queue",
+   "seconds": 36.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R02-queue",
+   "seconds": 39.3,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R03-queue",
+   "seconds": 46.1,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R04-queue",
+   "seconds": 46.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R05-queue",
+   "seconds": 46.9,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R06-queue",
+   "seconds": 36.0,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R08-queue",
+   "seconds": 39.9,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--R09-queue",
+   "seconds": 38.8,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "mix-review-2--A05-queue",
    "seconds": 38.8,
    "model": "gemini-helium"
   }
