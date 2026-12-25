@@ -3,6 +3,7 @@
   variants.py prep  <film> [A B C]     声（voice/takes/<film>-A.flac）があれば切り分けて合わせ、無ければ見積もりの長さで仮の時刻 → build/<film>-A/spec.json
   variants.py mix   <film> [A B C]     audio/scores/<film>.py の A(m)・B(m)・C(m) を鳴らして仕上げ → build/<film>-A/mix.wav と検査の数字
   variants.py video <film> [A B C]     映像を spec の時刻で書き出し、mix.wav を付ける → out/<film>-A.mp4
+  variants.py reel                     out/ にある全パターンに「型の番号・パターン・声の名前」の札を付けて 1 本に → out/reel3.mp4（100 MB 未満）と章の一覧 out/reel3.txt
   variants.py ev    <film> A           出来事と語りの一覧（作曲用）"""
 import importlib.util, json, shutil, subprocess, sys
 from pathlib import Path
@@ -51,7 +52,23 @@ def video(film, v, workers="4"):
     shutil.rmtree(b / "frames")
 
 
+def reel(limit_mb=95):
+    from PIL import Image, ImageDraw, ImageFont
+    from page import ORDER, REG
+    d = HERE / "build" / "reel3"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); F = [(f, v) for f in ORDER for v in "ABC" if (HERE / "out" / f"{f}-{v}.mp4").exists()]
+    dur = [float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(HERE / "out" / f"{f}-{v}.mp4")], capture_output=True, text=True, check=True).stdout) for f, v in F]; rate = min(4000, int(limit_mb * 8000 / sum(dur)) - 170); t, idx = 0, []
+    big, small = (ImageFont.truetype("/usr/share/fonts/truetype/fonts-japanese-gothic.ttf", z) for z in (34, 24))
+    for n, ((f, v), q) in enumerate(zip(F, dur)):
+        k = f.split("-")[0]; im = Image.new("RGBA", (720, 1280), (0, 0, 0, 0)); g = ImageDraw.Draw(im); a, b = f"{k}-{v}", f"{REG[k]['name']}／{CAST[f][v]['label']}"; w = max(g.textlength(a, font=big), g.textlength(b, font=small)) + 32
+        g.rounded_rectangle((14, 12, 14 + w, 92), 10, fill=(0, 0, 0, 215), outline=(255, 255, 255, 190), width=2); g.text((30, 36), a, font=big, fill="white", anchor="lm"); g.text((30, 71), b, font=small, fill="white", anchor="lm"); im.save(d / "l.png")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(HERE / "out" / f"{f}-{v}.mp4"), "-i", str(d / "l.png"), "-filter_complex", "[0:v]scale=720:1280:flags=lanczos[x];[x][1:v]overlay=0:0,setsar=1[v]", "-map", "[v]", "-map", "0:a", "-r", "60", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", f"{rate}k", "-bufsize", f"{rate * 2}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-b:a", "160k", str(d / f"{n:02d}.mp4")], check=True)
+        idx.append(f"{int(t) // 60}:{int(t) % 60:02d} {a} {b}"); t += q
+    (d / "list.txt").write_text("".join(f"file '{n:02d}.mp4'\n" for n in range(len(F)))); o = HERE / "out" / "reel3.mp4"; subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(o)], check=True)
+    o.with_suffix(".txt").write_text("\n".join(idx) + "\n"); print(o, len(F), "本", round(t, 1), "秒", round(o.stat().st_size / 1e6, 1), "MB")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "reel": reel(); sys.exit()
     c, film, vs = sys.argv[1], sys.argv[2], sys.argv[3:] or list("ABC")
     for f in ([film] if film != "all" else list(FILMS)):
         for v in vs:
