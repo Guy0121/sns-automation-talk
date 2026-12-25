@@ -1,0 +1,1024 @@
+{
+"ja-jp-advisor-1": {
+"sec": 3.22,
+"hz": 107,
+"move": 3.1,
+"bright": 1065,
+"voiced": 0.65,
+"pause": 0.12,
+"aes": {
+"CE": 5.66,
+"CU": 6.7,
+"PC": 1.45,
+"PQ": 7.85
+}
+},
+"ja-jp-advisor-10": {
+"sec": 3.76,
+"hz": 106,
+"move": 3.11,
+"bright": 1122,
+"voiced": 0.75,
+"pause": 0.22,
+"aes": {
+"CE": 6.06,
+"CU": 6.81,
+"PC": 1.44,
+"PQ": 7.9
+}
+},
+"ja-jp-advisor-11": {
+"sec": 3.94,
+"hz": 190,
+"move": 4.3,
+"bright": 1099,
+"voiced": 0.89,
+"pause": 0.25,
+"aes": {
+"CE": 6.23,
+"CU": 6.91,
+"PC": 1.41,
+"PQ": 7.97
+}
+},
+"ja-jp-advisor-12": {
+"sec": 2.94,
+"hz": 219,
+"move": 3.44,
+"bright": 1070,
+"voiced": 0.86,
+"pause": 0.1,
+"aes": {
+"CE": 6.27,
+"CU": 6.89,
+"PC": 1.46,
+"PQ": 7.96
+}
+},
+"ja-jp-advisor-2": {
+"sec": 4.1,
+"hz": 203,
+"move": 4.06,
+"bright": 1060,
+"voiced": 0.88,
+"pause": 0.24,
+"aes": {
+"CE": 5.88,
+"CU": 6.8,
+"PC": 1.5,
+"PQ": 8.08
+}
+},
+"ja-jp-advisor-3": {
+"sec": 4.02,
+"hz": 97,
+"move": 2.51,
+"bright": 1026,
+"voiced": 0.69,
+"pause": 0.23,
+"aes": {
+"CE": 5.66,
+"CU": 6.47,
+"PC": 1.46,
+"PQ": 7.58
+}
+},
+"ja-jp-advisor-4": {
+"sec": 3.08,
+"hz": 186,
+"move": 3.48,
+"bright": 988,
+"voiced": 0.89,
+"pause": 0.11,
+"aes": {
+"CE": 6.26,
+"CU": 6.85,
+"PC": 1.41,
+"PQ": 8.0
+}
+},
+"ja-jp-advisor-5": {
+"sec": 3.58,
+"hz": 208,
+"move": 3.67,
+"bright": 1025,
+"voiced": 0.89,
+"pause": 0.18,
+"aes": {
+"CE": 5.94,
+"CU": 6.84,
+"PC": 1.42,
+"PQ": 7.91
+}
+},
+"ja-jp-advisor-6": {
+"sec": 3.6,
+"hz": 134,
+"move": 4.05,
+"bright": 757,
+"voiced": 0.78,
+"pause": 0.22,
+"aes": {
+"CE": 5.86,
+"CU": 6.56,
+"PC": 1.43,
+"PQ": 7.71
+}
+},
+"ja-jp-advisor-7": {
+"sec": 3.68,
+"hz": 213,
+"move": 2.43,
+"bright": 1000,
+"voiced": 0.91,
+"pause": 0.18,
+"aes": {
+"CE": 5.95,
+"CU": 6.53,
+"PC": 1.5,
+"PQ": 7.75
+}
+},
+"ja-jp-advisor-8": {
+"sec": 3.48,
+"hz": 92,
+"move": 2.58,
+"bright": 1026,
+"voiced": 0.64,
+"pause": 0.18,
+"aes": {
+"CE": 5.92,
+"CU": 6.73,
+"PC": 1.43,
+"PQ": 7.79
+}
+},
+"ja-jp-advisor-9": {
+"sec": 3.7,
+"hz": 109,
+"move": 2.69,
+"bright": 1071,
+"voiced": 0.66,
+"pause": 0.25,
+"aes": {
+"CE": 5.55,
+"CU": 6.45,
+"PC": 1.49,
+"PQ": 7.64
+}
+},
+"ja-jp-assistant-1": {
+"sec": 4.08,
+"hz": 232,
+"move": 2.57,
+"bright": 1167,
+"voiced": 0.86,
+"pause": 0.25,
+"aes": {
+"CE": 5.66,
+"CU": 6.65,
+"PC": 1.44,
+"PQ": 7.67
+}
+},
+"ja-jp-assistant-10": {
+"sec": 3.66,
+"hz": 142,
+"move": 4.06,
+"bright": 1092,
+"voiced": 0.81,
+"pause": 0.2,
+"aes": {
+"CE": 6.16,
+"CU": 6.76,
+"PC": 1.43,
+"PQ": 7.88
+}
+},
+"ja-jp-assistant-11": {
+"sec": 3.26,
+"hz": 130,
+"move": 3.63,
+"bright": 863,
+"voiced": 0.87,
+"pause": 0.18,
+"aes": {
+"CE": 5.85,
+"CU": 6.79,
+"PC": 1.43,
+"PQ": 7.95
+}
+},
+"ja-jp-assistant-12": {
+"sec": 3.24,
+"hz": 125,
+"move": 3.06,
+"bright": 1167,
+"voiced": 0.7,
+"pause": 0.12,
+"aes": {
+"CE": 5.63,
+"CU": 6.54,
+"PC": 1.43,
+"PQ": 7.84
+}
+},
+"ja-jp-assistant-2": {
+"sec": 3.14,
+"hz": 121,
+"move": 4.47,
+"bright": 970,
+"voiced": 0.74,
+"pause": 0.13,
+"aes": {
+"CE": 6.06,
+"CU": 6.7,
+"PC": 1.45,
+"PQ": 7.99
+}
+},
+"ja-jp-assistant-3": {
+"sec": 2.92,
+"hz": 100,
+"move": 1.72,
+"bright": 850,
+"voiced": 0.76,
+"pause": 0.11,
+"aes": {
+"CE": 5.72,
+"CU": 6.74,
+"PC": 1.41,
+"PQ": 7.88
+}
+},
+"ja-jp-assistant-4": {
+"sec": 3.24,
+"hz": 242,
+"move": 3.96,
+"bright": 1263,
+"voiced": 0.9,
+"pause": 0.15,
+"aes": {
+"CE": 6.12,
+"CU": 6.65,
+"PC": 1.48,
+"PQ": 7.93
+}
+},
+"ja-jp-assistant-5": {
+"sec": 3.66,
+"hz": 182,
+"move": 2.49,
+"bright": 1022,
+"voiced": 0.86,
+"pause": 0.17,
+"aes": {
+"CE": 5.86,
+"CU": 6.67,
+"PC": 1.44,
+"PQ": 7.91
+}
+},
+"ja-jp-assistant-6": {
+"sec": 3.26,
+"hz": 225,
+"move": 4.33,
+"bright": 1074,
+"voiced": 0.88,
+"pause": 0.11,
+"aes": {
+"CE": 5.99,
+"CU": 6.72,
+"PC": 1.47,
+"PQ": 7.94
+}
+},
+"ja-jp-assistant-7": {
+"sec": 3.48,
+"hz": 242,
+"move": 4.26,
+"bright": 1137,
+"voiced": 0.88,
+"pause": 0.18,
+"aes": {
+"CE": 6.18,
+"CU": 6.77,
+"PC": 1.48,
+"PQ": 7.99
+}
+},
+"ja-jp-assistant-8": {
+"sec": 3.84,
+"hz": 239,
+"move": 2.14,
+"bright": 961,
+"voiced": 0.94,
+"pause": 0.18,
+"aes": {
+"CE": 6.01,
+"CU": 6.41,
+"PC": 1.49,
+"PQ": 7.56
+}
+},
+"ja-jp-assistant-9": {
+"sec": 3.58,
+"hz": 126,
+"move": 3.2,
+"bright": 1036,
+"voiced": 0.79,
+"pause": 0.2,
+"aes": {
+"CE": 5.95,
+"CU": 6.6,
+"PC": 1.46,
+"PQ": 7.84
+}
+},
+"ja-jp-commercial-1": {
+"sec": 3.82,
+"hz": 211,
+"move": 4.48,
+"bright": 1174,
+"voiced": 0.86,
+"pause": 0.17,
+"aes": {
+"CE": 6.2,
+"CU": 6.81,
+"PC": 1.45,
+"PQ": 7.78
+}
+},
+"ja-jp-commercial-2": {
+"sec": 4.16,
+"hz": 99,
+"move": 2.43,
+"bright": 881,
+"voiced": 0.78,
+"pause": 0.15,
+"aes": {
+"CE": 5.73,
+"CU": 6.37,
+"PC": 1.48,
+"PQ": 7.63
+}
+},
+"ja-jp-commercial-3": {
+"sec": 3.8,
+"hz": 224,
+"move": 3.14,
+"bright": 1025,
+"voiced": 0.94,
+"pause": 0.15,
+"aes": {
+"CE": 6.0,
+"CU": 6.65,
+"PC": 1.47,
+"PQ": 7.73
+}
+},
+"ja-jp-commercial-4": {
+"sec": 3.32,
+"hz": 105,
+"move": 3.28,
+"bright": 891,
+"voiced": 0.66,
+"pause": 0.16,
+"aes": {
+"CE": 5.72,
+"CU": 6.65,
+"PC": 1.47,
+"PQ": 7.62
+}
+},
+"ja-jp-commercial-5": {
+"sec": 3.96,
+"hz": 101,
+"move": 2.32,
+"bright": 1075,
+"voiced": 0.62,
+"pause": 0.25,
+"aes": {
+"CE": 5.66,
+"CU": 6.48,
+"PC": 1.44,
+"PQ": 7.77
+}
+},
+"ja-jp-commercial-6": {
+"sec": 3.54,
+"hz": 225,
+"move": 2.9,
+"bright": 1035,
+"voiced": 0.9,
+"pause": 0.16,
+"aes": {
+"CE": 5.87,
+"CU": 6.76,
+"PC": 1.47,
+"PQ": 7.94
+}
+},
+"ja-jp-commercial-7": {
+"sec": 3.7,
+"hz": 216,
+"move": 3.83,
+"bright": 1023,
+"voiced": 0.89,
+"pause": 0.18,
+"aes": {
+"CE": 5.92,
+"CU": 6.75,
+"PC": 1.46,
+"PQ": 8.01
+}
+},
+"ja-jp-concierge-1": {
+"sec": 3.32,
+"hz": 225,
+"move": 4.36,
+"bright": 1152,
+"voiced": 0.92,
+"pause": 0.17,
+"aes": {
+"CE": 6.34,
+"CU": 6.9,
+"PC": 1.48,
+"PQ": 8.08
+}
+},
+"ja-jp-concierge-10": {
+"sec": 3.26,
+"hz": 248,
+"move": 4.79,
+"bright": 1112,
+"voiced": 0.88,
+"pause": 0.15,
+"aes": {
+"CE": 5.94,
+"CU": 6.71,
+"PC": 1.49,
+"PQ": 8.12
+}
+},
+"ja-jp-concierge-11": {
+"sec": 3.62,
+"hz": 211,
+"move": 3.58,
+"bright": 1487,
+"voiced": 0.65,
+"pause": 0.19,
+"aes": {
+"CE": 5.85,
+"CU": 6.48,
+"PC": 1.51,
+"PQ": 7.76
+}
+},
+"ja-jp-concierge-12": {
+"sec": 3.94,
+"hz": 124,
+"move": 3.44,
+"bright": 918,
+"voiced": 0.78,
+"pause": 0.2,
+"aes": {
+"CE": 6.01,
+"CU": 6.58,
+"PC": 1.47,
+"PQ": 7.79
+}
+},
+"ja-jp-concierge-2": {
+"sec": 3.58,
+"hz": 122,
+"move": 3.67,
+"bright": 830,
+"voiced": 0.84,
+"pause": 0.13,
+"aes": {
+"CE": 6.07,
+"CU": 6.5,
+"PC": 1.46,
+"PQ": 7.78
+}
+},
+"ja-jp-concierge-3": {
+"sec": 3.72,
+"hz": 258,
+"move": 4.06,
+"bright": 1242,
+"voiced": 0.94,
+"pause": 0.16,
+"aes": {
+"CE": 5.99,
+"CU": 6.7,
+"PC": 1.46,
+"PQ": 7.94
+}
+},
+"ja-jp-concierge-4": {
+"sec": 3.5,
+"hz": 122,
+"move": 2.89,
+"bright": 915,
+"voiced": 0.8,
+"pause": 0.17,
+"aes": {
+"CE": 5.78,
+"CU": 6.52,
+"PC": 1.47,
+"PQ": 7.81
+}
+},
+"ja-jp-concierge-5": {
+"sec": 3.86,
+"hz": 242,
+"move": 4.46,
+"bright": 1243,
+"voiced": 0.79,
+"pause": 0.27,
+"aes": {
+"CE": 6.17,
+"CU": 6.57,
+"PC": 1.66,
+"PQ": 7.64
+}
+},
+"ja-jp-concierge-6": {
+"sec": 3.44,
+"hz": 119,
+"move": 2.74,
+"bright": 1057,
+"voiced": 0.81,
+"pause": 0.13,
+"aes": {
+"CE": 5.91,
+"CU": 6.71,
+"PC": 1.48,
+"PQ": 7.83
+}
+},
+"ja-jp-concierge-7": {
+"sec": 3.82,
+"hz": 222,
+"move": 2.37,
+"bright": 1440,
+"voiced": 0.79,
+"pause": 0.24,
+"aes": {
+"CE": 5.81,
+"CU": 6.56,
+"PC": 1.48,
+"PQ": 7.88
+}
+},
+"ja-jp-concierge-8": {
+"sec": 3.28,
+"hz": 103,
+"move": 2.49,
+"bright": 905,
+"voiced": 0.79,
+"pause": 0.09,
+"aes": {
+"CE": 5.63,
+"CU": 6.53,
+"PC": 1.44,
+"PQ": 7.81
+}
+},
+"ja-jp-concierge-9": {
+"sec": 3.64,
+"hz": 140,
+"move": 4.08,
+"bright": 1043,
+"voiced": 0.79,
+"pause": 0.19,
+"aes": {
+"CE": 6.24,
+"CU": 6.82,
+"PC": 1.43,
+"PQ": 7.99
+}
+},
+"ja-jp-csagent-1": {
+"sec": 3.68,
+"hz": 120,
+"move": 4.25,
+"bright": 925,
+"voiced": 0.79,
+"pause": 0.15,
+"aes": {
+"CE": 6.12,
+"CU": 6.89,
+"PC": 1.42,
+"PQ": 7.92
+}
+},
+"ja-jp-csagent-10": {
+"sec": 3.06,
+"hz": 145,
+"move": 4.2,
+"bright": 1278,
+"voiced": 0.58,
+"pause": 0.13,
+"aes": {
+"CE": 5.44,
+"CU": 6.45,
+"PC": 1.46,
+"PQ": 7.61
+}
+},
+"ja-jp-csagent-11": {
+"sec": 4.62,
+"hz": 205,
+"move": 1.65,
+"bright": 1631,
+"voiced": 0.7,
+"pause": 0.32,
+"aes": {
+"CE": 5.21,
+"CU": 6.72,
+"PC": 1.53,
+"PQ": 7.64
+}
+},
+"ja-jp-csagent-12": {
+"sec": 3.38,
+"hz": 178,
+"move": 3.97,
+"bright": 1102,
+"voiced": 0.94,
+"pause": 0.17,
+"aes": {
+"CE": 5.89,
+"CU": 6.82,
+"PC": 1.46,
+"PQ": 7.99
+}
+},
+"ja-jp-csagent-2": {
+"sec": 3.42,
+"hz": 225,
+"move": 3.99,
+"bright": 1128,
+"voiced": 0.91,
+"pause": 0.15,
+"aes": {
+"CE": 6.14,
+"CU": 6.81,
+"PC": 1.46,
+"PQ": 7.95
+}
+},
+"ja-jp-csagent-3": {
+"sec": 3.6,
+"hz": 113,
+"move": 2.97,
+"bright": 1084,
+"voiced": 0.72,
+"pause": 0.22,
+"aes": {
+"CE": 5.92,
+"CU": 6.8,
+"PC": 1.44,
+"PQ": 7.87
+}
+},
+"ja-jp-csagent-4": {
+"sec": 3.42,
+"hz": 180,
+"move": 3.74,
+"bright": 1437,
+"voiced": 0.82,
+"pause": 0.06,
+"aes": {
+"CE": 5.71,
+"CU": 6.56,
+"PC": 1.4,
+"PQ": 7.94
+}
+},
+"ja-jp-csagent-5": {
+"sec": 3.96,
+"hz": 121,
+"move": 3.93,
+"bright": 1081,
+"voiced": 0.71,
+"pause": 0.21,
+"aes": {
+"CE": 5.87,
+"CU": 6.49,
+"PC": 1.47,
+"PQ": 7.53
+}
+},
+"ja-jp-csagent-6": {
+"sec": 3.64,
+"hz": 225,
+"move": 5.29,
+"bright": 1032,
+"voiced": 0.9,
+"pause": 0.13,
+"aes": {
+"CE": 6.46,
+"CU": 6.88,
+"PC": 1.43,
+"PQ": 8.09
+}
+},
+"ja-jp-csagent-7": {
+"sec": 3.42,
+"hz": 132,
+"move": 3.98,
+"bright": 912,
+"voiced": 0.77,
+"pause": 0.06,
+"aes": {
+"CE": 5.82,
+"CU": 6.5,
+"PC": 1.51,
+"PQ": 7.8
+}
+},
+"ja-jp-csagent-8": {
+"sec": 3.14,
+"hz": 222,
+"move": 3.25,
+"bright": 1052,
+"voiced": 0.88,
+"pause": 0.11,
+"aes": {
+"CE": 5.89,
+"CU": 6.75,
+"PC": 1.46,
+"PQ": 8.0
+}
+},
+"ja-jp-csagent-9": {
+"sec": 3.14,
+"hz": 242,
+"move": 3.57,
+"bright": 1190,
+"voiced": 0.86,
+"pause": 0.2,
+"aes": {
+"CE": 5.88,
+"CU": 6.9,
+"PC": 1.52,
+"PQ": 7.93
+}
+},
+"ja-jp-podcaster-1": {
+"sec": 3.78,
+"hz": 96,
+"move": 2.04,
+"bright": 1177,
+"voiced": 0.62,
+"pause": 0.23,
+"aes": {
+"CE": 5.88,
+"CU": 6.61,
+"PC": 1.49,
+"PQ": 7.66
+}
+},
+"ja-jp-podcaster-10": {
+"sec": 3.64,
+"hz": 225,
+"move": 3.01,
+"bright": 1028,
+"voiced": 0.88,
+"pause": 0.21,
+"aes": {
+"CE": 6.03,
+"CU": 6.63,
+"PC": 1.47,
+"PQ": 7.8
+}
+},
+"ja-jp-podcaster-11": {
+"sec": 3.64,
+"hz": 104,
+"move": 3.1,
+"bright": 1284,
+"voiced": 0.67,
+"pause": 0.12,
+"aes": {
+"CE": 5.66,
+"CU": 6.42,
+"PC": 1.45,
+"PQ": 7.75
+}
+},
+"ja-jp-podcaster-12": {
+"sec": 3.2,
+"hz": 208,
+"move": 3.14,
+"bright": 1197,
+"voiced": 0.91,
+"pause": 0.17,
+"aes": {
+"CE": 6.09,
+"CU": 6.83,
+"PC": 1.41,
+"PQ": 8.01
+}
+},
+"ja-jp-podcaster-2": {
+"sec": 4.56,
+"hz": 234,
+"move": 2.55,
+"bright": 1177,
+"voiced": 0.85,
+"pause": 0.31,
+"aes": {
+"CE": 5.65,
+"CU": 6.57,
+"PC": 1.49,
+"PQ": 7.55
+}
+},
+"ja-jp-podcaster-3": {
+"sec": 3.78,
+"hz": 232,
+"move": 3.7,
+"bright": 1072,
+"voiced": 0.9,
+"pause": 0.17,
+"aes": {
+"CE": 6.44,
+"CU": 6.92,
+"PC": 1.46,
+"PQ": 7.91
+}
+},
+"ja-jp-podcaster-4": {
+"sec": 3.3,
+"hz": 116,
+"move": 3.09,
+"bright": 1076,
+"voiced": 0.75,
+"pause": 0.13,
+"aes": {
+"CE": 5.87,
+"CU": 6.71,
+"PC": 1.46,
+"PQ": 7.96
+}
+},
+"ja-jp-podcaster-5": {
+"sec": 3.9,
+"hz": 143,
+"move": 4.39,
+"bright": 994,
+"voiced": 0.79,
+"pause": 0.22,
+"aes": {
+"CE": 5.73,
+"CU": 6.6,
+"PC": 1.44,
+"PQ": 7.72
+}
+},
+"ja-jp-podcaster-6": {
+"sec": 4.44,
+"hz": 211,
+"move": 3.38,
+"bright": 1171,
+"voiced": 0.82,
+"pause": 0.33,
+"aes": {
+"CE": 5.85,
+"CU": 6.54,
+"PC": 1.49,
+"PQ": 7.61
+}
+},
+"ja-jp-podcaster-7": {
+"sec": 4.92,
+"hz": 135,
+"move": 4.48,
+"bright": 906,
+"voiced": 0.85,
+"pause": 0.45,
+"aes": {
+"CE": 5.95,
+"CU": 6.83,
+"PC": 1.57,
+"PQ": 7.94
+}
+},
+"ja-jp-podcaster-8": {
+"sec": 3.28,
+"hz": 110,
+"move": 2.74,
+"bright": 907,
+"voiced": 0.7,
+"pause": 0.17,
+"aes": {
+"CE": 5.39,
+"CU": 6.42,
+"PC": 1.44,
+"PQ": 7.57
+}
+},
+"ja-jp-podcaster-9": {
+"sec": 3.8,
+"hz": 242,
+"move": 4.68,
+"bright": 1252,
+"voiced": 0.88,
+"pause": 0.12,
+"aes": {
+"CE": 5.94,
+"CU": 6.66,
+"PC": 1.41,
+"PQ": 7.85
+}
+},
+"ja-jp-storyteller-1": {
+"sec": 3.36,
+"hz": 239,
+"move": 3.6,
+"bright": 1130,
+"voiced": 0.84,
+"pause": 0.1,
+"aes": {
+"CE": 5.97,
+"CU": 6.71,
+"PC": 1.44,
+"PQ": 7.84
+}
+},
+"ja-jp-storyteller-10": {
+"sec": 3.5,
+"hz": 176,
+"move": 3.55,
+"bright": 1105,
+"voiced": 0.82,
+"pause": 0.15,
+"aes": {
+"CE": 6.23,
+"CU": 6.92,
+"PC": 1.39,
+"PQ": 8.0
+}
+},
+"ja-jp-storyteller-11": {
+"sec": 2.98,
+"hz": 198,
+"move": 3.34,
+"bright": 973,
+"voiced": 0.88,
+"pause": 0.07,
+"aes": {
+"CE": 5.6,
+"CU": 6.55,
+"PC": 1.48,
+"PQ": 7.79
+}
+},
+"ja-jp-storyteller-12": {
+"sec": 3.38,
+"hz": 126,
+"move": 3.8,
+"bright": 1202,
+"voiced": 0.72,
+"pause": 0.23,
+"aes": {
+"CE": 6.06,
+"CU": 6.68,
+"PC": 1.46,
+"PQ": 7.85
+}
+},
+"ja-jp-storyteller-2": {
+"sec": 3.84,
+"hz": 123,
+"move": 3.61,
+"bright": 956,
+"voiced": 0.8,
+"pause": 0.18,
+"aes": {
+"CE": 6.12,
+"CU": 6.73,
+"PC": 1.48,
+"PQ": 7.94
+}
+},
+"ja-jp-storyteller-3": {
+"sec": 4.12,
+"hz": 234,
+"move": 5.06,
+"bright": 993,
+"voiced": 0.84,
+"pause": 0.24,
+"aes": {
+"CE": 6.25,
+"CU": 6.77,
+"PC": 1.46,
+"PQ": 7.97
+}
+}
+}

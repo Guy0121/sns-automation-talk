@@ -42,6 +42,19 @@ class VoiceLab(unittest.TestCase):
                     lab.do_speak({**q, "request_id": "y"}, d / "o", d / "l")
                 self.assertEqual(post.call_count, 2)
 
+    def test_daily_quota_stops_without_billing_and_can_resume(self):
+        no = types.SimpleNamespace(ok=False, status_code=429, text="Quota exceeded: requests per day")
+        q = {"mode": "speak", "request_id": "x", "clips": [clip(str(i)) for i in range(30)]}
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict("os.environ", GEMINI_API_KEY="k"), mock.patch.object(lab.time, "sleep") as nap:
+            d = Path(d); post = mock.Mock(return_value=no)
+            with mock.patch.object(sys.modules["requests"], "post", post):
+                lab.do_speak(q, d / "o", d / "l")
+                self.assertLessEqual(post.call_count, 4); nap.assert_not_called()
+                led = json.loads(next((d / "l").glob("*.json")).read_text())
+                self.assertEqual((led["reserved_audio_seconds"], {r["status"] for r in led["requests"]}), (0, {"rejected_no_audio"}))
+                n = post.call_count; post.return_value = types.SimpleNamespace(ok=True, status_code=200, json=lambda: {"steps": [{"type": "model_output", "content": [{"type": "audio", "data": wav()}]}]})
+                lab.do_speak(q, d / "o", d / "l"); self.assertEqual(post.call_count - n, 30)
+
     def test_requests_in_repo_are_valid(self):
         for f in (ROOT / "promos/studio/styles/voice").glob("req-*.json"):
             with self.subTest(f.name):

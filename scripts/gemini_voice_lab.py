@@ -20,6 +20,7 @@ import gemini_38_flash_narration as base
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://generativelanguage.googleapis.com/v1beta"
 LISTEN_LIMIT_SECONDS = 20000        # 32 トークン/秒 × 1.5 ドル/100 万 = 約 1 ドル
+SPEAK_SECONDS = 25 * 60             # これを過ぎたら新しい clip を送らず、できた分を保存して終わる（job の 40 分より先に）
 ID = re.compile(r"[A-Za-z0-9._-]+")
 
 
@@ -105,7 +106,7 @@ def do_speak(q, out, ledger_root):
     if led["reserved_audio_seconds"] + need > cap:
         raise RuntimeError(f"Monthly Gemini TTS hard stop: {led['reserved_audio_seconds'] + need:g}s exceeds {cap}s")
     led["hard_limit_audio_seconds"] = cap; led["reserved_audio_seconds"] += need; led["requests"] += [e for _, e in todo]; dump(lp, led)
-    h, stop = key(), []
+    h, stop, t0 = key(), [], time.monotonic()     # stop: 以後の clip を送らない理由（402＝残高切れ、429＝回数の上限、time＝時間切れ）
 
     def settle(e, status, secs):
         with lock:
@@ -113,8 +114,10 @@ def do_speak(q, out, ledger_root):
 
     def one(ce):
         c, e = ce
+        if not stop and time.monotonic() - t0 > SPEAK_SECONDS:
+            stop.append("time")
         if stop:
-            return settle(e, "rejected_payment_required", 0)
+            return settle(e, "rejected_payment_required" if stop[0] == 402 else "rejected_no_audio", 0)
         content = []
         for x in c["lines"]:
             s = " ".join(v for v in (c.get("style", ""), x.get("style", "")) if v)
@@ -123,17 +126,17 @@ def do_speak(q, out, ledger_root):
                 "generation_config": {"speech_config": [{"voice": c["voice"], "language": "ja-JP"}]}}
         for k in range(6):
             r = requests.post(f"{API}/interactions", json=body, headers=h, timeout=240)
-            if r.status_code != 429:
-                break
+            if r.status_code != 429 or stop or re.search(r"per.?day|daily", r.text, re.I):
+                break                        # 1 日の上限なら待っても無駄
             time.sleep(8 * (k + 1))          # 429 は断られただけ（課金なし）なので待って出し直す
         if not r.ok:
             info = {"http": r.status_code, "message": r.text[:300]}
-            if r.status_code == 402:
-                stop.append(1)
+            if r.status_code in (402, 429):
+                stop.append(r.status_code)
             settle(e, {402: "rejected_payment_required"}.get(r.status_code, "rejected_no_audio" if r.status_code in (400, 404, 422, 429) else "unknown_outcome"), 0 if r.status_code in (400, 402, 404, 422, 429) else e["reserved_audio_seconds"])
             with lock:
-                res["clips"][c["id"]] = {"voice": c["voice"], "error": info}
-            print(c["id"], info); return
+                res["clips"][c["id"]] = {"voice": c["voice"], "error": info}; dump(out / "result.json", res)
+            print(c["id"], info, flush=True); return
         bl = [x for s in r.json().get("steps", []) if s.get("type") == "model_output" for x in s.get("content", []) if x.get("type") == "audio"]
         if not bl:
             settle(e, "unknown_outcome", e["reserved_audio_seconds"]); print(c["id"], "no audio"); return
@@ -144,8 +147,8 @@ def do_speak(q, out, ledger_root):
         if q.get("format") in ("flac", "mp3"):       # flac＝本番（劣化なし）、mp3＝オーディション
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(w), *(["-b:a", "64k"] if q["format"] == "mp3" else []), str(w.with_suffix("." + q["format"]))], check=True); w.unlink()
         with lock:
-            res["clips"][c["id"]] = {"voice": c["voice"], "style": c.get("style", ""), "seconds": round(sec, 3), "lines": c["lines"]}
-        print(c["id"], round(sec, 2))
+            res["clips"][c["id"]] = {"voice": c["voice"], "style": c.get("style", ""), "seconds": round(sec, 3), "lines": c["lines"]}; dump(out / "result.json", res)
+        print(c["id"], round(sec, 2), flush=True)
 
     out.mkdir(parents=True, exist_ok=True)
     try:
