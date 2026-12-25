@@ -1,0 +1,117 @@
+{
+ "request_id": "pencil-pick-2",
+ "items": {
+  "g1": {
+   "files": [
+    "promos/studio/styles/voice/pencil-pick-2/in/q01.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q04.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q07.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q10.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q13.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q16.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q19.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"q01\",\n    \"sounds_like\": \"息や紙を軽く擦るシューッ音\",\n    \"pencil\": 5,\n    \"suu\": 7,\n    \"pleasant\": 6,\n    \"flaw\": \"芯の粒立ちが弱く、息やノイズの吹付に近い\"\n  },\n  {\n    \"file\": \"q04\",\n    \"sounds_like\": \"粗い紙や砂をザーッと擦る音\",\n    \"pencil\": 4,\n    \"suu\": 5,\n    \"pleasant\": 4,\n    \"flaw\": \"音が太くザラつきが強めで、静かな鉛筆には粗い\"\n  },\n  {\n    \"file\": \"q07\",\n    \"sounds_like\": \"空気漏れや針のようなシーッ音\",\n    \"pencil\": 3,\n    \"suu\": 6,\n    \"pleasant\": 3,\n    \"flaw\": \"高域が鋭すぎて耳に刺さり、黒鉛の柔らかさがない\"\n  },\n  {\n    \"file\": \"q10\",\n    \"sounds_like\": \"短くサッと紙や息を擦る音\",\n    \"pencil\": 4,\n    \"suu\": 3,\n    \"pleasant\": 4,\n    \"flaw\": \"短く速すぎて、ゆっくり線を引く静けさがない\"\n  },\n  {\n    \"file\": \"q13\",\n    \"sounds_like\": \"粗い紙やすりをガリッと擦る音\",\n    \"pencil\": 2,\n    \"suu\": 2,\n    \"pleasant\": 2,\n    \"flaw\": \"粒が粗くザラザラで滑らかな一本線に聞こえない\"\n  },\n  {\n    \"file\": \"q16\",\n    \"sounds_like\": \"刷毛や風のような広いザーッ音\",\n    \"pencil\": 3,\n    \"suu\": 4,\n    \"pleasant\": 3,\n    \"flaw\": \"点ではなく面で擦る広いノイズで鉛筆らしさが薄い\"\n  },\n  {\n    \"file\": \"q19\",\n    \"sounds_like\": \"硬い先で紙を引っ掻く短い音\",\n    \"pencil\": 4,\n    \"suu\": 3,\n    \"pleasant\": 3,\n    \"flaw\": \"少し短く、硬いカリッとした引っ掻き感が残る\"\n  }\n]",
+   "usage": {
+    "total_tokens": 4009,
+    "total_input_tokens": 1148,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 337
+     },
+     {
+      "modality": "audio",
+      "tokens": 811
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 584,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 584
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2277,
+    "initial_input_tokens": 1148
+   }
+  },
+  "g2": {
+   "files": [
+    "promos/studio/styles/voice/pencil-pick-2/in/q02.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q05.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q08.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q11.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q14.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q17.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q20.mp3"
+   ],
+   "text": "[\n  {\"file\": \"q02\", \"sounds_like\": \"粗い紙や砂をこする摩擦音\", \"pencil\": 5, \"suu\": 6, \"pleasant\": 4, \"flaw\": \"高域がシャリつき粗い質感で、静かな音にしては硬い。\"},\n  {\"file\": \"q05\", \"sounds_like\": \"息やスプレーを吹きかける音\", \"pencil\": 3, \"suu\": 6, \"pleasant\": 5, \"flaw\": \"芯と紙の摩擦感が薄く、ホワイトノイズや風の音に近い。\"},\n  {\"file\": \"q08\", \"sounds_like\": \"紙やすりや硬い紙をこする音\", \"pencil\": 5, \"suu\": 5, \"pleasant\": 4, \"flaw\": \"摩擦が粗くザラつきが目立ち、耳障りな高域がある。\"},\n  {\"file\": \"q11\", \"sounds_like\": \"紙を素早く引っかく・破る音\", \"pencil\": 3, \"suu\": 2, \"pleasant\": 2, \"flaw\": \"短く荒々しい音で、ゆっくり引く滑らかさがない。\"},\n  {\"file\": \"q14\", \"sounds_like\": \"粗い紙や布をすっとこする音\", \"pencil\": 5, \"suu\": 5, \"pleasant\": 5, \"flaw\": \"紙の凹凸が強調されすぎて、芯の細さが感じられない。\"},\n  {\"file\": \"q17\", \"sounds_like\": \"短い息やスプレーの噴射音\", \"pencil\": 2, \"suu\": 4, \"pleasant\": 4, \"flaw\": \"芯の接触感や紙の質感がなく、単なるノイズに聞こえる。\"},\n  {\"file\": \"q20\", \"sounds_like\": \"細い空気や蒸気が漏れる音\", \"pencil\": 3, \"suu\": 6, \"pleasant\": 5, \"flaw\": \"紙との摩擦や芯の硬さが乏しく、電子ノイズ感が強い。\"}\n]",
+   "usage": {
+    "total_tokens": 4750,
+    "total_input_tokens": 1163,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 339
+     },
+     {
+      "modality": "audio",
+      "tokens": 824
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 479,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 479
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3108,
+    "initial_input_tokens": 1163
+   }
+  },
+  "g0": {
+   "files": [
+    "promos/studio/styles/voice/pencil-pick-2/in/q00.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q03.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q06.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q09.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q12.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q15.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q18.mp3",
+    "promos/studio/styles/voice/pencil-pick-2/in/q21.mp3"
+   ],
+   "text": "[\n  {\"file\": \"q00\", \"sounds_like\": \"粗い紙やすりで擦る音\", \"pencil\": 3, \"suu\": 3, \"pleasant\": 2, \"flaw\": \"音が粗く硬すぎ、静かな鉛筆というよりヤスリ削り。\"},\n  {\"file\": \"q03\", \"sounds_like\": \"やや粗く紙を素早く擦る音\", \"pencil\": 5, \"suu\": 5, \"pleasant\": 5, \"flaw\": \"やや速く荒いノイズ感があり、ゆったり感に欠ける。\"},\n  {\"file\": \"q06\", \"sounds_like\": \"紙や布を激しく揉み擦る音\", \"pencil\": 2, \"suu\": 1, \"pleasant\": 2, \"flaw\": \"ガサガサと波打ち、一本の滑らかな線に聞こえない。\"},\n  {\"file\": \"q09\", \"sounds_like\": \"紙を素早く払う硬めの摩擦音\", \"pencil\": 5, \"suu\": 6, \"pleasant\": 5, \"flaw\": \"出だしが鋭く速めで、息っぽい高域がやや目立つ。\"},\n  {\"file\": \"q12\", \"sounds_like\": \"空気や筆で短く払う音\", \"pencil\": 4, \"suu\": 6, \"pleasant\": 6, \"flaw\": \"短すぎて「スーッ」にならず、霧吹きのような質感。\"},\n  {\"file\": \"q15\", \"sounds_like\": \"柔らかな刷毛や息に近い摩擦音\", \"pencil\": 6, \"suu\": 8, \"pleasant\": 7, \"flaw\": \"鉛筆の芯の質感が薄く、ノイズっぽさが少し残る。\"},\n  {\"file\": \"q18\", \"sounds_like\": \"細かな引っかきや砂利擦れ音\", \"pencil\": 3, \"suu\": 2, \"pleasant\": 1, \"flaw\": \"ジリジリと細かな振動ノイズが強く、耳障りで不快。\"},\n  {\"file\": \"q21\", \"sounds_like\": \"紙を強く引っかく・裂く音\", \"pencil\": 2, \"suu\": 2, \"pleasant\": 2, \"flaw\": \"荒々しく刺々しい音質で、静かな場面に全く合わない。\"}\n]",
+   "usage": {
+    "total_tokens": 5188,
+    "total_input_tokens": 1279,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 354
+     },
+     {
+      "modality": "audio",
+      "tokens": 925
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 546,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 546
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3363,
+    "initial_input_tokens": 1279
+   }
+  }
+ }
+}
