@@ -109,6 +109,12 @@ def render(slug):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "60", "-i", str(d / "frames" / "f%05d.jpg"), "-i", str(d / "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "18M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "scale=out_color_matrix=bt709:in_range=pc:out_range=tv", "-af", "alimiter=limit=0.8:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(H / "out" / f"w-{slug}.mp4")], check=True); shutil.rmtree(d / "frames"); print(H / "out" / f"w-{slug}.mp4")
 
 
+def preview(slug):
+    """声なしの確かめ用（30 コマ/秒、540p）→ out/w-<slug>-preview.mp4"""
+    import shutil; events(slug); d = B / ("w-" + slug); node(slug, "frames", "4", FPS="30"); (H / "out").mkdir(exist_ok=True); o = H / "out" / f"w-{slug}-preview.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", str(d / "frames" / "f%05d.jpg"), "-i", str(d / "mix.wav"), "-c:v", "libx264", "-crf", "24", "-pix_fmt", "yuv420p", "-vf", "scale=540:960:flags=lanczos", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(o)], check=True); shutil.rmtree(d / "frames"); print(o)
+
+
 def qa(slug):
     f = H / "out" / f"w-{slug}.mp4"; j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(f)], capture_output=True, text=True, check=True).stdout); v = j["streams"][0]; e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; I, P = float(re.findall(r"I:\s+(-?[\d.]+)", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1]); sec = float(j["format"]["duration"])
     node(slug, "texts"); X = json.loads((B / f"w-{slug}" / "texts.json").read_text()); bad = {}
@@ -122,4 +128,4 @@ if __name__ == "__main__":
     c, a = sys.argv[1], sys.argv[2:]
     if c == "req": req(a[0], a[1:])
     elif c == "all": prep(a[0]); mix(a[0]); render(a[0]); qa(a[0])
-    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "qa": qa, "events": events}[c](*a)
+    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "preview": preview, "qa": qa, "events": events}[c](*a)

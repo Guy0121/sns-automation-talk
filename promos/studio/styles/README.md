@@ -75,6 +75,31 @@ python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && pytho
 
 声は `voice/takes/<film>-<A|B|C>.flac` に置くと `prep` が使う。無い間は文字数から見積もった仮の時刻で動く。
 
+## 本編の作り方（2026-12-26〜。毎日の動画はこれで作る）
+
+使う型は [ADOPTED.md](ADOPTED.md) の 8 つ。1 本＝`works/<slug>/` の 4 ファイル。見本は `works/average`（P01-A）と `works/gorilla`（P03-C）。
+
+| ファイル | 中身 |
+|---|---|
+| `PLAN.md` | 視聴者の本音、答え（1 文）、理由、出典と限界、構成。**台本の前に書く** |
+| `work.py` | `STYLE`・`FILM`・`VAR`（型）、`TITLE`、`LINES`（id, 文, 一文ごとの演技, 新しい場面か）、`events(T)`＝絵と音が共有する出来事の時刻（`T.kw('b','九割')`＝その語を言う瞬間、`T.q()`＝半拍に寄せる） |
+| `film.js` | 絵。`S.t.a`（行の始まり）、`S.ev.<出来事>`、`S.cut[i]`（場面の頭）、`S.kw()` だけで動かす。**秒を直に書かない** |
+| `score.py` | `main(m)`。型の音の部品を使う：`audio/kits/p01a.py`（小唄の楽団 `Radio`）、`p03c.py`（事件報道 `Night`） |
+
+型の絵の部品：`core/kit-p01.js`（同調盤・計器・受信機・マイク・原稿・めくり）、`core/kit-p03.js`（監視画面・廊下・夜道・ゴリラ・字幕）。ほかの型は、最初の 1 本を作るときに `films/<型>-queue.js` と `audio/scores/<型>-queue.py` から同じように切り出す。
+
+```bash
+cd promos/studio/styles
+python3 work.py req <request_id> <slug> [<slug>] > voice/req-….json   # 声の依頼。push すると GitHub が作る（1 回の push に 1 つ。2 本分を 1 つの依頼にまとめてよい）
+python3 work.py est <slug>        # 声を待つ間の仮の時刻
+python3 work.py sheet <slug> 0,1.5,3,…   # 静止画を並べて全場面を見る
+python3 work.py mix <slug>; python3 audio/profile.py build/w-<slug>/mix.wav build/w-<slug>/spec.json   # 音と、曲の穴の確認
+python3 work.py prep <slug>       # 声が届いたら：切り分け、拍合わせ、読み間違いの検査（絵と音の時刻が入れ替わる）
+python3 work.py mix <slug> && python3 work.py render <slug> && python3 work.py qa <slug>
+```
+
+良くするための決まり：冒頭の 0 コマ目に見出しと主役をそろえる。1 場面 1 つの見せ場。数字は「量」で見せる（人が動く、針が振り切れる）。最後の絵を最初の絵へつなぐ。見た人が試したくなる仕掛けを 1 つ入れる（`gorilla` は答えの場面の隅を本当にゴリラが歩く）。
+
 ## 作品の一覧（題材は P04 以外すべて「行列」。比べやすくするため）
 
 | film | 冒頭の一言 | 動きで分かること |
