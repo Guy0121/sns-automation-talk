@@ -692,6 +692,55 @@
   "license": "CC0 1.0",
   "cut": null
  },
+ "p01_bb1": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "0.07:0.32"
+ },
+ "p01_bb2": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "0.31:0.64"
+ },
+ "p01_bb3": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "1.18:1.62"
+ },
+ "p01_bb4": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "2.01:2.24"
+ },
+ "p01_bb5": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "3.20:3.43"
+ },
+ "p01_bb6": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "4.05:4.42"
+ },
+ "p01_bbwrite": {
+  "freesound_id": "231453",
+  "title": "Writing on black board",
+  "uploader": "ta8keiteasy",
+  "license": "CC0 1.0",
+  "cut": "4.05:6.15"
+ },
  "p01_bell": {
   "freesound_id": "345955",
   "title": "Typewriter bell & carriage reset",
@@ -1007,12 +1056,75 @@
   "license": "CC0 1.0",
   "cut": "0:0.7"
  },
+ "p02_card1": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "2.09:2.55"
+ },
+ "p02_card2": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "7.51:7.95"
+ },
+ "p02_card3": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "9.42:9.85"
+ },
+ "p02_card4": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "11.18:11.6"
+ },
+ "p02_card5": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "12.82:13.25"
+ },
+ "p02_card6": {
+  "freesound_id": "319154",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "uploader": "cmorris035",
+  "license": "CC0 1.0",
+  "cut": "22.47:22.9"
+ },
  "p02_crumple": {
   "freesound_id": "398897",
   "title": "paper - crumple 02.wav",
   "uploader": "Anthousai",
   "license": "CC0 1.0",
   "cut": "0.05:1.2"
+ },
+ "p02_gun1": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "0.06:0.55"
+ },
+ "p02_gun2": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "4.08:4.6"
+ },
+ "p02_gun3": {
+  "freesound_id": "328768",
+  "title": "staple gun shooting.wav",
+  "uploader": "aerror",
+  "license": "CC0 1.0",
+  "cut": "1.62:2.1"
  },
  "p02_lid1": {
   "freesound_id": "33925",
@@ -1454,6 +1566,20 @@
   "uploader": "Adam_N",
   "license": "CC0 1.0",
   "cut": "0.85:2.0"
+ },
+ "p03_fluor": {
+  "freesound_id": "341609",
+  "title": "Electricity 1",
+  "uploader": "PureAudioNinja",
+  "license": "CC0 1.0",
+  "cut": "0.5:7.5"
+ },
+ "p03_fluor2": {
+  "freesound_id": "341612",
+  "title": "Electricity 4",
+  "uploader": "PureAudioNinja",
+  "license": "CC0 1.0",
+  "cut": "0.5:3.3"
  },
  "p03_fridge": {
   "freesound_id": "434344",
@@ -2078,6 +2204,13 @@
   "license": "CC0 1.0",
   "cut": "3.54:4.05"
  },
+ "r02_chaching": {
+  "freesound_id": "351304",
+  "title": "Cha Ching.wav",
+  "uploader": "guest",
+  "license": "CC0 1.0",
+  "cut": "0.49:1.95"
+ },
  "r02_clapcrowd": {
   "freesound_id": "138113",
   "title": "Small Crowd Applause 1",
@@ -2210,6 +2343,34 @@
   "uploader": "HoBoTrails",
   "license": "CC0 1.0",
   "cut": "1.0:6.6"
+ },
+ "r02_service": {
+  "freesound_id": "149270",
+  "title": "ding 1.wav",
+  "uploader": "organicmanpl",
+  "license": "CC0 1.0",
+  "cut": "0.12:2.2"
+ },
+ "r02_snapon1": {
+  "freesound_id": "125343",
+  "title": "wood stove latch.wav",
+  "uploader": "adeluc4",
+  "license": "CC0 1.0",
+  "cut": "2.33:2.62"
+ },
+ "r02_snapon2": {
+  "freesound_id": "125343",
+  "title": "wood stove latch.wav",
+  "uploader": "adeluc4",
+  "license": "CC0 1.0",
+  "cut": "7.66:7.93"
+ },
+ "r02_snapon3": {
+  "freesound_id": "125343",
+  "title": "wood stove latch.wav",
+  "uploader": "adeluc4",
+  "license": "CC0 1.0",
+  "cut": "4.49:4.76"
  },
  "r02_tick": {
   "freesound_id": "418896",
@@ -2617,6 +2778,55 @@
   "license": "CC0 1.0",
   "cut": "0:1.0"
  },
+ "r05_pzA3": {
+  "freesound_id": "372749",
+  "title": "Cello Section - tight pizzicato - A3 (pizzT_A2_v2_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.9"
+ },
+ "r05_pzC4": {
+  "freesound_id": "372714",
+  "title": "Cello Section - tight pizzicato - C4 (pizzT_C3_v1_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.9"
+ },
+ "r05_pzD3": {
+  "freesound_id": "372728",
+  "title": "Cello Section - tight pizzicato - D3 (pizzT_D2_v2_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.9"
+ },
+ "r05_pzD5": {
+  "freesound_id": "372755",
+  "title": "Cello Section - tight pizzicato - D5 (pizzT_D4_v2_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.4"
+ },
+ "r05_pzE4": {
+  "freesound_id": "372757",
+  "title": "Cello Section - tight pizzicato - E4 (pizzT_E3_v2_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
+ "r05_pzG2": {
+  "freesound_id": "372760",
+  "title": "Cello Section - tight pizzicato - F#2 (pizzT_G1_v2_RR2.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.9"
+ },
+ "r05_pzG4": {
+  "freesound_id": "372735",
+  "title": "Cello Section - tight pizzicato - F#4 (pizzT_G3_v2_RR1.wav)",
+  "uploader": "Samulis",
+  "license": "CC0 1.0",
+  "cut": "0:1.6"
+ },
  "r05_wood1": {
   "freesound_id": "406273",
   "title": "hit - wooden 01.wav",
@@ -2904,6 +3114,27 @@
   "license": "CC0 1.0",
   "cut": null
  },
+ "r08_bowl1": {
+  "freesound_id": "38542",
+  "title": "cereal bowl.wav",
+  "uploader": "cognito perceptu",
+  "license": "CC0 1.0",
+  "cut": "0.215:0.97"
+ },
+ "r08_bowl2": {
+  "freesound_id": "214186",
+  "title": "ceramicCups2.wav",
+  "uploader": "kikuchiyo",
+  "license": "CC0 1.0",
+  "cut": "0.225:0.52"
+ },
+ "r08_bowl3": {
+  "freesound_id": "406717",
+  "title": "Tea Cups Clinking_medium.wav",
+  "uploader": "tlcolbe",
+  "license": "CC0 1.0",
+  "cut": "0.42:0.95"
+ },
  "r08_bub1": {
   "freesound_id": "168861",
   "title": "Bubble bursting, popping",
@@ -3001,6 +3232,13 @@
   "uploader": "AnthonyRox",
   "license": "CC0 1.0",
   "cut": "5.25:5.55"
+ },
+ "r08_rock": {
+  "freesound_id": "132929",
+  "title": "Explosion and Rubble/Debris",
+  "uploader": "CkSned",
+  "license": "CC0 1.0",
+  "cut": "2.9:4.35"
  },
  "r08_ruler": {
   "freesound_id": "82801",

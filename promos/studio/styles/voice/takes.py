@@ -9,11 +9,12 @@ from narr.films import FILMS
 from narr.cast import CAST
 from narr.act import ACT
 ALL = [f"{f}-{v}" for f in CAST for v in "ABC"]
+PACE = lambda rate: "fast-paced, no long pauses" if rate >= 7 else "steady moving pace, short pauses" if rate >= 6 else "calm but not slow"   # 指示が無いと 1 秒 5 文字ほどまで遅くなり、映像が間延びする（2026-12-25 の P01）
 def req(rid, ids):
     out = []
     for i in ids or ALL:
         f, v = i[:-2], i[-1]; c = CAST[f][v]; act = ACT[f][v]; L = FILMS[f]["lines"]; say = c.get("say", {})
-        out.append(dict(id=i, voice=c["voice"], style=c["style"], est=math.ceil(sum(len(re.sub(r"<[^>]*>", "", say.get(k, t))) for k, t, _ in L) / c["rate"] + .5 * len(L)), lines=[dict(text=say.get(k, t), **({"style": act[k]} if k in act else {})) for k, t, _ in L]))
+        out.append(dict(id=i, voice=c["voice"], style=f"{c['style']}; {PACE(c['rate'])}", est=math.ceil(sum(len(re.sub(r"<[^>]*>", "", say.get(k, t))) for k, t, _ in L) / c["rate"] + .5 * len(L)), lines=[dict(text=say.get(k, t), **({"style": act[k]} if k in act else {})) for k, t, _ in L]))
     return dict(mode="speak", request_id=rid, format="flac", clips=out)
 def norm(s):
     s = unicodedata.normalize("NFKC", re.sub(r"<[^>]*>", "", s)); return re.sub(r"[\W_ー]", "", s)

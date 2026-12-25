@@ -51,8 +51,10 @@ def squeeze(x, most=.26):
 
 def conform(film, var, path, conf):
     x, sr = sf.read(path, always_2d=True); x = signal.resample_poly(x.mean(1), SR, sr) if sr != SR else x.mean(1); L = FILMS[film]["lines"]; seg, gaps = split(x, [l[1] for l in L]); parts = []
-    for (a, b), l in zip(seg, L):
-        p = squeeze(x[int(a * SR):int(b * SR)], conf.get("maxpause", .26)); tempo = conf.get("line_tempo", {}).get(l[0], conf.get("tempo", 1))
+    P = [squeeze(x[int(a * SR):int(b * SR)], conf.get("maxpause", .2)) for a, b in seg]; want = sum(len([c for c in l[1] if c not in "、。？！…・ "]) for l in L) / conf["rate"]
+    auto = min(1.25, max(1, sum(map(len, P)) / SR / (want * 1.08)))              # 配役の rate より遅い読みは、音の高さを変えずに 1.25 倍まで速める
+    for p, l in zip(P, L):
+        tempo = conf.get("line_tempo", {}).get(l[0], conf.get("tempo", auto))
         if abs(tempo - 1) > .01:
             import pedalboard as pb
             p = pb.time_stretch(p.astype(np.float32)[None], SR, stretch_factor=tempo, high_quality=True)[0].astype(float)

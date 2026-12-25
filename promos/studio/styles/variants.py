@@ -2,6 +2,7 @@
 """型 × 3 パターン（声・演技・曲・効果音）の組み立て。
   variants.py prep  <film> [A B C]     声（voice/takes/<film>-A.flac）があれば切り分けて合わせ、無ければ見積もりの長さで仮の時刻 → build/<film>-A/spec.json
   variants.py mix   <film> [A B C]     audio/scores/<film>.py の A(m)・B(m)・C(m) を鳴らして仕上げ → build/<film>-A/mix.wav と検査の数字
+  variants.py base  <film|all>          絵の原板を先に描く（声を待たずにできる。これがあると video は並べ替えだけで済む）
   variants.py video <film> [A B C]     映像を spec の時刻で書き出し、mix.wav を付ける → out/<film>-A.mp4
   variants.py reel                     out/ にある全パターンに「型の番号・パターン・声の名前」の札を付けて 1 本に → out/reel3.mp4（100 MB 未満）と章の一覧 out/reel3.txt
   variants.py ev    <film> A           出来事と語りの一覧（作曲用）"""
@@ -47,9 +48,21 @@ def mix(film, v, stems=False):
 
 def video(film, v, workers="4"):
     b = HERE / "build" / f"{film}-{v}"; import os
-    subprocess.run(["node", "render.cjs", film, "frames", workers], cwd=HERE, check=True, env=dict(os.environ, VAR=v)); (HERE / "out").mkdir(exist_ok=True)
+    (HERE / "out").mkdir(exist_ok=True); o = HERE / "build" / film / "base"
+    if (o / "ok").exists():                                # 原板（base）があれば、時刻の表どおりにコマを並べるだけ（1 本 20 秒ほど）
+        S = spec(film, v); W = S["warp"]; F = b / "frames"; shutil.rmtree(F, ignore_errors=True); F.mkdir(); last = len(list(o.glob("f*.jpg"))) - 1
+        for i in range(round(S["D"] * 60)): os.symlink(o / f"f{min(last, max(0, round(W[min(i, len(W) - 1)][1] * 120))):05d}.jpg", F / f"f{i:05d}.jpg")
+    else: subprocess.run(["node", "render.cjs", film, "frames", workers], cwd=HERE, check=True, env=dict(os.environ, VAR=v))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "60", "-i", str(b / "frames" / "f%05d.jpg"), "-i", str(b / "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "18M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "scale=out_color_matrix=bt709:in_range=pc:out_range=tv", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(HERE / "out" / f"{film}-{v}.mp4")], check=True)
     shutil.rmtree(b / "frames")
+
+
+def base(film, workers="4"):
+    """film の時間を 120 コマ/秒で 1 回だけ描いておく。A/B/C は絵が同じで時刻の進み方だけ違うので、使い回せる。films/ を直したら消して作り直す"""
+    import os
+    b = HERE / "build" / film
+    if (b / "base" / "ok").exists(): return
+    subprocess.run(["node", "render.cjs", film, "frames", workers], cwd=HERE, check=True, env=dict(os.environ, FPS="120")); shutil.rmtree(b / "base", ignore_errors=True); (b / "frames").rename(b / "base"); (b / "base" / "ok").write_text("")
 
 
 def reel(limit_mb=95):
@@ -69,6 +82,7 @@ def reel(limit_mb=95):
 
 if __name__ == "__main__":
     if sys.argv[1] == "reel": reel(); sys.exit()
+    if sys.argv[1] == "base": [base(f) for f in ([sys.argv[2]] if sys.argv[2] != "all" else FILMS)]; sys.exit()
     c, film, vs = sys.argv[1], sys.argv[2], sys.argv[3:] or list("ABC")
     for f in ([film] if film != "all" else list(FILMS)):
         for v in vs:

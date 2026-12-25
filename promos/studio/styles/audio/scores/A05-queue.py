@@ -3,6 +3,7 @@ A 近所のお姉さん＝ウクレレ、口笛、手拍子、鉄琴。マーカ
 B 手元のささやき＝ペン・紙・消しゴムが主役。チェレスタは節の頭だけ
 C 好奇心のかたまり＝本物のおもちゃの鉄琴、リコーダー、手拍子、小太鼓、紙箱。マーカーの「キュッ」と風船"""
 from engine import *
+import os
 import audio as SY                                       # 合成の部品（低音・キック）。engine の A は、この下の A(m) と名前がぶつかる
 
 
@@ -49,6 +50,7 @@ def climb(CH, T, p0, busy=()):
     o, last = [], None
     for t in T:
         pc = {midi(u) % 12 for u in [u for q, u in CH if q <= t + .03][-1]}; on = [p for a, p, d, v in busy if a - .02 <= t + .05 < a + d]
+        if last is not None and last >= p0 + 20: last -= 15                    # 上がり過ぎて金切り声にならないよう、2 オクターブ手前で一段下から上り直す
         c = [tone(CH, t, p0)] if last is None else [q for q in range(last + 1, last + 14) if q % 12 in pc]; last = next((q for q in c if all(abs(q - p) not in (1, 13) for p in on)), c[0]); o.append(last)
     return o
 
@@ -82,14 +84,43 @@ def fo(m, bus, name, t, g=0, p=0, rate=1.0, at_peak=False, **k):
 
 
 def run(m, bus, name, a, z, g=0, p=0, rate=1.0, **k):
-    """続く動き（始, 終）に長さを合わせる。録音の頭の静かな所は飛ばし、動き出しと同時に鳴らす。縮め過ぎると濁るので、元が長い時は頭から切って使う"""
-    c = k.pop("cut", None); x = np.abs(load_foley(name)).max(1); i0, i1 = (0, len(x)) if c is None else (int(c[0] * SR), min(len(x), int(c[1] * SR))); x = x[i0:i1]; e = np.convolve(x, np.ones(480) / 480, "same"); on = i0 / SR + max(0, int(np.argmax(e > e.max() * .3)) / SR - .006); d = max(.12, z - a); on = on if (i1 / SR - on) / rate > .35 * min(d, (i1 - i0) / SR) else i0 / SR; L = (i1 / SR - on) / rate; L = min(L, d * 1.5)
+    """続く動き（始, 終）に長さを合わせる。録音の頭と尻の静かな所は飛ばし、動き出しと同時に鳴らし、動き終わりまで鳴らす。縮め過ぎると濁るので、元が長い時は頭から切って使う"""
+    c = k.pop("cut", None); x = np.abs(load_foley(name)).max(1); i0, i1 = (0, len(x)) if c is None else (int(c[0] * SR), min(len(x), int(c[1] * SR))); x = x[i0:i1]; e = np.convolve(x, np.ones(480) / 480, "same"); i1 = i0 + int(np.where(e > e.max() * .14)[0][-1]) + 1; on = i0 / SR + max(0, int(np.argmax(e > e.max() * .3)) / SR - .006); d = max(.12, z - a); on = on if (i1 / SR - on) / rate > .35 * min(d, (i1 - i0) / SR) else i0 / SR; L = (i1 / SR - on) / rate; L = min(L, d * 1.5)
     fo(m, bus, name, a, g, p, rate, cut=(round(on, 3), round(on + L * rate, 3)), dur=min(d, 1.7 * L), fade=k.pop("fade", (.008, .06)), **k)
+
+
+def last_hit(m, t):
+    """最後の一打の時刻。t（最後の拍）がまだ語りの中なら、語り終わりの直後の十六分まで遅らせる（最後の言葉に当てない）"""
+    z = max(p["t1"] for p in m.spec["phrases"]) + .03; q = m.beat / 4
+    while t < z and t + q < m.D - .28: t += q
+    return t
+
+
+def guard(m, top=-27):
+    """声がある時だけ：語りの最中に、声の帯域（400〜5k）で飛び出す打音・旋律だけを、その瞬間だけ押さえる。低音ときらめきは残す。
+    engine の自動の下げは語り 1 本の平均で決まるので、見せ場の一打が最後の言葉に重なると負ける。top は声の平均（約 -21.5）より 5.5 dB 下"""
+    if m.spec.get("provisional") and not os.environ.get("GHOST"): return
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    h, w, E = 480, int(.06 * SR), {}; bp = signal.butter(2, [300, 5000], "bandpass", fs=SR, output="sos"); b1 = signal.butter(1, [400, 5000], "bandpass", fs=SR, output="sos")
+    def level(b):
+        y = fx(b["x"], b["fx"]); return y, (b["level"] - lufs(y[: m.N]) if b["level"] is not None else 0)
+    for n, b in m.B.items():
+        if np.abs(b["x"]).max() < 1e-6: continue
+        y, g = level(b); E[n] = (uniform_filter1d(signal.sosfilt(bp, y.mean(1)) ** 2, w)[::h] * 10 ** ((g + b["gain"] + b["duck"]) / 10) + 1e-12, g)
+    tot = sum(v for v, _ in E.values()); t = np.arange(len(tot)) * h / SR; on = np.zeros(len(tot)); last = np.zeros(len(tot))
+    for p in m.spec["phrases"]: on[(t > p["t0"] - .01) & (t < p["t1"] + .02)] = 1; last[(t > p["t1"] - .7) & (t < p["t1"] + .02)] = 4.5          # 語りの最後の 0.7 秒（落ちの言葉）は、さらに 4.5 dB 下まで
+    over = uniform_filter1d(maximum_filter1d(np.clip(10 * np.log10(tot) - top + last, 0, 16) * on, 5), 5)
+    for n, (v, g) in E.items():
+        dip = over * np.clip((10 * np.log10(v / tot) + 19) / 7, 0, 1)
+        if dip.max() < .5: continue
+        b = m.B[n]; G = 10 ** (-np.interp(np.arange(m.L), np.arange(len(dip)) * h, dip) / 20); b["x"] = b["x"] + signal.sosfiltfilt(b1, b["x"], axis=0) * (G - 1)[:, None]
+        if b["level"] is not None: b["gain"] += g - level(b)[1]           # 山を押さえた分だけ全体が持ち上がるのを防ぐ
 
 
 def close(m):
     """最後の和音の余韻を、終わりの手前でなめらかに閉じる（曲は最後の拍で終わっている）"""
     for n in m.B: m.ride(n, [(0, 0), (m.D - .32, 0), (m.D - .02, -15)])
+    guard(m)
 
 
 def plan(m):
@@ -125,8 +156,8 @@ def claps(m, bus, T, g=0):
 
 def A(m):
     """ハ長調。ウクレレを弾きながら描いている人。人が並ぶほど手拍子と低音が増え、消しゴムで曲も止まる"""
-    b, sw = m.b, lambda p: m.b(swing(p, .6, .25)); K0, K1, N = plan(m); er, ez = m.ev("erase"); end = b(N - 1); W = [(er, ez)]
-    U = {"C": (36, [67, 64, 67, 72]), "Am": (33, [69, 64, 67, 72]), "F": (41, [69, 65, 67, 72]), "G": (43, [67, 62, 67, 71]), "Dm": (38, [69, 62, 65, 72]), "E7": (40, [68, 62, 64, 71]), "Fm": (41, [68, 65, 67, 72]), "G7": (43, [67, 62, 65, 71]), "Am9": (33, [67, 64, 71, 76])}
+    b, sw = m.b, lambda p: m.b(swing(p, .6, .25)); K0, K1, N = plan(m); er, ez = m.ev("erase"); end = last_hit(m, b(N - 1)); W = [(er, ez)]
+    U = {"C": (36, [67, 64, 67, 72]), "Am": (33, [69, 64, 67, 72]), "F": (41, [69, 65, 67, 72]), "G": (43, [67, 62, 67, 71]), "Dm": (38, [69, 62, 65, 72]), "E7": (40, [68, 62, 64, 71]), "Fm": (41, [68, 65, 60, 72]), "G7": (43, [67, 62, 65, 71]), "Am9": (33, [67, 64, 71, 76])}
     HAR = [["C"], ["C", "Am", "F", "G"], ["F", "G", "E7", "Am"], [], ["Dm", "E7", "Am"], ["Fm", "Am9"]]
     MEL = [[[(0, "E6", .5), (.75, "G6", .25), (1, "A6", .75)]],
            [[(0, "G6", .75), (1, "E6", .25), (1.5, "D6", .25), (2, "C6", .75), (3, "D6", .5), (3.5, "E6", .5)], [(0, "A5", .75), (1, "C6", .5), (1.75, "E6", .25), (2, "D6", 1.2), (3.5, "C6", .5)], [(0, "A5", .5), (.75, "C6", .25), (1, "F6", 1), (2.5, "E6", .5), (3, "D6", .9)], [(0, "B5", .5), (.75, "D6", .25), (1, "G6", 1.5)]],
@@ -158,41 +189,54 @@ def A(m):
     m.bus("hand", "music", level=-25.5, fx=["lowcut300", pb.LowpassFilter(9500)], send={"room": -8}, duck=-3); claps(m, "hand", [t for t in cp if gate_d([(t, 0)], W)]); m.kit("hand", gate_d([(t, KIT["shaker"], v) for t, v in sh], W), 0, gain=-4); m.kit("hand", gate_d([(sw(k + q), KIT["kick"], v) for k in range(K0[1], K1[2]) for q, v in ((0, 78 if (k - K0[1]) % 2 == 0 else 0),) if v], W), 40, gain=2)
     # ---- 手元
     m.bus("pen", "sfx", level=-22.5, fx=[pb.HighpassFilter(170), pb.HighShelfFilter(6500, -4.5), pb.PeakFilter(3200, -1.5, .8), pb.Compressor(-22, 2.5, 4, 90)], send={"booth": -12, "room": -16}, duck=-2); m.bus("desk", "sfx", level=-24, fx=[pb.LowpassFilter(7000)], send={"room": -11})
-    m.bus("rub", "sfx", level=-32.5, fx=[pb.HighpassFilter(170), pb.LowShelfFilter(700, 4), pb.LowpassFilter(6000)], send={"booth": -12, "room": -16}, duck=-2)
+    m.bus("rub", "sfx", level=-30, fx=[pb.HighpassFilter(170), pb.LowShelfFilter(700, 4), pb.LowpassFilter(6000)], send={"booth": -12, "room": -16}, duck=-2)
     draw(m, "pen", ["a05_flip2", "a05_pen3", "a05_flip4", "a05_flip1", "a05_pen3", "a05_flip3", "a05_flip2", "a05_draw3", "a05_flip1"])
-    fo(m, "desk", "r02_latch", .02, -4, -.3, .9, at_peak=True); run(m, "rub", "a05_erase1", er, ez, 0, .15, .92, fade=(.02, .15)); fo(m, "desk", "a05_tap", er, 0, .5, 1.1, at_peak=True); fo(m, "pen", "blow", ez - .05, -9, .2, 1.1, cut=(2.7, 3.35), fade=(.05, .2))
+    fo(m, "desk", "r02_latch", .02, -4, -.3, .85, at_peak=True); run(m, "rub", "a05_erase1", er, ez, 0, .15, .92, fade=(.02, .15)); fo(m, "desk", "a05_tap", er, 0, .5, 1.1, at_peak=True); fo(m, "pen", "blow", ez - .05, -9, .2, 1.1, cut=(2.7, 3.35), fade=(.05, .2))
     m.bus("air", "sfx", level=-31, fx=["lowcut300", pb.LowpassFilter(4500)], send={"hall": -9}, duck=-3); a, z = m.ev("wind"); fo(m, "air", "wind_soft", a, 0, .3, 1.1, cut=(5.0, 5.0 + (m.D - a) * 1.1), fade=(.3, .3)); m.hits.append((round(a, 3), "wind"))
     fo(m, "desk", "a05_pentap", end, 0, .4, 1, at_peak=True); fo(m, "desk", "a05_tap", end + .11, -9, .45, 1.5, at_peak=True); close(m); m.master = dict(voice_space=("room", -22), target=-14.5)
 
 
 def B(m):
     """手元のささやき：紙の上の細かい音が主役。左右にゆっくり動く。チェレスタは出来事の頭に一音だけ、下にごく薄い和音"""
-    b = m.b; K0, K1, N = plan(m); er, ez = m.ev("erase"); end = b(N - 1); W = [(er + .05, ez)]
-    ce = [(.04, 76, 1.2, 58), (.04 + m.beat, 84, 2, 46)] + [(z, [72, 76, 77, 81, 84][i % 5], 2, 48 + 4 * i) for i, (a, z) in enumerate(m.evs("person"))]; a, z = m.ev("lasso"); ce += [(a, 69, 2, 54), (z, 76, 2, 58), (m.ev("arrow")[1], 79, 2, 58), (m.ev("bubble")[1], 81, 2, 60)]; z = m.ev("write")[1]; ce += [(z, 84, 3, 66), (z + .09, 88, 3, 60)]
-    P = m.evs("pen")[3:]; ce += [(P[0][0], 74, 2, 52), (P[1][0], 77, 2, 54), (P[2][0], 81, 2, 50), (P[2][1], 80, 2.4, 56), (end, 77, 1.4, 54), (end + .04, 72, 1.4, 46), (end + .08, 65, 1.4, 48)]
-    HAR = [[53, 60, 64], [50, 57, 65], [58, 62, 69], [48, 60, 67], [55, 58, 65], [49, 56, 65]]; pd, fe = [], []; CH = [(b(k), HAR[i]) for i, k in enumerate(K0)]; ce = stop([(t, tone(CH, t, p) if t < end - .02 else p, d, v) for t, p, d, v in ce], end)
+    b = m.b; K0, K1, N = plan(m); er, ez = m.ev("erase"); end = last_hit(m, b(N - 1)); W = [(er + .05, ez)]
+    C = {"F": (41, [57, 60, 64, 67]), "Dm": (38, [53, 57, 60, 64]), "Bb": (46, [53, 57, 60, 62]), "Gm": (43, [53, 58, 62, 69]), "Cs": (36, [53, 58, 60, 67]), "Db": (37, [53, 56, 60, 63]), "Bbm": (46, [53, 56, 61, 65])}
+    HAR = [["F"], ["Dm", "Bb"], ["Gm", "Cs", "F"], ["Cs"], ["Dm", "Gm", "Bbm"], ["Db"]]
+    # 弱音ピアノの節：「ターーン・タ・ターン」と下りてくる 1 つの形を、和音ごとに移す。線を描く間は長い音で待つ
+    MEL = {"F": [(0, "C5", .9), (1, "A4", .5), (1.5, "G4", 1.4), (3, "A4", .9)], "Dm": [(0, "F5", 1.4), (1.5, "E5", .5), (2, "C5", 1.8)], "Bb": [(0, "D5", 1.4), (1.5, "C5", .5), (2, "A4", 1.8)], "Gm": [(0, "Bb4", .9), (1, "D5", .5), (1.5, "F5", 1.4), (3, "D5", .9)], "Cs": [(0, "G5", 1.4), (1.5, "F5", .5), (2, "D5", 1.8)], "Db": [(0, "Ab4", .9), (1, "F4", 1)], "Bbm": [(0, "Db5", 1.4), (1.5, "C5", .5), (2, "Ab4", 1.8)]}
+    pd, fe, me, CH = [], [], [], []
     for s, (k0, k1) in enumerate(zip(K0, K1)):
-        if not HAR[s]: continue
-        pd += [(b(k0), u, (k1 - k0) * m.beat + .1, 52) for u in HAR[s]]
-        for i, (k, n) in enumerate(cells(k0, k1)): fe += [(b(k + q), u + (12 if j == 3 else 0) - (12 if j == 0 else 0), min(2, n - q) * m.beat, 50 - 3 * j) for j, q in enumerate((0, .5, 1, 1.5, 2.5)) for u in [HAR[s][(0, 1, 2, 1, 2)[j]]] if q < n]
-    fe = stop(gate([x for x in fe if x[0] < end - .02], W), end) + [(end, u, 1.4, 48) for u in (41, 53, 60, 69)]
-    m.bus("cel", "music", level=-21.5, fx=[pb.LowpassFilter(5500), pb.LowShelfFilter(400, 2)], send={"hall": -5, "room": -14}, pan=.18, duck=-4); m.play("cel", PRG["celesta"], ce, human=.008)
-    m.bus("felt", "music", level=-21.5, fx=[pb.LowpassFilter(3400), pb.LowShelfFilter(200, 2), pb.Compressor(-26, 2, 10, 200)], send={"hall": -7, "room": -12}, pan=-.15, width=.8, duck=-4); m.play("felt", PRG["grand"], fe, bank=8, cc=[(0, 64, 100), (er, 64, 0), (ez, 64, 100)], human=.014)
-    m.bus("pad", "music", level=-27, fx=[pb.LowpassFilter(2400)], send={"hall": -5}, width=1.3, duck=-4); m.play("pad", PRG["slowstr"], stop([x for x in pd if x[0] < end - .02], end) + [(end, u, m.D - end, 46) for u in (53, 60, 65)], bank=0, human=.03)
+        cs = cells(k0, k1)
+        for i, (k, n) in enumerate(cs):
+            h = HAR[s][pick(i, len(cs), len(HAR[s]))]; root, up = C[h]; CH.append((b(k), up)); L = n * m.beat; pd += [(b(k), u, L - .03, 52) for u in up[:3]]
+            if s == 3: continue                          # 消している間は、手と、落ちていく音だけ
+            fe += [(b(k), root, L - .03, 56)] + [(b(k + q), up[j], min(1.6, n - q) * m.beat - .02, v) for q, j, v in ((.5, 1, 40), (1, 2, 46), (1.5, 0, 38), (2.5, 2, 44), (3, 1, 40), (3.5, 3, 36)) if q < n]
+            me += sing([(b(k + q), midi(p), min(d, n - q) * m.beat, 72) for q, p, d in MEL[h] if q < n - .1])
+    me = stop(gate([x for x in me if x[0] < end - .02], W), end); fe = stop(gate([x for x in fe if x[0] < end - .02], W), end)
+    # チェレスタは出来事の頭に一音。人が並ぶと一段ずつ上がり、消すと落ちていく
+    P = m.evs("pen")[3:]; ce = [(.04, 76, 1.2, 58), (.04 + m.beat, 84, 1.6, 48)] + [(z, p, 1.2, 52 + 5 * i) for i, ((a, z), p) in enumerate(zip(m.evs("person"), climb(CH, [z for a, z in m.evs("person")], 74, me)))]
+    ce += [(t, q, 1.4, v) for t, q, v in ((m.ev("lasso")[0], 77, 56), (m.ev("lasso")[1], 82, 60), (m.ev("arrow")[1], 84, 60), (m.ev("bubble")[1], 86, 64), (m.ev("write")[1], 84, 72), (m.ev("write")[1] + .09, 89, 66), (P[0][0], 77, 56), (P[1][0], 81, 58), (P[2][0], 80, 54), (P[2][1], 77, 58))] + [(er + (ez - er) * q, p, .9, 56 - 5 * j) for j, (q, p) in enumerate(((.14, 84), (.38, 79), (.62, 77), (.86, 72)))]
+    ce = stop([(t, next((q for d0 in (0, 3, -3, 5, -5, 8) for q in [tone(CH, t, p + d0)] if all(abs(q - x[1]) not in (1, 13) for x in me if x[0] - .02 <= t + .05 < x[0] + x[2])), tone(CH, t, p)), d, v) for t, p, d, v in ce if t < end - .02], end) + [(end, 77, 1.4, 70), (end + .05, 81, 1.4, 62), (end + .1, 84, 1.4, 64)]
+    ce.sort(); cut = [t for t, _ in CH] + [end]          # 余韻は和音の変わり目で止め、隣の音と半音で濁る時は次の音で止める
+    for i, (t, p, d, v) in enumerate(ce):
+        z = min([c for c in cut if c > t + .1] + [t + d]); z = min([z] + [q[0] for q in ce[i + 1:] + me if q[0] > t + .06 and abs(q[1] - p) in (1, 13)]); ce[i] = (t, p, min(d, z - t), v)
+    m.bus("cel", "music", level=-21, fx=[pb.LowpassFilter(6500), pb.LowShelfFilter(400, 2)], send={"hall": -9, "room": -14}, pan=.18, duck=-4); m.play("cel", PRG["celesta"], ce, human=.008)
+    m.bus("felt", "music", level=-20, fx=[pb.HighpassFilter(40), pb.LowShelfFilter(200, 3), pb.PeakFilter(1400, 1.5, .7), pb.LowpassFilter(4800), pb.Compressor(-26, 2, 10, 200)], send={"hall": -11, "room": -12}, pan=-.12, width=.8, duck=-4); m.play("felt", PRG["grand"], fe + me + [(end, u, 1.4, v) for u, v in ((41, 56), (53, 50), (57, 50), (60, 52), (69, 66))], bank=8, cc=[(0, 64, 0)], human=.012)
+    m.bus("bass", "music", level=-24, fx=[pb.HighpassFilter(38), pb.PeakFilter(700, 3, .8), pb.LowpassFilter(3000)], send={"room": -14}, duck=-2.5); m.play("bass", PRG["upright"], [x for x in fe if x[1] < 47] + [(end, 41, .8, 60)], human=.006)          # 弱く弾いたコントラバス：低い所を 1 本だけ支える
+    m.bus("pad", "music", level=-28, fx=[pb.HighpassFilter(160), pb.LowpassFilter(2600)], send={"hall": -6}, width=1.3, duck=-4); m.play("pad", PRG["slowstr"], stop([x for x in pd if x[0] < end - .02], end) + [(end, u, m.D - end, 46) for u in (53, 57, 60)], bank=0, human=.01)
     # ---- 主役：手元。録り口の近い音にして、部屋の響きはほとんど付けない
-    m.bus("hand", "sfx", level=-21, fx=[pb.HighpassFilter(120), pb.LowShelfFilter(280, 2), pb.PeakFilter(3500, -2, .7), pb.HighShelfFilter(7500, -4), pb.Compressor(-24, 3, 3, 110)], send={"booth": -9, "studio": -22}, duck=-4)
-    m.bus("rub", "sfx", level=-32, fx=[pb.HighpassFilter(110), pb.LowShelfFilter(700, 5), pb.LowpassFilter(5000)], send={"booth": -9, "studio": -20}, duck=-3)
-    J = draw(m, "hand", ["pencil_mid2", "a05_felt1", "pencil_mid5", "a05_flip2", "pencil_mid1", "a05_flip1", "pencil_mid3", "a05_pen3", "a05_flip3"], 0, (.88, .94, .84, .9, .97))
+    m.bus("hand", "sfx", level=-22.8, fx=[pb.HighpassFilter(150), pb.PeakFilter(3500, -3, .7), pb.HighShelfFilter(6500, -6), pb.Compressor(-24, 3, 3, 110)], send={"booth": -9, "studio": -22}, duck=-4)
+    m.bus("rub", "sfx", level=-31.5, fx=[pb.HighpassFilter(110), pb.LowShelfFilter(700, 5), pb.LowpassFilter(5000)], send={"booth": -9, "studio": -20}, duck=-3)
+    J = draw(m, "hand", ["pencil_mid2", "a05_felt1", "pencil_long1", "a05_flip2", "pencil_long4", "a05_flip1", "pencil_long2", "a05_pen3", "a05_flip3"], 0, (.88, .94, .84, .9, .97))
     for i, ((a, z), p) in enumerate(J):                      # 線の合間：手が紙をなでる、指先が触れる、ペン先を置く
         fo(m, "hand", "a05_pentap", a, -10 + i % 3, p, .85 + .07 * (i % 4), cut=(0, .2)); q = (J[i + 1][0][0] if i + 1 < len(J) else end) - z
         if q > .22: fo(m, "hand", "p02_pagerub", z + .04, -13, -p, .8, cut=[(.25, .6), (.6, .95), (.9, 1.25)][i % 3], fade=(.08, .12))
-    fo(m, "hand", "p02_crumple", .01, -10, .5, .85, cut=(.05, .4), fade=(.03, .15)); fo(m, "hand", "a05_cap", 0, -8, -.4, .9, cut=(.0, .2))
+    fo(m, "hand", "p02_crumple", .01, -10, .5, .85, cut=(.05, .4), fade=(.03, .15)); fo(m, "hand", "r02_latch", .02, -8, -.4, .85, at_peak=True)
     L = ez - er; n = max(2, int(round(L / .8)))             # 消しゴム：右から左へ、ゆっくり何度も
     for i in range(n): run(m, "rub", ["a05_erase1", "a05_erase2"][i % 2], er + L * i / n, er + L * (i + 1) / n + .05, -.4 * i, .6 - 1.2 * i / max(1, n - 1), .82 + .05 * (i % 2), cut=[(.0, 1.1), (.3, 1.6), (1.15, 2.4)][i % 3], fade=(.05, .12))
     fo(m, "hand", "knock", er, -9, .5, .8, at_peak=True); fo(m, "hand", "blow", ez - .1, -5, .1, .9, cut=(2.65, 3.4), fade=(.08, .25))
     for i in range(3): fo(m, "hand", "p02_pagerub", ez + .1 + i * .09, -8 - i * 2, -.2 - i * .2, .9 + .08 * i, cut=(.45 + .2 * i, .62 + .2 * i), fade=(.03, .06))          # 消しかすを手で払う
     m.bus("air", "sfx", level=-33, fx=["lowcut300", pb.LowpassFilter(3500)], send={"hall": -7}, duck=-2); a, z = m.ev("wind"); fo(m, "air", "wind_soft", a, 0, .3, .9, cut=(5.0, 5.0 + (m.D - a) * .9), fade=(.3, .4)); m.hits.append((round(a, 3), "wind"))
-    fo(m, "hand", "a05_tap", end, -6, .35, .85, at_peak=True); fo(m, "hand", "p02_pagerub", end + .15, -14, -.3, .75, cut=(.25, .6), fade=(.08, .15)); close(m); m.master = dict(voice_space=("booth", -19), target=-16)
+    fo(m, "hand", "a05_tap", end, -6, .35, .85, at_peak=True); fo(m, "hand", "p02_pagerub", end + .15, -14, -.3, .75, cut=(.25, .6), fade=(.08, .15)); close(m); m.master = dict(voice_space=("booth", -19), target=-15)
 
 
 TOY = [(82.86, "a05_toy1"), (85.01, "a05_toy2"), (86.88, "a05_toy3"), (87.79, "a05_toy4"), (89.93, "a05_toy5"), (91.9, "a05_toy6"), (93.82, "a05_toy7"), (95.31, "a05_toy8")]
@@ -208,7 +252,7 @@ def toy(m, bus, N, g=0, low=12):
 
 def C(m):
     """ト長調、速いマーチ。おもちゃの鉄琴とリコーダーが追いかけっこ。箱が大太鼓、マーカーの「キュッ」が合いの手。期待の吹き出しは、消す瞬間に風船ごと割れる"""
-    b = m.b; K0, K1, N = plan(m); er, ez = m.ev("erase"); end = b(N - 1); W = [(er - m.beat * .5, ez)]; R = np.random.default_rng(9)
+    b = m.b; K0, K1, N = plan(m); er, ez = m.ev("erase"); end = last_hit(m, b(N - 1)); W = [(er - m.beat * .5, ez)]; R = np.random.default_rng(9)
     H = {"G": (43, [59, 62, 67]), "C": (36, [60, 64, 67]), "D": (38, [57, 62, 66]), "Em": (40, [59, 64, 67]), "Am": (45, [60, 64, 69]), "B7": (35, [57, 63, 66]), "D7": (38, [60, 62, 66]), "Cm": (36, [60, 63, 67])}
     HAR = [["G"], ["G", "C", "Am", "D7"], ["C", "D", "B7", "Em"], [], ["Em", "Cm", "Am"], ["D7", "G"]]
     MEL = [[[(0, "D6", .5), (.5, "B5", .5), (1, "G5", .5), (1.5, "A5", .5), (2, "B5", .9)]],
@@ -232,17 +276,17 @@ def C(m):
     Q = lambda x: gate([y for y in x if y[0] < end - .02], W); Qd = lambda x: gate_d([y for y in x if y[0] < end - .02], W)
     fin = [(end - m.beat, 62, .3, 84), (end - m.beat * .5, 66, .3, 88)]; ty = [x for x in Q(ty) if x[0] < end - m.beat - .02 or N - K0[5] < 2] + fin + [(end, 67, .8, 104), (end + .02, 71, .8, 84), (end + .04, 79, .8, 90)]
     ty += [(e[1], p, .3, 60 + 5 * i) for i, (e, p) in enumerate(zip(m.evs("person"), climb(CH, [e[1] for e in m.evs("person")], 79)))]; ty.sort()
-    m.bus("toy", "music", level=-20.5, fx=[pb.HighpassFilter(260), pb.HighShelfFilter(6500, -5), pb.PeakFilter(3500, -3, .8)], send={"room": -9, "studio": -16}, pan=-.12, duck=-5); toy(m, "toy", ty)
-    m.bus("rec", "music", level=-24, fx=[pb.HighpassFilter(300), pb.LowpassFilter(7500)], send={"room": -9, "hall": -16}, pan=.28, duck=-6); m.play("rec", PRG["recorder"], [(t, p, d, v) for t, p, d, v in Q(rc)] + [(end, 79, .4, 88)], human=.01)
+    m.bus("toy", "music", level=-20.5, fx=[pb.HighpassFilter(260), pb.HighShelfFilter(6500, -6), pb.PeakFilter(3500, -4, .8)], send={"room": -9, "studio": -16}, pan=-.12, duck=-5); toy(m, "toy", ty)
+    m.bus("rec", "music", level=-22.5, fx=[pb.HighpassFilter(300), pb.LowpassFilter(7500)], send={"room": -9, "hall": -16}, pan=.28, duck=-6); m.play("rec", PRG["recorder"], [(t, p, d, v) for t, p, d, v in Q(rc)] + [(end, 79, .4, 88)], human=.01)
     m.bus("bass", "music", level=-22, fx=[pb.HighpassFilter(42), pb.LowpassFilter(3000), pb.PeakFilter(700, 2, 1)], send={"room": -14}, duck=-2.5); m.play("bass", PRG["bassoon"], [(t, p, d, v * .8) for t, p, d, v in Q(bs)] + [(end, 43, .35, 92)], human=.006); m.play("bass", PRG["pizz"], [(t, p, d, v) for t, p, d, v in Q(bs)] + [(end, 43, .4, 104), (end - m.beat, 38, .3, 88)], bank=50, gain=5, human=.005)
     m.bus("uke", "music", level=-25, fx=[pb.HighpassFilter(200)], send={"room": -9}, pan=-.4, duck=-7); tip = [(b(k), (74, 71, 67, 66, 62)[min(4, j)], .3, 60 - 3 * min(6, j)) for j, k in enumerate(range(near(m, er) + 1, K0[4])) if b(k) < ez - .05]          # 消している間：抜き足で一拍に一音だけ下りる
     m.play("uke", 24, tip + [(t + .008 * (j % 3), p, d, v) for j, (t, p, d, v) in enumerate(Q(pk))] + [(end + .012 * j, u, .5, 88) for j, u in enumerate((55, 62, 67, 71))], bank=8, human=.004)
-    m.bus("drum", "music", level=-26, fx=["lowcut", pb.LowpassFilter(9000), "glue"], send={"room": -10}, pan=.1, duck=-4); m.kit("drum", Qd(dr) + [(end, KIT["snare"], 100)], 48, human=.004); m.bus("hand", "music", level=-26, fx=["lowcut300", pb.LowpassFilter(9500)], send={"room": -8}, duck=-3); claps(m, "hand", [t for t in cp if gate_d([(t, 0)], W)] + [end])
+    m.bus("drum", "music", level=-27, fx=["lowcut", pb.LowpassFilter(9000), "glue"], send={"room": -10}, pan=.1, duck=-4); m.kit("drum", Qd(dr) + [(end, KIT["snare"], 100)], 48, human=.004); m.bus("hand", "music", level=-26, fx=["lowcut300", pb.LowpassFilter(9500)], send={"room": -8}, duck=-3); claps(m, "hand", [t for t in cp if gate_d([(t, 0)], W)] + [end])
     # ---- 工作の机：マーカーの「キュッ」、紙箱の太鼓、風船
     m.bus("box", "sfx", level=-23, fx=[pb.HighpassFilter(55), pb.LowShelfFilter(160, 4), pb.LowpassFilter(4500), "punch"], send={"room": -12}, duck=-2)
     for i, (t, v) in enumerate([x for x in bx if gate_d([(x[0], 0)], W)] + [(end, 1)]): fo(m, "box", ["a05_box2", "a05_box4", "a05_box1"][i % 3], t, v, -.1 + .1 * (i % 3), .8 + .04 * (i % 2), at_peak=True)
-    m.bus("pen", "sfx", level=-22, fx=[pb.HighpassFilter(200), pb.HighShelfFilter(6500, -4), pb.PeakFilter(3500, -2, .8), pb.Compressor(-22, 2.5, 4, 90)], send={"booth": -11, "room": -14}, duck=-2.5)
-    m.bus("rub", "sfx", level=-31, fx=[pb.HighpassFilter(170), pb.LowShelfFilter(700, 4), pb.LowpassFilter(6500)], send={"booth": -12, "room": -16}, duck=-2)
+    m.bus("pen", "sfx", level=-23.2, fx=[pb.HighpassFilter(200), pb.HighShelfFilter(6500, -6), pb.PeakFilter(3600, -5, .7), pb.Compressor(-22, 2.5, 4, 90)], send={"booth": -11, "room": -14}, duck=-2.5)
+    m.bus("rub", "sfx", level=-29.5, fx=[pb.HighpassFilter(170), pb.LowShelfFilter(700, 4), pb.LowpassFilter(6500)], send={"booth": -12, "room": -16}, duck=-2)
     J = draw(m, "pen", ["a05_wb1", "a05_flip3", "a05_flip4", "a05_pen2", "a05_wb3", "a05_draw3", "a05_flip2"], 0, (1.1, 1.18, 1.04, 1.14)); sq = ["a05_sq1", "a05_sq3", "a05_sq5", "a05_sq2", "a05_sq6", "a05_sq4"]
     for i, ((a, z), p) in enumerate(J):
         if i % 2 == 0: fo(m, "pen", sq[(i // 2) % 6], z - .12, -7, p, 1.0 + .06 * (i % 3), cut=(.1, .3), fade=(.01, .05))               # 線の終わりの「キュッ」
