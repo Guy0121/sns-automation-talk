@@ -44,7 +44,7 @@ def validate(q):
         else:
             for f in i.get("files", []):
                 p = (ROOT / f).resolve()
-                if not p.is_relative_to(ROOT / "promos") or p.suffix not in (".wav", ".mp3", ".ogg"):
+                if not p.is_relative_to(ROOT / "promos") or p.suffix not in (".wav", ".mp3", ".ogg", ".flac"):
                     raise ValueError(f"file must be audio under promos/: {f}")
             if not i.get("files") or not i.get("prompt"):
                 raise ValueError(f"{i['id']}: files/prompt")
@@ -77,8 +77,9 @@ def do_list(q, out):
             j = r.json(); rows += j.get(field, []); token = j.get("next_page_token") or j.get("nextPageToken")
             if not token:
                 break
-        for x in rows:
-            x.pop("sample_audio", None)
+        if name == "voices":                 # 持ち主が自分で作った声（prompted 等）は公開リポジトリに書かない。日本語の声と、どの言語でも使える定番 30 人だけ残す
+            print("all prebuilt", sum(x.get("type") == "prebuilt" for x in rows), "ja-JP", sum(x.get("type") == "prebuilt" and x.get("language_code") == "ja-JP" for x in rows))
+            rows = [{k: v for k, v in x.items() if k != "sample_audio"} for x in rows if x.get("type") == "prebuilt" and (x.get("language_code") == "ja-JP" or not re.match(r"[a-z]{2,3}-", str(x.get("id"))))]
         dump(out.parent / "catalog" / f"{name}.json", rows)
         print(name, len(rows))
 
@@ -136,10 +137,12 @@ def do_speak(q, out, ledger_root):
         bl = [x for s in r.json().get("steps", []) if s.get("type") == "model_output" for x in s.get("content", []) if x.get("type") == "audio"]
         if not bl:
             settle(e, "unknown_outcome", e["reserved_audio_seconds"]); print(c["id"], "no audio"); return
-        w = out / f"{c['id']}.wav"; w.write_bytes(base64.b64decode(bl[-1]["data"]))
+        w = out / f"{c['id']}.wav"; w.write_bytes(base64.b64decode(bl[-1]["data"], validate=True))
         with wave.open(str(w), "rb") as f:
             sec = f.getnframes() / f.getframerate()
         settle(e, "completed", math.ceil(sec)); e.update(generated_audio_seconds=round(sec, 3))
+        if q.get("format") in ("flac", "mp3"):       # flac＝本番（劣化なし）、mp3＝オーディション
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(w), *(["-b:a", "64k"] if q["format"] == "mp3" else []), str(w.with_suffix("." + q["format"]))], check=True); w.unlink()
         with lock:
             res["clips"][c["id"]] = {"voice": c["voice"], "style": c.get("style", ""), "seconds": round(sec, 3), "lines": c["lines"]}
         print(c["id"], round(sec, 2))

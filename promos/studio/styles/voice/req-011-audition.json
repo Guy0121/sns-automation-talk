@@ -1,0 +1,737 @@
+{
+"mode": "speak",
+"request_id": "audition-1",
+"format": "mp3",
+"clips": [
+{
+"id": "ja-jp-advisor-1",
+"voice": "ja-jp-advisor-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-10",
+"voice": "ja-jp-advisor-10",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-11",
+"voice": "ja-jp-advisor-11",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-12",
+"voice": "ja-jp-advisor-12",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-2",
+"voice": "ja-jp-advisor-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-3",
+"voice": "ja-jp-advisor-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-4",
+"voice": "ja-jp-advisor-4",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-5",
+"voice": "ja-jp-advisor-5",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-6",
+"voice": "ja-jp-advisor-6",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-7",
+"voice": "ja-jp-advisor-7",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-8",
+"voice": "ja-jp-advisor-8",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-advisor-9",
+"voice": "ja-jp-advisor-9",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-1",
+"voice": "ja-jp-assistant-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-10",
+"voice": "ja-jp-assistant-10",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-11",
+"voice": "ja-jp-assistant-11",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-12",
+"voice": "ja-jp-assistant-12",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-2",
+"voice": "ja-jp-assistant-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-3",
+"voice": "ja-jp-assistant-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-4",
+"voice": "ja-jp-assistant-4",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-5",
+"voice": "ja-jp-assistant-5",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-6",
+"voice": "ja-jp-assistant-6",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-7",
+"voice": "ja-jp-assistant-7",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-8",
+"voice": "ja-jp-assistant-8",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-assistant-9",
+"voice": "ja-jp-assistant-9",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-1",
+"voice": "ja-jp-commercial-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-2",
+"voice": "ja-jp-commercial-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-3",
+"voice": "ja-jp-commercial-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-4",
+"voice": "ja-jp-commercial-4",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-5",
+"voice": "ja-jp-commercial-5",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-6",
+"voice": "ja-jp-commercial-6",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-commercial-7",
+"voice": "ja-jp-commercial-7",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-1",
+"voice": "ja-jp-concierge-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-10",
+"voice": "ja-jp-concierge-10",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-11",
+"voice": "ja-jp-concierge-11",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-12",
+"voice": "ja-jp-concierge-12",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-2",
+"voice": "ja-jp-concierge-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-3",
+"voice": "ja-jp-concierge-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-4",
+"voice": "ja-jp-concierge-4",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-5",
+"voice": "ja-jp-concierge-5",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-6",
+"voice": "ja-jp-concierge-6",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-7",
+"voice": "ja-jp-concierge-7",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-8",
+"voice": "ja-jp-concierge-8",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-concierge-9",
+"voice": "ja-jp-concierge-9",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-1",
+"voice": "ja-jp-csagent-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-10",
+"voice": "ja-jp-csagent-10",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-11",
+"voice": "ja-jp-csagent-11",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-12",
+"voice": "ja-jp-csagent-12",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-2",
+"voice": "ja-jp-csagent-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-3",
+"voice": "ja-jp-csagent-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-4",
+"voice": "ja-jp-csagent-4",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-5",
+"voice": "ja-jp-csagent-5",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-6",
+"voice": "ja-jp-csagent-6",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-7",
+"voice": "ja-jp-csagent-7",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-8",
+"voice": "ja-jp-csagent-8",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-csagent-9",
+"voice": "ja-jp-csagent-9",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-1",
+"voice": "ja-jp-podcaster-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-10",
+"voice": "ja-jp-podcaster-10",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-11",
+"voice": "ja-jp-podcaster-11",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-12",
+"voice": "ja-jp-podcaster-12",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-2",
+"voice": "ja-jp-podcaster-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-3",
+"voice": "ja-jp-podcaster-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-4",
+"voice": "ja-jp-podcaster-4",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-5",
+"voice": "ja-jp-podcaster-5",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-6",
+"voice": "ja-jp-podcaster-6",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-7",
+"voice": "ja-jp-podcaster-7",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-8",
+"voice": "ja-jp-podcaster-8",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-podcaster-9",
+"voice": "ja-jp-podcaster-9",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-storyteller-1",
+"voice": "ja-jp-storyteller-1",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-storyteller-10",
+"voice": "ja-jp-storyteller-10",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-storyteller-11",
+"voice": "ja-jp-storyteller-11",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-storyteller-12",
+"voice": "ja-jp-storyteller-12",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-storyteller-2",
+"voice": "ja-jp-storyteller-2",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+},
+{
+"id": "ja-jp-storyteller-3",
+"voice": "ja-jp-storyteller-3",
+"est": 5,
+"lines": [
+{
+"text": "人はなぜ、列を見ると、並びたくなるんでしょう。"
+}
+]
+}
+]
+}
