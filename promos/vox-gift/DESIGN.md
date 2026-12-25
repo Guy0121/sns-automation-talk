@@ -1,82 +1,47 @@
-# vox-gift — 「TODO 問い」 (style E ミニチュア3D)
+# vox-gift — 「高いプレゼントほど、喜ばれるのか」 (style E ミニチュア3D)
 
-Fill this in BEFORE writing scenes; keep it true while you work. Engine reference: `promos/studio/engine/e/API.md`.
-Worked examples: `promos/kit-demo-e` (made from this template), `promos/vox-loss/DESIGN.md`, `promos/vox-obey/DESIGN.md` (published films).
+> Timing: film/phrases.json is REAL (D = 39.476 s). Do not run `make.py timing` again; if you do, run `python3 promos/vox-gift/fix_phrases.py` right after (phrase starts corrected from the transcription).
 
-One sentence: TODO (the question, the surprising answer, what the viewer should do).
+Engine reference: `promos/studio/engine/e/API.md`. Research, limits and the script history: `PLAN.md`.
 
-## Narration (8 lines, ~40–50 s, line 1 whispered)
+One sentence: people who give think an expensive gift is appreciated more; the gratitude of people who receive was not tied to the price — so look past
+the moment the lid opens and picture the gift in use next week.
 
-| # | role | text (exactly what the voice says) | chars |
-|---|---|---|---|
-| 1 | hook (whisper): a claim/question about the viewer, ≤ 40 chars | TODO | |
-| 2 | setup: the study / the situation (who did what) | TODO | |
-| 3 | result: the first number | TODO | |
-| 4 | meaning / escalation (a second study, a bigger version) | TODO | |
-| 5 | twist: ところが / でも / それでも | TODO | |
-| 6 | explanation / honest caveat (反論もあり) | TODO | |
-| 7 | answer: つまり答えは、<short answer>。+ the condition | TODO | |
-| 8 | takeaway: something to ask yourself; ends so line 1 can follow (loop) | TODO | |
+The key picture: a staircase made of heart blocks (the givers' prediction) that slams flat (the receivers' gratitude) under the hero's feet.
 
-Rules that the checker (`make.py check`) enforces: 8 lines, line 1 ≤ 40 characters, at most 3 numbers on screen, 35–58 s, every
-spoken word in the captions (FILM.captions), no speech stretch > 3.5 s without an SFX, text inside x 60–1000 / y 220–1520, loop.
+## Narration
 
-## Why it does not get boring (keep all of these)
+The 8 lines are in `narration-request.json` / `film/phrases.json` (line 1 whispered). Captions with page breaks: `film/config.js`.
 
-- A new visual idea on every narration phrase (~every 1.5–2 s): pop, swap, slam, whip, number, letter. Never a still camera.
-- Each line lives on its own island; the camera whips there at the line start (A) with a whoosh, and orbits 5–9°/s while it plays.
-- Every visual hit lands on a keyword, snapped to the 120 BPM grid (`S.q`), with its sound on the same frame (and a punch for big ones).
-- Numbers become objects (towers, crowds split 7:3, a scale that slams), not text.
-- Energy curve: whisper → groove → build → the twist STOPS everything (silence, grey) → explanation → silence → THE big drop on
-  the answer word (biggest visual + first tonic chord of the score) → gentle outro that loops into the whisper.
-- The last frame equals frame 0 (camera on CAM0, hero idle): the Short loops seamlessly.
+## Beat sheet (times = keywords, never seconds)
 
-## Beat sheet (one row per beat; times = keywords, never seconds)
-
-| line | island / camera | keyword → what happens on screen | sound (S.sfx) | music cue |
+| line | island / camera | keyword → what happens on screen | sound | music cue |
 |---|---|---|---|---|
-| 1 | plaza, CAM0 close + slow orbit 3–4°/s | TODO 「…」 → hero … | TODO | intro (auto) |
-| 2 | TODO, whip at A | TODO | whoosh + TODO | groove (auto) |
-| 3 | TODO | TODO | TODO | groove2 (auto) |
-| 4 | TODO | TODO | TODO | build (bright: auto) |
-| 5 | TODO | TODO (freeze / scale) | TODO | stop / break |
-| 6 | TODO | TODO | TODO | riser at the end |
-| 7 | TODO | silence, then on 「TODO」 THE big drop: TODO | TODO | stop, drop (word) |
-| 8 | home (plaza), fly in, settle on CAM0 at D | TODO | TODO | outro |
+| 1 | plaza, snowy night, CAM0, drift 1°/s | frame 0: the hero holds up a huge gold gift, 「高いほど喜ばれる？」 stands in the snow · 高い → box one size up · 喜ばれる → thought cloud of hearts · 思い込み → the cloud pops, the hook words pop off too, the receiver blinks, 「…」 | bag_thud, gold_ting, heart_pop, soap_pop, glance | intro |
+| 2 | class, whip; swings left, right, wide | 誕生日 → cake drops · 贈り物 → candles light · あげた人 / もらった人 → each group pops in with its label (wrapped / opened boxes) · 両方 → all raise a hand · 聞いた → two clipboards slam · 調査 → ticks run down | bag_thud, bub, lid_pop, stamp, sel | groove |
+| 3 | market, slow counter-orbit | あげた人 → label 「あげた人の予想」 · 高い物 → five gifts, plain to gold, arrow 「高い」 · 相手は → heart stacks rise 1-2-3-4-5 · はずだ → the hero climbs them, cheers on top | bub, block, mallet, fanfare | build, riser |
+| 4 | market, snap in on the hero, whip out | ところが → silence, 「？」 · もらった人 → label 「もらった人の感謝」 · 感謝 → all stacks slam to the same height, he drops, boing; dashed outlines show the missing blocks · receivers pop up on top, all level · 値段 → the gifts hop from plain to gold, nothing changes · いなかった → a level line runs across | record_stop, tug, trapdoor, clunk_flat, boing, ding | stop, break |
+| 5 | stage | ring box, giant gem (s5.js) | see s5.js | resume |
+| 6 | scale | the lid moment / the days after (s6.js) | see s6.js | groove2, riser |
+| 7 | answer | つまり答えは in silence, the big drop on 高いほど (s7.js) | see s7.js | stop, drop |
+| 8 | plaza, night again | tiny gold box or modest box, next week (s8.js); from D - 1.15 s1.js rebuilds the opening picture | see s8.js | outro |
 
-## Recipes (copy-paste blocks at the bottom of the scene files)
+## Look
 
-| recipe | file | what |
-|---|---|---|
-| R1 whip to an island + whoosh | s2.js | `W.beats.whip` |
-| R2 pop-in crowd on the beat | s2.js | `W.beats.crowd` |
-| R3 number tower counting up | s3.js | `W.beats.tower` |
-| R4 chunky 3D word / number | s3.js | `W.beats.word3d` |
-| R5 3D letters, one per 1/8 beat | s4.js | `W.beats.letters` |
-| R6 tag / stamp / speech bubble | s4.js | `W.beats.say` |
-| R6b reaction bubble (！ ？ … x) | s1.js | `W.beats.bubble` |
-| R7 freeze / desaturate (the twist) | s5.js | `W.beats.freeze` |
-| R8 balance scale tilt | s5.js | `W.beats.scale` |
-| R9 ghost / alpha copy | s6.js | `W.beats.ghost`, `W.withAlpha` |
-| R10 hero pose / hold / hop | s1.js | `W.beats.hero` |
-| R11 camera orbit / punch / shake / push-in | s7.js | `W.cam.*`, `W.beats.hit` |
-| R12 loop ending to the opening shot | s8.js | `W.beats.home` |
-| R13 day/night cycles (time passes) | s6.js | `W.sky.cycle` |
-| R14 the answer moment (big drop) | s7.js | `W.beats.word3d` + burst |
+- Six islands of equal rank on the ring (`answer` fills the sixth place). Night (~0.48) only on the plaza lines: `W.sky.cycle` calls in `film/props.js`.
+- Warm objects at night ignore part of the night grade (`W.lit`, `W.warm`).
+- The hero away from the plaza is a double drawn on that island (`W.heroOn`); otherwise islands in between cover him.
+- The chart carries no numbers and no axis values; 「※図はイメージ」 stays on screen while it is up. The heights are illustrative, not data.
+- Score: `sound.py`, preset "bright" plus a sleigh-bell / glockenspiel layer (original figure).
 
-## Look (only what differs from the engine defaults; see config.js)
+## Sources (bottom-left)
 
-- Islands / lineIslands: TODO (default ring: plaza → class → market → stage → scale → tiny → scale → plaza)
-- Hero: TODO (default coral peg with a sprout on the plaza)
-- Palette changes: TODO (none)
-- Score: `sound.py` PLAN = TODO ("bright" playful G major | "tension" uneasy E minor)
-
-## Sources (shown bottom-left, FILM.sources)
-
-- TODO Author (year) — lines n–m
+- Flynn & Adams (2009): lines 2-5. Galak et al. (2016): line 6.
 
 ## Implemented / checked / not done
 
-- Implemented: TODO
-- Checked: TODO (sheets looked at; `make.py render`, `make.py qa` numbers: LUFS, true peak, frames; `make.py check` table)
-- Not done: listening (Claude cannot hear the mix)
+- Implemented: config, props, sound, s1-s8.
+- Timing: align.py swapped short phrases; `fix_phrases.py` corrects `film/phrases.json` (run it after `make.py timing`). Its tolerance is .36 s, so 高いほど / 値段で / 来週も (L7, L8) start on the voice and not in the pause before it.
+- SFX over the voice: `VOICE_CLEAR` in `sound.py` holds story seconds of this narration (the L7 hit on とは限らない); re-measure if the narration changes.
+- Checked: stills of every line and hand-off; one full render; `make.py qa` pass (1080x1920, 60 fps, 39.476 s, -14.6 LUFS, true peak -3.4 dBFS; check.py all PASS); 15 frames taken from the mp4.
+- Not done: listening (Claude cannot hear the mix); watching the mp4 in motion (frames only).
