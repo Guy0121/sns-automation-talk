@@ -1,0 +1,447 @@
+{
+ "request_id": "mix-review-3",
+ "items": {
+  "P03-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/P03-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P03-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P03-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P03-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"P03-queue_w\",\n    \"heard\": \"マイナー調ピアノとストリングス、軽めのリズム。足音や擦過音らしきSEが混ざる。\",\n    \"music\": 6,\n    \"sfx\": 4,\n    \"mix\": 5,\n    \"pro\": 5,\n    \"cheap\": \"00:06-00:08で不明瞭なノイズ状のSEがピアノと濁り安っぽい。00:04の打撃音も唐突で不自然。\",\n    \"fix\": \"00:06以降の濁ったSEを外し、生々しい足音と小さな環境音だけに絞る。\"\n  },\n  {\n    \"file\": \"P03-queue_x\",\n    \"heard\": \"シンセパッドに電子的なスイープ、衝撃音、デジタルグリッチ、通知チャイム風のSE。\",\n    \"music\": 2,\n    \"sfx\": 3,\n    \"mix\": 4,\n    \"pro\": 2,\n    \"cheap\": \"00:02の電子的な擦れ音と00:05-00:06のグリッチ音が耳障りで安価な素材集風。00:06後半のチャイムも安っぽい。\",\n    \"fix\": \"電子的な遷移SEを全廃し、映像の皮肉さに合う静かな生楽器の伴奏へ作り替える。\"\n  },\n  {\n    \"file\": \"P03-queue_y\",\n    \"heard\": \"マリンバやチェレスタ風の軽快な反復旋律と柔らかい弦。控えめな打音や小さな足音風SE。\",\n    \"music\": 7,\n    \"sfx\": 5,\n    \"mix\": 7,\n    \"pro\": 7,\n    \"cheap\": \"00:00-00:02の鈍い打音や00:11前後の終了処理がやや唐突。マレットの音色が少し打ち込み的で平坦。\",\n    \"fix\": \"マリンバの強弱を生演奏らしく整え、終盤のオチに薄い環境音を添えて自然に切る。\"\n  },\n  {\n    \"file\": \"P03-queue_z\",\n    \"heard\": \"叙情的なピアノと厚めのストリングスによる王道バラード調。ごく微かなクリックやタップ音。\",\n    \"music\": 7,\n    \"sfx\": 3,\n    \"mix\": 7,\n    \"pro\": 6,\n    \"cheap\": \"00:04のピアノ上昇アルペジオが機械的。00:09-00:10の小さなクリック音がノイズっぽく浮いている。\",\n    \"fix\": \"00:09付近の雑音を除き、感傷過多な弦を少し抑えて乾いた皮肉さが伝わる音数に絞る。\"\n  },\n  {\n    \"rank\": [\n      \"P03-queue_y\",\n      \"P03-queue_z\",\n      \"P03-queue_w\",\n      \"P03-queue_x\"\n    ],\n    \"why\": \"yは軽妙で皮肉な語りに最も合い透明感もある。zは音楽的に整うが感傷的でSE不足。wは中盤のSE濁りが惜しく、xは安っぽい電子SEの羅列で完全に不適合。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 9178,
+    "total_input_tokens": 1907,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 495
+     },
+     {
+      "modality": "audio",
+      "tokens": 1412
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 787,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 787
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 6484,
+    "initial_input_tokens": 1907
+   }
+  },
+  "P01-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/P01-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P01-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P01-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P01-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"P01-queue_w\",\n    \"heard\": \"アコーディオンと弦・ピアノの欧州風ワルツ。合間に拍手や紙擦れ風のノイズ系打音が混ざる。\",\n    \"music\": 7,\n    \"sfx\": 4,\n    \"mix\": 6,\n    \"pro\": 6,\n    \"cheap\": \"0:02-0:04のガサガサした擦れ音と0:06の荒いノイズ系打音が音楽に馴染まず浮き、全体もややこもって安っぽい。\",\n    \"fix\": \"曖昧なノイズ系効果音を整理し、中低域のこもりを削って抜けを出す。\"\n  },\n  {\n    \"file\": \"P01-queue_x\",\n    \"heard\": \"甲高い叫び声と破裂ノイズ、安っぽいシンセ和音、ふざけたスライド音が乱雑に鳴る。\",\n    \"music\": 1,\n    \"sfx\": 1,\n    \"mix\": 2,\n    \"pro\": 1,\n    \"cheap\": \"0:00-0:02の叫びと歪んだ破裂音が耳障り。0:03以降のシンセもチープで不協和、0:05のスライド音も下品で崩壊。\",\n    \"fix\": \"現状は放送不可。破棄し、落ち着いた皮肉感ある曲調で一から作り直す。\"\n  },\n  {\n    \"file\": \"P01-queue_y\",\n    \"heard\": \"弦とアコーディオンの欧州風ワルツ。合間にガサゴソ音や打撃音、後半に管風の重なり。\",\n    \"music\": 6,\n    \"sfx\": 3,\n    \"mix\": 5,\n    \"pro\": 4,\n    \"cheap\": \"0:04.5-0:05.5でリズムがヨレて不自然な打撃音が鳴り、0:06付近が濁って荒い。0:08の途切れと0:09のシンセ感も粗い。\",\n    \"fix\": \"0:05付近の崩れた継ぎ目と不要な打撃ノイズを切り、自然な流れに整える。\"\n  },\n  {\n    \"file\": \"P01-queue_z\",\n    \"heard\": \"サックスとホーン、ピアノ、ベース、ドラムの軽快なスウィングジャズ。明確な効果音は無し。\",\n    \"music\": 8,\n    \"sfx\": 2,\n    \"mix\": 8,\n    \"pro\": 7,\n    \"cheap\": \"0:07のブレイクがやや唐突な編集切りに聞こえ、0:11の終わりが解決せずぶつ切り気味。効果音が全くなく映像の皮肉さには明る過ぎる。\",\n    \"fix\": \"語りの皮肉に寄せ少しトーンを落とし、最後のオチに合う余韻と効果音を足す。\"\n  },\n  {\n    \"rank\": [\"P01-queue_z\", \"P01-queue_w\", \"P01-queue_y\", \"P01-queue_x\"],\n    \"why\": \"zは音質と演奏が最もプロ品質。wは皮肉な語りに雰囲気最適だがMIXと効果音が甘い。yは中盤の破綻が減点。xは雑音と安っぽさで論外。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 8604,
+    "total_input_tokens": 1888,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 495
+     },
+     {
+      "modality": "audio",
+      "tokens": 1393
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 791,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 791
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 5925,
+    "initial_input_tokens": 1888
+   }
+  },
+  "P04-honne": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/P04-honne_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P04-honne_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P04-honne_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P04-honne_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"P04-honne_w\",\n    \"heard\": \"玩具風プラック音と電子ビート、SF風スウィープ効果音や跳ねるシンセ音、末尾のチャイム。\",\n    \"music\": 4,\n    \"sfx\": 4,\n    \"mix\": 4,\n    \"pro\": 3,\n    \"cheap\": \"0:02のスウィープが過大で安っぽい。0:03〜0:06の電子ビートと前後の音色が不調和で、全体も約8秒と尺不足。\",\n    \"fix\": \"15秒前後に尺を伸ばし、電子ビートと効果音の音色世界を統一して転換を自然に繋ぐ。\"\n  },\n  {\n    \"file\": \"P04-honne_x\",\n    \"heard\": \"エレピ・ファンキーなベース・タイトなドラムのフュージョン風。ブラス系ヒットと繊細なチャイム。\",\n    \"music\": 8,\n    \"sfx\": 5,\n    \"mix\": 7,\n    \"pro\": 7,\n    \"cheap\": \"0:02〜0:03の再突入がやや唐突で、0:08〜0:09のキメが硬く中音域が密集。効果音の主張は乏しい。\",\n    \"fix\": \"中域のウワモノとキメを少し間引き、0:02の翻訳転換に印象的なSFXと語りの隙間を作る。\"\n  },\n  {\n    \"file\": \"P04-honne_y\",\n    \"heard\": \"ピチカート・木琴・木管のコミカルな劇伴風。ハープグリッサンドや弦・金管のクレッシェンド効果音。\",\n    \"music\": 7,\n    \"sfx\": 6,\n    \"mix\": 6,\n    \"pro\": 6,\n    \"cheap\": \"0:03〜0:04や0:10〜0:11の弦・管の膨らみが打ち込み臭く薄い。木琴等の細かいフレーズが多め。\",\n    \"fix\": \"膨らみ部分の弦・管をよりリアルな生系音源に差し替え、高域の細かい装飾音を整理する。\"\n  },\n  {\n    \"file\": \"P04-honne_z\",\n    \"heard\": \"エレピと控えめな電子ビート・ベースのチルポップ。通知風チャイムや繊細なベルのアルペジオ。\",\n    \"music\": 8,\n    \"sfx\": 6,\n    \"mix\": 8,\n    \"pro\": 8,\n    \"cheap\": \"0:05〜0:08のドラムがやや乾いた既製音っぽく、0:10前後の展開も平坦。効果音が控えめすぎる。\",\n    \"fix\": \"0:02の翻訳箇所と中盤の反復に、有機的で印象に残る小気味よい効果音を1点足す。\"\n  },\n  {\n    \"rank\": [\"P04-honne_z\", \"P04-honne_x\", \"P04-honne_y\", \"P04-honne_w\"],\n    \"why\": \"zはmixと余白が秀逸で語りに最適。xは演奏力抜群だが密、yは構成巧みだが音色が打ち込み風、wは尺不足と不調和。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 9679,
+    "total_input_tokens": 2138,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 527
+     },
+     {
+      "modality": "audio",
+      "tokens": 1611
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 794,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 794
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 6747,
+    "initial_input_tokens": 2138
+   }
+  },
+  "P02-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/P02-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P02-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P02-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/P02-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"P02-queue_w\",\n    \"heard\": \"極小のプラックと終止和音の下地のみ。耳に刺さるノイズ系スウィッシュや電子ポップ音・チャイム効果音が連続。\",\n    \"music\": 2,\n    \"sfx\": 2,\n    \"mix\": 2,\n    \"pro\": 1,\n    \"cheap\": \"0:01-0:05に乾いた安っぽいホワイトノイズの擦れ音と玩具風ピポ音・ホイッスルが反復。音楽がほぼ聞こえずバランス破綻。約7秒で短い。\",\n    \"fix\": \"音楽のトラックを正常に鳴らし、耳障りな合成ノイズ系スウィッシュを自然な軽めの効果音に差し替える。\"\n  },\n  {\n    \"file\": \"P02-queue_x\",\n    \"heard\": \"エレピ・カッティングギター・ベース・生感あるドラムの都会的シティポップ／ファンクジャズ。冒頭と9秒に控えめな移行音。\",\n    \"music\": 8,\n    \"sfx\": 6,\n    \"mix\": 8,\n    \"pro\": 8,\n    \"cheap\": \"0:04-0:07の明るいリード旋律がやや忙しく語りと競合気味。0:09付近の上昇ノイズは少し凡庸な合成スウィッシュに聞こえる。\",\n    \"fix\": \"語りと被る中域のリードを抑え、最後のオチ「証明じゃない」に合わせたキメ音か短いブレイクを入れる。\"\n  },\n  {\n    \"file\": \"P02-queue_y\",\n    \"heard\": \"鉄琴系・ウォーキングベース・ブラシドラム・ピアノの軽快ジャズ。冒頭のチャイム音と終盤のスウィッシュ、強いオチ和音。\",\n    \"music\": 7,\n    \"sfx\": 5,\n    \"mix\": 7,\n    \"pro\": 6,\n    \"cheap\": \"0:11.5-0:12.3の乾いたノイズ風スウィッシュが浮きすぎ、0:12.5-0:13.8の無音の間が長くて不自然。全体15秒弱と長め。\",\n    \"fix\": \"0:11.5の粗いノイズ音を自然なシンバルやブラシに替え、0:12.5の空白を詰めて11秒前後に締める。\"\n  },\n  {\n    \"file\": \"P02-queue_z\",\n    \"heard\": \"鉄琴系・ベース・ブラシドラム・ピアノの軽快ミニジャズ。冒頭のチャイム音、0:02と0:08に薄いスウィッシュ。\",\n    \"music\": 7,\n    \"sfx\": 6,\n    \"mix\": 7,\n    \"pro\": 7,\n    \"cheap\": \"楽器の強弱がやや機械的（MIDI感）。0:01.8と0:08.0のスウィッシュが既製品っぽく、0:10の締め和音が少し乾いて短い。\",\n    \"fix\": \"鉄琴とベースの表情を人間らしく整え、0:10の締め和音に自然な残響と低音の芯を足して説得力を出す。\"\n  },\n  {\n    \"rank\": [\"P02-queue_x\", \"P02-queue_z\", \"P02-queue_y\", \"P02-queue_w\"],\n    \"why\": \"xは演奏・和声・ミックスが圧倒的にプロ水準。zは尺と解説向きの抜けが良い。yは間の長さと終盤ノイズで減点。wは音楽がほぼ欠落し効果音も粗悪。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 11656,
+    "total_input_tokens": 1938,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 501
+     },
+     {
+      "modality": "audio",
+      "tokens": 1437
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 862,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 862
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 8856,
+    "initial_input_tokens": 1938
+   }
+  },
+  "R10-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R10-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R10-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R10-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R10-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"R10-queue_w\",\n    \"heard\": \"アンビエント系ピアノとハープ／チャイム、温かいパッド、風のノイズスウィープと煌めく効果音。語りなし。\",\n    \"music\": 6,\n    \"sfx\": 5,\n    \"mix\": 7,\n    \"pro\": 6,\n    \"cheap\": \"00:00〜00:01と00:03〜00:05の風音が単純な合成ホワイトノイズに聞こえ安っぽい。00:08以降は余韻がやや急いで途切れる。\",\n    \"fix\": \"00:08で音を意図的にスッと止め、「止まると流れが見える」の静寂と余白を作る。\"\n  },\n  {\n    \"file\": \"R10-queue_x\",\n    \"heard\": \"アンビエント系ピアノの和音と旋律、厚みあるストリングスパッド、チャイム音、風のノイズスウィープ。語りなし。\",\n    \"music\": 7,\n    \"sfx\": 5,\n    \"mix\": 7,\n    \"pro\": 7,\n    \"cheap\": \"00:00、00:04、00:08の「シャーッ」という帯域ノイズの風音がやや硬くプリセット的。00:02のチャイムがピアノに少し被る。\",\n    \"fix\": \"ノイズ系スウィープの3〜8kHzを削って音量を下げ、空気感のある自然な音像に整える。\"\n  },\n  {\n    \"file\": \"R10-queue_y\",\n    \"heard\": \"厚みあるシンセパッドと低音ピアノ、ウィンドチャイム風の煌めき、柔らかい空気のスウェル。語りなし。\",\n    \"music\": 5,\n    \"sfx\": 6,\n    \"mix\": 5,\n    \"pro\": 4,\n    \"cheap\": \"00:00〜00:04の低中域がモコモコしてピアノの輪郭が埋もれる。尺が約7秒強と短く、10秒映像には展開も尺も足りない。\",\n    \"fix\": \"低中域を整理してピアノの粒立ちを出し、10秒の構成に合わせて後半の展開と余韻を足す。\"\n  },\n  {\n    \"file\": \"R10-queue_z\",\n    \"heard\": \"明るいピアノとチャイムの単音アルペジオ、軽めのパッド、明瞭な風のノイズスウィープ。語りなし。\",\n    \"music\": 6,\n    \"sfx\": 5,\n    \"mix\": 6,\n    \"pro\": 6,\n    \"cheap\": \"00:00〜00:01と00:03〜00:04の風音が曲から浮いた素材音っぽく聞こえる。全体がやや薄く、約8秒台で早く終わる。\",\n    \"fix\": \"中低域のパッドを足して音に重みをつけ、終盤の静寂にかけて10秒尺に自然に着地させる。\"\n  },\n  {\n    \"rank\": [\n      \"R10-queue_x\",\n      \"R10-queue_w\",\n      \"R10-queue_z\",\n      \"R10-queue_y\"\n    ],\n    \"why\": \"xは10秒尺に合う展開と和音の厚みが最も放送品質。wは透明で整うがやや平坦。zは軽めで少し短く、yは耳障り少ないが尺不足と低中域のこもりが致命的。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 7298,
+    "total_input_tokens": 1538,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 463
+     },
+     {
+      "modality": "audio",
+      "tokens": 1075
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 841,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 841
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4919,
+    "initial_input_tokens": 1538
+   }
+  },
+  "R03-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R03-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R03-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R03-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R03-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"R03-queue_w\",\n    \"heard\": \"ピアノ、厚みある弦楽、低域のホルン風パッドによる映画調バラード。効果音は無し。\",\n    \"music\": 7,\n    \"sfx\": 3,\n    \"mix\": 6,\n    \"pro\": 7,\n    \"cheap\": \"0:05〜0:08の低中域がやや籠り重たい。効果音が無く単調で、0:11〜0:12の終止と余韻がわずかに急ぎ足。\",\n    \"fix\": \"低中域をEQで整理して語りの帯域を空け、冷たさを示す微かな環境音を足す。\"\n  },\n  {\n    \"file\": \"R03-queue_x\",\n    \"heard\": \"ナイロンギター風の撥弦と薄いストリングスによる静かな小品。効果音は無し。\",\n    \"music\": 7,\n    \"sfx\": 3,\n    \"mix\": 6,\n    \"pro\": 6,\n    \"cheap\": \"0:00〜0:12の撥弦が強弱の乏しい打ち込み調。0:05〜0:08の弦も平面的に響く。0:11〜0:12の残響がやや切れる。\",\n    \"fix\": \"撥弦を生演奏か表情豊かな音源に替え、終止の残響を自然にフェードアウトさせる。\"\n  },\n  {\n    \"file\": \"R03-queue_y\",\n    \"heard\": \"透明感のあるピアノと流麗な弦楽の現代的バラード。繊細な高域だが効果音は無し。\",\n    \"music\": 8,\n    \"sfx\": 3,\n    \"mix\": 8,\n    \"pro\": 8,\n    \"cheap\": \"目立つ破綻はないが、効果音が無く、0:11〜0:12の終止で余韻がわずかに早く途切れる。\",\n    \"fix\": \"語りの温度変化に合わせ微かな空気音を重ね、最後の余韻を1秒ほど自然に伸ばす。\"\n  },\n  {\n    \"file\": \"R03-queue_z\",\n    \"heard\": \"ベル風エレピとパッドの静かな旋律に、0:03過ぎからノイズ系の風切り音が重なる。\",\n    \"music\": 4,\n    \"sfx\": 2,\n    \"mix\": 3,\n    \"pro\": 2,\n    \"cheap\": \"0:03〜0:07の風音が合成ノイズ臭く粗い。0:04〜0:06で旋律を潰し濁る。0:07〜0:08で未完成のまま切れる。\",\n    \"fix\": \"粗い風ノイズを繊細な実録の空気音に替えて音量を下げ、尺を約12秒まで自然に伸ばす。\"\n  },\n  {\n    \"rank\": [\n      \"R03-queue_y\",\n      \"R03-queue_w\",\n      \"R03-queue_x\",\n      \"R03-queue_z\"\n    ],\n    \"why\": \"yは透明感と情感、語りを邪魔しない抜けが最良。wは重厚で映画的だが中低域がやや重い。xはやや打ち込み調。zは風ノイズが粗く尺不足。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 8077,
+    "total_input_tokens": 1880,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 489
+     },
+     {
+      "modality": "audio",
+      "tokens": 1391
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 785,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 785
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 5412,
+    "initial_input_tokens": 1880
+   }
+  },
+  "R02-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R02-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R02-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R02-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R02-queue_z.mp3"
+   ],
+   "text": "[\n{\"file\": \"R02-queue_w\", \"heard\": \"エレピとベル、軽快な打ち込みビートの都会的ポップ。控えめなチャイム音が要所に溶け込む。\", \"music\": 8, \"sfx\": 6, \"mix\": 9, \"pro\": 8, \"cheap\": \"0:00や0:07のベル音がやや定型プリセット風。0:02〜0:06の効果音が弱く、展開の変化が耳に立ちにくい。\", \"fix\": \"店選びと口コミ出現の箇所に、明瞭だが上品な短い効果音を足す。\"},\n{\"file\": \"R02-queue_x\", \"heard\": \"マリンバとピアノ、軽快なベースが弾むジャジーなポップ。随所にポップ音やチャイムの効果音が入る。\", \"music\": 8, \"sfx\": 7, \"mix\": 7, \"pro\": 8, \"cheap\": \"0:02付近のポップ系効果音が少しチープで浮く。0:03〜0:07は中域がやや賑やかで語りと被りやすい。\", \"fix\": \"中域を少し削って語りの通り道を広げ、効果音をより自然な質感へ差し替える。\"},\n{\"file\": \"R02-queue_y\", \"heard\": \"冒頭のベル単音の後、0:02から電子ビートと派手なシンセ・スイープが鳴り、7秒半ほどで終わる。\", \"music\": 4, \"sfx\": 3, \"mix\": 4, \"pro\": 3, \"cheap\": \"0:02〜0:06のスイープ音がチープで耳に刺さり、語りの帯域と衝突。7秒半で終わり尺も足りない。\", \"fix\": \"派手なスイープ音を外し、語りの邪魔にならない10秒尺の穏やかな構成へ作り直す。\"},\n{\"file\": \"R02-queue_z\", \"heard\": \"アコギとベル、素朴なリード系シンセが奏でるほのぼの系BGM。効果音は薄い鐘の音程度。\", \"music\": 5, \"sfx\": 3, \"mix\": 6, \"pro\": 5, \"cheap\": \"0:02〜0:08のリード音がMIDI的で薄っぺらい。全体が平坦なフリーBGM風で、明確な効果音も不足。\", \"fix\": \"リード楽器を生演奏に近い温かな音色に変え、場面転換の効果音を補強する。\"},\n{\"rank\": [\"R02-queue_w\", \"R02-queue_x\", \"R02-queue_z\", \"R02-queue_y\"], \"why\": \"wは透明感と完成度が抜群で放送品質。xは台本に合う軽快さが魅力だが中域と効果音に荒さあり。zは素朴すぎて安っぽく、yは派手で尺不足。\"}\n]",
+   "usage": {
+    "total_tokens": 9735,
+    "total_input_tokens": 1690,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 478
+     },
+     {
+      "modality": "audio",
+      "tokens": 1212
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 663,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 663
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 7382,
+    "initial_input_tokens": 1690
+   }
+  },
+  "R04-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R04-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R04-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R04-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R04-queue_z.mp3"
+   ],
+   "text": "[\n  {\"file\": \"R04-queue_w\", \"heard\": \"軽快なジャズポップ調BGMに、木管・低音ファゴット・ピアノ・軽ドラムとコミカルな装飾音。\", \"music\": 8, \"sfx\": 6, \"mix\": 7, \"pro\": 7, \"cheap\": \"00:02の切れ目がやや唐突。00:03〜00:05の木管と低音、00:06の上昇フレーズがGM音源っぽくやや硬い。\", \"fix\": \"00:03〜00:06の単音木管と低音を生っぽい音色に差し替え、繋ぎを自然にする。\"},\n  {\"file\": \"R04-queue_x\", \"heard\": \"ハープ・チャイム・弦・金管・ティンパニの壮大な映画予告編風オーケストラ曲。\", \"music\": 7, \"sfx\": 4, \"mix\": 6, \"pro\": 6, \"cheap\": \"00:03の金管ヒットがやや濁り合成音感あり。00:05〜00:06の打楽器が乾いて機械的で、00:07の展開もやや急。\", \"fix\": \"00:03〜00:06の金管と打楽器に自然な残響と抑揚を足し、ナレーション用に中域を整理する。\"},\n  {\"file\": \"R04-queue_y\", \"heard\": \"マリンバ・木琴・ウッドブロック主体の静かでコミカルなミニマル系BGMと軽い打音。\", \"music\": 6, \"sfx\": 5, \"mix\": 8, \"pro\": 6, \"cheap\": \"00:06〜00:07の速い連打がわずかに打ち込み的に硬い。全体が単調で00:08のオチ部分の盛り上がりが弱い。\", \"fix\": \"00:07〜00:08のオチに低音や短い和音変化を足し、カラーコーン判明の引きを作る。\"},\n  {\"file\": \"R04-queue_z\", \"heard\": \"冒頭の軽いギター弾き語りの後、チープな電子音・ボイン音・歪みブザー・スクラッチ風ノイズが断片的に並ぶ。\", \"music\": 2, \"sfx\": 2, \"mix\": 3, \"pro\": 1, \"cheap\": \"00:02以降が完全に破綻。00:04の低音ブザー、00:05の金属的ノイズが耳障りで安っぽい。00:07で唐突に途切れる。\", \"fix\": \"電子効果音の羅列をやめ、映像の10秒構成に沿った統一感のある曲と音色から作り直す。\"},\n  {\"rank\": [\"R04-queue_w\", \"R04-queue_y\", \"R04-queue_x\", \"R04-queue_z\"], \"why\": \"wは展開とCM的完成度が最良。yは透明度が高く語りに合うがやや単調。xは壮大なギャップは面白いが重く硬い。zは音質・構成とも破綻。\"}\n]",
+   "usage": {
+    "total_tokens": 7694,
+    "total_input_tokens": 1897,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 493
+     },
+     {
+      "modality": "audio",
+      "tokens": 1404
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 736,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 736
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 5061,
+    "initial_input_tokens": 1897
+   }
+  },
+  "R05-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R05-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R05-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R05-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R05-queue_z.mp3"
+   ],
+   "text": "[\n  {\"file\": \"R05-queue_w\", \"heard\": \"ピアノと打ち込みストリングス、シンバル・シマーの劇伴風オーケストラ。独立した効果音は少ない。\", \"music\": 6, \"sfx\": 4, \"mix\": 5, \"pro\": 5, \"cheap\": \"00:04以降の弦がMIDI的で安っぽい。00:09〜00:12は残響が濁り団子状で、説明映像には過剰な感動調。\", \"fix\": \"重厚な弦と残響を削り、淡々としたリズムと分かれ目の効果音を足す。\"},\n  {\"file\": \"R05-queue_x\", \"heard\": \"マリンバ・エレピ・ベース・軽い打楽器の明るい情報番組風ポップス。チャイム等の音楽的アクセント。\", \"music\": 7, \"sfx\": 5, \"mix\": 7, \"pro\": 6, \"cheap\": \"00:06〜00:08の展開が量産型ストック音源っぽく既視感が強い。目立つ破綻はないが効果音的な引きがない。\", \"fix\": \"00:05付近で一度音数を抜いて「ゼロ」と「伸びる」の対比を作る。\"},\n  {\"file\": \"R05-queue_y\", \"heard\": \"木質マレットと電子ビート、ベース、パッドの軽快な科学番組風BGM。粒立つ打音と締めのチャイム。\", \"music\": 7, \"sfx\": 6, \"mix\": 8, \"pro\": 7, \"cheap\": \"大きな破綻は少ないが、00:08〜00:10の締めがやや駆け足で余韻が短い。本物の効果音感も薄め。\", \"fix\": \"後半の伸びに合わせ、人の気配や上昇を連想させる効果音を重ねる。\"},\n  {\"file\": \"R05-queue_z\", \"heard\": \"ピアノ／ハープ風アルペジオと浮遊感のあるアンビエントパッド、淡いベル音。リズムや打楽器はなし。\", \"music\": 5, \"sfx\": 3, \"mix\": 6, \"pro\": 4, \"cheap\": \"尺が約7〜8秒と短く尻切れ気味。00:02以降のパッドがプリセット感強く、展開も効果音もほぼない。\", \"fix\": \"尺を10秒に延ばし、パルス感と転換点を示す音像変化を追加する。\"},\n  {\"rank\": [\"R05-queue_y\", \"R05-queue_x\", \"R05-queue_w\", \"R05-queue_z\"], \"why\": \"yは尺・明瞭なミックス・知的な粒立ちが最適。xは次点だが既視感が難。wは過剰演出で濁り、zは尺不足かつ展開が希薄。\"}\n]",
+   "usage": {
+    "total_tokens": 7103,
+    "total_input_tokens": 1924,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 508
+     },
+     {
+      "modality": "audio",
+      "tokens": 1416
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 660,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 660
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4519,
+    "initial_input_tokens": 1924
+   }
+  },
+  "R09-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R09-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R09-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R09-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R09-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"R09-queue_w\",\n    \"heard\": \"軽快なジャズ／ボッサ調ピアノとベース、打楽器。効果音はほぼ無し。\",\n    \"music\": 6,\n    \"sfx\": 3,\n    \"mix\": 5,\n    \"pro\": 5,\n    \"cheap\": \"00:00〜ピアノが打ち込み感あり。00:09で尻切れ。\",\n    \"fix\": \"終止を綺麗に整え、発見を示す軽いSEを足す。\"\n  },\n  {\n    \"file\": \"R09-queue_x\",\n    \"heard\": \"チェレスタ風のアルペジオ、弦パッド、控えめなチャイム。\",\n    \"music\": 6,\n    \"sfx\": 4,\n    \"mix\": 6,\n    \"pro\": 6,\n    \"cheap\": \"00:03〜弦がややシンセっぽく平たい。\",\n    \"fix\": \"弦の響きを自然にし、終わりに控えめなSEを足す。\"\n  },\n  {\n    \"file\": \"R09-queue_y\",\n    \"heard\": \"スウィング系ジャズ。エレピ、ベース、ドラム。効果音なし。\",\n    \"music\": 5,\n    \"sfx\": 3,\n    \"mix\": 5,\n    \"pro\": 4,\n    \"cheap\": \"00:00〜ドラムがやや平坦。00:08で唐突に終わる。\",\n    \"fix\": \"演奏の質感を高め、10秒で自然に締める。\"\n  },\n  {\n    \"file\": \"R09-queue_z\",\n    \"heard\": \"ノイズや電子スイープ、水滴風の単発効果音のみ。音楽なし。\",\n    \"music\": 3,\n    \"sfx\": 3,\n    \"mix\": 3,\n    \"pro\": 3,\n    \"cheap\": \"00:01〜00:07のノイズや電子音が雑で不快。統一感なし。\",\n    \"fix\": \"雑音を破棄し、内容に合う曲と自然なSEで作り直す。\"\n  },\n  {\n    \"rank\": [\"R09-queue_x\", \"R09-queue_w\", \"R09-queue_y\", \"R09-queue_z\"],\n    \"why\": \"xが語りの知的さと最も合う。w・yは無難だがBGM止まりで尻切れ。zは不快な電子音のみで放送不可。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 4997,
+    "total_input_tokens": 1829,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 650
+     },
+     {
+      "modality": "audio",
+      "tokens": 1179
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 596,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 596
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2572,
+    "initial_input_tokens": 1829
+   }
+  },
+  "R08-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R08-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R08-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R08-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R08-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"R08-queue_w\",\n    \"heard\": \"軽快なボサノバ（ギター・ピアノ・ベース・打楽器）と、終盤のベルや軽いポップ音の控えめな効果音。\",\n    \"music\": 8,\n    \"sfx\": 5,\n    \"mix\": 8,\n    \"pro\": 7,\n    \"cheap\": \"00:07付近のベル・クリック音が通知音っぽくやや安っぽい。全体が明るすぎて「重くなる」描写と合わない。\",\n    \"fix\": \"00:07の電子チャイムを生楽器の余韻に替え、中盤に低音の厚みで重さを表現する。\"\n  },\n  {\n    \"file\": \"R08-queue_x\",\n    \"heard\": \"明るいシンセポップ調の電子楽曲と、ポップ音やクリック音、終盤のブレイクとチャイム効果音。\",\n    \"music\": 6,\n    \"sfx\": 5,\n    \"mix\": 6,\n    \"pro\": 5,\n    \"cheap\": \"00:00〜00:06のシンセが既製品感強めで高域が硬い。00:06.5前後のブレイクと効果音が唐突で安っぽい。\",\n    \"fix\": \"高域のシンセを整理して語りの隙間を作り、効果音は曲のグルーヴに馴染ませる。\"\n  },\n  {\n    \"file\": \"R08-queue_y\",\n    \"heard\": \"ミニマルな電子ビートとベース、ピッチベンドを使った泡・バネ風のコミカルな効果音が連続する。\",\n    \"music\": 5,\n    \"sfx\": 5,\n    \"mix\": 6,\n    \"pro\": 4,\n    \"cheap\": \"00:01〜00:05のピッチベンド効果音がゲームっぽく安っぽい。尺が約7.5秒と短く尻切れ感がある。\",\n    \"fix\": \"電子的なピョン音を自然なフォーリー系へ差し替え、10秒尺に広げ展開を作る。\"\n  },\n  {\n    \"file\": \"R08-queue_z\",\n    \"heard\": \"弦楽器・木管・ハープ・グロッケンの幻想的なオーケストラ曲。明確な効果音は少なく響きに溶け込む。\",\n    \"music\": 9,\n    \"sfx\": 6,\n    \"mix\": 7,\n    \"pro\": 8,\n    \"cheap\": \"00:03〜00:06の中低域が残響でやや団子状になり重たい。独立した効果音がなく転換が分かりにくい。\",\n    \"fix\": \"中低域の残響を少し締めて語りを立たせ、人増えや曲がる箇所に繊細な音印を足す。\"\n  },\n  {\n    \"rank\": [\"R08-queue_z\", \"R08-queue_w\", \"R08-queue_x\", \"R08-queue_y\"],\n    \"why\": \"zは引力と重さの描写・完成度が抜群。wは自然で清潔だが情景が少し軽い。xは既製品感と硬さ、yは安っぽい効果音と尺不足が痛い。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 6898,
+    "total_input_tokens": 1665,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 471
+     },
+     {
+      "modality": "audio",
+      "tokens": 1194
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 758,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 758
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4475,
+    "initial_input_tokens": 1665
+   }
+  },
+  "R06-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/R06-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R06-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R06-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/R06-queue_z.mp3"
+   ],
+   "text": "[\n  {\n    \"file\": \"R06-queue_w\",\n    \"heard\": \"アコギ風アルペジオ、ピアノ、ベル、軽い打楽器の明るいポップス。0:02付近に通知音風のチャイムが入る。\",\n    \"music\": 6,\n    \"sfx\": 3,\n    \"mix\": 6,\n    \"pro\": 5,\n    \"cheap\": \"0:00-0:09全体がMIDI打ち込み風で生々しさが薄い。0:02のチャイム音が通知音のように浮いて安っぽい。\",\n    \"fix\": \"楽器を生録音風の柔らかい質感に変え、行列の足音や衣擦れのSEを薄く足す。\"\n  },\n  {\n    \"file\": \"R06-queue_x\",\n    \"heard\": \"チープな電子音のアルペジオに、荒いホワイトノイズ風のシュワッという音が周期的に重なるループ。\",\n    \"music\": 2,\n    \"sfx\": 1,\n    \"mix\": 2,\n    \"pro\": 1,\n    \"cheap\": \"0:00-0:08全編でチープなピコピコ音。0:01、0:03、0:05等のシャーッというノイズが耳障りで壊れた音に聞こえる。\",\n    \"fix\": \"荒いノイズSEを完全に削除し、音源自体を生楽器寄りの柔らかい編成に作り直す。\"\n  },\n  {\n    \"file\": \"R06-queue_y\",\n    \"heard\": \"柔らかいピアノと温かなビブラフォン・鉄琴、薄くパッドが重なる静かで知的な小曲。明確なSEは聞こえない。\",\n    \"music\": 8,\n    \"sfx\": 4,\n    \"mix\": 8,\n    \"pro\": 7,\n    \"cheap\": \"0:06-0:07で残響が重なり中低域がわずかに濁るが、安っぽさや破綻はほぼ無い。\",\n    \"fix\": \"語りの裏に薄く街の気配や足音SEを添え、最後の和音の残響を少し締める。\"\n  },\n  {\n    \"file\": \"R06-queue_z\",\n    \"heard\": \"木管やブラス、ドラムが次第に重なる軽快なスウィング・行進曲風。明確な効果音は聞こえない。\",\n    \"music\": 6,\n    \"sfx\": 3,\n    \"mix\": 4,\n    \"pro\": 4,\n    \"cheap\": \"0:00-0:09の管楽器がペラペラなシンセ音源風。0:04-0:07は音が密集し団子状に聞こえてガチャつく。\",\n    \"fix\": \"管楽器を生音風の質感に替え、中盤の音数を絞って語りの帯域を空ける。\"\n  },\n  {\n    \"rank\": [\"R06-queue_y\", \"R06-queue_w\", \"R06-queue_z\", \"R06-queue_x\"],\n    \"why\": \"yは上品な演奏と余白が語りに最も合う。wは軽いが破綻せず扱いやすい。zは展開は面白いが音が密集し安っぽい。xはノイズが耳障りで放送不可。\"\n  }\n]",
+   "usage": {
+    "total_tokens": 6847,
+    "total_input_tokens": 1558,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 464
+     },
+     {
+      "modality": "audio",
+      "tokens": 1094
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 771,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 771
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4518,
+    "initial_input_tokens": 1558
+   }
+  },
+  "A05-queue": {
+   "files": [
+    "promos/studio/styles/voice/mix-review-3/in/A05-queue_w.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/A05-queue_x.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/A05-queue_y.mp3",
+    "promos/studio/styles/voice/mix-review-3/in/A05-queue_z.mp3"
+   ],
+   "text": "[{\"file\":\"A05-queue_w\",\"heard\":\"明るいマリンバと軽い打楽器のポップ調BGMから、5秒の風切り音を経て、柔らかいパッドとピアノの落ち着いた和音へ転換。\",\"music\":6,\"sfx\":6,\"mix\":7,\"pro\":6,\"cheap\":\"0-4秒のマリンバがややMIDI的で単調、おもちゃっぽい質感。5秒の風切り音もやや薄くノイズ寄り。後半も不安感は薄め。\",\"fix\":\"前半の生楽器感と躍動感を上げ、後半の和音に少し濁りや低音を加えて「不安になる」落差を強める。\"},{\"file\":\"A05-queue_x\",\"heard\":\"硬く歪んだ8bit風シンセのアルペジオと鋭いハイハット。5秒に激しいノイズ・グリッチ音が入り、再び硬いシンセが鳴る。\",\"music\":2,\"sfx\":2,\"mix\":2,\"pro\":1,\"cheap\":\"0-4秒と6-8秒の電子音が耳に刺さり安っぽい。5秒のグリッチが音割れや機材故障のような不快な歪みに聞こえる。\",\"fix\":\"刺さるシンセと歪みノイズを全廃し、食欲や期待を誘う温かい音色と滑らかな場面転換音に作り直す。\"},{\"file\":\"A05-queue_y\",\"heard\":\"ピアノとベル、温かいパッドの繊細なバラード調。6秒の柔らかい風切り音の後、静かで少し暗いパッドとベルへ移行。\",\"music\":8,\"sfx\":7,\"mix\":9,\"pro\":8,\"cheap\":\"音質の破綻はないが、0-5秒が子守唄的で「おいしそう」な高揚感が弱い。7秒以降も不安感より静かな哀愁寄りで落差が控えめ。\",\"fix\":\"前半に軽いリズムと明るさを足して期待感を出し、後半は低音のうねりや緊張和音で不安感を明確にする。\"},{\"file\":\"A05-queue_z\",\"heard\":\"アコギと軽快なリズム、明るい鍵盤系のポップ調。5秒の風切り音から、暗いパッドと低めピアノの緊張和音へ急転。\",\"music\":9,\"sfx\":7,\"mix\":8,\"pro\":9,\"cheap\":\"大きな粗はないが、0-4秒のメロディ楽器がわずかに硬め。8秒付近の余韻の収まりがやや速く、終わり際が軽くぶつ切り気味。\",\"fix\":\"5秒の転換音に繊細な消失感を足し、後半ラストのパッドとピアノの残響をあと1秒ほど自然に伸ばす。\"},{\"rank\":[\"A05-queue_z\",\"A05-queue_y\",\"A05-queue_w\",\"A05-queue_x\"],\"why\":\"zは食欲・期待感と不安への落差が原稿に最適で完成度も高い。yは音質抜群だが曲調が静かすぎ。wはややMIDI的。xは刺さる音と歪みが致命的。\"}]",
+   "usage": {
+    "total_tokens": 7719,
+    "total_input_tokens": 1598,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 467
+     },
+     {
+      "modality": "audio",
+      "tokens": 1131
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 665,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 665
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 5456,
+    "initial_input_tokens": 1598
+   }
+  }
+ }
+}
