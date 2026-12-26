@@ -3,6 +3,7 @@ STYLE, FILM, VAR = "R04", "R04-queue", "A"
 TITLE = "なぜ、予定はいつも遅れるのか"
 CONF = dict(pace=5.7, gap=.26)
 PAUSE = {"f": .75, "h": .2, "i": .3}      # 「五十六日」のあと、「今回は別です」のあとの間
+SAY = {"d": "何もかもうまくいかなくても、よんじゅうきゅうにち。"}      # 声への読み。漢字のままだと「しじゅうくにち」（法要）と読まれた
 LINES = [
  ("a", "人の予定は、最悪の予想より、さらに遅れます。", "deadpan, needlessly firm", True),
  ("b", "大学生に、卒業論文が何日で終わるか、聞いた研究です。", "flat, reading a report", True),

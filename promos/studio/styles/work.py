@@ -21,7 +21,7 @@ def req(rid, slugs):
     import takes; out = []
     for s in slugs:
         w = work(s); n = sum(len(re.sub(r"[、。？！…・ ]", "", l[1])) for l in w.LINES)
-        out.append(dict(id=s, voice=w.C["voice"], style=f"{w.C['style']}; {takes.PACE(7)}", est=math.ceil(n / 5.2 + .4 * len(w.LINES)), lines=[dict(text=l[1], style=l[2]) for l in w.LINES]))
+        out.append(dict(id=s, voice=w.C["voice"], style=f"{w.C['style']}; {takes.PACE(7)}", est=math.ceil(n / 5.2 + .4 * len(w.LINES)), lines=[dict(text=getattr(w, "SAY", {}).get(l[0], l[1]), style=l[2]) for l in w.LINES]))
     print(json.dumps(dict(mode="speak", request_id=rid, format="flac", clips=out), ensure_ascii=False, indent=0))
 
 
