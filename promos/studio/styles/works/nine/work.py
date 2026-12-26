@@ -1,6 +1,7 @@
 """P02-A 紙面が動く心理学：なぜ、値上げしたら売れたのか（2026-12-27）"""
 STYLE, FILM, VAR = "P02", "P02-queue", "A"
 TITLE = "なぜ、値上げしたら売れたのか"
+CONF = dict(pace=6.9)
 LINES = [
  ("a", "値上げしたら、三割多く、売れた。", "confident hook, punch on the last word", True),
  ("b", "アメリカの通販で、三十四ドルの服を、三十九ドルにした実験です。", "brisk, factual", True),

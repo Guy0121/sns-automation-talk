@@ -1,7 +1,7 @@
 """R04-C 素朴な落書きと乾いた笑い（昔話のおばあさん）：なぜ、損してまで意地を張るのか"""
 STYLE, FILM, VAR = "R04", "R04-queue", "C"
 TITLE = "なぜ、損してまで意地を張るのか"
-CONF = dict(pace=6.3, gap=.26)
+CONF = dict(pace=5.7, gap=.3)
 PAUSE = {"f": .3, "g": .5}
 LINES = [
  ("a", "もらえば得なのに、半分の人が、断ったそうな。", "folk-tale opening, delighted by the oddness", True),

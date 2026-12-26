@@ -1,7 +1,7 @@
 """A05-A 手描き 1 分図解（近所のお姉さん）：なぜ、三日坊主になるのか"""
 STYLE, FILM, VAR = "A05", "A05-queue", "A"
 TITLE = "なぜ、三日坊主になるのか"
-CONF = dict(pace=7.0, gap=.24)
+CONF = dict(pace=6.3, gap=.28)
 SAY = {"c": "早い人は十八日。遅い人は、にひゃくごじゅうよんにちかかる、計算でした。"}
 LINES = [
  ("a", "三日坊主は、当たり前。習慣になるまで、真ん中の人で、六十六日。", "breezy, cheerful surprise", True),
