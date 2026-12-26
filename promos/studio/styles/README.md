@@ -84,9 +84,9 @@ python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && pytho
 | `PLAN.md` | 視聴者の本音、答え（1 文）、理由、出典と限界、構成。**台本の前に書く** |
 | `work.py` | `STYLE`・`FILM`・`VAR`（型）、`TITLE`、`LINES`（id, 文, 一文ごとの演技, 新しい場面か）、`events(T)`＝絵と音が共有する出来事の時刻（`T.kw('b','九割')`＝その語を言う瞬間、`T.q()`＝半拍に寄せる） |
 | `film.js` | 絵。`S.t.a`（行の始まり）、`S.ev.<出来事>`、`S.cut[i]`（場面の頭）、`S.kw()` だけで動かす。**秒を直に書かない** |
-| `score.py` | `main(m)`。型の音の部品を使う：`audio/kits/p01a.py`（小唄の楽団 `Radio`）、`p03c.py`（事件報道 `Night`）、`p02a.py`（クール・ジャズ `Desk`）、`r10b.py`（ハープと鉛筆 `Quiet`） |
+| `score.py` | `main(m)`。型の音の部品を使う：`audio/kits/p01a.py`（小唄の楽団 `Radio`）、`p03c.py`（事件報道 `Night`）、`p02a.py`（クール・ジャズ `Desk`）、`r10b.py`（ハープと鉛筆 `Quiet`）、`r03a.py`（ピアノの歌と弦 `Poem`）、`r04a.py`（クラリネットとチューバ `Band`） |
 
-型の絵の部品：`core/kit-p01.js`（同調盤・計器・受信機・マイク・原稿・めくり）、`core/kit-p03.js`（監視画面・廊下・夜道・ゴリラ・字幕）、`core/kit-p02.js`（台紙・切り抜きの人・服・値札・硬貨・見出しの紙片・紙めくり、`PAPER`）、`core/kit-r10.js`（点の並び・割れて合わさる拍手の点・鉛筆の線・語りの字、`DOTS`）。ほかの型は、最初の 1 本を作るときに `films/<型>-queue.js` と `audio/scores/<型>-queue.py` から同じように切り出す。
+型の絵の部品：`core/kit-p01.js`（同調盤・計器・受信機・マイク・原稿・めくり）、`core/kit-p03.js`（監視画面・廊下・夜道・ゴリラ・字幕）、`core/kit-p02.js`（台紙・切り抜きの人・服・値札・硬貨・見出しの紙片・紙めくり、`PAPER`）、`core/kit-r10.js`（点の並び・割れて合わさる拍手の点・鉛筆の線・語りの字、`DOTS`）、`core/kit-r03.js`（灯りの球・輪郭の自分・機械・とげ、`LAMPS`）、`core/kit-r04.js`（豆の人・ふきだし・旗、`DOODLE`）。ほかの型は、最初の 1 本を作るときに `films/<型>-queue.js` と `audio/scores/<型>-queue.py` から同じように切り出す。
 
 ```bash
 cd promos/studio/styles
@@ -98,6 +98,8 @@ python3 work.py prep <slug>       # 声が届いたら：切り分け、拍合�
 python3 work.py mix <slug> && python3 work.py render <slug> && python3 work.py qa <slug>
 python3 work.py mux <slug>        # 音だけ作り直したとき、書き出し済みの絵に差し替える
 ```
+
+完成した音は 1 回、`python3 audio/check_req.py <request_id> <slug>… > voice/req-….json` を push して Gemini に聞かせる（1 本 1 円未満。読み間違い・音切れ・埋もれた語り）。読みが違ったら `work.py` の `SAY = {行: "かな書きの文"}` で読みを指定して録り直す（例：四十九日 →「しじゅうくにち」と読まれた）。語尾の息の音は `mix` が消す。
 
 声が届いてから必ず見る所：答えの文字が 0.7 秒以上出ているか（足りなければ `work.py` に `PAUSE = {行: 秒}`）。語りは曲と効果音より 12 dB 上（`mix` の `voice_over_bed`）。公開用は `queue/<id>/video.mp4` へ、映像を 11 Mbps 以下に落として置く（元のままだと 80 MB を超え、GitHub の 100 MB に近い）。
 

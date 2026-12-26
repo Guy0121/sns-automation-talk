@@ -111,7 +111,7 @@
 
 **方向性テスト lab（2026-12-16〜17）**：オーナー「一旦5秒の動画何パターンか作ってみて、で比較しようかな」。同じ声（vox-jam 1 行目）で 6 秒のクリップを 4 方向（B スワイプPOV、C 紙のジオラマ、D マンガのコマ割り、E ミニチュア3D）作り、A（今の軌道の型）と並べた。説明は `promos/studio/README.md` の「方向性テスト」。実装した：`promos/studio/lab.py`、`promos/lab-*`。検査した：4 本とも QA 合格、コマの目視。**オーナーの選択（2026-12-17）：「今後はテーマに合わせてCDEを使い分けて。Eが多めがいいかな」**。実装した：`daily-vox.md` 1.31、NEXT-PLAN 2 章の注記、AGENTS.md、定期実行の指示、`audio.py` が作品の `sound.py` を使う（全編用）。検査した：`sound.py` ありとなしの両方でミックスが通る（vox-jam で試験）。未了：C・D・E での最初の全編（12/17 昼から）。
 
-**毎日の動画は採用した 8 つの型で作る（2026-12-26〜）**：決まりは `promos/studio/styles/ADOPTED.md`、作り方は `promos/studio/styles/README.md` の「本編の作り方」。12/26 の 2 本（平均より上 `BCSw1cywCS8`、見えないゴリラ `hkeygg3bUHc`）は公開済み。12/27 の 2 本（`works/nine`・`works/clap`）は声だけ未了。
+**毎日の動画は採用した 8 つの型で作る（2026-12-26〜）**：決まりは `promos/studio/styles/ADOPTED.md`、作り方は `promos/studio/styles/README.md` の「本編の作り方」。12/26 の 2 本（平均より上 `BCSw1cywCS8`、見えないゴリラ `hkeygg3bUHc`）と、追加の 2 本（無視の痛み `SNsch6IhS3c`、予定の遅れ `NH7DfBNjYLI`）は公開済み。12/27 の 2 本（`works/nine`・`works/clap`）は声だけ未了。
 
 **映像スタイルの声と音（2026-12-25）**：オーナー依頼で 3 種を削除し、残り 13 種に声・演技・曲・効果音の 3 パターン（39 本）を付けた。つないだ動画を非公開で投稿済み、オーナーの選択待ち。入口は `promos/studio/styles/README.md` の「声と音の 3 パターン」。Gemini の声は 1 日 100 回まで（`docs/runbooks/gemini-narration.md`）。
 
