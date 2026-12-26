@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 5570.0,
+ "reserved_audio_seconds": 5630.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3353,6 +3353,19 @@
    "status": "completed",
    "generated_at_jst": "2026-12-26T14:20:59+09:00",
    "generated_audio_seconds": 39.37
+  },
+  {
+   "request_id": "watch-1--watch",
+   "run_key": "voicelab:watch-1",
+   "request_sha256": "7997f94c1a18d95708607f70473728358df473bc0ecb21ee18d285012c5c3a3f",
+   "reserved_audio_seconds": 60,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-commercial-4"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-26T14:55:02+09:00",
+   "generated_audio_seconds": 59.07
   }
  ]
 }

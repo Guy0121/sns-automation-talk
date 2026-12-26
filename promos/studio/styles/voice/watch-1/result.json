@@ -1,0 +1,44 @@
+{
+ "request_id": "watch-1",
+ "clips": {
+  "watch": {
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese science documentary narration: calm, clear, curious and warm; steady moving pace, short pauses",
+   "seconds": 59.07,
+   "lines": [
+    {
+     "text": "この歯車は、一日におよそ六十九万回も、止められています。",
+     "style": "quiet hook, intriguing, stress the number"
+    },
+    {
+     "text": "時計の中にあるのは、回すぜんまい。伝える歯車。止める脱進機。そして、合図を出すテンプです。",
+     "style": "listing four parts, a short beat before each"
+    },
+    {
+     "text": "動力は、ぜんまいだけ。りゅうずを回すと、この歯車が回って、ぜんまいが芯に巻き締まります。",
+     "style": "friendly explanation"
+    },
+    {
+     "text": "もし止める部品がなければ、たまった力は、一気にほどけてしまいます。",
+     "style": "a little tension, faster"
+    },
+    {
+     "text": "そこで脱進機。ルビーの爪が歯を受け止めて、一歩だけ、先へ逃がします。",
+     "style": "after a breath, precise and satisfying"
+    },
+    {
+     "text": "合図を出すのはテンプ。髪の毛のように細いばねの力で、行ったり来たり。一秒に四往復します。片道ごとに一歩だから、一秒に八歩です。",
+     "style": "curious and clear, build toward the number"
+    },
+    {
+     "text": "赤い石は、人工ルビー。硬くて減りにくいので、軸受けや爪に使われています。",
+     "style": "light aside, warm"
+    },
+    {
+     "text": "止めるから、時計は正しく進むんです。",
+     "style": "slow, conclusive, with a small smile"
+    }
+   ]
+  }
+ }
+}
