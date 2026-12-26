@@ -1,0 +1,173 @@
+{
+ "request_id": "day-1227",
+ "clips": {
+  "clap": {
+   "voice": "ja-jp-concierge-7",
+   "style": "intimate, soft, almost a whisper; fast-paced, no long pauses",
+   "seconds": 26.6,
+   "lines": [
+    {
+     "text": "拍手の長さは、出来ばえだけでは決まらない。",
+     "style": "close, quiet, stating a small secret"
+    },
+    {
+     "text": "百七人の学生に、発表を聞かせた。",
+     "style": "unhurried, plain"
+    },
+    {
+     "text": "終わると、ひとりが、手を打つ。",
+     "style": "soft, slowing on the last words"
+    },
+    {
+     "text": "打つ人が増えるほど、次のひとりも、打ちはじめる。",
+     "style": "gently building"
+    },
+    {
+     "text": "席の近さは、関係なかった。",
+     "style": "quiet surprise"
+    },
+    {
+     "text": "やめるときも、つられてやめる。",
+     "style": "fading, softer"
+    },
+    {
+     "text": "だから、同じくらい良い発表でも、長さはばらばら。",
+     "style": "calm, matter of fact"
+    },
+    {
+     "text": "拍手は、感想である前に、うつるもの。",
+     "style": "wondering, then settled"
+    },
+    {
+     "text": "次の拍手で、最初にやめるのは、だれだろう。",
+     "style": "almost only breath, a gentle question"
+    }
+   ]
+  },
+  "mikka": {
+   "voice": "ja-jp-advisor-12",
+   "style": "breezy, friendly, talking while drawing; fast-paced, no long pauses",
+   "seconds": 35.81,
+   "lines": [
+    {
+     "text": "三日坊主は、当たり前。習慣になるまで、真ん中の人で、六十六日。",
+     "style": "breezy, cheerful surprise"
+    },
+    {
+     "text": "毎日ひとつ、新しいことを、続けてもらった研究です。",
+     "style": "friendly, drawing while talking"
+    },
+    {
+     "text": "早い人は十八日。遅い人は、にひゃくごじゅうよんにちかかる、計算でした。",
+     "style": "playful contrast, then wow"
+    },
+    {
+     "text": "やるたびに、少しずつ、考えなくても、できるようになる。",
+     "style": "following the line with the pen"
+    },
+    {
+     "text": "つまり答えは、三日では、まだ体が覚えていないから。",
+     "style": "clear, reassuring answer"
+    },
+    {
+     "text": "しかも、一日さぼっても、ほとんど影響なし。",
+     "style": "delighted, sharing good news"
+    },
+    {
+     "text": "だから、次の日に、もう一回やれば大丈夫。",
+     "style": "encouraging"
+    },
+    {
+     "text": "コツは、朝ごはんのあと、みたいに、きっかけを決めること。",
+     "style": "handy tip, smiling"
+    }
+   ]
+  },
+  "iji": {
+   "voice": "ja-jp-storyteller-8",
+   "style": "folk-tale storyteller, unhurried, twinkling humor; fast-paced, no long pauses",
+   "seconds": 44.07,
+   "lines": [
+    {
+     "text": "もらえば得なのに、半分の人が、断ったそうな。",
+     "style": "folk-tale opening, delighted by the oddness"
+    },
+    {
+     "text": "いまの世の、実験の話じゃ。",
+     "style": "twinkling, confiding"
+    },
+    {
+     "text": "小判が十枚。ひとりが分け方を決め、もうひとりは、受けるか、断るか。",
+     "style": "telling the rules of an old tale"
+    },
+    {
+     "text": "断れば、ふたりとも、一枚ももらえん。",
+     "style": "warning, amused"
+    },
+    {
+     "text": "さて、八枚と二枚では、どうなる。",
+     "style": "teasing question"
+    },
+    {
+     "text": "断る人が、およそ半分。一枚も、もらえんのにのう。",
+     "style": "delighted reveal, then a soft chuckle"
+    },
+    {
+     "text": "人は、二枚の損より、不公平が、がまんならんのじゃ。",
+     "style": "wise, firm"
+    },
+    {
+     "text": "分ける人も、わかっておる。平均で四枚、さし出すそうな。",
+     "style": "knowing, amused"
+    },
+    {
+     "text": "意地があるから、ずるい人が、減るのかもしれんのう。",
+     "style": "warm, musing, chuckling at the end"
+    }
+   ]
+  },
+  "nine": {
+   "voice": "ja-jp-concierge-1",
+   "style": "brisk, sharp news-magazine narration with punch on key words; fast-paced, no long pauses",
+   "seconds": 42.69,
+   "lines": [
+    {
+     "text": "値上げしたら、三割多く、売れた。",
+     "style": "confident hook, punch on the last word"
+    },
+    {
+     "text": "アメリカの通販で、三十四ドルの服を、三十九ドルにした実験です。",
+     "style": "brisk, factual"
+    },
+    {
+     "text": "ところが、四十四ドルでは増えなかった。効いたのは、九で終わる値段。",
+     "style": "sharp turn, then stress the number nine"
+    },
+    {
+     "text": "理由は二つ。まず人は、値段を左から読む。",
+     "style": "crisp, explaining"
+    },
+    {
+     "text": "三ドルと、二ドル九十九セント。一セントの差が、二十セント分以上に響いた。",
+     "style": "building, surprised at the size"
+    },
+    {
+     "text": "そして九は、お買い得の目印。見慣れるうちに、覚えたと考えられています。",
+     "style": "as if letting someone in on a trick"
+    },
+    {
+     "text": "だから、初めて見る品ほど、よく効く。",
+     "style": "quick, knowing"
+    },
+    {
+     "text": "つまり答えは、中身より先に、数字の形で、安いと感じるから。",
+     "style": "verdict, clear and firm"
+    },
+    {
+     "text": "次の九百八十円は、千円と読んでみて。",
+     "style": "friendly dry punchline"
+    }
+   ]
+  }
+ }
+}
