@@ -1,0 +1,67 @@
+{
+ "request_id": "check-extra1226b",
+ "items": {
+  "ball": {
+   "files": [
+    "promos/studio/styles/voice/check-extra1226b/in/ball.mp3"
+   ],
+   "text": "{\"kana\": \"あいてがきかいでもむしされるとこころはいたむがめんのなかでさんにんでたまをまわすじっけんですはじめはとどいたたまがふいにあなたにだけこなくなるそれだけでいばしょもじしんもここにいるいみもうすれていくあいてはひとではないときかされていてもおなじでしたきらいなひとたちにはずされてもやはりいたいそのいたみはひとりになるまえになるけいほうだとかんがえられていますだからいたむのはよわいからではありませんつぎのたまはとなりのだれかへ\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 8, \"worst\": \"全体的に完成度は高いが、球のやり取りや途切れを示す効果音が控えめすぎて、場面の印象づけがやや弱い。\"}",
+   "usage": {
+    "total_tokens": 5392,
+    "total_input_tokens": 1668,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 490
+     },
+     {
+      "modality": "audio",
+      "tokens": 1178
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 191,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 191
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3533,
+    "initial_input_tokens": 1668
+   }
+  },
+  "yotei": {
+   "files": [
+    "promos/studio/styles/voice/check-extra1226b/in/yotei.mp3"
+   ],
+   "text": "{\"kana\": \"ひとのよていは、さいあくのよそうより、さらにおくれます。だいがくせいに、そつぎょうろんぶんがなんにちでおわるか、きいたけんきゅうです。よそうはさんじゅうよっか。なにもかもうまくいかなくても、よんじゅうくにち。じっさいはごじゅうろくにち。ひとはうまくすすむみらいだけを、おもいうかべるからです。まえもおくれました。でも、こんかいはべつだとおもっています。ちなみに、たにんがおくれるのは、よくわかります。たいさくは、まえにかかったにっすうを、そのままかくこと。わたしのおおそうじは、いちにちでおわるよていです。\", \"misread\": [], \"glitch\": [\"0:16 「五十六日」の直後に目立つ息の音（ため息のようなブレスノイズ）がある\", \"0:32 「そのまま書くこと」の直後にも小さめの息の音（ブレスノイズ）がある\"], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"0:16の「五十六日」直後の息の音（ため息のようなブレスノイズ）が目立つため除去すること。また0:32のブレスも少し抑えるとより自然に仕上がる。\"}",
+   "usage": {
+    "total_tokens": 6524,
+    "total_input_tokens": 1582,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 464
+     },
+     {
+      "modality": "audio",
+      "tokens": 1118
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 292,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 292
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4650,
+    "initial_input_tokens": 1582
+   }
+  }
+ }
+}
