@@ -60,5 +60,17 @@
   const up = (g, x, y, L, k, col = RUST, w = 26) => { if (k <= 0) return; g.fillStyle = col; const l = L * k; g.beginPath(); g.moveTo(x, y - l); g.lineTo(x + w * 1.7, y - l + w * 2); g.lineTo(x + w * .7, y - l + w * 2); g.lineTo(x + w * .7, y); g.lineTo(x - w * .7, y); g.lineTo(x - w * .7, y - l + w * 2); g.lineTo(x - w * 1.7, y - l + w * 2); g.closePath(); g.fill(); };
   /* 原稿用紙の上の題字（横書き 2 行）と、出典の小さい字 */
   const title = (g, a, b, col = RUST) => { text(g, a, 84, 250, { f: KF, w: 400, size: 96, fill: INK, ls: -2, k: 'head' }); if (b) text(g, b, 80, 410, { f: KF, w: 400, size: 146, fill: col, ls: -8, k: 'head' }); }, small = (g, s, x, y, size = 32) => text(g, s, x, y, { f: MF, w: 600, size, fill: '#4b4032', k: 'src' });
-  window.RADIO = { BG, SEP, INK, BR, KF, MF, A, setup: A.setup, INKP, wave, TX, dial, knob, meter, mic, radio, room, pages, subs, scratches, curl, sheet, folk, level, seats, up, title, small, RUST };
+  // ---- 原稿用紙の場面の演出（オーナー 2026-12-26「原稿用紙の背景が出ていたときの場面の作り全体が良い。その場面の演出はまるごとそのまま残してください」）。works/average の 2・5 から、値を変えずに写した
+  const GY = 1404, bell = x => Math.exp(-Math.pow((x - 500) / 205, 2) / 2);
+  /* 山：k で盛り上がる、wob で波から山へ */
+  const hill = (g, t, k, wob = 0) => { g.save(); g.fillStyle = 'rgba(122,84,58,.16)'; g.beginPath(); g.moveTo(-60, GY); for (let x = -60; x <= W + 80; x += 8) g.lineTo(x, GY - bell(x) * 330 * k + Math.sin(x * Math.PI * 2 / 150 - t * 5) * 40 * wob); g.lineTo(W + 80, GY); g.fill(); g.strokeStyle = INK; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); for (let x = -60; x <= W + 80; x += 6) { const y = GY - bell(x) * 330 * k + Math.sin(x * Math.PI * 2 / 150 - t * 5) * 40 * wob; x < -56 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); g.fillRect(-60, GY, W + 200, 6); g.restore(); };
+  /* 山の真ん中の点線と札 */
+  const mid = (g, k, s = '真ん中') => { if (k <= 0) return; g.save(); g.strokeStyle = RUST; g.lineWidth = 6; g.setLineDash([18, 14]); g.beginPath(); g.moveTo(500, GY); g.lineTo(500, GY - 400 * k); g.stroke(); g.restore(); fade(g, k, () => { g.fillStyle = RUST; g.fillRect(410, GY - 462, 180, 60); text(g, s, 500, GY - 431, { f: KF, w: 400, size: 44, fill: SEP, align: 'center', k: 'lab' }); }); };
+  /* 右端の枠つき縦書きの題字：一字ずつ打たれる（0.1 秒おき、1.5 倍 → 等倍） */
+  const vtitle = (g, s, t, t0, d = .1) => { const n = [...s].length, h = n * 128 + 50; g.fillStyle = 'rgba(231,219,195,.9)'; g.fillRect(816, 200, 158, h); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(816, 200, 158, h); vert(g, s, 896, 216, { f: KF, w: 400, size: 112, ls: 16, fill: INK, k: 'head' }, i => { const q = seg(t, t0 + i * d, t0 + i * d + .09, E.in2); return { a: q, s: mix(1.5, 1, q) }; }); };
+  /* 判のように落ちる 2 行（上 96 墨、下 150 赤茶、少し傾く） */
+  const slam = (g, a, b, t, t0, x = 420, y = 420) => { const q = seg(t, t0, t0 + .12, E.in3); if (q > 0) at(g, x, y, -.03, mix(1.7, 1, q), () => fade(g, q, () => { text(g, a, 0, -96, { f: KF, w: 400, size: 96, fill: INK, align: 'center', k: 'head' }); text(g, b, 0, 62, { f: KF, w: 400, size: 150, fill: RUST, align: 'center', ls: -14, k: 'head' }); })); };
+  /* 左から歩いて入り、x で止まる人（18 コマ/秒の動き）。a〜z が歩く時間 */
+  const walkIn = (g, id, x, y, h, t, a, z, o = {}) => { const q = seg(step(t, 18), a, z, E.out2); if (q > 0) fade(g, clamp(q * 5), () => folk(g, mix(-90, x, q), y, h, Object.assign({ id, walk: step(t, 18) * 11 + id, amp: q < 1 ? .8 : 0, arm: 'cross' }, o))); return q; };
+  window.RADIO = { BG, SEP, INK, BR, KF, MF, A, setup: A.setup, INKP, wave, TX, dial, knob, meter, mic, radio, room, pages, subs, scratches, curl, sheet, folk, level, seats, up, title, small, RUST, hill, mid, vtitle, slam, walkIn, GY };
 })();
