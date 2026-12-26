@@ -1,6 +1,7 @@
 """P03-C 深夜の人間観察：目の前のゴリラに、なぜ気づけないのか（2026-12-26）"""
 STYLE, FILM, VAR = "P03", "P03-queue", "C"
 TITLE = "目の前のゴリラに、なぜ気づけないのか"
+PAUSE = {"e": .75}      # 「いいえ。」を読ませる間
 LINES = [
  ("a", "目の前を、ゴリラが歩いた。およそ半分が、気づかなかった。", "flat shocking fact, short sentences", True),
  ("b", "映像の中で、白い服の人たちが、ボールを回している。課題は、パスの数を数えること。", "neutral case description", True),

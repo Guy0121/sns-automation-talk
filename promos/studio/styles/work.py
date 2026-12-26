@@ -46,6 +46,7 @@ def prep(slug):
     beat = 60 / C["bpm"]; t, P, cuts = .08, [], []
     for i, (l, q) in enumerate(zip(w.LINES, parts)):       # 場面の変わり目は拍の頭。語りはその少しあと
         if i:
+            t += getattr(w, "PAUSE", {}).get(l[0], 0)      # 答えを見せる間（work.py の PAUSE = {行: 秒}。その行の前に足す）
             if l[3]: c = math.ceil((t + C.get("breath", .16)) / beat - 1e-6) * beat; cuts.append(round(c, 4)); t = c + .1
             else: t += C.get("gap", .2)
         P.append(dict(id=l[0], text=l[1], t0=round(t, 3), t1=round(t + len(q) / SR, 3))); t += len(q) / SR
@@ -68,6 +69,7 @@ def est(slug):
     w = work(slug); C = w.C; beat = 60 / C["bpm"]; t, P, cuts = .08, [], []
     for i, l in enumerate(w.LINES):
         if i:
+            t += getattr(w, "PAUSE", {}).get(l[0], 0)      # 答えを見せる間（work.py の PAUSE = {行: 秒}。その行の前に足す）
             if l[3]: c = math.ceil((t + C.get("breath", .16)) / beat - 1e-6) * beat; cuts.append(round(c, 4)); t = c + .1
             else: t += C.get("gap", .2)
         ch, u = [], t
