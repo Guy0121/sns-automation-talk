@@ -13,7 +13,7 @@ class Poem:
         s.m = m; s.P, s.G, s.L, s.Y, s.T, s.air, s.sw = [], [], [], [], [], [], []; B = m.bus
         B("piano", "music", level=-21, fx=[pb.LowShelfFilter(220, 1.5), pb.HighShelfFilter(6000, -1.5), pb.Compressor(-24, 2, 12, 200)], send={"hall": -9, "studio": -15}, width=.85, duck=-3); B("strings", "music", level=-32, fx=[pb.HighpassFilter(180), pb.PeakFilter(380, -3.5, .8), pb.LowpassFilter(5000), pb.PeakFilter(2600, -2, .8), pb.HighShelfFilter(7000, -2)], send={"hall": -8}, duck=-3, width=1.15)
         B("pad", "music", level=-29, fx=[pb.HighpassFilter(120), pb.PeakFilter(350, -3, .8)], send={"church": -8}, duck=-3, width=1.3); B("low", "music", level=-28, fx=[pb.LowpassFilter(1400)], send={"hall": -15}, duck=-1.5)
-        B("step", "sfx", level=-22.5, fx=[pb.LowpassFilter(5000)], send={"hall": -5, "church": -12}, duck=-1); B("cue", "sfx", level=-29, fx=[pb.HighpassFilter(35), pb.LowpassFilter(1200)], send={"hall": -9}, duck=-1); B("air", "amb", level=-36, fx=[pb.LowpassFilter(1100)], send={"church": -7}, duck=-3)
+        B("step", "sfx", level=-24.5, fx=[pb.LowpassFilter(5000)], send={"hall": -5, "church": -12}, duck=-1); B("cue", "sfx", level=-29, fx=[pb.HighpassFilter(35), pb.LowpassFilter(1200)], send={"hall": -9}, duck=-1); B("air", "amb", level=-36, fx=[pb.LowpassFilter(1100)], send={"church": -7}, duck=-3)
     def chord(s, b, d, name, v=44, arp=True, strings=True, low=62, sv=58, half=.5):
         """b 拍から d 拍：低音、弦、ピアノの分散（half 拍ごと）"""
         lo, up, ar = H[name]; low and s.L.append((b, lo, d, low)); strings and s.G.extend((b, u, d, sv + 3 * j) for j, u in enumerate(up))
