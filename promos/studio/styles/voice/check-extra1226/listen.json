@@ -1,0 +1,67 @@
+{
+ "request_id": "check-extra1226",
+ "items": {
+  "yotei": {
+   "files": [
+    "promos/studio/styles/voice/check-extra1226/in/yotei.mp3"
+   ],
+   "text": "{\"kana\": \"ひとのよていはさいやくのよそうよりさらにおくれますだいがくせいにそつぎょうろんぶんがなんにちでおわるかきいたけんきゅうですよそうはさんじゅうよっかなにもかもうまくいかなくてもしじゅうくにちじっさいはごじゅうろくにちひとはうまくすすむみらいだけをおもいうかべるからですまえもおくれましたでもこんかいはべつだとおもっていますちなみにたにんがおくれるのはよくわかりますたいさくはまえにかかったにっすうをそのままかくことわたしのおおそうじはいちにちでおわるよていです\", \"misread\": [\"00:10-00:11 「三十四日」を「さんじゅうよっか」と不自然に読んでいる（通常は「さんじゅうよんにち」）\", \"00:13-00:14 「四十九日」を「しじゅうくにち」と読んでおり法要を連想させる（日数としては「よんじゅうきゅうにち」が自然）\"], \"glitch\": [\"00:04 「遅れます。」の後にやや大きくて目立つ吸気音（ブレスノイズ）が入っている\"], \"masked\": [], \"voice\": 7, \"music\": 8, \"sfx\": 6, \"mix\": 8, \"worst\": \"「三十四日」の「さんじゅうよっか」、「四十九日」の「しじゅうくにち」という不自然な読み方を「さんじゅうよんにち」「よんじゅうきゅうにち」に直すこと。\"}",
+   "usage": {
+    "total_tokens": 6517,
+    "total_input_tokens": 1617,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 466
+     },
+     {
+      "modality": "audio",
+      "tokens": 1151
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 340,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 340
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4560,
+    "initial_input_tokens": 1617
+   }
+  },
+  "ball": {
+   "files": [
+    "promos/studio/styles/voice/check-extra1226/in/ball.mp3"
+   ],
+   "text": "{\"kana\": \"あいてがきかいでも、むしされると、こころはいたむ。がめんのなかで、さんにんで、たまをまわすじっけんです。はじめはとどいたたまが、ふいに、あなたにだけ、こなくなる。それだけで、いばしょも、じしんも、ここにいるいみも、うすれていく。あいてはひとではない、ときかされていても、おなじでした。きらいなひとたちにはずされても、やはり、いたい。そのいたみは、ひとりになるまえになるけいほうだと、かんがえられています。だから、いたむのは、よわいからでは、ありません。つぎのたまは、となりの、だれかへ。\", \"misread\": [\"00:27 「なる」と「けいほうだと」の間にわずかな間が入り、区切りがやや不自然\"], \"glitch\": [], \"masked\": [\"00:26〜00:29 曲（ストリングス・ピアノ）が厚くなり、語りがわずかに押され気味\"], \"voice\": 8, \"music\": 8, \"sfx\": 5, \"mix\": 7, \"worst\": \"効果音が曲に埋もれて存在感が薄く、球の動きや警報の演出が伝わりにくい。00:26〜00:29付近は曲も少し厚くなるため、語りを前に出して整理したい。\"}",
+   "usage": {
+    "total_tokens": 6430,
+    "total_input_tokens": 1668,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 490
+     },
+     {
+      "modality": "audio",
+      "tokens": 1178
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 305,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 305
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4457,
+    "initial_input_tokens": 1668
+   }
+  }
+ }
+}

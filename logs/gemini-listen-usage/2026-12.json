@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 2277.2,
+ "seconds": 2354.4,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -301,6 +301,16 @@
   {
    "id": "check-1226--average",
    "seconds": 35.8,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-extra1226--yotei",
+   "seconds": 38.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-extra1226--ball",
+   "seconds": 39.0,
    "model": "gemini-helium"
   }
  ]
