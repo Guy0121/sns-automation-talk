@@ -4,6 +4,7 @@
   work.py prep <slug>                   声を語りごとに切り、拍に合わせて並べる → build/w-<slug>/{spec.json,voice.wav}。読み間違いもここで調べる
   work.py est  <slug>                   声が届く前の仮の時刻で spec.json を作る
   work.py sheet <slug> 0,1.5,…          静止画を並べて目で見る → build/w-<slug>/contact.png
+  work.py mux <slug>                    音だけ作り直したとき、書き出し済みの絵に差し替える
   work.py mix <slug>   work.py render <slug>   work.py qa <slug>   work.py all <slug>
 絵（film.js）と音（score.py）は、どちらも spec.json の時刻（S.t.<行>、S.ev.<出来事>、S.kw('b','九割')）だけで動く。秒を直に書かない"""
 import importlib.util, json, math, os, re, subprocess, sys
@@ -102,13 +103,19 @@ def sheet(slug, ts):
 
 
 def mix(slug):
+    # clear：語りの間、声が曲と効果音より何 dB 上にいるか。本編は 12（2026-12-26 の聞き取り検査「曲が大きめで語りに重なる」。それまで 9）
     import engine as e, soundfile as sf
-    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(None if S["provisional"] else sf.read(d / "voice.wav")[0], voice_fx=work(slug).C["fx"], **getattr(m, "master", {})); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
+    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(None if S["provisional"] else sf.read(d / "voice.wav")[0], voice_fx=work(slug).C["fx"], **{"clear": 12.0, **getattr(m, "master", {})}); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
 
 
 def render(slug):
     import shutil; events(slug); d = B / ("w-" + slug); node(slug, "frames", "4"); (H / "out").mkdir(exist_ok=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "60", "-i", str(d / "frames" / "f%05d.jpg"), "-i", str(d / "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "18M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "scale=out_color_matrix=bt709:in_range=pc:out_range=tv", "-af", "alimiter=limit=0.8:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(H / "out" / f"w-{slug}.mp4")], check=True); shutil.rmtree(d / "frames"); print(H / "out" / f"w-{slug}.mp4")
+
+
+def mux(slug):
+    """音だけ作り直したとき：書き出し済みの絵はそのまま、音を差し替える"""
+    o = H / "out" / f"w-{slug}.mp4"; n = o.with_suffix(".new.mp4"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(o), "-i", str(B / ("w-" + slug) / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "alimiter=limit=0.8:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(n)], check=True); n.replace(o); print(o)
 
 
 def preview(slug):
@@ -118,11 +125,11 @@ def preview(slug):
 
 
 def qa(slug):
-    f = H / "out" / f"w-{slug}.mp4"; j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(f)], capture_output=True, text=True, check=True).stdout); v = j["streams"][0]; e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; I, P = float(re.findall(r"I:\s+(-?[\d.]+)", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1]); sec = float(j["format"]["duration"])
+    f = H / "out" / f"w-{slug}.mp4"; j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(f)], capture_output=True, text=True, check=True).stdout); v = j["streams"][0]; e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; I, P = float(re.findall(r"I:\s+(-?[\d.]+)", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1]); sec = float(j["format"]["duration"])
     node(slug, "texts"); X = json.loads((B / f"w-{slug}" / "texts.json").read_text()); bad = {}
     for q in X:
         for t in q["texts"]:
-            if t.get("k") and (t["x"] < 40 or t["x"] + t["w"] > 1040 or t["y"] < 90 or t["y"] + t["h"] > 1690): bad.setdefault(t["s"], []).append(q["t"])
+            if t.get("k") in ("head", "sub", "src", "num", "lab", "label", "say") and t.get("a", 1) > .5 and (t["box"][0] < 40 or t["box"][2] > 1040 or t["box"][1] < 90 or t["box"][3] > 1690): bad.setdefault(t["s"], []).append(q["t"])
     bad = {k: v for k, v in bad.items() if len(v) >= 4}; r = dict(size=[v["width"], v["height"]], fps=v["r_frame_rate"], sec=round(sec, 2), lufs=I, tp=P, bytes=int(j["format"]["size"]), out_of_frame=bad); r["pass"] = r["size"] == [1080, 1920] and r["fps"] == "60/1" and 28 <= sec <= 41 and -16.5 <= I <= -13 and P <= -.8 and not bad; print(json.dumps(r, ensure_ascii=False)); return r["pass"]
 
 
@@ -130,4 +137,4 @@ if __name__ == "__main__":
     c, a = sys.argv[1], sys.argv[2:]
     if c == "req": req(a[0], a[1:])
     elif c == "all": prep(a[0]); mix(a[0]); render(a[0]); qa(a[0])
-    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "preview": preview, "qa": qa, "events": events}[c](*a)
+    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "mux": mux, "preview": preview, "qa": qa, "events": events}[c](*a)

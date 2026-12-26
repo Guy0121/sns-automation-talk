@@ -260,7 +260,7 @@ class Mix:
     def ride(s, bus, pts):
         s.B[bus]["ride"] = sorted(pts)
 
-    def render(s, voice=None, voice_fx="clean", voice_space=("studio", -24), target=-14.0, tp=-1.6, voice_gain=0.0):
+    def render(s, voice=None, voice_fx="clean", voice_space=("studio", -24), target=-14.0, tp=-1.6, voice_gain=0.0, clear=9.0):
         L = s.L; key = np.zeros(L); vo = np.zeros((L, 2))
         if voice is not None:
             v = stereo(voice)[:L]; v = v / (np.abs(v).max() + 1e-9) * .5; v = fx(v, VOICE[voice_fx]); v = deess(v); v = fx(v, [pb.Compressor(-24, 3.2, 4, 90), pb.Compressor(-14, 2, 20, 200)]); v *= db(-15.5 - lufs(v)); v = limit(v, -4)
@@ -289,12 +289,12 @@ class Mix:
         if voice is not None:
             wet = wet * (10 ** (key * -4 / 20))[:, None]
         stems["space"] = wet
-        if voice is not None:                              # 語りごとに「声が伴奏より 9 dB 上」になるまで、足りない分だけ伴奏を下げる（曲と空間は全部、効果音は半分）
+        if voice is not None:                              # 語りごとに「声が伴奏より clear dB 上」になるまで、足りない分だけ伴奏を下げる（曲と空間は全部、効果音は半分）
             bp = signal.butter(2, [300, 5000], "bandpass", fs=SR, output="sos"); f = lambda y: signal.sosfilt(bp, y.mean(1)); V = f(vo); sfx = [n for n, b in s.B.items() if b["group"] == "sfx"]; add = np.zeros(L)
             for _ in range(3):
                 bed = f(sum(y * db_arr(add * (.5 if n in sfx else 1)) for n, y in stems.items() if n != "voice"))
                 for p in s.spec["phrases"]:
-                    a, z = int(p["t0"] * SR), int(p["t1"] * SR); lack = 9 - 20 * np.log10((V[a:z].std() + 1e-9) / (bed[a:z].std() + 1e-9))
+                    a, z = int(p["t0"] * SR), int(p["t1"] * SR); lack = clear - 20 * np.log10((V[a:z].std() + 1e-9) / (bed[a:z].std() + 1e-9))
                     if lack > .3: w = np.zeros(L); w[max(0, a - int(.03 * SR)):z] = 1; add -= np.convolve(w, np.hanning(int(.16 * SR)) / np.hanning(int(.16 * SR)).sum(), "same") * min(lack * 1.15, 8)
                 add = np.maximum(add, -14)
             for n in list(stems):

@@ -22,8 +22,9 @@ def main(m):
     dn = ["E5", "D5", "C5", "B4", "A4", "G#4", "F4", "E4", "D4", "C4"]; w = fall[1] - fall[0]; r.lead += [(fall[0] + w * i / len(dn), p, w / len(dn) * 1.05, 84 - 2 * i) for i, p in enumerate(dn)]; r.cd.append((fall[0], "E7")); r.walk += [(fall[0], "E2", .5, 84)]; low = ev("low"); r.cd.append((low, "Am")); r.walk.append((low, "A1", .8, 96)); r.tuba.append((low, "A1", .7, 100)); r.gtr += [(low + j * .01, p, .6, 62 - 3 * j) for j, p in enumerate(H["Am"][2])]
     kl = int(np.ceil((low - s5.a) / s5.u + .9)); r.fill(s5, [TH[4]], a=min(kl, s5.n), band="light", vel=-4)
     # 答え：そろばん。一度止めて、珠で上る
-    bead, ans = evs("bead"), ev("answer"); ka = max(2, int((ans - s6.a) / s6.u + .06) // 2 * 2); r.fill(s6, [("Dm", "A4' . D5' ."), ("E7", "B4' . E5' .")], half=None, z=ka, band="stop", vel=-6); r.hit(ans, "F", 80, .7); r.lead += line("A4 C5 >E5 -", ans, s6.u, vel=84, swing=.1); kb = int(np.ceil((bead[0] - s6.a) / s6.u)); sc = ["E5", "F#5", "G#5", "A5", "B5", "C6", "D6", "E6"]; r.vib += [(t, sc[i], .5, 58 + 4 * i) for i, t in enumerate(bead)]; r.cd.append((bead[0], "E7")); r.walk.append((bead[0], "E2", .8, 90))
+    bead, ans = evs("bead"), ev("answer"); ka = max(2, int((ans - s6.a) / s6.u + .06) // 2 * 2); r.fill(s6, [("Dm", "A4' . D5' ."), ("E7", "B4' . E5' .")], half=None, z=ka, band="stop", vel=-6); r.hit(ans, "F", 80, .7); r.lead += line("A4 C5 >E5 -", ans, s6.u, vel=84, swing=.1); kb = int(np.ceil((bead[0] - s6.a) / s6.u)); sc = ["E5", "F#5", "G#5", "A5", "B5", "C6", "D6", "E6"]; r.vib += [(t, sc[i], .5, 46 + 2 * i) for i, t in enumerate(bead)]; r.cd.append((bead[0], "E7")); r.walk.append((bead[0], "E2", .8, 90))
     r.fill(s6, [("E7", ""), ("E7", "")], a=min(s6.n, int(np.ceil((bead[-1] - s6.a) / s6.u))), band="light", vel=0)
+    t = s6(s6.n - 1); r.walk += [(t, "E2", .5, 84)]; r.gtr += [(t + j * .025, p, .9, 64 - 3 * j) for j, p in enumerate(H["E7"][2])]      # 最後の一拍：ギターがそっと次へ渡す（無音の穴を作らない）
     # 全景：小唄に戻って締める
     z = max(2, s7.n - 2); r.fill(s7, TH, z=z, band="full", vel=-2); r.end(s7)
     r.done(near=[(0, -9), (passes[0], -7), (passes[-1], -4), (lock - .1, -3), (lock + .12, 0)])
@@ -35,5 +36,5 @@ def main(m):
     r.seal(ev("big"), 1); r.seal(seal, 3, .2)
     for i, t in enumerate([ev("spot")] + L): strike(m, "desk", KNOB[i % 4], t, -5 - (i > 0) * 3, (i % 3 - 1) * .4, .55 + .03 * i)
     for i, t in enumerate(drop): strike(m, "desk", "p01_woodhit", t + .42, -7 - i, -.5 + .2 * i, .62 + .05 * i)
-    for i, t in enumerate(bead): strike(m, "desk", "p01_woodhit", t, -5 + i * .5, -.5 + .14 * i, 1.0 + .03 * (i % 3))
+    for i, t in enumerate(bead): strike(m, "desk", "p01_woodhit", t, -10 + i * .3, -.5 + .14 * i, 1.0 + .03 * (i % 3))
     r.seal(ev("low"), -2, -.3); strike(m, "desk", "p01_click4", evs("pull")[0][0] + .1, -6, 0, .6)
