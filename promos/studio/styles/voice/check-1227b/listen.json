@@ -1,0 +1,129 @@
+{
+ "request_id": "check-1227b",
+ "items": {
+  "clap": {
+   "files": [
+    "promos/studio/styles/voice/check-1227b/in/clap.mp3"
+   ],
+   "text": "{\"kana\": \"はくしゅのながさは、できばえだけではきまらない。ひゃくななにんのがくせいに、はっぴょうをきかせた。おわると、ひとりが、てをうつ。うつひとがふえるほど、つぎのひとりも、うちはじめる。せきのちかさは、かんけいなかった。やめるときも、つられてやめる。だから、おなじくらいよいはっぴょうでも、ながさはばらばら。はくしゅは、かんそうであるまえに、うつるもの。つぎのはくしゅで、さいしょにやめるのは、だれだろう。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:00-00:01 冒頭の拍手の効果音が「はくしゅの」に重なりやや聞き取りにくい\", \"00:12-00:17 拍手の効果音と語りが重なり「うちはじめる」「せきのちかさは」がやや聞き取りにくい\"], \"voice\": 8, \"music\": 7, \"sfx\": 5, \"mix\": 6, \"worst\": \"拍手の効果音がザラついてノイズっぽく聞こえ、00:00や00:12-00:17で語りと重なって聞き取りにくい点。\"}",
+   "usage": {
+    "total_tokens": 4866,
+    "total_input_tokens": 1602,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 451
+     },
+     {
+      "modality": "audio",
+      "tokens": 1151
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 291,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 291
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2973,
+    "initial_input_tokens": 1602
+   }
+  },
+  "iji": {
+   "files": [
+    "promos/studio/styles/voice/check-1227b/in/iji.mp3"
+   ],
+   "text": "{\"kana\": \"もらえばとくなのに、はんぶんのひとが、ことわったそうな。いまのよの、じっけんのはなしじゃ。こばんがじゅうまい。ひとりがわけかたをきめ、もうひとりは、うけるか、ことわるか。ことわれば、ふたりとも、いちまいももらえん。さて、はちまいとにまいでは、どうなる。ことわるひとが、およそはんぶん。いちまいも、もらえんのにのう。ひとは、にまいのそんより、ふこうへいが、がまんならんのじゃ。わけるひとも、わかっておる。へいきんでよんまい、さしだすそうな。いじがあるから、ずるいひとが、へるのかもしれんのう。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:08 付近「ひとりが」の入りが上昇音の効果音と重なり、やや聞き取りにくい\", \"00:20 付近「はんぶん」の語尾と大きめの効果音（打音・チャイム）が重なる\", \"00:30 付近「よんまい」に効果音の響きがやや重なる\"], \"voice\": 7, \"music\": 7, \"sfx\": 6, \"mix\": 7, \"worst\": \"効果音の一部（「ひとりが」「はんぶん」「よんまい」付近）が語りと重なりやや目立つため、間へずらすか音量を下げるとよい。\"}",
+   "usage": {
+    "total_tokens": 6176,
+    "total_input_tokens": 1575,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 482
+     },
+     {
+      "modality": "audio",
+      "tokens": 1093
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 326,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 326
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4275,
+    "initial_input_tokens": 1575
+   }
+  },
+  "mikka": {
+   "files": [
+    "promos/studio/styles/voice/check-1227b/in/mikka.mp3"
+   ],
+   "text": "{\"kana\": \"みっかぼうずはあたりまえしゅうかんになるまでまんなかのひとでろくじゅうろくにちまいにちひとつあたらしいことをつづけてもらったけんきゅうですはやいひとはじゅうはちにちおそいひとはにひゃくごじゅうよにちかかるけいさんでしたやるたびにすこしずつかんがえなくてもできるようになるつまりこたえはみっかではまだからだがおぼえていないからしかもいちにちさぼってもほとんどえいきょうなしだからつぎのひにもういっかいやればだいじょうぶこつはあさごはんのあとみたいにきっかけをきめること\", \"misread\": [\"00:11 「二百五十四日」が「にひゃくごじゅうよにち」と「ん」が抜けて聞こえる\", \"00:13 「やるたびに」のイントネーションがやや不自然に高く上がる\", \"00:27 「コツは」のアクセントがやや硬く不自然\"], \"glitch\": [], \"masked\": [\"00:00 「みっかぼうず」の冒頭が効果音と少し重なる\", \"00:13 「やるたびに」付近で効果音・曲の高音と語りがやや競合する\", \"00:17 「つまりこたえは」の冒頭で曲のメロディ音と効果音が少し重なる\"], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"00:11の「二百五十四日」で「ん」が抜け「よにち」に聞こえる読み方を修正すべき。次に曲の高音と声の帯域が被る点を少し抑えるとさらに明瞭。\"}",
+   "usage": {
+    "total_tokens": 5617,
+    "total_input_tokens": 1407,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 447
+     },
+     {
+      "modality": "audio",
+      "tokens": 960
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 384,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 384
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3826,
+    "initial_input_tokens": 1407
+   }
+  },
+  "nine": {
+   "files": [
+    "promos/studio/styles/voice/check-1227b/in/nine.mp3"
+   ],
+   "text": "{\"kana\": \"ねあげしたら、さんわりおおく、うれた。あめりかのつうはんで、さんじゅうよんどるのふくを、さんじゅうきゅうどるにしたじっけんです。ところが、よんじゅうよんどるではふえなかった。きいたのは、きゅうでおわるねだん。りゆうはふたつ。まずひとは、ねだんをひだりからよむ。さんどると、にどるきゅうじゅうきゅうせんと。いっせんとのさが、にじゅっせんとぶんいじょうにひびいた。そしてきゅうは、おかいどくのめじるし。みなれるうちに、おぼえたとかんがえられています。だから、はじめてみるしなほど、よくきく。つまりこたえは、なかみよりさきに、すうじのかたちで、やすいとかんじるから。つぎのきゅうひゃくはちじゅうえんは、せんえんとよんでみて。\", \"misread\": [\"0:21〜0:22「見慣れるうちに、覚えたと考えられています」がやや早口で詰まり気味\"], \"glitch\": [], \"masked\": [\"0:14「三ドルと」の出だしに低い切り替え音が重なり、わずかに窮屈\", \"0:23「だから」の出だしに効果音が重なり、語頭が少し埋もれかけている\"], \"voice\": 8, \"music\": 8, \"sfx\": 6, \"mix\": 7, \"worst\": \"文ごとの重低音の効果音が単調でやや大きく、0:14や0:23のように語頭と重なる所がある。種類や音量を抑え、少し間を取るとすっきりする。\"}",
+   "usage": {
+    "total_tokens": 6108,
+    "total_input_tokens": 1491,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 483
+     },
+     {
+      "modality": "audio",
+      "tokens": 1008
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 381,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 381
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4236,
+    "initial_input_tokens": 1491
+   }
+  }
+ }
+}

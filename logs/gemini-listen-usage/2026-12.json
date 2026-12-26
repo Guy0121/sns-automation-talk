@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 2564.9,
+ "seconds": 2704.9,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -341,6 +341,26 @@
   {
    "id": "check-1227--iji",
    "seconds": 36.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-1227b--mikka",
+   "seconds": 32.0,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-1227b--iji",
+   "seconds": 36.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-1227b--nine",
+   "seconds": 33.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-1227b--clap",
+   "seconds": 38.2,
    "model": "gemini-helium"
   }
  ]
