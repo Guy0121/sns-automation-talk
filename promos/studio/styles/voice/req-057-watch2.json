@@ -1,0 +1,179 @@
+{
+ "mode": "speak",
+ "request_id": "watch-2",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "a",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese explainer for complete beginners: friendly, bright, curious, like telling a friend something surprising; brisk pace, clear words, short pauses",
+   "est": 42,
+   "lines": [
+    {
+     "text": "この時計、電池が入っていません。",
+     "style": "hook, matter-of-fact but intriguing"
+    },
+    {
+     "text": "なのに、ちゃんと時間がわかる。どうしてでしょう？",
+     "style": "playful question"
+    },
+    {
+     "text": "中をのぞくと、部品だらけ。でも、覚えるのは、三つだけです。",
+     "style": "reassuring, light"
+    },
+    {
+     "text": "力をためる係。止める係。リズムをとる係。順番に見ていきましょう。",
+     "style": "listing three clearly, inviting"
+    },
+    {
+     "text": "まずは、力をためる係。ぜんまいです。",
+     "style": "clear chapter opening"
+    },
+    {
+     "text": "正体は、細長い金属の板。ぐるぐる巻くと、元に戻ろうとします。",
+     "style": "friendly explanation"
+    },
+    {
+     "text": "この、戻ろうとする力が、電池のかわりです。",
+     "style": "stress the point"
+    },
+    {
+     "text": "後ろに引くと走る、おもちゃの車。あれと同じしくみです。",
+     "style": "nostalgic, smiling"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese explainer for complete beginners: friendly, bright, curious, like telling a friend something surprising; brisk pace, clear words, short pauses",
+   "est": 46,
+   "lines": [
+    {
+     "text": "でも、あの車、すぐ止まりますよね。",
+     "style": "teasing"
+    },
+    {
+     "text": "時計も、ぜんまいと歯車だけだと、こうなります。",
+     "style": "setting up a surprise"
+    },
+    {
+     "text": "針が一気にまわって、すぐにおしまい。これでは、時間がわかりません。",
+     "style": "amused, quick"
+    },
+    {
+     "text": "そこで、止める係の出番です。",
+     "style": "confident chapter opening"
+    },
+    {
+     "text": "見てほしいのは、この赤い爪。歯車の歯に引っかかって、ぴたっと止めます。",
+     "style": "pointing, precise stop on the last words"
+    },
+    {
+     "text": "爪がかたむくと、歯がひとつ外れる。でもすぐに、反対側の爪が、別の歯を止めます。",
+     "style": "step by step, unhurried"
+    },
+    {
+     "text": "外して、止める。外して、止める。ひとつずつ通す、改札みたいなものです。",
+     "style": "rhythmic, then smiling"
+    },
+    {
+     "text": "時計のカチカチという音は、このとき、爪と歯がぶつかる音なんです。",
+     "style": "delightful fact"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese explainer for complete beginners: friendly, bright, curious, like telling a friend something surprising; brisk pace, clear words, short pauses",
+   "est": 42,
+   "lines": [
+    {
+     "text": "でも、まだ問題があります。爪を、いつ動かすのか。",
+     "style": "sharp turn, curious"
+    },
+    {
+     "text": "ばらばらに動いたら、一秒も、ばらばらになってしまいます。",
+     "style": "light worry"
+    },
+    {
+     "text": "ここで、ブランコを思い出してください。",
+     "style": "inviting, warm"
+    },
+    {
+     "text": "大きくこいでも、小さくこいでも、行って戻るまでの時間は、ほとんど同じ。",
+     "style": "wonder, clear"
+    },
+    {
+     "text": "じつは時計の中にも、ブランコがいます。それが、この青い輪です。",
+     "style": "reveal, smiling"
+    },
+    {
+     "text": "細いばねの力で、右へ、左へ。いつも同じリズムで揺れます。",
+     "style": "gently swaying rhythm"
+    },
+    {
+     "text": "これが、リズムをとる係です。",
+     "style": "clear conclusion"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese explainer for complete beginners: friendly, bright, curious, like telling a friend something surprising; brisk pace, clear words, short pauses",
+   "est": 60,
+   "lines": [
+    {
+     "text": "では、三つをつなげます。",
+     "style": "energetic, now it all comes together"
+    },
+    {
+     "text": "ぜんまいが、歯車を押す。爪が、止める。",
+     "style": "step by step, crisp"
+    },
+    {
+     "text": "輪が揺れて、爪をコツンとたたく。歯がひとつ、進む。",
+     "style": "step by step, crisp"
+    },
+    {
+     "text": "そのとき歯車は、爪ごしに、輪を少しだけ押し返します。",
+     "style": "leaning in, a small secret"
+    },
+    {
+     "text": "ブランコの背中を、ぽんと押すのと同じ。だから、揺れが続くんです。",
+     "style": "aha, warm"
+    },
+    {
+     "text": "この時計は、これを、一秒に八回。",
+     "style": "impressed"
+    },
+    {
+     "text": "八歩で、秒針が、ちょうど一秒ぶん進みます。",
+     "style": "satisfying, precise"
+    },
+    {
+     "text": "秒針が六十周すると、分針が一周。分針が十二周すると、時針が一周。あとは、歯車の仕事です。",
+     "style": "brisk, flowing"
+    },
+    {
+     "text": "力をためる。止める。リズムをとる。",
+     "style": "calm recap, three beats"
+    },
+    {
+     "text": "電池がなくても時間がわかるのは、この三つのおかげでした。",
+     "style": "warm conclusion"
+    },
+    {
+     "text": "機械式の時計を見かけたら、そっと、耳を近づけてみてください。",
+     "style": "softer, inviting"
+    },
+    {
+     "text": "カチカチカチ。それは、歯車が、止められている音です。",
+     "style": "quiet, a small smile, final"
+    }
+   ]
+  }
+ ]
+}
