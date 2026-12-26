@@ -1,7 +1,8 @@
 """R10-B 極限まで削いだコンセプトモーション：拍手は、なぜうつるのか（2026-12-27）"""
 STYLE, FILM, VAR = "R10", "R10-queue", "B"
 TITLE = "拍手は、なぜうつるのか"
-CONF = dict(pace=5.0, gap=.45, maxpause=.5, breath=.55, tail=2.0)
+SAY = {"b": "ひゃくななにんの学生に、発表を聞かせた。"}      # 「ひゃくしちにん」は「ひゃくしにん」に聞こえた
+CONF = dict(style="intimate, soft and close to the mic, gently voiced so that every word is clear, never a hissing whisper", pace=5.0, gap=.45, maxpause=.5, breath=.55, tail=2.0)
 LINES = [
  ("a", "拍手の長さは、出来ばえだけでは決まらない。", "close, quiet, stating a small secret", True),
  ("b", "百七人の学生に、発表を聞かせた。", "unhurried, plain", True),

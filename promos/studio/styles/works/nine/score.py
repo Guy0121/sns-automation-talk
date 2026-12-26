@@ -20,5 +20,5 @@ def main(m):
     d.thud(s, 3, .2, .9); d.boom(s, 1); [d.thud(t, -8 - (i % 3), (-.5, 0)[i > 2], 1.25 + .04 * i) for i, t in enumerate(st)]; [d.thud(t, -8, .5, 1.2) for t in s4]; d.boom(n, 3); d.wood(n, -5, 0, .6)
     d.wood(te, -8, -.3, .9); d.wood(ev("two"), -7, .3, .8); coin = lambda t, g, p, r: fo(m, "dish", "coin", t, g, p, r, at_peak=True); coin(c1, 2, -.1, 1.0); [coin(t, -7 - (i % 2) * 2, -.6 + 1.2 * (i % 10) / 9, 1.0 + .012 * i) for i, t in enumerate(cn) if i % 2 == 0]
     [d.wood(t, -9, .3 - .08 * i, .8 + .03 * i, "r02_block3") for i, t in enumerate(evs("learn"))]; d.thud(fr, 0, 0, 1.0); d.wood(u, -4, .3, .7); d.boom(c, 5); d.thud(c, 4, 0, .8); d.wood(y, -3, .2, .72)
-    for i, (p, q) in enumerate(evs("tear") + evs("turn")): d.page(p, q, .2 if i % 2 else -.2, i + 1)
+    for i, (p, q) in enumerate(evs("turn")): d.page(p, q, .2 if i % 2 else -.2, i + 1)
     close(m)

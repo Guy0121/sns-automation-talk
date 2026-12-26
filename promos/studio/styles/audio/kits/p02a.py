@@ -48,7 +48,7 @@ class Desk:
         B("brush", "music", level=-26.5, fx=["lowcut", pb.LowpassFilter(8500)], send={"room": -10}, pan=.08, duck=-3); m.kit("brush", cd(s.br) + s.xd, 40, human=.008)
         B("ride", "music", level=-32, fx=["lowcut300", pb.LowpassFilter(9000)], send={"room": -12}, pan=.3, duck=-3); m.kit("ride", cd(s.rd), 32, human=.007)
         # 効果音の置き場：body 木と体、page 紙がひと息でめくれる、dish 金物
-        B("body", "sfx", gain=-4, fx=[pb.HighpassFilter(60), pb.LowpassFilter(3500)], send={"room": -11}, duck=-2); B("page", "sfx", gain=-9, fx=[pb.LowpassFilter(5000)], send={"room": -9}, duck=-2.5); B("dish", "sfx", gain=-12, fx=[pb.HighpassFilter(200), pb.LowpassFilter(3200)], send={"studio": -8}, duck=-2.5); m.master = dict(voice_space=("studio", -23), target=-14.5)
+        B("body", "sfx", gain=-4, fx=[pb.HighpassFilter(60), pb.LowpassFilter(3500)], send={"room": -11}, duck=-2); B("page", "sfx", gain=-16, fx=[pb.LowpassFilter(5000)], send={"room": -9}, duck=-2.5); B("dish", "sfx", gain=-12, fx=[pb.HighpassFilter(200), pb.LowpassFilter(3200)], send={"studio": -8}, duck=-2.5); m.master = dict(voice_space=("studio", -23), target=-14.5, clear=13)
     # 効果音
     def page(s, a, z, p=0, seed=1): soft(s.m, "page", "p01_page2", a, z, 0, p, 4200, seed=seed)
     def thud(s, t, g=0, p=0, rate=1.0): fo(s.m, "body", "p02_thump", t, g, p, rate, cut=(.145, .5), at_peak=True)

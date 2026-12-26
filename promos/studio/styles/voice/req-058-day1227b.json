@@ -1,0 +1,51 @@
+{
+"mode": "speak",
+"request_id": "day-1227b",
+"format": "flac",
+"clips": [
+{
+"id": "clap",
+"voice": "ja-jp-concierge-7",
+"style": "intimate, soft and close to the mic, gently voiced so that every word is clear, never a hissing whisper; fast-paced, no long pauses",
+"est": 32,
+"lines": [
+{
+"text": "拍手の長さは、出来ばえだけでは決まらない。",
+"style": "close, quiet, stating a small secret"
+},
+{
+"text": "ひゃくななにんの学生に、発表を聞かせた。",
+"style": "unhurried, plain"
+},
+{
+"text": "終わると、ひとりが、手を打つ。",
+"style": "soft, slowing on the last words"
+},
+{
+"text": "打つ人が増えるほど、次のひとりも、打ちはじめる。",
+"style": "gently building"
+},
+{
+"text": "席の近さは、関係なかった。",
+"style": "quiet surprise"
+},
+{
+"text": "やめるときも、つられてやめる。",
+"style": "fading, softer"
+},
+{
+"text": "だから、同じくらい良い発表でも、長さはばらばら。",
+"style": "calm, matter of fact"
+},
+{
+"text": "拍手は、感想である前に、うつるもの。",
+"style": "wondering, then settled"
+},
+{
+"text": "次の拍手で、最初にやめるのは、だれだろう。",
+"style": "almost only breath, a gentle question"
+}
+]
+}
+]
+}
