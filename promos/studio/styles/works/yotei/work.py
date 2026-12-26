@@ -1,7 +1,7 @@
 """R04-A 素朴な落書きと乾いた笑い：なぜ、予定はいつも遅れるのか（2026-12-26 追加分）"""
 STYLE, FILM, VAR = "R04", "R04-queue", "A"
 TITLE = "なぜ、予定はいつも遅れるのか"
-CONF = dict(pace=6.9, gap=.26)
+CONF = dict(pace=5.7, gap=.26)
 PAUSE = {"f": .75, "h": .2, "i": .3}      # 「五十六日」のあと、「今回は別です」のあとの間
 LINES = [
  ("a", "人の予定は、最悪の予想より、さらに遅れます。", "deadpan, needlessly firm", True),

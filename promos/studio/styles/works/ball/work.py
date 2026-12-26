@@ -1,7 +1,8 @@
 """R03-A 心理・哲学のビジュアルメタファー：無視されると、なぜあんなに痛いのか（2026-12-26 追加分）"""
 STYLE, FILM, VAR = "R03", "R03-queue", "A"
 TITLE = "無視されると、なぜあんなに痛いのか"
-CONF = dict(pace=5.9, gap=.3, maxpause=.36, tail=1.4)
+CONF = dict(pace=5.6, gap=.3, maxpause=.36, tail=1.4)
+READ = "\n（「球」は「たま」、「無視」は「むし」）"
 LINES = [
  ("a", "相手が機械でも、無視されると、心は痛む。", "warm, close, stating a quiet truth", True),
  ("b", "画面の中で、三人で、球を回す実験です。", "gentle, simple", True),
