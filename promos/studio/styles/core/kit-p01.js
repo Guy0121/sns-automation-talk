@@ -47,5 +47,18 @@
   function scratches(g, t) { const f = Math.floor(t * 12); g.save(); g.globalAlpha = .5; g.drawImage(A.scr, (hash(f) - .5) * 900, (hash(f + 5) - .5) * 700); g.restore(); }
   // めくり：下から次の面が現れ、紙の縁が巻き上がる。k 0→1、next が次の面を描く
   function curl(g, k, next) { const y = mix(H + 120, -260, k); g.save(); g.beginPath(); g.rect(0, y, W, H + 500); g.clip(); next(); g.restore(); if (k <= 0 || k >= 1) return; const b = g.createLinearGradient(0, y - 110, 0, y + 120); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(.12, '#bfb091'); b.addColorStop(.45, '#fbf2dc'); b.addColorStop(.8, '#cdbf9f'); b.addColorStop(1, '#7c705a'); g.save(); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 40; g.shadowOffsetY = 20; g.fillStyle = b; g.fillRect(-20, y - 60, W + 40, 150); g.restore(); }
-  window.RADIO = { BG, SEP, INK, BR, KF, MF, A, setup: A.setup, INKP, wave, TX, dial, knob, meter, mic, radio, room, pages, subs, scratches, curl };
+  // ---- ふつうにわかりやすい図解（オーナー 2026-12-26「図解はラジオ風にしなくてよい。レトロなテイストのまま、普通にわかりやすく」）。原稿用紙の上に、人・線・ます・山で描く
+  const RUST = '#7d3527';
+  /* 原稿用紙。up 0→1 で下から出る、z 寄り */
+  const sheet = (g, up, z, fn) => { g.save(); g.translate(0, (1 - up) * H); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 40; g.drawImage(A.ms, 0, 0); g.shadowColor = 'transparent'; g.translate(500, 1200); g.scale(z, z); g.translate(-500, -1200); fn(); g.restore(); };
+  /* 人。o = {id, flip, walk, amp, arm, tilt, you: 目立つ人（赤茶の服）, dim} */
+  const folk = (g, x, y, h, o = {}) => fade(g, o.dim === undefined ? 1 : o.dim, () => at(g, x, y, 0, [o.flip ? -h : h, h], () => FIG.figure(g, FIG.CAST[(o.id || 0) % 8], { paint: o.you ? p => ({ top: RUST, topD: '#5a2419', arm: '#8d4433' }[p] || INKP(p)) : INKP, walk: o.walk || 0, amp: o.amp || 0, arm: o.arm || 'hang', tilt: o.tilt || 0 })));
+  /* 基準の線（平均など）：点線と札。k 0→1 で左から引く */
+  const level = (g, y, s, k, x0 = 70, x1 = 930) => { if (k <= 0) return; g.save(); g.strokeStyle = RUST; g.lineWidth = 7; g.setLineDash([22, 15]); g.beginPath(); g.moveTo(x0, y); g.lineTo(mix(x0, x1, k), y); g.stroke(); g.restore(); fade(g, k, () => { const w = [...s].length * 46 + 36; g.fillStyle = RUST; g.fillRect(x0, y - 74, w, 62); text(g, s, x0 + w / 2, y - 42, { f: KF, w: 400, size: 46, fill: SEP, align: 'center', k: 'lab' }); }); };
+  /* 席のます n 個（横 cols）。中心の配列を返す */
+  const seats = (g, x, y, n, s, cols, k = 1, gap = 16) => Array.from({ length: n }, (_, i) => { const cx = x + (i % cols) * (s + gap), cy = y + Math.floor(i / cols) * (s * 1.5 + gap); if (i < n * k + .001) { g.fillStyle = 'rgba(122,84,58,.16)'; g.fillRect(cx, cy, s, s * 1.5); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(cx, cy, s, s * 1.5); } return [cx + s / 2, cy + s * 1.5]; });
+  const up = (g, x, y, L, k, col = RUST, w = 26) => { if (k <= 0) return; g.fillStyle = col; const l = L * k; g.beginPath(); g.moveTo(x, y - l); g.lineTo(x + w * 1.7, y - l + w * 2); g.lineTo(x + w * .7, y - l + w * 2); g.lineTo(x + w * .7, y); g.lineTo(x - w * .7, y); g.lineTo(x - w * .7, y - l + w * 2); g.lineTo(x - w * 1.7, y - l + w * 2); g.closePath(); g.fill(); };
+  /* 原稿用紙の上の題字（横書き 2 行）と、出典の小さい字 */
+  const title = (g, a, b, col = RUST) => { text(g, a, 84, 250, { f: KF, w: 400, size: 96, fill: INK, ls: -2, k: 'head' }); if (b) text(g, b, 80, 410, { f: KF, w: 400, size: 146, fill: col, ls: -8, k: 'head' }); }, small = (g, s, x, y, size = 32) => text(g, s, x, y, { f: MF, w: 600, size, fill: '#4b4032', k: 'src' });
+  window.RADIO = { BG, SEP, INK, BR, KF, MF, A, setup: A.setup, INKP, wave, TX, dial, knob, meter, mic, radio, room, pages, subs, scratches, curl, sheet, folk, level, seats, up, title, small, RUST };
 })();
