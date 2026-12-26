@@ -1,0 +1,95 @@
+{
+ "request_id": "extra-1226",
+ "clips": {
+  "yotei": {
+   "voice": "ja-jp-techagent-10",
+   "style": "deadpan, bored, minimal intonation; fast-paced, no long pauses",
+   "seconds": 43.41,
+   "lines": [
+    {
+     "text": "人の予定は、最悪の予想より、さらに遅れます。",
+     "style": "deadpan, needlessly firm"
+    },
+    {
+     "text": "大学生に、卒業論文が何日で終わるか、聞いた研究です。",
+     "style": "flat, reading a report"
+    },
+    {
+     "text": "予想は、三十四日。",
+     "style": "flat, confident for no reason"
+    },
+    {
+     "text": "何もかもうまくいかなくても、四十九日。",
+     "style": "flat, still confident"
+    },
+    {
+     "text": "実際は、五十六日。",
+     "style": "no emotion at all"
+    },
+    {
+     "text": "人は、うまく進む未来だけを、思い浮かべるからです。",
+     "style": "flat explanation"
+    },
+    {
+     "text": "前も遅れました。でも、今回は別だと思っています。",
+     "style": "flat admission, then flat certainty"
+    },
+    {
+     "text": "ちなみに、他人が遅れるのは、よく分かります。",
+     "style": "dry aside"
+    },
+    {
+     "text": "対策は、前にかかった日数を、そのまま書くこと。",
+     "style": "flat, practical"
+    },
+    {
+     "text": "わたしの大掃除は、一日で終わる予定です。",
+     "style": "flat, no doubt, no shame"
+    }
+   ]
+  },
+  "ball": {
+   "voice": "ja-jp-commercial-3",
+   "style": "tender poetry reading, slow and warm; fast-paced, no long pauses",
+   "seconds": 46.67,
+   "lines": [
+    {
+     "text": "相手が機械でも、無視されると、心は痛む。",
+     "style": "warm, close, stating a quiet truth"
+    },
+    {
+     "text": "画面の中で、三人で、球を回す実験です。",
+     "style": "gentle, simple"
+    },
+    {
+     "text": "はじめは届いた球が、ふいに、あなたにだけ、来なくなる。",
+     "style": "slowing, the last words cold and small"
+    },
+    {
+     "text": "それだけで、居場所も、自信も、ここにいる意味も、薄れていく。",
+     "style": "fading a little with each word"
+    },
+    {
+     "text": "相手は人ではない、と聞かされていても、同じでした。",
+     "style": "plain, a little surprised"
+    },
+    {
+     "text": "嫌いな人たちに外されても、やはり、痛い。",
+     "style": "low, honest"
+    },
+    {
+     "text": "その痛みは、ひとりになる前に鳴る警報だと、考えられています。",
+     "style": "tender, explaining, steady"
+    },
+    {
+     "text": "だから、痛むのは、弱いからでは、ありません。",
+     "style": "warm reassurance"
+    },
+    {
+     "text": "次の球は、となりの、だれかへ。",
+     "style": "soft, hopeful, unresolved"
+    }
+   ]
+  }
+ }
+}

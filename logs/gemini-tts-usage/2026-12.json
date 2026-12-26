@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 5630.0,
+ "reserved_audio_seconds": 5721.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3366,6 +3366,32 @@
    "status": "completed",
    "generated_at_jst": "2026-12-26T14:55:02+09:00",
    "generated_audio_seconds": 59.07
+  },
+  {
+   "request_id": "extra-1226--ball",
+   "run_key": "voicelab:extra-1226",
+   "request_sha256": "11b4df36560ed2681d2f7f80b49f5a9498b8996c1a9db7611acc80816d687aea",
+   "reserved_audio_seconds": 47,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-commercial-3"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-26T15:06:16+09:00",
+   "generated_audio_seconds": 46.67
+  },
+  {
+   "request_id": "extra-1226--yotei",
+   "run_key": "voicelab:extra-1226",
+   "request_sha256": "dba39cec32c40a14c54949216a73900e7e98fa7d4922dc575d33cf5f10b0a083",
+   "reserved_audio_seconds": 44,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-techagent-10"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-26T15:06:16+09:00",
+   "generated_audio_seconds": 43.41
   }
  ]
 }
