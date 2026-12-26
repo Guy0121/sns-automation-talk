@@ -4,6 +4,7 @@
   work.py prep <slug>                   声を語りごとに切り、拍に合わせて並べる → build/w-<slug>/{spec.json,voice.wav}。読み間違いもここで調べる
   work.py est  <slug>                   声が届く前の仮の時刻で spec.json を作る
   work.py sheet <slug> 0,1.5,…          静止画を並べて目で見る → build/w-<slug>/contact.png
+  work.py hold <slug>   work.py queue <slug> <日付>   完成品の保管／公開の列へ
   work.py mux <slug>                    音だけ作り直したとき、書き出し済みの絵に差し替える
   work.py mix <slug>   work.py render <slug>   work.py qa <slug>   work.py all <slug>
 絵（film.js）と音（score.py）は、どちらも spec.json の時刻（S.t.<行>、S.ev.<出来事>、S.kw('b','九割')）だけで動く。秒を直に書かない"""
@@ -127,6 +128,19 @@ def mux(slug):
     o = H / "out" / f"w-{slug}.mp4"; n = o.with_suffix(".new.mp4"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(o), "-i", str(B / ("w-" + slug) / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "alimiter=limit=0.8:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(n)], check=True); n.replace(o); print(o)
 
 
+def hold(slug):
+    """完成品を公開の列の外に保管する（列に入れると 12:00・17:00 の自動処理が公開してしまう）→ works/<slug>/final/{video.mp4,meta.json}。meta.json は先に置いておく"""
+    import shutil; o = H / "out" / f"w-{slug}.mp4"; d = H / "works" / slug / "final"; d.mkdir(exist_ok=True); assert (d / "meta.json").exists(), "final/meta.json が無い"
+    if o.stat().st_size > 45e6: subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(o), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "11M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
+    else: shutil.copyfile(o, d / "video.mp4")
+    print(d)
+
+
+def queue(slug, date):
+    """公開する日に、保管した完成品を公開の列へ移す：work.py queue nine 2026-12-27 → push → saru-youtube-publish を dispatch"""
+    q = H.parents[2] / "queue" / f"{date}-{slug}"; assert not q.exists(), q; (H / "works" / slug / "final").rename(q); print(q)
+
+
 def preview(slug):
     """声なしの確かめ用（30 コマ/秒、540p）→ out/w-<slug>-preview.mp4"""
     import shutil; events(slug); d = B / ("w-" + slug); node(slug, "frames", "4", FPS="30"); (H / "out").mkdir(exist_ok=True); o = H / "out" / f"w-{slug}-preview.mp4"
@@ -146,4 +160,4 @@ if __name__ == "__main__":
     c, a = sys.argv[1], sys.argv[2:]
     if c == "req": req(a[0], a[1:])
     elif c == "all": prep(a[0]); mix(a[0]); render(a[0]); qa(a[0])
-    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "mux": mux, "preview": preview, "qa": qa, "events": events}[c](*a)
+    else: {"prep": prep, "est": est, "sheet": sheet, "mix": mix, "render": render, "mux": mux, "hold": hold, "queue": queue, "preview": preview, "qa": qa, "events": events}[c](*a)

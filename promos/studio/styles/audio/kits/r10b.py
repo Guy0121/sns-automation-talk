@@ -9,7 +9,7 @@ stroke, move, airpad, bell, hush, close_pad = (getattr(P, k) for k in "stroke mo
 class Quiet:
     def __init__(s, m):
         s.m = m; s.H, s.C, s.S, s.P, s.X = [], [], [], [], []; B = m.bus
-        B("pencil", "sfx", level=-26.5, fx=[pb.HighpassFilter(400)], send={"room": -16, "hall": -22}, duck=-1.5); B("harp", "music", level=-20.5, fx=[pb.HighpassFilter(80), pb.PeakFilter(300, -3, .8), pb.LowpassFilter(9000)], send={"hall": -6, "church": -14}, pan=-.12, duck=-4.5)
+        B("pencil", "sfx", level=-32, fx=[pb.HighpassFilter(400)], send={"room": -16, "hall": -22}, duck=-1.5); B("harp", "music", level=-20.5, fx=[pb.HighpassFilter(80), pb.PeakFilter(300, -3, .8), pb.LowpassFilter(9000)], send={"hall": -6, "church": -14}, pan=-.12, duck=-4.5)
         B("cel", "music", level=-27.5, fx=[pb.LowpassFilter(8000)], send={"church": -4}, pan=.2, duck=-3.5); B("str", "music", level=-26, fx=[pb.HighpassFilter(170), pb.PeakFilter(400, -3, .7), pb.LowpassFilter(5200)], send={"church": -6}, duck=-5, width=1.3); B("pad", "music", level=-28, fx=[pb.HighpassFilter(80), pb.PeakFilter(350, -3, .8)], send={"church": -8}, duck=-4, width=1.3)
     def pencil(s, a, z, gain=0, p0=-.5, p1=.5, seed=1, turn=0, peak=.42): s.m.put("pencil", move(stroke(z - a, seed, peak=peak, lo=1200, hi=7000), p0, p1, turn), a, gain, hit="pencil")
     def chord(s, a, z, low, up=(), str_=()): s.P.append((a, z, list(low), 0)); s.S += [(a + .02, p, z - a, 42) for p in str_]

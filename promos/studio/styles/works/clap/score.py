@@ -26,5 +26,5 @@ def main(m):
     e = m.D - 1.5 * B; e > la + B and q.harp(e, ["E3", "B3", "G4"], B / 4, 44)
     q.swell([(0, 46), (1.5 * B, 80), (c[1], 60), (c[2], 34), (c[3], 34), (mid, 66), (c1, 84), (c[4], 96), (f0, 80), (f1, 24), (c[5], 40), ((c[5] + c[6]) / 2, 76), (c[6], 56), (ps - .2, 60), (ps + B, 104), (c[7], 70), (la - .2, 48), (la + 2 * B, 84), (m.D - .2, 26)])
     # 鉛筆：長さの線、六つに散る、曲線の立ち上がり、席の円、落ちる曲線、六本、最後の戻り
-    q.pencil(.12, c[1] - .45, -1, -.6, .6, 1, peak=.45); q.pencil(c0 + .1, c1 - .1, -3, -.5, .1, 3, peak=.62); q.pencil(nr, nr + .85, 0, 0, 0, 4, turn=1, peak=.5); q.pencil(f0, f1 + .1, -1, .1, .6, 5, peak=.4); [q.pencil(a, max(a + .45, z), -2 - (i % 2) * 2, -.5, -.5 + (z - a) * .6, 6 + i, peak=.4) for i, (a, z) in enumerate(bars) if i in (0, 2, 4)]
+    q.pencil(.12, c[1] - .45, -4, -.6, .6, 1, peak=.45); q.pencil(c0 + .1, c1 - .1, -7, -.5, .1, 3, peak=.62); q.pencil(nr, nr + .85, 0, 0, 0, 4, turn=1, peak=.5); q.pencil(f0, f1 + .1, -1, .1, .6, 5, peak=.4); [q.pencil(a, max(a + .45, z), -2 - (i % 2) * 2, -.5, -.5 + (z - a) * .6, 6 + i, peak=.4) for i, (a, z) in enumerate(bars) if i in (0, 2, 4)]
     q.done(stops=[(one, .35), (la, .3)])
