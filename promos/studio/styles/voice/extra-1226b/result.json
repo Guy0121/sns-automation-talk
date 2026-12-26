@@ -1,0 +1,52 @@
+{
+ "request_id": "extra-1226b",
+ "clips": {
+  "yotei": {
+   "voice": "ja-jp-techagent-10",
+   "style": "deadpan, bored, minimal intonation; fast-paced, no long pauses",
+   "seconds": 38.8,
+   "lines": [
+    {
+     "text": "人の予定は、最悪の予想より、さらに遅れます。",
+     "style": "deadpan, needlessly firm"
+    },
+    {
+     "text": "大学生に、卒業論文が何日で終わるか、聞いた研究です。",
+     "style": "flat, reading a report"
+    },
+    {
+     "text": "予想は、三十四日。",
+     "style": "flat, confident for no reason"
+    },
+    {
+     "text": "何もかもうまくいかなくても、よんじゅうきゅうにち。",
+     "style": "flat, still confident"
+    },
+    {
+     "text": "実際は、五十六日。",
+     "style": "no emotion at all"
+    },
+    {
+     "text": "人は、うまく進む未来だけを、思い浮かべるからです。",
+     "style": "flat explanation"
+    },
+    {
+     "text": "前も遅れました。でも、今回は別だと思っています。",
+     "style": "flat admission, then flat certainty"
+    },
+    {
+     "text": "ちなみに、他人が遅れるのは、よく分かります。",
+     "style": "dry aside"
+    },
+    {
+     "text": "対策は、前にかかった日数を、そのまま書くこと。",
+     "style": "flat, practical"
+    },
+    {
+     "text": "わたしの大掃除は、一日で終わる予定です。",
+     "style": "flat, no doubt, no shame"
+    }
+   ]
+  }
+ }
+}
