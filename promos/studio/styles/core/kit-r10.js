@@ -1,0 +1,16 @@
+/* R10 極限まで削いだコンセプトモーションの部品（本編用）。点・線・余白だけ。DOTS.make(人数) が点の並び（pack 円、seats 客席、groups 組、rows 帯）を作り、dot／clap が点を描く。say が語りを出す（字幕の箱は使わない） */
+(function () {
+  const { W, H, E, seg, clamp, mix, text, hash, rng } = C, INK = '#171A1A', GR = '#969B9B', TL = '#307F7D', BG = '#F7F7F2', F = '"Zen Kaku Gothic New"', CX = 500, CY = 830;
+  const pack = (n, r = 30, cx = CX, cy = CY) => Array.from({ length: n }, (_, k) => { const a = k * 2.39996, q = r * Math.sqrt(k + .5); return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; });
+  function seats(n) { const P = [], rows = 9; let left = n; for (let r = 0; r < rows; r++) { const m = r === rows - 1 ? left : 8 + r, R = 430 + r * 70, span = .80 + r * .010; left -= m; for (let i = 0; i < m; i++) { const a = -Math.PI / 2 + (m > 1 ? i / (m - 1) - .5 : 0) * span; P.push([CX + Math.cos(a) * R, 1480 + Math.sin(a) * R]); } } return P; }          // 9 列、奥ほど広い扇形
+  const groups = (n, g = 6) => { const P = []; for (let k = 0; k < g; k++) { const m = Math.floor(n / g) + (k < n % g ? 1 : 0), cx = 232 + (k % 3) * 268, cy = 640 + Math.floor(k / 3) * 380; for (let i = 0; i < m; i++) { const a = i * 2.39996, q = 25 * Math.sqrt(i + .5); P.push([cx + Math.cos(a) * q, cy + Math.sin(a) * q]); } } return P; };
+  const shuffle = (n, seed) => { const R = rng(seed), a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const disc = (g, x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  /* 拍手する点：o＝0 閉じている 〜 1 開いている（二つに割れる）。閉じた瞬間に少しふくらむ */
+  const clap = (g, x, y, r, o, col, a = 0) => { if (o < .03) return disc(g, x, y, r * (1 + .10 * (1 - o)), col); const d = r * 1.02 * o, q = mix(r, r * .74, o); disc(g, x - Math.cos(a) * d, y - Math.sin(a) * d, q, col); disc(g, x + Math.cos(a) * d, y + Math.sin(a) * d, q, col); };
+  const ring = (g, x, y, t, t0, r1 = 90, d = .9, col = TL, w = 2.5) => { const k = clamp((t - t0) / d); if (k <= 0 || k >= 1) return; g.save(); g.globalAlpha *= 1 - k; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(x, y, 16 + (r1 - 16) * E.out3(k), 0, 7); g.stroke(); g.restore(); };
+  const line = (g, P, k, col = GR, w = 2.5) => { if (k <= 0) return null; const n = P.length - 1, u = clamp(k) * n; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(...P[0]); let e = P[0]; for (let i = 1; i <= n; i++) { const q = clamp(u - i + 1); if (q <= 0) break; e = [mix(P[i - 1][0], P[i][0], q), mix(P[i - 1][1], P[i][1], q)]; g.lineTo(...e); } g.stroke(); return e; };
+  /* 語り：1〜2 行。rows = [[文, 出る時刻], …]、z で消える */
+  const say = (g, t, rows, z, o = {}) => { const size = o.size || 62, y = o.y || 1400; rows.forEach(([s, a], i) => { const k = Math.min(seg(t, a, a + .5, E.out3), 1 - seg(t, z - .22, z, E.in2)); if (k <= 0) return; g.save(); g.globalAlpha = k; const f = { f: F, w: 500, size, ls: 4 }, w = C.measure(g, s, f); text(g, s, 500 - w / 2 + (1 - seg(t, a, a + .9, E.out4)) * 24, y + i * size * 1.62, Object.assign(f, { fill: INK, k: 'head' })); g.restore(); }); };
+  window.DOTS = { INK, GR, TL, BG, F, CX, CY, pack, seats, groups, shuffle, disc, clap, ring, line, say };
+})();

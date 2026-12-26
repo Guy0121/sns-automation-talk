@@ -84,9 +84,9 @@ python3 variants.py prep P02-queue && python3 variants.py mix P02-queue && pytho
 | `PLAN.md` | 視聴者の本音、答え（1 文）、理由、出典と限界、構成。**台本の前に書く** |
 | `work.py` | `STYLE`・`FILM`・`VAR`（型）、`TITLE`、`LINES`（id, 文, 一文ごとの演技, 新しい場面か）、`events(T)`＝絵と音が共有する出来事の時刻（`T.kw('b','九割')`＝その語を言う瞬間、`T.q()`＝半拍に寄せる） |
 | `film.js` | 絵。`S.t.a`（行の始まり）、`S.ev.<出来事>`、`S.cut[i]`（場面の頭）、`S.kw()` だけで動かす。**秒を直に書かない** |
-| `score.py` | `main(m)`。型の音の部品を使う：`audio/kits/p01a.py`（小唄の楽団 `Radio`）、`p03c.py`（事件報道 `Night`） |
+| `score.py` | `main(m)`。型の音の部品を使う：`audio/kits/p01a.py`（小唄の楽団 `Radio`）、`p03c.py`（事件報道 `Night`）、`p02a.py`（クール・ジャズ `Desk`）、`r10b.py`（ハープと鉛筆 `Quiet`） |
 
-型の絵の部品：`core/kit-p01.js`（同調盤・計器・受信機・マイク・原稿・めくり）、`core/kit-p03.js`（監視画面・廊下・夜道・ゴリラ・字幕）。ほかの型は、最初の 1 本を作るときに `films/<型>-queue.js` と `audio/scores/<型>-queue.py` から同じように切り出す。
+型の絵の部品：`core/kit-p01.js`（同調盤・計器・受信機・マイク・原稿・めくり）、`core/kit-p03.js`（監視画面・廊下・夜道・ゴリラ・字幕）、`core/kit-p02.js`（台紙・切り抜きの人・服・値札・硬貨・見出しの紙片・紙めくり、`PAPER`）、`core/kit-r10.js`（点の並び・割れて合わさる拍手の点・鉛筆の線・語りの字、`DOTS`）。ほかの型は、最初の 1 本を作るときに `films/<型>-queue.js` と `audio/scores/<型>-queue.py` から同じように切り出す。
 
 ```bash
 cd promos/studio/styles
