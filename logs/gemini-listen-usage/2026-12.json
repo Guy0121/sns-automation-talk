@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 2205.5,
+ "seconds": 2277.2,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -291,6 +291,16 @@
   {
    "id": "mix-review-3--A05-queue",
    "seconds": 37.3,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-1226--gorilla",
+   "seconds": 35.9,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "check-1226--average",
+   "seconds": 35.8,
    "model": "gemini-helium"
   }
  ]

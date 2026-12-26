@@ -1,0 +1,67 @@
+{
+ "request_id": "check-1226",
+ "items": {
+  "gorilla": {
+   "files": [
+    "promos/studio/styles/voice/check-1226/in/gorilla.mp3"
+   ],
+   "text": "{\"transcript\": \"目の前を、ゴリラが歩いた。およそ半分が、気づかなかった。映像の中で、白い服の人たちが、ボールを回している。課題は、パスの数を数えること。途中で、着ぐるみのゴリラが現れ、胸を叩き、去っていく。見終わった人に尋ねる。何か、変わったことは。専門家も、例外ではない。肺の画像を調べる医師に、ゴリラの絵を混ぜた。二十四人のうち、二十人が見落とした。目は、そこを見ていた。だが、注意は、別の仕事で使い切っていた。つまり答えは、人は、探している物しか見えないから。では確認する。いま、画面の隅を歩いたのは、何だ。\", \"misread\": [], \"glitch\": [\"00:00 冒頭が無音なしで急に語りと曲が始まる\"], \"masked\": [\"00:16〜00:17 低音のピアノ和音・余韻が「専門家も」の語りに少し被る\", \"00:19〜00:20 効果音（ポップ／スウッシュ系）が「ゴリラの絵を混ぜた」に重なる\"], \"voice\": 8, \"music\": 7, \"sfx\": 6, \"mix\": 6, \"worst\": \"BGMが全体的に大きめで語りと帯域がぶつかっており、00:20付近の効果音も語りに重なる。冒頭が急に始まり、文間の間もやや詰まり気味。\"}",
+   "usage": {
+    "total_tokens": 4895,
+    "total_input_tokens": 1569,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 491
+     },
+     {
+      "modality": "audio",
+      "tokens": 1078
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 328,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 328
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2998,
+    "initial_input_tokens": 1569
+   }
+  },
+  "average": {
+   "files": [
+    "promos/studio/styles/voice/check-1226/in/average.mp3"
+   ],
+   "text": "{\"transcript\": \"あなたは、ご自分を、平均より上だと思っておいでです。ある調査で、運転の腕前を尋ねますと、九割を超える学生が、真ん中より上だと答えました。はて。九割が上では、どうにも勘定が合いません。人が腕前を比べるとき、見ているのは、ご自分の出来ばかり。運転はできる。だから自分は上。皆さまもできることは、お忘れです。その証拠に、難しい芸当を尋ねますと、今度は、自分は下だと申します。つまり答えは、自惚れというより、他人を勘定に入れ忘れるから。お聴きのあなたは、ええ、もちろん、平均より上でございましょう。\", \"misread\": [\"00:29-00:30 「入れ忘れるから」がやや早口になり、語尾の抑揚が不自然に高く跳ねる\"], \"glitch\": [], \"masked\": [\"00:29-00:30 駆け上がる効果音と音楽のキメが「勘定に入れ忘れるから」に重なり、肝心のオチがやや聞き取りにくい\"], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"BGMと効果音がやや大きく、特に00:29〜00:30の「入れ忘れるから」と重なって少し聞き取りにくい点。語りの裏で曲をもう少し下げるとより明瞭になる。\"}",
+   "usage": {
+    "total_tokens": 5712,
+    "total_input_tokens": 1563,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 487
+     },
+     {
+      "modality": "audio",
+      "tokens": 1076
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 321,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 321
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3828,
+    "initial_input_tokens": 1563
+   }
+  }
+ }
+}
