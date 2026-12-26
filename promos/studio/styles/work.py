@@ -102,10 +102,19 @@ def sheet(slug, ts):
     im.save(d / "contact.png"); print(d / "contact.png", len(F))
 
 
+def tails(v, S, SR=48000):
+    """語りの終わりの息の音を消す：各行の最後の声（その行の最大から 24 dB 以内）のあと 0.1 秒は残し、0.08 秒で閉じる（2026-12-26 の聞き取り検査「五十六日の直後の息」）"""
+    import numpy as np; v = v.copy(); h = int(.01 * SR)
+    for k, p in enumerate(S["phrases"]):
+        a = int(p["t0"] * SR); z = int(min(p["t1"] + .15, S["phrases"][k + 1]["t0"] - .02 if k + 1 < len(S["phrases"]) else 1e9) * SR); x = v[a:z]; n = len(x) // h; r = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12); e = a + (int(np.where(r > r.max() * 10 ** (-24 / 20))[0][-1]) + 1) * h + int(.1 * SR); f = int(.08 * SR)
+        if e + f < z: v[e:e + f] *= np.linspace(1, 0, f); v[e + f:z] = 0
+    return v
+
+
 def mix(slug):
     # clear：語りの間、声が曲と効果音より何 dB 上にいるか。本編は 12（2026-12-26 の聞き取り検査「曲が大きめで語りに重なる」。それまで 9）
     import engine as e, soundfile as sf
-    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(None if S["provisional"] else sf.read(d / "voice.wav")[0], voice_fx=work(slug).C["fx"], **{"clear": 12.0, **getattr(m, "master", {})}); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
+    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(None if S["provisional"] else tails(sf.read(d / "voice.wav")[0], S), voice_fx=work(slug).C["fx"], **{"clear": 12.0, **getattr(m, "master", {})}); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
 
 
 def render(slug):
