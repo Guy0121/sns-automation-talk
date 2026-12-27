@@ -1,0 +1,195 @@
+{
+ "mode": "speak",
+ "request_id": "sphinx-3",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "n1",
+   "voice": "ja-jp-techagent-12",
+   "style": "Japanese first-person thriller narration in a NORMAL full voice at ordinary speaking volume: clear, voiced, well projected. Never whisper, never breathy or hushed. Act like a skilled voice actor living the scene: real emotion, tension carried by pacing, pitch and pauses, not by low volume; never shouting or melodramatic. Crisp to the last syllable.",
+   "est": 45,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "direct and ominous, looking the listener in the eye"
+    },
+    {
+     "text": "なぞなぞを間違えると、喰われる。",
+     "style": "grave and clear; weight on the last word"
+    },
+    {
+     "text": "解けば、国と王妃がもらえる。",
+     "style": "tempting, a flicker of ambition; clear on 王妃"
+    },
+    {
+     "text": "静かだ。",
+     "style": "cautious relief, plain voice"
+    },
+    {
+     "text": "この壁、息をしている。",
+     "style": "sudden realization; alarm rising on the second half"
+    },
+    {
+     "text": "スフィンクス。",
+     "style": "shocked recognition, firm, short"
+    },
+    {
+     "text": "女神ヘラが、町に送った怪物だ。",
+     "style": "serious, explaining fast while afraid; clear H in Hera"
+    },
+    {
+     "text": "声に出して、答えて。",
+     "style": "urgent, pleading with the listener"
+    },
+    {
+     "text": "あなたの影に、足が三本ある。",
+     "style": "a discovery, curiosity breaking through fear; stress 三本"
+    },
+    {
+     "text": "答えは、人間。",
+     "style": "decisive, brave, clear"
+    },
+    {
+     "text": "知っていた人も、まだ助からない。",
+     "style": "tense warning to the viewer"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "voice": "ja-jp-techagent-12",
+   "style": "Japanese first-person thriller narration in a NORMAL full voice at ordinary speaking volume: clear, voiced, well projected. Never whisper, never breathy or hushed. Act like a skilled voice actor living the scene: real emotion, tension carried by pacing, pitch and pauses, not by low volume; never shouting or melodramatic. Crisp to the last syllable.",
+   "est": 58,
+   "lines": [
+    {
+     "text": "朝は、赤ん坊。手もついて、よんほん。",
+     "style": "working it out, gaining confidence; the final word yonhon fully pronounced"
+    },
+    {
+     "text": "昼は、大人。にほん。",
+     "style": "more certain; the final word nihon fully pronounced"
+    },
+    {
+     "text": "夕方は、老人。杖で、さんぼん。",
+     "style": "it all connects; stress the staff; the final word sanbon fully pronounced"
+    },
+    {
+     "text": "一日は、人の一生だった。",
+     "style": "moved realization, slow"
+    },
+    {
+     "text": "怪物は、みずから谷へ落ちた。",
+     "style": "catching breath after danger, awed"
+    },
+    {
+     "text": "国も王妃も、あなたのものだ。",
+     "style": "bright, victorious, warm relief"
+    },
+    {
+     "text": "あなたの名は、オイディプス。",
+     "style": "proudly announcing a hero's name; crisp P in Oidipusu"
+    },
+    {
+     "text": "ここへ来る途中、その杖で人を殺した。",
+     "style": "still light at first, turning serious on その杖で"
+    },
+    {
+     "text": "あれは、実の父だ。",
+     "style": "heavy, quiet strength but fully voiced, short"
+    },
+    {
+     "text": "ほうびのおうひは、実の母だ。",
+     "style": "flat shock, fully voiced; ouhi means queen"
+    },
+    {
+     "text": "あなたはまだ、知らない。",
+     "style": "ominous, clear, a pause before 知らない"
+    },
+    {
+     "text": "やがて目の光を失い、杖をついて国を出る。",
+     "style": "solemn, calm, even, storyteller closing the tale"
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "voice": "ja-jp-storyteller-3",
+   "style": "Japanese. An ancient female monster speaking in a NORMAL full voice: calm, elegant, regal, sweet like a mother playing a game, with quiet menace underneath; low-medium pitch, unhurried, clear words. Never whisper, never breathy, never shouting.",
+   "est": 45,
+   "lines": [
+    {
+     "text": "ちがう。",
+     "style": "gently correcting a child, then cold"
+    },
+    {
+     "text": "声は、ひとつ。",
+     "style": "beginning the riddle, sweet and measured"
+    },
+    {
+     "text": "朝は、四本足。",
+     "style": "same measured tone, clear on four"
+    },
+    {
+     "text": "昼は、二本足。",
+     "style": "enjoying it, a smile in the voice"
+    },
+    {
+     "text": "夕方は、三本足。",
+     "style": "slowest and most savoured"
+    },
+    {
+     "text": "それは、なあに。",
+     "style": "smiling challenge, falling ending"
+    },
+    {
+     "text": "この爪が、ぜんぶ下りるまで。",
+     "style": "calmly stating a deadly rule"
+    },
+    {
+     "text": "どうして？",
+     "style": "truly surprised and curious"
+    },
+    {
+     "text": "そう。",
+     "style": "accepting, soft but fully voiced"
+    },
+    {
+     "text": "おまえのことだよ。",
+     "style": "pitying, gentle, slow"
+    },
+    {
+     "text": "おまえのことだよ。",
+     "style": "final, deeper and more solemn, fully voiced"
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "voice": "ja-jp-techagent-12",
+   "style": "Japanese narrator giving a short gripping introduction to a legend: NORMAL full voice, confident, vivid, inviting, a storyteller who makes the listener lean in; brisk but clear, intrigue building line by line. Never whisper, never breathy. Crisp articulation to the last syllable.",
+   "est": 25,
+   "lines": [
+    {
+     "text": "エジプトでは、王を守る石の番人。",
+     "style": "opening hook, calm and grand"
+    },
+    {
+     "text": "でも、ギリシャのスフィンクスは、人を食う。",
+     "style": "sharp turn; punch on 人を食う"
+    },
+    {
+     "text": "女の顔に、獅子の体。鳥の翼。",
+     "style": "three beats, each vivid"
+    },
+    {
+     "text": "道をふさぎ、なぞを出す。解けた人は、まだ一人もいない。",
+     "style": "raising the stakes"
+    },
+    {
+     "text": "その本物が、今、あなたの前にいる。",
+     "style": "thrilling build to the reveal; pause after 今"
+    }
+   ]
+  }
+ ]
+}
