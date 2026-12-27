@@ -1,0 +1,211 @@
+{
+ "mode": "speak",
+ "request_id": "namahage-1",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "n1",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese professional narrator of a prestigious TV history programme: composed, authoritative, polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 36,
+   "lines": [
+    {
+     "text": "あなたは、七つ。",
+     "style": "calm and clear; an age, nana-tsu"
+    },
+    {
+     "text": "包丁を持った鬼が、あなたを探しに来た。",
+     "style": "stating a plain fact; the calm is what chills"
+    },
+    {
+     "text": "証拠は、足にある。",
+     "style": "short, cool"
+    },
+    {
+     "text": "囲炉裏で怠けていると出る、赤いあざ。土地の言葉で、ナモミ。",
+     "style": "for a complete beginner; ナモミ is a new word, very clear"
+    },
+    {
+     "text": "それを、剥ぐ。ナモミ剥ぎ。だから、ナマハゲだという。",
+     "style": "ナモミハギ; the pleasure of words clicking together"
+    },
+    {
+     "text": "決まりが、一つ。家の主人が許さなければ、鬼は、入れない。",
+     "style": "handing over a rule; weight on 許さなければ"
+    },
+    {
+     "text": "言い伝えでは、昔、五匹の鬼が、村を荒らした。村は、賭けに出る。",
+     "style": "opening the door of an old tale; 五匹 is ごひき"
+    },
+    {
+     "text": "一晩で、石段を、せんだん。積めなければ、山へ帰れ。",
+     "style": "reading out the terms of a wager"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese professional narrator of a prestigious TV history programme: composed, authoritative, polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 43,
+   "lines": [
+    {
+     "text": "九百九十七、九十八、九十九。……あと、いちだん。",
+     "style": "counting, each faster than the last; then a dead stop before あと"
+    },
+    {
+     "text": "にわとりが、鳴いた。いや、あまのじゃくの、鳴きまねだ。だまされた鬼は、山へ消えた。",
+     "style": "revealing a trick; a hint of a smile on 鳴きまね"
+    },
+    {
+     "text": "仕返しを恐れた村は、年に一度、鬼を、家でもてなした。……それが、今夜だ。",
+     "style": "a pause, then the last sentence lower and slower"
+    },
+    {
+     "text": "一年じゅう、山の上から、見ていた。",
+     "style": "placing an answer quietly on the table"
+    },
+    {
+     "text": "鬼を入れた父が、いちばん前に、立っていた。",
+     "style": "quiet, with a little warmth"
+    },
+    {
+     "text": "ナマハゲは、鬼ではない。災いを払い、福を運ぶ、神だ。",
+     "style": "the most important line; clear, dignified"
+    },
+    {
+     "text": "そう。戒められるのは、大人もだ。",
+     "style": "dry, a sly smile; いましめられる"
+    },
+    {
+     "text": "ところで。こたつで、これを見ている、あなたは？",
+     "style": "turning gently to the viewer"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "voice": "leda",
+   "style": "Japanese child film actor, a real seven-year-old, living it now: hiding alone in a dark closet while a monster searches the house. Small, high, natural voice; breathless, trembling, honest. Real reflexes, never cute-anime, never a narrator. Fully voiced, never whispered. Words stay intelligible.",
+   "est": 26,
+   "lines": [
+    {
+     "text": "はぁっ、はぁっ、はぁっ……。",
+     "style": "pure reflex: panting after running and diving into a closet"
+    },
+    {
+     "text": "来た……、ほんとに、来た！",
+     "style": "breath still broken; disbelief turning to panic"
+    },
+    {
+     "text": "赤いの……、消えない！",
+     "style": "rubbing your own shin harder and harder"
+    },
+    {
+     "text": "父ちゃんが、入れるわけない！",
+     "style": "clinging to total faith in your father"
+    },
+    {
+     "text": "……え？",
+     "style": "one tiny sound; the world has just stopped"
+    },
+    {
+     "text": "声、出すな……、声、出すな……。",
+     "style": "ordering yourself, low and shaking, but voiced"
+    },
+    {
+     "text": "なんで、知ってるの……。",
+     "style": "astonished to the bottom of your heart"
+    },
+    {
+     "text": "うわああっ！ 父ちゃんっ！",
+     "style": "all-out terrified scream, then calling for your father with everything"
+    },
+    {
+     "text": "神さま、だったの？",
+     "style": "all fear gone; round-eyed wonder"
+    },
+    {
+     "text": "あ。父ちゃんの足も、赤い！",
+     "style": "innocent, bright discovery"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "voice": "achird",
+   "style": "Japanese film actor, a warm, sturdy country father in a snowbound village, protecting his child tonight. Natural, lived-in voice with a slight rural Akita flavour. Real breath and urgency, no theatrical declaiming, fully voiced, never whispered.",
+   "est": 20,
+   "lines": [
+    {
+     "text": "隠れろっ！",
+     "style": "one sharp order over your shoulder while holding the door"
+    },
+    {
+     "text": "……どうぞ。お入りください。",
+     "style": "quiet, formal, bowing; the most chilling line because it is polite"
+    },
+    {
+     "text": "まあ、まあ。まず、いっぱい。",
+     "style": "nervous host's smile, pouring sake"
+    },
+    {
+     "text": "待ってけれっ！ この子は、いい子だ！",
+     "style": "throwing your whole body in between; desperate"
+    },
+    {
+     "text": "来年は、俺が、ちゃんとさせる！",
+     "style": "voice shaking but not stepping back; a vow"
+    },
+    {
+     "text": "ほら。福が、落ちてる。",
+     "style": "relief, soft laugh in the breath, tender"
+    },
+    {
+     "text": "うっ……。",
+     "style": "caught out, embarrassed"
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "voice": "algenib",
+   "style": "Japanese film actor inside a giant wooden demon mask: a Namahage from the snowy mountains of Akita. Colossal, rough, chest-deep northern voice that shakes the house, thick rural Akita dialect. Slow weight, sudden roars from the belly. Terrifying but righteous, never evil, never comic. Words stay intelligible.",
+   "est": 27,
+   "lines": [
+    {
+     "text": "うおおおおおっ！",
+     "style": "a mountain's roar outside in the blizzard"
+    },
+    {
+     "text": "泣ぐ子は、いねがあっ！",
+     "style": "nagu ko wa inee gaa; booming, stretched ending"
+    },
+    {
+     "text": "怠け者は、いねがあっ！",
+     "style": "namakemono wa inee gaa; searching room by room"
+    },
+    {
+     "text": "親の言うごど聞がね子は、いねがあっ！",
+     "style": "coming closer with every word"
+    },
+    {
+     "text": "この子、宿題もしねえで、遊んでばっかりだなあ。",
+     "style": "reading from an old ledger; slow, low, disappointed"
+    },
+    {
+     "text": "……そごに、いだなあっ！",
+     "style": "long still breath, then an explosion"
+    },
+    {
+     "text": "その約束、忘れるなよ。来年も、来るがらな。",
+     "style": "low, heavy, with a hidden gentleness"
+    },
+    {
+     "text": "うおおおおおっ！",
+     "style": "the final great roar, louder"
+    }
+   ]
+  }
+ ]
+}
