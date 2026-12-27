@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 2989.6,
+ "seconds": 3026.5,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -381,6 +381,11 @@
   {
    "id": "sphinx-audition-listen--actor",
    "seconds": 119.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "claude-check-1228--bsen",
+   "seconds": 36.9,
    "model": "gemini-helium"
   }
  ]

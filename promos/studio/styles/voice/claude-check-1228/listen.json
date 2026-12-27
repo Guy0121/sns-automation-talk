@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check-1228",
+ "items": {
+  "bsen": {
+   "files": [
+    "promos/studio/styles/voice/claude-check-1228/in/bsen.mp3"
+   ],
+   "text": "{\"kana\": \"せいけいもせず、かおが、よくなっていく。そんなじけんがおきております。つうほうしゃのゆうじんは、まわりがくびをかしげるあいてにむちゅう。びーせんのうたがいです。しらべますと、ひととひとの、かおのこのみがかさなるのは、およそはんぶん。しかも、しりあうほど、いけんはますますわれていきます。そつぎょうあるばむのけんきゅうでは、すきだったどうきゅうせいほど、うつくしいとさいてん。しゃしんしかしらないひとは、そうはさいてんしませんでした。つまりこたえは、しるほど、そのかおが、じぶんだけのかおになるから。だれもが、だれかからみれば、びーせんでございます。あなたのかおも、どこかで、よくなっているさいちゅうです。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:18-00:22 伴奏の管楽器が語りと重なりやや賑やか\"], \"voice\": 9, \"music\": 9, \"sfx\": 6, \"mix\": 7, \"worst\": \"BGMの音量がやや大きく常に賑やかなため、語り中は少し下げるか中音域を抑えるとより聞きやすい。また要所に明確な効果音が無くメリハリが控えめ。\"}",
+   "usage": {
+    "total_tokens": 5865,
+    "total_input_tokens": 1593,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 484
+     },
+     {
+      "modality": "audio",
+      "tokens": 1109
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 299,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 299
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3973,
+    "initial_input_tokens": 1593
+   }
+  }
+ }
+}
