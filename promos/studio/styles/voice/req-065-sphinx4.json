@@ -1,0 +1,187 @@
+{
+ "mode": "speak",
+ "request_id": "sphinx-4",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "a",
+   "voice": "algenib",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Contrast is everything: cold low restraint in the quiet moments, then real reflexive outbursts from the belly. No posed theatrical growling, no stray breath before the first word. Every word stays intelligible. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 46,
+   "lines": [
+    {
+     "text": "うわああああっ！",
+     "style": "another man's death scream as a giant claw strikes him, raw, cut off"
+    },
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "natural low speaking voice, frozen cold, staring into the listener's eyes; begin cleanly, clear vowel at the start of あなた, no breath, not exaggerated"
+    },
+    {
+     "text": "はぁっ、はぁっ、はぁっ……。",
+     "style": "frightened ragged panting while walking, no words"
+    },
+    {
+     "text": "なぞなぞを間違えると、喰われる。",
+     "style": "breath short, forcing yourself to say it; dread on the last word"
+    },
+    {
+     "text": "解けば、国と王妃がもらえる。",
+     "style": "greed and hope fighting the fear, a dry nervous laugh in the voice"
+    },
+    {
+     "text": "うわっ！ はぁっ、はぁっ……。",
+     "style": "a pure reflex: the breath is knocked out of you as a huge paw slams down beside you, then ragged panting"
+    },
+    {
+     "text": "……静かだ。",
+     "style": "holding your breath, tense, listening, suspicious; voiced, not whispered"
+    },
+    {
+     "text": "この壁……、息をしている！",
+     "style": "hand on the wall, slow disbelief, then horror breaks out loud on the second half"
+    },
+    {
+     "text": "目が……、開いた！",
+     "style": "the wall opens an eye: strangled gasp, then loud terror"
+    },
+    {
+     "text": "スフィンクス……！",
+     "style": "the name torn out of you in terror; short"
+    },
+    {
+     "text": "早く！ 早く！",
+     "style": "panicking, urging the listener, fast and loud"
+    },
+    {
+     "text": "声に出して！ 答えて！",
+     "style": "shouting desperately at the listener, life or death"
+    },
+    {
+     "text": "火が……、消えた！",
+     "style": "the torch is blown out, panic in the dark"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "voice": "algenib",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Contrast is everything: cold low restraint in the quiet moments, then real reflexive outbursts from the belly. No posed theatrical growling, no stray breath before the first word. Every word stays intelligible. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 50,
+   "lines": [
+    {
+     "text": "あなたの影に、足が三本ある。",
+     "style": "breathless, sudden discovery cutting through fear, voice rising on the last part"
+    },
+    {
+     "text": "答えは……、人間だ！",
+     "style": "long held breath, then roaring the answer with all your courage"
+    },
+    {
+     "text": "知っていた人も、まだ助からない。",
+     "style": "bitter grim warning through clenched teeth"
+    },
+    {
+     "text": "怪物は、みずから谷へ落ちた。",
+     "style": "gasping, stunned, unable to believe you are alive"
+    },
+    {
+     "text": "国も王妃も、あなたのものだ！",
+     "style": "wild triumphant relief, laughing with joy, shouting to the sky"
+    },
+    {
+     "text": "あなたの名は、オイディプス！",
+     "style": "proud, heroic proclamation; every syllable of Oidipusu clear"
+    },
+    {
+     "text": "ここへ来る途中、その杖で人を殺した。",
+     "style": "the smile dies mid-sentence; cold guilt creeping in on その杖で"
+    },
+    {
+     "text": "あれは……、実の父だ。",
+     "style": "voice cracking, choking on the words"
+    },
+    {
+     "text": "ほうびのおうひは、実の母だ。",
+     "style": "horrified, trembling, near tears; ouhi means queen"
+    },
+    {
+     "text": "あなたはまだ、知らない。",
+     "style": "hollow, broken, devastating calm but fully voiced"
+    },
+    {
+     "text": "やがて目の光を失い、杖をついて国を出る。",
+     "style": "exhausted old man's sorrow, slow, heavy, every word clear"
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese professional documentary narrator for a prestigious TV history programme: composed, authoritative, warm and polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 24,
+   "lines": [
+    {
+     "text": "エジプトでは、王を守る石の番人。",
+     "style": "one flowing breath, no long pause"
+    },
+    {
+     "text": "でも、ギリシャのスフィンクスは、人を食う。",
+     "style": "a turn; crisp and chilling on the last phrase"
+    },
+    {
+     "text": "女の顔に、獅子の体。鳥の翼。",
+     "style": "three images painted one after another, not a flat list; let the last one ring"
+    },
+    {
+     "text": "道をふさぎ、なぞを出す。解けた人は、まだ一人もいない。",
+     "style": "measured; weight on 一人もいない"
+    },
+    {
+     "text": "その本物が、今、あなたの前にいる。",
+     "style": "slow build of anticipation, masterful"
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese professional documentary narrator for a prestigious TV history programme: composed, authoritative, warm and polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 21,
+   "lines": [
+    {
+     "text": "女神ヘラが、町に送った怪物だ。",
+     "style": "quick authoritative aside; clear H in Hera"
+    },
+    {
+     "text": "朝は、赤ん坊。手もついて、よんほん。",
+     "style": "clear logic, one flowing breath"
+    },
+    {
+     "text": "昼は、大人。にほん。",
+     "style": "same pattern"
+    },
+    {
+     "text": "夕方は、老人。杖で、さんぼん。",
+     "style": "the logic completes"
+    },
+    {
+     "text": "一日は、人の一生だった。",
+     "style": "quietly profound"
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "voice": "ja-jp-storyteller-3",
+   "style": "Japanese. An ancient female monster, regal and elegant, full voice.",
+   "est": 5,
+   "lines": [
+    {
+     "text": "ああああああっ……！",
+     "style": "falling scream of a proud monster plunging into a ravine, starting close and fading far away"
+    }
+   ]
+  }
+ ]
+}
