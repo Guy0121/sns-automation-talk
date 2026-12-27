@@ -91,6 +91,7 @@
 
 ### 完成品を時間をあけて公開する手順（2026-12-27〜）
 完成品は `promos/studio/styles/works/<slug>/final/`（`video.mp4`・`meta.json`）。**列に先に入れない**（定期実行が 12:00・17:00 前後に公開する）。公開する時刻が来たら、1 本ずつ：`git pull` → `state/<日付>-<slug>.json` が無いことを確かめる（あれば公開済み。二重に出さない） → `python3 promos/studio/styles/work.py queue <slug> <日付>` → 3 つの検査 → main に push → `saru-youtube-publish` を `dry_run=true`, `max_items=1` で対象がこれ 1 本だけなのを確認 → `dry_run=false`, `max_items=1` → `state/<日付>-<slug>.json` の video_id と `privacy=public` を確認 → 記録を更新。403（YouTube の 1 日の割り当て超過）は state が消えるので、17:00 JST を過ぎてから出し直す。
+**同じ完成品を別のセッション（12:00・17:00 の枠）が先に使うことがある**（2026-12-27 は `nine` が 12:00 に予約された）。`state/<日付>-<slug>.json` か `queue/<日付>-<slug>/` があれば、投稿せずに公開の確認だけする。
 **まとめて公開してよい**（オーナー「一気にやっていいよ 人が多い時間帯には」）。同じ日に何本も出すときは、ふつうは 2〜3 時間あける。目安は人が多い時間帯（休日は昼前〜夜、平日は夕方〜夜。このチャンネル自身の時間帯別の数字はまだ見ていない）。
 
 - 2026-12-25 夜（Claude 側、枠の予約なし）　`vox-gift`（高いプレゼントほど、喜ばれるのか）。E ミニチュア3D（共通エンジン）。[研究と台本](../../promos/vox-gift/PLAN.md)。39.476 秒、60fps、qa 合格（-14.6 LUFS、-3.4 dBTP）、check.py 全項目 PASS。仕上がりの音を文字起こしして全行を台本と照合。人の耳での確認は未了。[動画 AxS09XHyzRo](https://www.youtube.com/shorts/AxS09XHyzRo)、公開で投稿済み（`state/2026-12-25-vox-gift.json`）。
