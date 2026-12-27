@@ -8,7 +8,8 @@ YouTube チャンネル「退屈しない猿」のショート動画を、だれ
 2. [IMPROVE.md](IMPROVE.md)（数字で分かっていること・失敗から分かったこと。**同じ失敗をしないため、作る前に読む**）
 3. [COMMON.md](COMMON.md)（準備 → 企画 → 台本 → 声 → 絵 → 音 → 検査 → 投稿。4 つの型で共通）
 4. 使う型のフォルダの README（下の表）
-5. 今日の題材は `promos/studio/styles/ADOPTED.md` の「次に作る題材」を上から
+5. [SCENES.md](SCENES.md)（題材に合わせて絵を替える表と、小道具）
+6. 今日の題材は `promos/studio/styles/ADOPTED.md` の「次に作る題材」を上から
 
 ほかの AI に渡す文面は [PROMPTS.md](PROMPTS.md)。
 
@@ -34,7 +35,7 @@ YouTube チャンネル「退屈しない猿」のショート動画を、だれ
 | 型ごとの指示書・ひな形・見本の画像 | `formats/<型>/`（`README.md`、`template/`、`preview.jpg`） |
 | 作品を作る場所（1 本＝1 フォルダ） | `promos/studio/styles/works/<slug>/`（`PLAN.md`・`work.py`・`film.js`・`score.py`） |
 | 作る道具 | `formats/format.py`（ひな形）、`promos/studio/styles/work.py`（声の依頼〜検査） |
-| 絵の部品 | `promos/studio/styles/core/`（`core.js` 共通、`figure.js` 人物、`kit-p01.js`・`kit-p02.js`・`kit-r03.js`・`kit-p03.js`） |
+| 絵の部品 | `promos/studio/styles/core/`（`core.js` 共通、`figure.js` 人物、`kit-p01.js`・`kit-p02.js`・`kit-r03.js`・`kit-p03.js`、どの型でも使う小道具 `props.js`） |
 | 音の部品 | `promos/studio/styles/audio/`（`kits/p01a.py`・`p02a.py`・`r03a.py`・`p03c.py`、手引き `GUIDE.md`、実録音 `foley/`） |
 | 声の配役 | `promos/studio/styles/narr/cast.py`、一覧 `promos/studio/styles/voice/catalog/` |
 | テーマの決まりと、次の題材 | `promos/studio/styles/ADOPTED.md` |

@@ -31,6 +31,8 @@
 
 声：`ja-jp-techagent-6`、`flat, factual crime report, cold`、拍 112。演技の例：`flat shocking fact`／`interrogation tone, pause before the question`／`verdict, final`。
 
+別の題材での描き方：[theme-examples.js](theme-examples.js) と [SCENES.md](../SCENES.md)。
+
 ## 部品
 
 | 絵（`promos/studio/styles/core/kit-p03.js`、`NIGHT`） | 使い方 |

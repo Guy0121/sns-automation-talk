@@ -46,6 +46,8 @@ python3 work.py mix <slug>                         # 曲と効果音 → build/w
 
 **絵の道具**（`core/core.js`）：`seg(t, 始, 終, E.out3)` 0→1、`mix(a, b, k)`、`at(g, x, y, 回転, 大きさ, fn)`、`fade(g, 濃さ, fn)`、`text`・`chars`（一字ずつ）・`vert`（縦書き）、`hash(n)` 決まった乱数、`step(t, 12)` コマ落とし。人物は `FIG.figure(g, FIG.CAST[0〜7], {paint, walk, amp, arm, tilt})` と、正面の `FIG.pic`。`Math.random`・実時間・CSS アニメは使わない。
 
+**何を描くか**は [SCENES.md](SCENES.md)：行の「関係」を選ぶ → 主役の物を決める → 型の見せ方にする。ひな形の絵（服、人の列、灯りの球、廊下の人）をそのまま使い回さない。
+
 **絵の決まり**
 - 0 コマ目に見出しと主役がそろっている（登場は負の時刻から始める）。
 - 1 場面 1 つの見せ場。**音を消して 2 秒見て、意味が分かる**図にする。数は「人・物が動く量」で見せる。

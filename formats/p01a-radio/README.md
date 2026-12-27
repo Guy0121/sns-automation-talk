@@ -38,6 +38,8 @@
 
 声：`ja-jp-concierge-6`、`1940s radio announcer`、拍 104、ラジオの加工。演技の例：`amused, straight to the listener`／`puzzled, comic doubt`／`gentle irony, a smile in the voice`。
 
+別の題材での描き方：[theme-examples.js](theme-examples.js) と [SCENES.md](../SCENES.md)。
+
 ## 部品
 
 | 絵（`promos/studio/styles/core/kit-p01.js`、`RADIO`） | 使い方 |

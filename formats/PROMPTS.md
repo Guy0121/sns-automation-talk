@@ -15,7 +15,8 @@ GitHub の公開リポジトリ Guy0121/sns-automation-talk（main）で作業�
 3. formats/IMPROVE.md（分かっていることと、過去の失敗）
 4. formats/COMMON.md（準備から投稿までの手順）
 5. 使う型の指示書：formats/p01a-radio/README.md、formats/p02a-paper/README.md、formats/r03a-metaphor/README.md、formats/p03c-night/README.md のどれか
-6. 基準の作品のファイル一式と動画（型の README に場所があります）
+6. formats/SCENES.md（題材に合わせて絵を替える表と、小道具）
+7. 基準の作品のファイル一式と動画（型の README に場所があります）
 
 今回の依頼
 - 型：【おまかせ】

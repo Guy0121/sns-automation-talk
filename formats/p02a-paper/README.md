@@ -31,6 +31,8 @@
 
 声：`ja-jp-concierge-1`、`brisk, sharp news-magazine narration`、拍 120。演技の例：`confident hook, punch on the last word`／`sharp turn`／`verdict, clear and firm`。
 
+別の題材での描き方：[theme-examples.js](theme-examples.js) と [SCENES.md](../SCENES.md)。
+
 ## 部品
 
 | 絵（`promos/studio/styles/core/kit-p02.js`、`PAPER`） | 使い方 |

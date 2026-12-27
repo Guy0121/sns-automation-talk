@@ -31,6 +31,8 @@
 
 声：`ja-jp-commercial-3`、`tender poetry reading, slow and warm`、拍 63。`CONF = dict(pace=5.6, gap=.3, maxpause=.36, tail=1.4)`（遅め・間を長めに）。演技の例：`slowing, the last words cold and small`／`warm reassurance`／`soft, hopeful, unresolved`。
 
+別の題材での描き方：[theme-examples.js](theme-examples.js) と [SCENES.md](../SCENES.md)。
+
 ## 部品
 
 | 絵（`promos/studio/styles/core/kit-r03.js`、`LAMPS`） | 使い方 |
