@@ -1,7 +1,7 @@
 """P01-A 人間研究ラジオ：B専は、本当にいるのか？（2026-12-28 12:00、Claude Code）"""
 STYLE, FILM, VAR = "P01", "P01-queue", "A"
 TITLE = "B専は、本当にいるのか？"
-CONF = dict(pace=6.8)
+CONF = dict(pace=6.8, tail=1.4)
 # (id, 文, 一文ごとの演技, 新しい場面か)
 LINES = [
  ("a", "整形もせず、顔が、よくなっていく。そんな事件が起きております。", "urgent newsflash, straight-faced surprise, stress the first five words", True),

@@ -24,7 +24,7 @@ def main(m):
     r.hit(ev("half"), "F", 72, .5); r.hit(ev("answer"), "F", 84, .7); r.hit(ev("verdict"), "Am2", 86, .7)
     r.mar += [(t, p, .25, 68) for t, p in zip(evs("frames"), ("A4", "C5", "E5", "A5"))]
     r.vib += [(t, p, .6, 52 + 4 * i) for i, (t, p) in enumerate(zip(evs("again"), up))]
-    r.done(near=[(0, -9), (passes[0], -7), (passes[-1], -4), (lock - .1, -3), (lock + .12, 0)])
+    r.done(near=[(0, -12), (passes[0], -9), (passes[-1], -7), (lock - .1, -5), (lock + .12, -1)]); m.master["clear"] = 14.0      # 語りの間は声を曲より 14 dB 上に（聞き取り検査の指摘）
     [hole(m, r.band, ev(k) - .3 * m.beat, ev(k), -14, .03) for k in ("half", "answer", "verdict")]
     # 手の音：つまみ、判、紙、足音、札。星が点く瞬間は木の打音で目立たせる
     [strike(m, "desk", "p01_woodhit", t, -9, -.2 + .12 * i, 1.25 + .09 * i) for k in ("stars", "up", "again") for i, t in enumerate(evs(k))]; [strike(m, "desk", "p01_click4", t, -6, 0, .9) for t in evs("frames")]
