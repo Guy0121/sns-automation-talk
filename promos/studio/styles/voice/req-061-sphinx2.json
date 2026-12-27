@@ -1,0 +1,39 @@
+{
+ "mode": "speak",
+ "request_id": "sphinx-2",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "r",
+   "voice": "ja-jp-techagent-12",
+   "style": "First-person horror narration in Japanese, close to the microphone, low quiet voice, tense and restrained; fully voiced, NOT whispered; crisp articulation, every syllable to the very end of the sentence clearly audible; even volume",
+   "est": 28,
+   "lines": [
+    {
+     "text": "朝は、赤ん坊。手もついて、よんほん。",
+     "style": "frightened but putting it together; the final word yonhon fully pronounced"
+    },
+    {
+     "text": "昼は、大人。にほん。",
+     "style": "a little more certain; the final word nihon fully pronounced"
+    },
+    {
+     "text": "夕方は、老人。杖で、さんぼん。",
+     "style": "it connects; stress the staff; the final word sanbon fully pronounced"
+    },
+    {
+     "text": "あなたの名は、オイディプス。",
+     "style": "announcing a hero's name, slightly proud; crisp P in Oidipusu"
+    },
+    {
+     "text": "ほうびのおうひは、実の母だ。",
+     "style": "flat, low; ouhi means queen, soft clear H"
+    },
+    {
+     "text": "女神ヘラが、町に送った怪物だ。",
+     "style": "hushed but voiced; clear H in Hera"
+    }
+   ]
+  }
+ ]
+}
