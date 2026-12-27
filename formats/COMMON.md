@@ -60,8 +60,8 @@ python3 work.py mix <slug>                         # 曲と効果音 → build/w
 ## 4. 声（有料。GitHub Actions だけ）
 
 ```bash
-python3 work.py req day-MMDD <slug> [<slug2>] > voice/req-NNN-dayMMDD.json     # 2 本を 1 つの依頼にまとめてよい
-python3 ../../../scripts/gemini_voice_lab.py --request voice/req-NNN-dayMMDD.json --check     # 形だけ確かめる（通信なし・無料）
+python3 work.py req <担当>-MMDD <slug> > voice/req-<担当>-MMDD.json      # 担当＝claude か codex。push の前に、実行中の Actions が無いことを見る（README の「分担と連携」）
+python3 ../../../scripts/gemini_voice_lab.py --request voice/req-<担当>-MMDD.json --check     # 形だけ確かめる（通信なし・無料）
 # commit して main へ push → Actions「Gemini voice lab」→ git pull → voice/<request_id>/<slug>.flac
 python3 work.py prep <slug>      # 切り分け・拍合わせ・読み間違いの検査。「台本との一致」と「聞え」を必ず読む
 ```
@@ -74,7 +74,7 @@ python3 work.py prep <slug>      # 切り分け・拍合わせ・読み間違い
 ```bash
 python3 work.py sheet <slug> …                     # 声の本当の時刻で、もう一度全部の場面を見る
 python3 work.py mix <slug> && python3 work.py render <slug> && python3 work.py qa <slug>     # render は数分。qa が "pass": true
-python3 audio/check_req.py check-MMDD <slug> > voice/req-NNN-check.json     # push すると、音を聞ける AI が 1 回聞く（1 本 1 円未満）→ voice/<request_id>/listen.json
+python3 audio/check_req.py <担当>-check-MMDD <slug> > voice/req-<担当>-check-MMDD.json     # push すると、音を聞ける AI が 1 回聞く（1 本 1 円未満）→ voice/<request_id>/listen.json
 ```
 **投稿してよい条件（全部）**
 - [ ] `qa` が合格（1080×1920・60fps・28〜41 秒・音量 −16.5〜−13・ピーク −0.8 以下・文字のはみ出しなし）
@@ -88,15 +88,15 @@ python3 audio/check_req.py check-MMDD <slug> > voice/req-NNN-check.json     # pu
 ## 6. 投稿
 
 1. `git pull`。`state/<日付>-<slug>.json` と `queue/<日付>-<slug>/` が無いことを見る（別の AI が先に出していることがある）。
-2. `works/<slug>/final/meta.json` を書く（見本 `queue/2026-12-26-average/meta.json`：title、description＝要約・出典・創作の部分・`#Shorts`、tags、`"privacy": "public"`）→ `python3 work.py hold <slug>` → `python3 work.py queue <slug> <日付>`。
-3. README の 3 つの検査 → commit → main へ push。**出す時刻の直前に入れる**（列に入れておくと、12:00・17:00 の自動処理が先に出す）。
+2. `works/<slug>/final/meta.json` を書く（見本 `queue/2026-12-26-average/meta.json`：title、description＝要約・出典・創作の部分・`#Shorts`、tags、`"privacy": "public"`、**`"publish_at": "YYYY-MM-DDT12:00:00+09:00"`（Codex は 17:00）**）→ `python3 work.py hold <slug>` → `python3 work.py queue <slug> <日付>`。
+3. README の 3 つの検査 → commit → main へ push。`publish_at` があれば、早く入れても YouTube が予約にして、その時刻に公開する。`publish_at` が無いと、次の自動処理ですぐ公開されるので注意。
 4. 予行 → 本番：
 ```bash
 R=repos/Guy0121/sns-automation-talk/actions/workflows/saru-youtube-publish.yml/dispatches
 gh api -X POST $R -f ref=main -f 'inputs[dry_run]=true' -f 'inputs[max_items]=1'     # ログで、対象がこの 1 本だけなのを見る
 gh api -X POST $R -f ref=main -f 'inputs[dry_run]=false' -f 'inputs[max_items]=1'
 ```
-5. `git pull` → `state/<日付>-<slug>.json` の `video_id` と `"privacy": "public"` を見る。`started` のままなら再投稿せず報告。YouTube は 1 日 6 本まで。
+5. `git pull` → `state/<日付>-<slug>.json` の `video_id` を見る。予約中は `"status": "scheduled"`。公開時刻を過ぎたら、もう一度 `dry_run=true` で起動して、ログの privacy が public なのを確かめ、state を `uploaded`・`public` に直す。`started` のままなら再投稿せず報告。YouTube は 1 日 6 本まで。
 6. 記録する（README の「更新の決まり」）。
 
 ## 困ったとき
