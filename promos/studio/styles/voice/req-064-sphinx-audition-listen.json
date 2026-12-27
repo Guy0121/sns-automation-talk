@@ -1,0 +1,38 @@
+{
+ "mode": "listen",
+ "request_id": "sphinx-audition-listen",
+ "items": [
+  {
+   "id": "actor",
+   "files": [
+    "promos/studio/styles/voice/sphinx-audition/a3.flac",
+    "promos/studio/styles/voice/sphinx-audition/a1.flac",
+    "promos/studio/styles/voice/sphinx-audition/a5.flac",
+    "promos/studio/styles/voice/sphinx-audition/a2.flac",
+    "promos/studio/styles/voice/sphinx-audition/a4.flac",
+    "promos/studio/styles/voice/sphinx-3/n1.flac"
+   ],
+   "prompt": "あなたは日本の映画の配役監督兼音響監督です。真っ暗な山の洞窟で、人を喰う怪物スフィンクスと向き合う男の役のオーディションです。台本は同じです：「次は、あなたの番だ。」「うわっ！ はぁっ、はぁっ……」「この壁……、息をしている！」「スフィンクス……！」「声に出して！ 答えて！」「答えは……、人間だ！」。求めるのは、本当にそこにいるような緊張感と全力の演技、そして神話の世界に合う声質。ささやき声、アナウンサー調、棒読み、わざとらしい大げさは不可。名前からの推測はせず、実際に聞こえたとおりに厳しく評価してください。JSON だけを返す（前置き・```なし）。 形：{\"voices\":[{\"voice\":見出しの名前,\"timbre\":\"声質20字以内\",\"presence\":1-10 その場にいる感じ,\"acting\":1-10 演技の振り切り,\"world\":1-10 神話の世界に合うか,\"japanese\":1-10 発音の自然さ,\"whispery\":1-10 ささやきっぽさ,\"best_line\":\"最もよい行\",\"weak\":\"弱い行と理由を50字以内\"}],\"ranking\":[良い順の名前],\"direction\":\"1位の人への具体的な演技の直し150字以内\"} 最後の n1 は前回の録音で、台本は一部違います。比べる基準として同じ物差しで採点してください。"
+  },
+  {
+   "id": "actor2",
+   "files": [
+    "promos/studio/styles/voice/sphinx-audition/a4.flac",
+    "promos/studio/styles/voice/sphinx-audition/a2.flac",
+    "promos/studio/styles/voice/sphinx-audition/a5.flac",
+    "promos/studio/styles/voice/sphinx-audition/a1.flac",
+    "promos/studio/styles/voice/sphinx-audition/a3.flac"
+   ],
+   "prompt": "あなたは日本の映画の配役監督兼音響監督です。真っ暗な山の洞窟で、人を喰う怪物スフィンクスと向き合う男の役のオーディションです。台本は同じです：「次は、あなたの番だ。」「うわっ！ はぁっ、はぁっ……」「この壁……、息をしている！」「スフィンクス……！」「声に出して！ 答えて！」「答えは……、人間だ！」。求めるのは、本当にそこにいるような緊張感と全力の演技、そして神話の世界に合う声質。ささやき声、アナウンサー調、棒読み、わざとらしい大げさは不可。名前からの推測はせず、実際に聞こえたとおりに厳しく評価してください。JSON だけを返す（前置き・```なし）。 形：{\"voices\":[{\"voice\":見出しの名前,\"timbre\":\"声質20字以内\",\"presence\":1-10 その場にいる感じ,\"acting\":1-10 演技の振り切り,\"world\":1-10 神話の世界に合うか,\"japanese\":1-10 発音の自然さ,\"whispery\":1-10 ささやきっぽさ,\"best_line\":\"最もよい行\",\"weak\":\"弱い行と理由を50字以内\"}],\"ranking\":[良い順の名前],\"direction\":\"1位の人への具体的な演技の直し150字以内\"}"
+  },
+  {
+   "id": "explain",
+   "files": [
+    "promos/studio/styles/voice/sphinx-audition/e2.flac",
+    "promos/studio/styles/voice/sphinx-audition/e3.flac",
+    "promos/studio/styles/voice/sphinx-audition/e1.flac"
+   ],
+   "prompt": "あなたは日本の教養番組のプロデューサーです。歴史番組の解説ナレーターのオーディションです（同じ台本）。求めるのは、落ち着き・信頼感・格調・聞き取りやすさ・引き込む力のある、プロの解説。名前からの推測はせず、実際に聞こえたとおりに厳しく評価してください。JSON だけを返す（前置き・```なし）。 形：{\"voices\":[{\"voice\":見出しの名前,\"timbre\":\"声質20字以内\",\"pro\":1-10 プロらしさ,\"hook\":1-10 引き込む力,\"clarity\":1-10,\"japanese\":1-10,\"weak\":\"欠点40字以内\"}],\"ranking\":[良い順の名前],\"direction\":\"1位の人への具体的な直し100字以内\"}"
+  }
+ ]
+}
