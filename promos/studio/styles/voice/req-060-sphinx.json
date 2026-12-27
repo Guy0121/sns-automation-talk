@@ -1,0 +1,167 @@
+{
+ "mode": "speak",
+ "request_id": "sphinx-1",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "n1",
+   "voice": "ja-jp-techagent-12",
+   "style": "First-person horror narration in Japanese, close to the microphone, low hushed breathy voice of someone who must not be heard; tense, present tense, restrained, never theatrical; every word clearly audible; real pauses at punctuation",
+   "est": 55,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "a whisper into the listener's ear, plain announcement of the order, not threatening"
+    },
+    {
+     "text": "なぞなぞを間違えると、喰われる。",
+     "style": "holding the breath; flat, matter-of-fact"
+    },
+    {
+     "text": "解けば、国と王妃がもらえる。",
+     "style": "suspicious, too good to be true; clear on the word queen"
+    },
+    {
+     "text": "静かだ。",
+     "style": "a small careless relief"
+    },
+    {
+     "text": "この壁、息をしている。",
+     "style": "notices midway; the end is almost only breath"
+    },
+    {
+     "text": "スフィンクス。",
+     "style": "the name slips out, short, frozen"
+    },
+    {
+     "text": "女神ヘラが、町に送った怪物だ。",
+     "style": "barely moving the lips, hushed, not fast"
+    },
+    {
+     "text": "声に出して、答えて。",
+     "style": "urgent quick whisper, afraid too"
+    },
+    {
+     "text": "あなたの影に、足が三本ある。",
+     "style": "puzzled, does not understand yet; catches on the word three"
+    },
+    {
+     "text": "答えは、人間。",
+     "style": "squeezed out at last, not shouted"
+    },
+    {
+     "text": "知っていた人も、まだ助からない。",
+     "style": "hushed, slightly cruel, to the viewer"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "voice": "ja-jp-techagent-12",
+   "style": "First-person horror narration in Japanese, close to the microphone, low hushed breathy voice of someone who must not be heard; tense, present tense, restrained, never theatrical; every word clearly audible; real pauses at punctuation",
+   "est": 58,
+   "lines": [
+    {
+     "text": "朝は、赤ん坊。手もついて、四本。",
+     "style": "frightened but putting it together; clear on baby and four"
+    },
+    {
+     "text": "昼は、大人。二本。",
+     "style": "a little more certain, short"
+    },
+    {
+     "text": "夕方は、老人。杖で、三本。",
+     "style": "it connects; stress the staff"
+    },
+    {
+     "text": "一日は、人の一生だった。",
+     "style": "quiet realization, slow"
+    },
+    {
+     "text": "怪物は、みずから谷へ落ちた。",
+     "style": "saved, but the voice still trembles"
+    },
+    {
+     "text": "国も王妃も、あなたのものだ。",
+     "style": "shoulders relax, truly bright and relieved"
+    },
+    {
+     "text": "あなたの名は、オイディプス。",
+     "style": "announcing a hero's name, slightly proud"
+    },
+    {
+     "text": "ここへ来る途中、その杖で人を殺した。",
+     "style": "keeps the same bright tone, not suddenly dark; clear on 'with that staff'"
+    },
+    {
+     "text": "あれは、実の父だ。",
+     "style": "low, short"
+    },
+    {
+     "text": "ほうびの王妃は、実の母だ。",
+     "style": "same pace, flat, low"
+    },
+    {
+     "text": "あなたはまだ、知らない。",
+     "style": "a whisper into the ear, like the very first line"
+    },
+    {
+     "text": "やがて目の光を失い、杖をついて国を出る。",
+     "style": "not sad; already decided fate, calm and even"
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "voice": "ja-jp-storyteller-3",
+   "style": "A monster that speaks like a loving mother giving a small child a riddle before sleep: gentle, warm, slow, sweet, never angry, never threatening, soft smile; quiet and very close; clear Japanese words; unhurried",
+   "est": 50,
+   "lines": [
+    {
+     "text": "ちがう。",
+     "style": "gently correcting a small child's mistake"
+    },
+    {
+     "text": "声は、ひとつ。",
+     "style": "lulling, slow and sweet"
+    },
+    {
+     "text": "朝は、四本足。",
+     "style": "same lulling tone, clear on four"
+    },
+    {
+     "text": "昼は、二本足。",
+     "style": "slightly closer, beginning to enjoy it"
+    },
+    {
+     "text": "夕方は、三本足。",
+     "style": "the slowest line"
+    },
+    {
+     "text": "それは、なあに。",
+     "style": "smiling voice, falling ending"
+    },
+    {
+     "text": "この爪が、ぜんぶ下りるまで。",
+     "style": "kindly explaining the rule, no hurry"
+    },
+    {
+     "text": "どうして？",
+     "style": "truly wants to know, soft, rising only a little"
+    },
+    {
+     "text": "そう。",
+     "style": "exactly as gentle as when saying 'no, that's wrong'"
+    },
+    {
+     "text": "おまえのことだよ。",
+     "style": "very gentle, a little pitying, slow"
+    },
+    {
+     "text": "おまえのことだよ。",
+     "style": "even softer and closer, almost a whisper, final"
+    }
+   ]
+  }
+ ]
+}
