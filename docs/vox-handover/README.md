@@ -115,7 +115,7 @@
 
 **12/27 12:00 JST、フック A の検証**　実装した：「なぜ、値上げしたら売れたのか」（P02-A、33.50 秒）の投稿版。値上げで客が増える結論から入ると理由への関心が続くという仮説。0〜2 秒は紙の値札が 34→39 ドルに変わり、客が一人増える。長い静止と末尾のループを修正した。検査した：[媒体の検査と目視の記録](../../promos/studio/styles/works/nine/REVIEW.md)。09:26:15 JST に YouTube API で [動画 PtqY8HJmhiM](https://www.youtube.com/shorts/PtqY8HJmhiM) の 12:00 JST 予約（privacy=private、publishAt=2026-12-27T03:00:00Z）を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52031162232)。12:04:10 JST に同じ動画IDの公開（privacy=public）を YouTube API で確認。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52048023474)。未了：今回の耳での試聴と公開後の視聴指標。
 
-**12/27 17:00 JST、フック B の検証**　「給料は同じなのに、なぜ損した気がする？」。実装した：同僚の給料との比較を、P01-A の救急の寸劇と調査の図にした（31.15 秒）。扱う仮説は、担架にいる給与明細が視聴を引くこと。冒頭 1.10 秒で明細がしぼむ。検査した：採用型の QA、全文字幕、静止とループ、目視。[検査記録](../../promos/studio/styles/works/pay-slip/REVIEW.md)。17時枠YouTube照合前。未了：耳での試聴と公開後の視聴指標。
+**12/27 17:00 JST、フック B の検証**　「給料は同じなのに、なぜ損した気がする？」。実装した：同僚の給料との比較を、P01-A の救急の寸劇と調査の図にした（31.15 秒）。扱う仮説は、担架にいる給与明細が視聴を引くこと。冒頭 1.10 秒で明細がしぼむ。検査した：採用型の QA、全文字幕、静止とループ、目視。[検査記録](../../promos/studio/styles/works/pay-slip/REVIEW.md)。14:36:06 JST に YouTube API で [動画 JI1s-_B_irE](https://www.youtube.com/shorts/JI1s-_B_irE) の 17:00 JST 予約（privacy=private、publishAt=2026-12-27T08:00:00Z）を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52063512421)。未了：耳での試聴と公開後の視聴指標。
 
 **映像スタイルの声と音（2026-12-25）**：オーナー依頼で 3 種を削除し、残り 13 種に声・演技・曲・効果音の 3 パターン（39 本）を付けた。つないだ動画を非公開で投稿済み、オーナーの選択待ち。入口は `promos/studio/styles/README.md` の「声と音の 3 パターン」。Gemini の声は 1 日 100 回まで（`docs/runbooks/gemini-narration.md`）。
 
