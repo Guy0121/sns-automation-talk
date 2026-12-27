@@ -108,6 +108,8 @@
 
 - 2026-12-27 17:00 JST、フック B　「給料は同じなのに、なぜ損した気がする？」（`pay-slip`、P01-A 人間研究ラジオ）。同僚の給与との比較を題材に、担架に載った給与明細の矛盾で先が気になる、という仮説。0〜2 秒で担架が揺れ、1.10 秒の「しぼみました」で紙がへこむ。31.15 秒、1080×1920、60 fps。採用型 QA と静止・ループ判定に合格。0〜31.13 秒を目視。[制作・検査記録](../../promos/studio/styles/works/pay-slip/REVIEW.md)。14:36:06 JST に YouTube API で [動画 JI1s-_B_irE](https://www.youtube.com/shorts/JI1s-_B_irE) の 17:00 JST 予約（privacy=private、publishAt=2026-12-27T08:00:00Z）を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52063512421)。17:04:13 JST に同じ動画IDの公開（privacy=public）を YouTube API で確認。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52078710449)。未了：耳での試聴、公開後の視聴継続率と平均視聴割合。
 
+- 2026-12-28 12:00 JST（Claude Code 担当）、フック B　「B専は、本当にいるのか？」（`works/bsen`、P01-A）。冒頭は「整形もせず、顔がよくなっていく」事件（起こるはずのない出来事）で、答えを伏せて引っ張る仮説。同じ顔の下の星だけが増える。37.5 秒、60 fps、qa 合格（-14.5 LUFS、-2.0 dBTP）、全場面を目視。聞き取り検査 2 回で読み間違いなし（その後、曲を下げて末尾を弱めた版は聞かせていない）。[動画 U39ii6hO3Ro](https://www.youtube.com/shorts/U39ii6hO3Ro) を 12:00 の予約にした。公開の確認は 12:07 の回。
+
 ### 完成品の保管と公開枠
 
 完成品は `promos/studio/styles/works/<slug>/final/`（`video.mp4`・`meta.json`）に保管できる。日次枠には、担当者が検査済みの 1 本だけを `publish_at` 付きでキューに入れ、手順 5〜7 で予約する。完成品の保管場所や投稿の有無は最新の PLAN・queue・state を照合する。別セッションが予約した同じ完成品は、既存の動画 ID で公開を確認する。

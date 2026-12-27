@@ -109,4 +109,5 @@ gh api -X POST $R -f ref=main -f 'inputs[dry_run]=false' -f 'inputs[max_items]=1
 | 文字が四角や別の書体になる | `python3 promos/studio/make.py setup` |
 | 曲が鳴らない・音源が無い | `bash formats/setup.sh` |
 | push が断られた | `git pull --no-rebase` してもう一度。上書きの push はしない |
+| 書き出しが ffmpeg で失敗 | 同じ作品の書き出しが 2 つ走っていないかを見る（コマが消される）。1 つにして走らせ直す |
 | 投稿が 403 | 1 日の割り当て超過。17:00 JST を過ぎてから出し直す |
