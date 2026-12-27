@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 6261.0,
+ "reserved_audio_seconds": 6285.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3574,6 +3574,19 @@
    "status": "completed",
    "generated_at_jst": "2026-12-27T14:17:37+09:00",
    "generated_audio_seconds": 27.08
+  },
+  {
+   "request_id": "sphinx-2--r",
+   "run_key": "voicelab:sphinx-2",
+   "request_sha256": "fad4f4a4eda74de82f08bae3767fcfc7f9c9a0edda77a3d5712615ef8e627081",
+   "reserved_audio_seconds": 24,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-techagent-12"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T14:22:31+09:00",
+   "generated_audio_seconds": 23.83
   }
  ]
 }
