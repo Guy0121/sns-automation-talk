@@ -1,0 +1,51 @@
+{
+"mode": "speak",
+"request_id": "claude-1228",
+"format": "flac",
+"clips": [
+{
+"id": "bsen",
+"voice": "ja-jp-concierge-6",
+"style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
+"est": 45,
+"lines": [
+{
+"text": "整形もせず、顔が、よくなっていく。そんな事件が起きております。",
+"style": "urgent newsflash, straight-faced surprise, stress the first five words"
+},
+{
+"text": "通報者の友人は、周りが首をかしげる相手に夢中。びいせんの疑いです。",
+"style": "reporting a case, comic suspicion at the end"
+},
+{
+"text": "調べますと、人と人の、顔の好みが重なるのは、およそ半分。",
+"style": "reporting a curious fact, stress half"
+},
+{
+"text": "しかも、知り合うほど、意見はますます割れていきます。",
+"style": "leaning in, building"
+},
+{
+"text": "卒業アルバムの研究では、好きだった同級生ほど、美しいと採点。",
+"style": "playful reveal"
+},
+{
+"text": "写真しか知らない人は、そうは採点しませんでした。",
+"style": "dry aside"
+},
+{
+"text": "つまり答えは、知るほど、その顔が、自分だけの顔になるから。",
+"style": "clear, conclusive, warm"
+},
+{
+"text": "誰もが、誰かから見れば、びいせんでございます。",
+"style": "solemn verdict with a smile"
+},
+{
+"text": "あなたの顔も、どこかで、よくなっている最中です。",
+"style": "gentle irony, a smile in the voice"
+}
+]
+}
+]
+}
