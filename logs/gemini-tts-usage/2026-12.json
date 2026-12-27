@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 6993.0,
+ "reserved_audio_seconds": 7036.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3951,6 +3951,19 @@
    "status": "completed",
    "generated_at_jst": "2026-12-28T00:13:08+09:00",
    "generated_audio_seconds": 42.09
+  },
+  {
+   "request_id": "claude-1228--bsen",
+   "run_key": "voicelab:claude-1228",
+   "request_sha256": "b4aa84594df2d0a34102b2e421d833356a32c743dfb1ff0092595da3ccf1cce4",
+   "reserved_audio_seconds": 43,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-concierge-6"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-28T07:18:45+09:00",
+   "generated_audio_seconds": 42.46
   }
  ]
 }
