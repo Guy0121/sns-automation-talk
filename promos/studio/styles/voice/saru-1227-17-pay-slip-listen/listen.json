@@ -1,0 +1,36 @@
+{
+ "request_id": "saru-1227-17-pay-slip-listen",
+ "items": {
+  "pay-slip": {
+   "files": [
+    "promos/studio/styles/voice/saru-1227-17-pay-slip-listen/in/pay-slip.mp3"
+   ],
+   "text": "{\"kana\": \"せんせい、きゅうりょうがしぼみました。きんがくはおなじ。さっき、どうりょうのきゅうりょうをみただけです。あるけんきゅうで、だいがくしょくいんのいちぶに、きゅうよをみられるさいとをしらせました。だれにしらせるかは、くじびき。しらせなかったひとと、しごとのまんぞくどをくらべます。おなじぶしょとしょくしゅのまんなかよりきゅうりょうがひくいひとは、しごとのまんぞくどがさがりました。はんたいに、うえのひとは？まんぞくどがあがったとはいえません。きゅうりょうはおなじ。かわったのは、じぶんのきゅうりょうをみるものさしです。しんだん。めいさいはせいじょう。けんさくぼたんに、ばんそうこうをはっときます。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 6, \"mix\": 7, \"worst\": \"背景音楽がやや大きく音数も多めで、語りと少し競合する。BGMを少し下げて語りの抜けを良くするとさらに聞きやすい。\"}",
+   "usage": {
+    "total_tokens": 7046,
+    "total_input_tokens": 1439,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 499
+     },
+     {
+      "modality": "audio",
+      "tokens": 940
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 269,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 269
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 5338,
+    "initial_input_tokens": 1439
+   }
+  }
+ }
+}
