@@ -9,7 +9,7 @@ YouTube チャンネル「退屈しない猿」のショート動画を、だれ
 3. [COMMON.md](COMMON.md)（準備 → 企画 → 台本 → 声 → 絵 → 音 → 検査 → 投稿。4 つの型で共通）
 4. 使う型のフォルダの README（下の表）
 5. [SCENES.md](SCENES.md)（題材に合わせて絵を替える表と、小道具）
-6. 今日の題材は `promos/studio/styles/ADOPTED.md` の「次に作る題材」を上から
+6. [自分の担当枠](../docs/runbooks/daily-vox.md#担当と公開枠2026-12-28) を確認し、`promos/studio/styles/ADOPTED.md` の「次に作る題材」から、その枠の行を読む
 
 ほかの AI に渡す文面は [PROMPTS.md](PROMPTS.md)。
 

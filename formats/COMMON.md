@@ -12,7 +12,7 @@ bash formats/setup.sh      # 楽器の音源・Python の道具・書体（書�
 
 ## 1. 企画（台本より先に）
 
-1. 題材は `promos/studio/styles/ADOPTED.md` の表の上から。無くなったら、同じ基準で足す。
+1. [担当する公開枠](../docs/runbooks/daily-vox.md#担当と公開枠2026-12-28) を確認し、題材は `promos/studio/styles/ADOPTED.md` の表にある自分の枠から選ぶ。無くなったら、同じ基準で足す。
 2. ひな形を作る：`python3 formats/format.py new p01a <slug>`（p01a・p02a・r03a・p03c）。
 3. `PLAN.md` を埋める。**視聴者の本音**（口に出さない気持ち）→ **答え 1 文** → 理由 2 つまで → **持ち帰る考え方 1 文**。
 4. 出典を調べる。だれに、何をさせて、どうなったか。追試も探す。どこまで確かめたか（原文／要旨／検索の引用）を書く。

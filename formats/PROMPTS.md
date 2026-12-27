@@ -20,7 +20,8 @@ GitHub の公開リポジトリ Guy0121/sns-automation-talk（main）で作業�
 
 今回の依頼
 - 型：【おまかせ】
-- 題材：【promos/studio/styles/ADOPTED.md の「次に作る題材」の、まだ作っていない一番上】
+- 題材：【promos/studio/styles/ADOPTED.md の「次に作る題材」の、自分の担当枠の行】
+- 日次の担当と公開枠は [共通の制作手順](../docs/runbooks/daily-vox.md#担当と公開枠2026-12-28) で確認する。
 - 投稿：【検査に全部合格したら公開で投稿】
 
 進め方
