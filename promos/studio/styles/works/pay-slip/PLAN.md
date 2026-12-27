@@ -12,4 +12,4 @@
 
 ## 出典と演出
 
-Card, Mas, Moretti & Saez (2012), *Inequality at Work: The Effect of Peer Salaries on Job Satisfaction*, American Economic Review 102(6), 2981–3003。カリフォルニア大学の職員から無作為に選ばれた一部に、大学職員の給与サイトを知らせ、職員を対象に満足度などを調査した。部署・職種内で中央値より給与が低い職員は給与と仕事への満足度が低くなり、中央値を上回る職員には明瞭な影響が出なかった。担架・へこむ明細・診断は寸劇。図は関係の模式図。金額・効果量は動画で示さない。[学会誌の論文要旨](https://www.aeaweb.org/articles?id=10.1257/aer.102.6.2981)・[著者のワーキングペーパー](https://www.nber.org/papers/w16396)
+Card, Mas, Moretti & Saez (2012), *Inequality at Work: The Effect of Peer Salaries on Job Satisfaction*, American Economic Review 102(6), 2981–3003。カリフォルニア大学の職員から無作為に選ばれた一部に、大学職員の給与サイトを知らせ、職員を対象に満足度などを調査した。部署・職種内で中央値より給与が低い職員は給与と仕事への満足度が低くなり、中央値を上回る職員には明瞭な影響が出なかった。担架・へこむ明細・診断は寸劇。図は関係の模式図。金額・効果量は動画で示さない。[学会誌の論文要旨](https://www.aeaweb.org/articles?id=10.1257/aer.102.6.2981)・[著者が公開した論文本文](https://eml.berkeley.edu/~saez/card-mas-moretti-saezAER12ucpay.pdf)
