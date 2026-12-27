@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 6122.0,
+ "reserved_audio_seconds": 6158.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3522,6 +3522,19 @@
    "status": "completed",
    "generated_at_jst": "2026-12-26T21:34:44+09:00",
    "generated_audio_seconds": 33.31
+  },
+  {
+   "request_id": "saru-1227-17-pay-slip--pay-slip",
+   "run_key": "voicelab:saru-1227-17-pay-slip",
+   "request_sha256": "156aee9c467a8bb47b6b34626f4f5524221fa4a37d248bfd0ef30d6e1147c403",
+   "reserved_audio_seconds": 36,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-concierge-6"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T14:10:04+09:00",
+   "generated_audio_seconds": 35.81
   }
  ]
 }
