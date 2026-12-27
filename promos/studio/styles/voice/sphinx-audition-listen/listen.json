@@ -1,0 +1,109 @@
+{
+ "request_id": "sphinx-audition-listen",
+ "items": {
+  "explain": {
+   "files": [
+    "promos/studio/styles/voice/sphinx-audition/e2.flac",
+    "promos/studio/styles/voice/sphinx-audition/e3.flac",
+    "promos/studio/styles/voice/sphinx-audition/e1.flac"
+   ],
+   "text": "{\"voices\":[{\"voice\":\"e2\",\"timbre\":\"息混じりで柔らかな低音\",\"pro\":5,\"hook\":6,\"clarity\":6,\"japanese\":7,\"weak\":\"息漏れが多く芯が弱い。籠もる箇所があり、教養番組には格調と輪郭が不足。\"},{\"voice\":\"e3\",\"timbre\":\"芯があり明瞭で抜けの良い中低音\",\"pro\":8,\"hook\":7,\"clarity\":9,\"japanese\":8,\"weak\":\"間がぶつ切りになりやすく、吸気音や後半の列挙がやや硬く単調に聞こえる。\"},{\"voice\":\"e1\",\"timbre\":\"太く重厚で圧のある超低音\",\"pro\":7,\"hook\":8,\"clarity\":8,\"japanese\":7,\"weak\":\"声を作りすぎた重さがあり芝居がかり過ぎ。溜めが過剰でテンポが重たい。\"}],\"ranking\":[\"e3\",\"e1\",\"e2\"],\"direction\":\"「王を守る」の後の間を詰め一息で繋ぐこと。「でも」前の吸気音を抑え、自然にトーンを落として対比を際立たせて。後半の三描写は単調な列挙を避け、映像が浮かぶよう緩急と余韻を意識して収めて。\"}",
+   "usage": {
+    "total_tokens": 4947,
+    "total_input_tokens": 1568,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 305
+     },
+     {
+      "modality": "audio",
+      "tokens": 1263
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 270,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 270
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3109,
+    "initial_input_tokens": 1568
+   }
+  },
+  "actor2": {
+   "files": [
+    "promos/studio/styles/voice/sphinx-audition/a4.flac",
+    "promos/studio/styles/voice/sphinx-audition/a2.flac",
+    "promos/studio/styles/voice/sphinx-audition/a5.flac",
+    "promos/studio/styles/voice/sphinx-audition/a1.flac",
+    "promos/studio/styles/voice/sphinx-audition/a3.flac"
+   ],
+   "text": "{\"voices\":[{\"voice\":\"a4\",\"timbre\":\"細く甲高い、息混じりで頼りない声\",\"presence\":5,\"acting\":4,\"world\":2,\"japanese\":6,\"whispery\":9,\"best_line\":\"この壁……、息をしている！\",\"weak\":\"うわっ！の台詞がなく息だけ。最後の人間だ！も震えて弱く迫力不足。\"},{\"voice\":\"a2\",\"timbre\":\"低くしわがれた、ざらつきのある渋い声\",\"presence\":6,\"acting\":5,\"world\":7,\"japanese\":7,\"whispery\":8,\"best_line\":\"次は、あなたの番だ。\",\"weak\":\"声に出して！答えて！までささやき気味で振り切れず緊張の爆発がない。\"},{\"voice\":\"a5\",\"timbre\":\"重厚で太く、芯のある低い男声\",\"presence\":8,\"acting\":8,\"world\":9,\"japanese\":7,\"whispery\":2,\"best_line\":\"答えは……、人間だ！\",\"weak\":\"次は、あなたの番だ。が息漏れで「はなたの」に聞こえ、やや芝居がかり過多。\"},{\"voice\":\"a1\",\"timbre\":\"自然で芯があり、映画向きの低中音\",\"presence\":7,\"acting\":6,\"world\":7,\"japanese\":9,\"whispery\":7,\"best_line\":\"うわっ！ はぁっ、はぁっ……\",\"weak\":\"終始ささやき調で抑えすぎ。答えは……人間だ！に洞窟に響く解放感がない。\"},{\"voice\":\"a3\",\"timbre\":\"端正で軽め、整いすぎた中音\",\"presence\":4,\"acting\":4,\"world\":5,\"japanese\":6,\"whispery\":8,\"best_line\":\"この壁……、息をしている！\",\"weak\":\"冒頭が「はなたの」に聞こえ、うわっ！がぎこちなく全編ささやき声のまま。\"}],\"ranking\":[\"a5\",\"a1\",\"a2\",\"a3\",\"a4\"],\"direction\":\"声の厚みと振り切りは圧倒的。課題は力みすぎと冒頭の息漏れ。「次は、あなたの番だ。」は喉で低く作らず、吐息を混ぜず「あ」を明瞭に立て、冷たい静けさで言うこと。「うわっ！」は作った怒声ではなく本当に壁が動いた瞬間の反射の叫びにする。終盤の叫びの芯は素晴らしいので、緩急を付ければ完璧。\"}",
+   "usage": {
+    "total_tokens": 8343,
+    "total_input_tokens": 3338,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 553
+     },
+     {
+      "modality": "audio",
+      "tokens": 2785
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 536,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 536
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4469,
+    "initial_input_tokens": 3338
+   }
+  },
+  "actor": {
+   "files": [
+    "promos/studio/styles/voice/sphinx-audition/a3.flac",
+    "promos/studio/styles/voice/sphinx-audition/a1.flac",
+    "promos/studio/styles/voice/sphinx-audition/a5.flac",
+    "promos/studio/styles/voice/sphinx-audition/a2.flac",
+    "promos/studio/styles/voice/sphinx-audition/a4.flac",
+    "promos/studio/styles/voice/sphinx-3/n1.flac"
+   ],
+   "text": "{\"voices\":[{\"voice\":\"a3\",\"timbre\":\"乾いて息の多い中低音\",\"presence\":4,\"acting\":4,\"world\":5,\"japanese\":4,\"whispery\":8,\"best_line\":\"この壁……、息をしている！\",\"weak\":\"「次は、あなたの番だ。」が「はなた」に聞こえ不自然。「うわっ」も短く切れて弱い。\"},{\"voice\":\"a1\",\"timbre\":\"少しハスキーで芯のある中低音\",\"presence\":7,\"acting\":6,\"world\":6,\"japanese\":8,\"whispery\":7,\"best_line\":\"うわっ！ はぁっ、はぁっ……\",\"weak\":\"「答えは……、人間だ！」まで息が漏れすぎて、叫びの芯と解放感が足りない。\"},{\"voice\":\"a5\",\"timbre\":\"重厚で太く野性味のある低音\",\"presence\":7,\"acting\":8,\"world\":8,\"japanese\":7,\"whispery\":2,\"best_line\":\"答えは……、人間だ！\",\"weak\":\"「次は、あなたの番だ。」が大仰で芝居がかり、直前の息も少し不自然。\"},{\"voice\":\"a2\",\"timbre\":\"柔らかくこもった中低音\",\"presence\":5,\"acting\":4,\"world\":5,\"japanese\":7,\"whispery\":9,\"best_line\":\"うわっ！ はぁっ、はぁっ……\",\"weak\":\"全編ささやきに寄りすぎ、「声に出して！ 答えて！」も声帯が鳴らず切迫感が薄い。\"},{\"voice\":\"a4\",\"timbre\":\"高く繊細で息の多い若い声\",\"presence\":5,\"acting\":5,\"world\":2,\"japanese\":6,\"whispery\":9,\"best_line\":\"声に出して！ 答えて！\",\"weak\":\"「うわっ！」が抜けて呼吸のみ。声質が軽く高すぎ、男性の神話役に合わない。\"},{\"voice\":\"n1\",\"timbre\":\"明瞭で落ち着いた硬質なバリトン\",\"presence\":4,\"acting\":4,\"world\":6,\"japanese\":9,\"whispery\":3,\"best_line\":\"この壁……、息をしている。\",\"weak\":\"全体に朗読・説明口調で冷静すぎ、怪物に怯え必死に生き抜く切迫感が乏しい。\"}],\"ranking\":[\"a5\",\"a1\",\"n1\",\"a2\",\"a3\",\"a4\"],\"direction\":\"冒頭「次は、あなたの番だ。」前の余計な息を切り、大仰に作らず暗闇で凍るような低い地声で始めてほしい。「うわっ！」は構えた絶叫ではなく、怪物の気配への反射的な息の詰まりと乱れた呼吸に。後半の腹から鳴る叫びは大きな武器なので、前半の生々しい恐れとの落差を広げればさらに化ける。\"}",
+   "usage": {
+    "total_tokens": 12884,
+    "total_input_tokens": 4250,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 643
+     },
+     {
+      "modality": "audio",
+      "tokens": 3607
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 602,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 602
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 8032,
+    "initial_input_tokens": 4250
+   }
+  }
+ }
+}

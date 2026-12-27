@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 2736.1,
+ "seconds": 2989.6,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -366,6 +366,21 @@
   {
    "id": "saru-1227-17-pay-slip-listen--pay-slip",
    "seconds": 31.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "sphinx-audition-listen--explain",
+   "seconds": 41.7,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "sphinx-audition-listen--actor2",
+   "seconds": 92.3,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "sphinx-audition-listen--actor",
+   "seconds": 119.5,
    "model": "gemini-helium"
   }
  ]
