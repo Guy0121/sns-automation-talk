@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "saru-1227-17-pay-slip",
+"format": "flac",
+"clips": [
+{
+"id": "pay-slip",
+"voice": "ja-jp-concierge-6",
+"style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
+"est": 41,
+"lines": [
+{
+"text": "先生、給料がしぼみました。",
+"style": "urgent and brisk, like a straight-faced emergency report"
+},
+{
+"text": "金額は同じ。さっき、同僚の給料を見ただけです。",
+"style": "matter-of-fact, a tiny pause after same"
+},
+{
+"text": "ある研究で、大学職員の一部に、給与を見られるサイトを知らせました。",
+"style": "lively but clear, report the study"
+},
+{
+"text": "誰に知らせるかは、くじ引き。知らせなかった人と、仕事の満足度を比べます。",
+"style": "crisp, punch the word lottery"
+},
+{
+"text": "同じ部署と職種の真ん中より給料が低い人は、仕事の満足度が下がりました。",
+"style": "building then drop on lower, keep it clear"
+},
+{
+"text": "反対に、上の人は？　満足度が上がったとはいえません。",
+"style": "one beat of expectation, dry reversal"
+},
+{
+"text": "給料は同じ。変わったのは、自分の給料を見る物差しです。",
+"style": "warm, steady and conclusive"
+},
+{
+"text": "診断。明細は正常。検索ボタンに、絆創膏を貼っときます。",
+"style": "doctor's professional deadpan, stress the bandage"
+}
+]
+}
+]
+}
