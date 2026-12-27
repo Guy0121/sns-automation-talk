@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 6532.0,
+ "reserved_audio_seconds": 6661.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3743,6 +3743,71 @@
    "status": "completed",
    "generated_at_jst": "2026-12-27T21:24:08+09:00",
    "generated_audio_seconds": 13.85
+  },
+  {
+   "request_id": "sphinx-4--a",
+   "run_key": "voicelab:sphinx-4",
+   "request_sha256": "22b071967340a684419a49ee6ac44b13ee35a819e518b4e94b5ff5e5d05fcd54",
+   "reserved_audio_seconds": 40,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "algenib"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T21:31:49+09:00",
+   "generated_audio_seconds": 39.24
+  },
+  {
+   "request_id": "sphinx-4--b",
+   "run_key": "voicelab:sphinx-4",
+   "request_sha256": "3d1f86934d69dafe349d855fe150acdcdae8eaa832eb269888f1c7b8990c14fc",
+   "reserved_audio_seconds": 44,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "algenib"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T21:31:49+09:00",
+   "generated_audio_seconds": 43.93
+  },
+  {
+   "request_id": "sphinx-4--m",
+   "run_key": "voicelab:sphinx-4",
+   "request_sha256": "305a65d4dd5080301c7d8290ecff9c5be1658094d4d973ae5a02605ce9e13f6b",
+   "reserved_audio_seconds": 22,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-commercial-4"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T21:31:49+09:00",
+   "generated_audio_seconds": 21.8
+  },
+  {
+   "request_id": "sphinx-4--e",
+   "run_key": "voicelab:sphinx-4",
+   "request_sha256": "640bdeec5e3458065a08bafb0ed7453c1c8bb218074b19ee6e7bee5d68ff3aec",
+   "reserved_audio_seconds": 17,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-commercial-4"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T21:31:49+09:00",
+   "generated_audio_seconds": 16.48
+  },
+  {
+   "request_id": "sphinx-4--x",
+   "run_key": "voicelab:sphinx-4",
+   "request_sha256": "400b9895442b93aa3233ec001cd3066eab1ff1837d76724ecd6ee1ff5a3054e8",
+   "reserved_audio_seconds": 6,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-storyteller-3"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T21:31:49+09:00",
+   "generated_audio_seconds": 5.29
   }
  ]
 }
