@@ -9,7 +9,7 @@ def main(m):
     r.fill(s2, [("Dm", "D5' . A4' ."), ("E7", "B4' . G#4' .")], half=None, band="light", vel=-6)
     r.fill(s3, [("Am2", "E5 . C5 ."), ("F", "A4 . C5 ."), ("Dm", "F5 . D5 .")], band="light", vel=-5)
     r.fill(s4, [("Am2", "E4 - - -"), ("Dm", "F4 - - D4"), ("E7", "G#4 - B4 -")], band="dark", vel=-8)
-    r.fill(s5, TB, vel=-4)
+    r.fill(s5, TB, band="light", vel=-8)
     r.fill(s6, [("F", "A4 . C5 >E5"), ("E7", "B4 . E5 .")], band="light", vel=-4)
     r.fill(s7, [("Dm", "A4' . D5' ."), ("E7", "B4' . E5' .")], half=None, band="light", vel=-7)
     r.fill(s8, TH, z=max(2, s8.n - 2), vel=-2); r.end(s8)
@@ -26,7 +26,8 @@ def main(m):
     r.vib += [(t, p, .6, 52 + 4 * i) for i, (t, p) in enumerate(zip(evs("again"), up))]
     r.done(near=[(0, -9), (passes[0], -7), (passes[-1], -4), (lock - .1, -3), (lock + .12, 0)])
     [hole(m, r.band, ev(k) - .3 * m.beat, ev(k), -14, .03) for k in ("half", "answer", "verdict")]
-    # 手の音：つまみ、判、紙、足音、札
+    # 手の音：つまみ、判、紙、足音、札。星が点く瞬間は木の打音で目立たせる
+    [strike(m, "desk", "p01_woodhit", t, -9, -.2 + .12 * i, 1.25 + .09 * i) for k in ("stars", "up", "again") for i, t in enumerate(evs(k))]; [strike(m, "desk", "p01_click4", t, -6, 0, .9) for t in evs("frames")]
     [strike(m, "desk", KNOB[i % 4], p, -11, -.2 + .2 * i, .7 + .05 * i) for i, p in enumerate(passes)]; strike(m, "desk", "p01_click4", lock, -4, 0, .6)
     r.seal(ev("bsen"), 2, -.2); r.seal(ev("half"), -3); r.seal(ev("answer"), 0); r.seal(ev("verdict"), 2); r.seal(fl, -6, .2)
     [r.page(a + (z - a) * .55) for a, z in evs("page") + evs("curl")]
