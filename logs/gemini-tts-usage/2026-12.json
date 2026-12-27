@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "hard_limit_audio_seconds": 7200,
- "reserved_audio_seconds": 6158.0,
+ "reserved_audio_seconds": 6261.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -3535,6 +3535,45 @@
    "status": "completed",
    "generated_at_jst": "2026-12-27T14:10:04+09:00",
    "generated_audio_seconds": 35.81
+  },
+  {
+   "request_id": "sphinx-1--n1",
+   "run_key": "voicelab:sphinx-1",
+   "request_sha256": "458aff46dbdbbf8b4f04d0ebd4a93a5d9adff634534563a42c92644dcee9b89b",
+   "reserved_audio_seconds": 34,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-techagent-12"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T14:17:37+09:00",
+   "generated_audio_seconds": 33.98
+  },
+  {
+   "request_id": "sphinx-1--n2",
+   "run_key": "voicelab:sphinx-1",
+   "request_sha256": "9cbbc7dc11bc36a2a66742ce51d669035643144a22b7dfdd11e7991a4fb2c8b3",
+   "reserved_audio_seconds": 41,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-techagent-12"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T14:17:37+09:00",
+   "generated_audio_seconds": 40.1
+  },
+  {
+   "request_id": "sphinx-1--s",
+   "run_key": "voicelab:sphinx-1",
+   "request_sha256": "b2474384baf9012841462e175f71f06d689b1dbd782dc904df1a6c827d96103c",
+   "reserved_audio_seconds": 28,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-storyteller-3"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-27T14:17:37+09:00",
+   "generated_audio_seconds": 27.08
   }
  ]
 }
