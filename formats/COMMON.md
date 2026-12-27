@@ -6,7 +6,7 @@
 
 ```bash
 git clone https://github.com/Guy0121/sns-automation-talk && cd sns-automation-talk   # 履歴が大きい。--depth 1 でもよい
-bash formats/setup.sh      # 楽器の音源・Python の道具・書体。Node.js と Playwright（Chromium）は先に入れておく
+bash formats/setup.sh      # 楽器の音源・Python の道具・書体（書体の取得に 10 分ほどかかることがある）。Node.js と Playwright（Chromium）は先に入れておく
 ```
 要る権限：このリポジトリへの push と、GitHub Actions の起動（`gh`）。声の API の鍵は GitHub Secrets にあり、手元には要らない。
 

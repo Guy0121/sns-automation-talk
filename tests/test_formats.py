@@ -16,7 +16,7 @@ class FormatsTest(unittest.TestCase):
     def test_each_format_is_complete(self):
         for folder in tool.KIT.values():
             base = ROOT / "formats" / folder
-            for name in ("README.md", "preview.jpg", "template/work.py", "template/film.js", "template/score.py"):
+            for name in ("README.md", "preview.jpg", "template-preview.jpg", "template/work.py", "template/film.js", "template/score.py"):
                 self.assertTrue((base / name).exists(), f"{folder}/{name}")
             self.assertIn("w-__SLUG__", (base / "template" / "film.js").read_text(encoding="utf-8"))
 

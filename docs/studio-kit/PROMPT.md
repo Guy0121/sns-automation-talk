@@ -1,5 +1,7 @@
 # 他の AI に渡すプロンプト（そのまま貼る）
 
+> **古い文面（E の型の頃）。いま渡すのは [formats/PROMPTS.md](../../formats/PROMPTS.md)。**
+
 ```
 あなたは YouTube チャンネル「退屈しない猿」（心理学の解説ショート、1080×1920、60fps、約 45 秒）の動画制作担当です。
 GitHub リポジトリ Guy0121/sns-automation-talk（main ブランチ。公開リポジトリ）で作業します。
