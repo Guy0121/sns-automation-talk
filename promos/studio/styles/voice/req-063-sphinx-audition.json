@@ -1,0 +1,218 @@
+{
+ "mode": "speak",
+ "request_id": "sphinx-audition",
+ "format": "flac",
+ "clips": [
+  {
+   "id": "a1",
+   "voice": "ja-jp-concierge-6",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 17,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "staring into the listener's eyes, menacing, chewing every word"
+    },
+    {
+     "text": "うわっ！ はぁっ、はぁっ……。",
+     "style": "a huge paw slams down right beside you: a startled shout, then ragged panting"
+    },
+    {
+     "text": "この壁……、息をしている！",
+     "style": "hand on the wall, slow disbelief, then horror breaks out loud on the second half"
+    },
+    {
+     "text": "スフィンクス……！",
+     "style": "the name torn out of you in terror"
+    },
+    {
+     "text": "声に出して！ 答えて！",
+     "style": "shouting desperately at the listener, life or death"
+    },
+    {
+     "text": "答えは……、人間だ！",
+     "style": "long held breath, then roaring the answer with all your courage"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "voice": "ja-jp-advisor-10",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 17,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "staring into the listener's eyes, menacing, chewing every word"
+    },
+    {
+     "text": "うわっ！ はぁっ、はぁっ……。",
+     "style": "a huge paw slams down right beside you: a startled shout, then ragged panting"
+    },
+    {
+     "text": "この壁……、息をしている！",
+     "style": "hand on the wall, slow disbelief, then horror breaks out loud on the second half"
+    },
+    {
+     "text": "スフィンクス……！",
+     "style": "the name torn out of you in terror"
+    },
+    {
+     "text": "声に出して！ 答えて！",
+     "style": "shouting desperately at the listener, life or death"
+    },
+    {
+     "text": "答えは……、人間だ！",
+     "style": "long held breath, then roaring the answer with all your courage"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "voice": "ja-jp-storyteller-4",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 17,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "staring into the listener's eyes, menacing, chewing every word"
+    },
+    {
+     "text": "うわっ！ はぁっ、はぁっ……。",
+     "style": "a huge paw slams down right beside you: a startled shout, then ragged panting"
+    },
+    {
+     "text": "この壁……、息をしている！",
+     "style": "hand on the wall, slow disbelief, then horror breaks out loud on the second half"
+    },
+    {
+     "text": "スフィンクス……！",
+     "style": "the name torn out of you in terror"
+    },
+    {
+     "text": "声に出して！ 答えて！",
+     "style": "shouting desperately at the listener, life or death"
+    },
+    {
+     "text": "答えは……、人間だ！",
+     "style": "long held breath, then roaring the answer with all your courage"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "voice": "ja-jp-training-10",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 17,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "staring into the listener's eyes, menacing, chewing every word"
+    },
+    {
+     "text": "うわっ！ はぁっ、はぁっ……。",
+     "style": "a huge paw slams down right beside you: a startled shout, then ragged panting"
+    },
+    {
+     "text": "この壁……、息をしている！",
+     "style": "hand on the wall, slow disbelief, then horror breaks out loud on the second half"
+    },
+    {
+     "text": "スフィンクス……！",
+     "style": "the name torn out of you in terror"
+    },
+    {
+     "text": "声に出して！ 答えて！",
+     "style": "shouting desperately at the listener, life or death"
+    },
+    {
+     "text": "答えは……、人間だ！",
+     "style": "long held breath, then roaring the answer with all your courage"
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "voice": "algenib",
+   "style": "Japanese film actor giving a full-blooded, physically committed performance. You ARE a man alone in a pitch-dark mountain cave with a torch, facing a man-eating monster, living it right now, not reading. Rough chest voice with real grit, audible fear in the body: trembling, breath caught between phrases, sudden bursts of volume. Fully voiced, never a whisper, never a calm narrator.",
+   "est": 17,
+   "lines": [
+    {
+     "text": "次は、あなたの番だ。",
+     "style": "staring into the listener's eyes, menacing, chewing every word"
+    },
+    {
+     "text": "うわっ！ はぁっ、はぁっ……。",
+     "style": "a huge paw slams down right beside you: a startled shout, then ragged panting"
+    },
+    {
+     "text": "この壁……、息をしている！",
+     "style": "hand on the wall, slow disbelief, then horror breaks out loud on the second half"
+    },
+    {
+     "text": "スフィンクス……！",
+     "style": "the name torn out of you in terror"
+    },
+    {
+     "text": "声に出して！ 答えて！",
+     "style": "shouting desperately at the listener, life or death"
+    },
+    {
+     "text": "答えは……、人間だ！",
+     "style": "long held breath, then roaring the answer with all your courage"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "voice": "ja-jp-storyteller-12",
+   "style": "Japanese professional documentary narrator for a prestigious TV history programme: composed, authoritative, warm and polished, immaculate articulation, confident steady pace, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 11,
+   "lines": [
+    {
+     "text": "エジプトでは、王を守る石の番人。"
+    },
+    {
+     "text": "でも、ギリシャのスフィンクスは、人を食う。"
+    },
+    {
+     "text": "女の顔に、獅子の体。鳥の翼。"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "voice": "ja-jp-storyteller-9",
+   "style": "Japanese professional documentary narrator for a prestigious TV history programme: composed, authoritative, warm and polished, immaculate articulation, confident steady pace, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 11,
+   "lines": [
+    {
+     "text": "エジプトでは、王を守る石の番人。"
+    },
+    {
+     "text": "でも、ギリシャのスフィンクスは、人を食う。"
+    },
+    {
+     "text": "女の顔に、獅子の体。鳥の翼。"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "voice": "ja-jp-commercial-4",
+   "style": "Japanese professional documentary narrator for a prestigious TV history programme: composed, authoritative, warm and polished, immaculate articulation, confident steady pace, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+   "est": 11,
+   "lines": [
+    {
+     "text": "エジプトでは、王を守る石の番人。"
+    },
+    {
+     "text": "でも、ギリシャのスフィンクスは、人を食う。"
+    },
+    {
+     "text": "女の顔に、獅子の体。鳥の翼。"
+    }
+   ]
+  }
+ ]
+}
