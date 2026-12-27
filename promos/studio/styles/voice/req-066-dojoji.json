@@ -1,0 +1,255 @@
+{
+"mode": "speak",
+"request_id": "dojoji-1",
+"format": "flac",
+"clips": [
+{
+"id": "a",
+"voice": "algenib",
+"style": "Japanese film actor, full-blooded performance. You ARE a Noh actor trapped alone in pitch-black darkness inside a fallen temple bell, seconds left to change your costume, living it now. Rough gritty chest voice. Low restraint in tense moments, then real reflexive outbursts from the belly. No posed growling, no stray breath before words. Words stay intelligible. Fully voiced, never whispered.",
+"est": 30,
+"lines": [
+{
+"text": "逃げるな……、跳べえっ！",
+"style": "first half: a low fierce growl at your own body that wants to run; second half: an all-out battle cry from the belly as you leap"
+},
+{
+"text": "ぐっ！ はぁっ、はぁっ、はぁっ……。",
+"style": "pure reflex: the impact of a crushing weight landing around you, a grunt, then ragged panting"
+},
+{
+"text": "何も、見えない！",
+"style": "out of breath, genuine panic; the voice leaps up on 見えない"
+},
+{
+"text": "合図だ！",
+"style": "sharp sudden realisation, clinging to the sound you were waiting for; not a whisper"
+},
+{
+"text": "いる！ 俺は、ここにいる！",
+"style": "a trapped man calling desperately to be saved; 俺は very clear"
+},
+{
+"text": "女の顔を……、くそっ、外れろ！",
+"style": "an order to yourself turning to rage as your fingers fail on the knot"
+},
+{
+"text": "急げっ！",
+"style": "short, sharp, shouting at your own hands"
+},
+{
+"text": "はあっ！ 鐘に隠れた男……、おれも、同じだ！",
+"style": "gasping awake from a nightmare, realising mid-sentence, terror exploding on 同じだ"
+}
+]
+},
+{
+"id": "b",
+"voice": "algenib",
+"style": "Japanese film actor, full-blooded performance. You ARE a Noh actor trapped alone in pitch-black darkness inside a fallen temple bell, seconds left to change your costume, living it now. Rough gritty chest voice. Low restraint in tense moments, then real reflexive outbursts from the belly. No posed growling, no stray breath before words. Words stay intelligible. Fully voiced, never whispered.",
+"est": 32,
+"lines": [
+{
+"text": "声が、やんだ……。",
+"style": "low, rigid, listening; fully voiced; one step before understanding"
+},
+{
+"text": "祈りだ、上がるぞっ！",
+"style": "the most cornered cry of all, the two phrases almost joined"
+},
+{
+"text": "ほどけない……、ほどけろっ！",
+"style": "straining through clenched teeth, then tearing it open with one violent breath"
+},
+{
+"text": "鬼の顔は……、どこだ！",
+"style": "groping in the dark, roaring the last word"
+},
+{
+"text": "……つのだ。",
+"style": "tsuno da, a horn: you have touched a beast in the dark; low, throat locked, voiced"
+},
+{
+"text": "鳴れ、鳴れえっ！",
+"style": "whole body heaving the bell, power not fear; you step onto the demon's side"
+},
+{
+"text": "俺は……、わたしは……。",
+"style": "trying to say who you are, the word changes by itself; startled by your own わたしは; no imitation of a woman"
+},
+{
+"text": "ここに、いるっ！！",
+"style": "the loudest line of all; not a plea but declaring your name to the world"
+},
+{
+"text": "うおおおおおっ！",
+"style": "a demon's roar from a human throat as the light bursts in"
+}
+]
+},
+{
+"id": "n",
+"voice": "ja-jp-commercial-4",
+"style": "Japanese professional narrator of a prestigious TV history programme: composed, authoritative, polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+"est": 42,
+"lines": [
+{
+"text": "あなたは、能役者。",
+"style": "calm and clear, opposite to panic"
+},
+{
+"text": "落ちてきたのは、およそ八十キロの鐘。",
+"style": "let 八十キロ feel heavy; keep およそ"
+},
+{
+"text": "落としたのは、仲間。台本どおりだ。",
+"style": "half a beat before 仲間; last sentence light and dry"
+},
+{
+"text": "ある能の家では、床を叩いて無事を確かめる。返事がなければ、鐘は上がらない。",
+"style": "one continuous thought; weight on 返事がなければ; flat ending"
+},
+{
+"text": "鐘が上がるまでに、へびの鬼に変われ。",
+"style": "handing over a mission; short and firm"
+},
+{
+"text": "さん、よにんがかりの着替えを、たった一人で。",
+"style": "step lower on たった一人で"
+},
+{
+"text": "外で僧侶が、昔話を始める。",
+"style": "opening the door of an old tale"
+},
+{
+"text": "話が終わり、祈りになれば、鐘が上がる。",
+"style": "three steps down a staircase"
+},
+{
+"text": "あの山伏が、お前の夫だ。",
+"style": "a touch of a father's light joking tone, not overplayed"
+},
+{
+"text": "父の冗談を、娘は、信じた。",
+"style": "pause after 冗談を; 信じた quietly; the chill begins"
+},
+{
+"text": "男は、返事をごまかして、逃げた。",
+"style": "clear 返事を and 逃げた"
+}
+]
+},
+{
+"id": "m",
+"voice": "ja-jp-commercial-4",
+"style": "Japanese professional narrator of a prestigious TV history programme: composed, authoritative, polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+"est": 52,
+"lines": [
+{
+"text": "川が、道をふさぐ。",
+"style": "running momentum"
+},
+{
+"text": "それでも追う娘は、へびになった。",
+"style": "force on それでも; a trace of pity at the end"
+},
+{
+"text": "男は、寺の鐘に隠れた。",
+"style": "the quiet of thinking he escaped"
+},
+{
+"text": "返事は、ない。",
+"style": "short, then stop"
+},
+{
+"text": "へびは鐘をななまき。鐘は、男ごと溶けた。",
+"style": "the peak of the tale, broad not fast, cut the last sound"
+},
+{
+"text": "いや。あなたは、娘のほうだ。",
+"style": "stop short on いや; answer quietly, as if right beside the listener"
+},
+{
+"text": "美しい着物の下は、へびのうろこ。",
+"style": "placed softly into silence"
+},
+{
+"text": "最初から、着ていた。",
+"style": "a reveal; the gentler the more frightening"
+},
+{
+"text": "はんにゃ。恨みで、鬼になった女。",
+"style": "name, one beat, then weight on 女"
+},
+{
+"text": "見えるのは、小さな穴がふたつ。",
+"style": "closing in, shut on ふたつ"
+},
+{
+"text": "誰も触れていない鐘が、鳴る。",
+"style": "ghost-story tone, slightly lower"
+},
+{
+"text": "鳴らしているのは、中の、あなただ。",
+"style": "a knowing reveal, あなただ placed firmly"
+},
+{
+"text": "鐘が、上がる。中にもう、役者はいない。",
+"style": "quiet, no triumph"
+},
+{
+"text": "鬼は、自分の炎に焼かれ、川へ、消えた。",
+"style": "with pity; let the strength go on 消えた"
+},
+{
+"text": "伝説の寺には、今も、鐘が無い。",
+"style": "a true fact, the calmest voice of all"
+},
+{
+"text": "返事をしなければ、焼かれる。返事をすれば、鬼になる。",
+"style": "speaking to the viewer for the first time; reading out a rule, both halves in the same even tone"
+}
+]
+},
+{
+"id": "g1",
+"voice": "ja-jp-storyteller-10",
+"style": "Japanese film actress. A gentle, innocent village girl of long ago, hopelessly in love. Clear, light, soft young voice, close and natural. Never scary, never shouting, never whispering, no cartoon cuteness. The tenderness itself is what makes it chilling.",
+"est": 8,
+"lines": [
+{
+"text": "いつ、迎えに来てくれるの？",
+"style": "happiness she cannot hide"
+},
+{
+"text": "そこに、いるの？",
+"style": "soft, loving, close; a real question"
+},
+{
+"text": "返事を、して。",
+"style": "holding back tears, clear, not whispered"
+}
+]
+},
+{
+"id": "g2",
+"voice": "ja-jp-assistant-4",
+"style": "Japanese film actress. A gentle, innocent village girl of long ago, hopelessly in love. Clear, light, soft young voice, close and natural. Never scary, never shouting, never whispering, no cartoon cuteness. The tenderness itself is what makes it chilling.",
+"est": 8,
+"lines": [
+{
+"text": "いつ、迎えに来てくれるの？",
+"style": "happiness she cannot hide"
+},
+{
+"text": "そこに、いるの？",
+"style": "soft, loving, close; a real question"
+},
+{
+"text": "返事を、して。",
+"style": "holding back tears, clear, not whispered"
+}
+]
+}
+]
+}
