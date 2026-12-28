@@ -21,5 +21,9 @@ def main(m):
     an, ar = ev("answer"), ev("arrive"); ka = max(b7 + 1, min(b7 + n7 - 2, k(an))); p.run(b7, ka - b7, ["G", "A"], v=46, sv=58); r = b7 + n7 - ka; p.L += [(ka, "D2", r, 66)]; p.G += [(ka, q, r, 64) for q in ("A3", "E4", "F#4", "A4")]; p.P += [(ka + j * .02, q, r, 56) for j, q in enumerate(("D2", "A2", "F#3", "A3", "D4"))] + [(ka, "F#5", r * .6, 72)]; p.ring(ar, "D6", -3, .3, True, 3); p.pad(c[6], ar, ("G3", "D4", "B3")); p.pad(ar, c[7] - .1, ("D3", "A3", "F#4"), 1)
     # 8 最後の一歩：鼓動と、開いたままの九度
     st = evs("step"); p.run(b8, n8, ["D", "G"], v=42, sv=56, half=.25); [p.heart(t, -15 + i) for i, t in enumerate(st)]; la = ev("last"); p.ring(la, "E6", -8, .4, True, 3); p.ring(la + .1, "A5", -11, -.4, True, 3); p.sing(b8, n8, [(0, "F#5", 1, 60), (1, "E5", 2, 56)], 3); p.cello(b8, [("A3", n8 * .5), ("F#3", n8 * .5)]); p.pad(c[7], D - .3, ("D3", "A3", "E4"))
+    # 実音：衣擦れと、雪を踏むような足音。出来事の瞬間に合わせる
+    m.bus("fx", "sfx", level=-27, fx=[pb.HighpassFilter(90), pb.LowpassFilter(4200)], send={"hall": -12}, duck=-3)
+    def fx(name, t, g=0, pan=0, rate=1.0): m.foley("fx", name, t, g, pan, rate, at_peak=True); m.hits.append((round(t, 3), name))
+    fx("r03_cloth1", o - .8, 2); fx("r03_cloth3", o, -4); [fx("r03_cloth4", t, -6, (-.4, .4)[i % 2]) for i, t in enumerate(evs("cards"))]; fx("r03_snow1", u + .1, 0, .3); fx("r03_cloth2", an, -5); [fx("r03_snow%d" % (1 + i % 6), t, -4 + i * .6, -.4 + .16 * i) for i, t in enumerate(st)]
     p.swell((0, 74), (c[1], 82), (c[2], 96), (o, 80), (c[3], 58), (c[4], 66), (u, 86), (c[5], 74), (c[6], 80), (ar, 112), (c[7], 92), (D - .5, 84), (D - .05, 30)); breeze(m, "air", o - B, c[3]); p.done(hush=[(c[2], -2.5)])
     m.master["clear"] = 14.0      # 語りの間は声を曲より 14 dB 上に

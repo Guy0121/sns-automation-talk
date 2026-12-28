@@ -112,10 +112,23 @@ def tails(v, S, SR=48000):
     return v
 
 
+def quiet(v, SR=48000, th=-27, least=.14, cut=-12):
+    """言葉の合間の息の音を小さくする：th dB より小さい所が least 秒以上続く間だけ cut dB 下げる（work.py に GATE = True と書いた作品だけ）"""
+    import numpy as np; h = int(.02 * SR); n = len(v) // h; r = 20 * np.log10(np.sqrt((v[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-9); g = np.ones(len(v)); k = 10 ** (cut / 20); f = int(.03 * SR); i = 0
+    while i < n:
+        if r[i] < th:
+            j = i
+            while j < n and r[j] < th: j += 1
+            if (j - i) * .02 >= least: a, z = i * h, j * h; g[a:z] = k; g[a:a + f] = np.linspace(1, k, f); g[z - f:z] = np.linspace(k, 1, f)
+            i = j
+        else: i += 1
+    return v * g
+
+
 def mix(slug):
     # clear：語りの間、声が曲と効果音より何 dB 上にいるか。本編は 12（2026-12-26 の聞き取り検査「曲が大きめで語りに重なる」。それまで 9）
     import engine as e, soundfile as sf
-    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); x, st = m.render(None if S["provisional"] else tails(sf.read(d / "voice.wav")[0], S), voice_fx=work(slug).C["fx"], **{"clear": 12.0, **getattr(m, "master", {})}); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
+    S = events(slug); d = B / ("w-" + slug); m = e.Mix(S); load(H / "works" / slug / "score.py").main(m); v = None if S["provisional"] else sf.read(d / "voice.wav")[0]; v = quiet(v) if v is not None and getattr(work(slug), "GATE", False) else v; x, st = m.render(None if v is None else tails(v, S), voice_fx=work(slug).C["fx"], **{"clear": 12.0, **getattr(m, "master", {})}); sf.write(d / "mix.wav", x, 48000, subtype="PCM_24"); r = e.report(m, x, st); r["stems"] = {k: round(e.lufs(y[: m.N]), 1) for k, y in st.items() if abs(y).max() > 1e-5}; (d / "report.json").write_text(json.dumps(r, ensure_ascii=False)); print(json.dumps(r, ensure_ascii=False)[:1500])
 
 
 def render(slug):
