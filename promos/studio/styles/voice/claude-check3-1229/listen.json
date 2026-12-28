@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check3-1229",
+ "items": {
+  "iroke": {
+   "files": [
+    "promos/studio/styles/voice/claude-check3-1229/in/iroke.mp3"
+   ],
+   "text": "{\"kana\": \"いろけのしょうたいは、からだではなく、きょりです。あるてつがくしゃはかんがえました。ぎりぎりまでちかづいて、かさならないこと。ふたりがかんぜんにかさなって、きんちょうがほどけると、いろけもきえてしまう。あるじょしがくせいのじっけんでも、にたことがおきました。すきだとわかるあいてより、わからないあいてに、ひかれたのです。わからないから、なんども、かんがえてしまう。つまりいろけは、みせるりょうではなく、のこしたきょり、かもしれません。さいごのいっぽは、まだ、あなたのなかに。\", \"misread\": [], \"glitch\": [], \"masked\": [\"0:26-0:27「かんがえてしまう」の語尾が曲の膨らみと重なり、やや聞き取りにくい\"], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"語りが柔らかく息混じりな分、0:26前後の語尾などが曲に少し埋もれ気味。中盤以降はBGMをわずかに下げると聴きやすい。\"}",
+   "usage": {
+    "total_tokens": 5832,
+    "total_input_tokens": 1642,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 464
+     },
+     {
+      "modality": "audio",
+      "tokens": 1178
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 256,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 256
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3934,
+    "initial_input_tokens": 1642
+   }
+  }
+ }
+}
