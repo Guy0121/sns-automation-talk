@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "codex-1228-breakup-self",
+"format": "flac",
+"clips": [
+{
+"id": "breakup-self",
+"voice": "ja-jp-concierge-1",
+"style": "brisk, sharp news-magazine narration with punch on key words; fast-paced, no long pauses",
+"est": 44,
+"lines": [
+{
+"text": "別れたら、自分が迷子。",
+"style": "short punchy headline, clearly say the whole line without a pause"
+},
+{
+"text": "その人と出会って、映画を観る私、夜に出かける私が増えました。",
+"style": "warm, amused, briefly opening up"
+},
+{
+"text": "別れた途端、映画館の前で止まる。あれ、私、何を観たいんだっけ。",
+"style": "dry recognition, then a genuine moment of confusion"
+},
+{
+"text": "ある研究では、恋で自分の世界が広がった人ほど、別れた後に、自分の一部を失ったと答えました。",
+"style": "clear factual reporting, emphasize their world grew and their part was lost"
+},
+{
+"text": "別の研究でも、自分がどんな人か分からないほど、別れはつらかった。",
+"style": "simple and matter of fact, no melodrama"
+},
+{
+"text": "つまり、あの人と一緒にいた私も、恋と一緒にいなくなることがある。",
+"style": "a quiet beat then a clear realization"
+},
+{
+"text": "忘れられない夜、探していたのは、あの頃の私かもしれません。",
+"style": "close, gently thoughtful, still brisk"
+},
+{
+"text": "落とし物です。あなたの映画好き、まだここにありますよ。",
+"style": "dry clerk handing over a ticket, small smile on the last words"
+}
+]
+}
+]
+}

@@ -37,7 +37,8 @@ LIMIT = 3000
 #   「上げていいよ。今後は聞かないで。勝手に上げて」 (owner, 2026-12-17, answering "台本を短くするか、上限を上げるか") -> 2026-12 audio 5600 -> 7200 s
 #     (12/17-12/31 = 45 shorts x ~58 s = ~2,600 s on top of ~3,500 s already reserved, plus slack). The owner also said to raise it myself from now on without asking:
 #     if the month runs short again, raise it by the amount needed (this month only), and quote this line in the commit.
-MONTHLY_LIMITS = {"2026-12": 7200}
+# 2026-12-28: 月内予約 7192 秒 + 17 時枠 1 件 44 秒。上記オーナー承認の範囲で不足分 36 秒を追加。
+MONTHLY_LIMITS = {"2026-12": 7236}
 JST = timezone(timedelta(hours=9))
 
 
