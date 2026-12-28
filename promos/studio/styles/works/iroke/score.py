@@ -8,7 +8,7 @@ def main(m):
     # 1 静かな本音
     p.run(b1, n1, ["Bm", "G"], v=42, sv=52); p.sing(b1, n1, [(0, "F#5", 1, 64), (1, "E5", .5, 54), (1.5, "D5", .5, 52), (2, "C#5", 1.5, 58)], 4); l = ev("light"); p.ring(l, "F#5", -4, 0, True, 2.5); p.heart(l, -6); p.pad(0, c[1] - .2, ("B2", "F#3", "D4"))
     # 2 半分ずつ近づく：鈴が一段ずつ上がる
-    p.run(b2, n2, ["G", "A"], v=44, sv=56); up = ("A4", "D5", "F#5", "A5", "B5"); [p.ring(t, up[i % 5], -5 + i, (-.3, .3)[i % 2], True) for i, t in enumerate(evs("half"))]; p.trem(b2, n2, ("A4", "D5"), -24); p.pad(c[1], c[2] - .2, ("G3", "D4", "B3"))
+    p.run(b2, n2, ["G", "A"], v=44, sv=56); up = ("A4", "D5", "F#5", "A5", "B5"); [p.ring(t, up[i % 5], -10 + i, (-.3, .3)[i % 2], True) for i, t in enumerate(evs("half"))]; p.trem(b2, n2, ("A4", "D5"), -28); p.pad(c[1], c[2] - .2, ("G3", "D4", "B3"))
     # 3 重なると消える
     o = ev("out"); ko = max(b3 + 1, min(b3 + n3 - 2, k(o))); p.run(b3, ko - b3, ["D", "A"], v=44, sv=56); p.L.append((ko, "Bb1", b4 - ko, 56)); p.P += [(ko, "Bb2", 2, 40), (ko + .03, "F3", 2, 34)]; p.ring(o, "D5", -8, 0, False, 2.5); p.heart(o, -3); p.pad(c[2], o, ("D3", "A3", "F#4")); p.pad(o - .2, c[3], ("Bb2", "F3", "D4"), -2)
     # 4 実験
@@ -20,6 +20,6 @@ def main(m):
     # 7 答え：長調に開く
     an, ar = ev("answer"), ev("arrive"); ka = max(b7 + 1, min(b7 + n7 - 2, k(an))); p.run(b7, ka - b7, ["G", "A"], v=46, sv=58); r = b7 + n7 - ka; p.L += [(ka, "D2", r, 66)]; p.G += [(ka, q, r, 64) for q in ("A3", "E4", "F#4", "A4")]; p.P += [(ka + j * .02, q, r, 56) for j, q in enumerate(("D2", "A2", "F#3", "A3", "D4"))] + [(ka, "F#5", r * .6, 72)]; p.ring(ar, "D6", -3, .3, True, 3); p.pad(c[6], ar, ("G3", "D4", "B3")); p.pad(ar, c[7] - .1, ("D3", "A3", "F#4"), 1)
     # 8 最後の一歩：鼓動と、開いたままの九度
-    st = evs("step"); p.run(b8, n8, ["D", "G"], v=42, sv=56, half=.25); [p.heart(t, -12 + i) for i, t in enumerate(st)]; la = ev("last"); p.ring(la, "E6", -4, .4, True, 3); p.ring(la + .1, "A5", -7, -.4, True, 3); p.sing(b8, n8, [(0, "F#5", 1, 60), (1, "E5", 2, 56)], 3); p.cello(b8, [("A3", n8 * .5), ("F#3", n8 * .5)]); p.pad(c[7], D - .3, ("D3", "A3", "E4"))
+    st = evs("step"); p.run(b8, n8, ["D", "G"], v=42, sv=56, half=.25); [p.heart(t, -15 + i) for i, t in enumerate(st)]; la = ev("last"); p.ring(la, "E6", -8, .4, True, 3); p.ring(la + .1, "A5", -11, -.4, True, 3); p.sing(b8, n8, [(0, "F#5", 1, 60), (1, "E5", 2, 56)], 3); p.cello(b8, [("A3", n8 * .5), ("F#3", n8 * .5)]); p.pad(c[7], D - .3, ("D3", "A3", "E4"))
     p.swell((0, 74), (c[1], 82), (c[2], 96), (o, 80), (c[3], 58), (c[4], 66), (u, 86), (c[5], 74), (c[6], 80), (ar, 112), (c[7], 92), (D - .5, 84), (D - .05, 30)); breeze(m, "air", o - B, c[3]); p.done(hush=[(c[2], -2.5)])
     m.master["clear"] = 14.0      # 語りの間は声を曲より 14 dB 上に

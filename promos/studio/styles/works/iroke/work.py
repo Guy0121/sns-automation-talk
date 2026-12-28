@@ -1,7 +1,7 @@
 """R03-A 心理・哲学のビジュアルメタファー：色気とは、なにか？（2026-12-29 12:00、Claude Code）"""
 STYLE, FILM, VAR = "R03", "R03-queue", "A"
 TITLE = "色気とは、なにか？"
-CONF = dict(pace=6.0, gap=.3, maxpause=.36, tail=1.4)
+CONF = dict(pace=5.6, gap=.3, maxpause=.36, tail=1.4)
 READ = "\n（「色気」は「いろけ」）"
 # (id, 文, 一文ごとの演技, 新しい場面か)
 LINES = [
