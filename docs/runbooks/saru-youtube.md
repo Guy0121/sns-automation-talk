@@ -40,7 +40,7 @@ to pin the channel ID. Delete the test video in YouTube Studio afterwards (scope
 
 - **実装した**　日次の各担当が 1 本を YouTube の予約公開に設定し、公開時刻に自分の枠の実際の公開状態を照合する。
 - **検査した**　定期実行 2 件の有効化、両枠の時差変換、重複拒否、予約確認と不一致時の動画 ID 保存をテストで確認。
-- **未了**　担当変更後の初回制作・予約と定刻の公開を実行後に確認する。
+- **検査した（2026-12-28 17:00 枠）**　Codex 担当の初回は予約後、17:03:48 JST に動画 `wsw53Blgfk0` の公開を照合し、対象の state を `uploaded` / `public` に反映。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52252841378)。
 
 ### 非公開素材から3Dショートを作る
 
