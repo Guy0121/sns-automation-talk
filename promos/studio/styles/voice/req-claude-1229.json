@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "claude-1229",
+"format": "flac",
+"clips": [
+{
+"id": "iroke",
+"voice": "ja-jp-commercial-3",
+"style": "tender poetry reading, slow and warm; fast-paced, no long pauses",
+"est": 37,
+"lines": [
+{
+"text": "色気の正体は、体ではなく、距離です。",
+"style": "warm, close, stating a quiet truth, stress the word distance"
+},
+{
+"text": "ある哲学者は考えました。ぎりぎりまで近づいて、重ならないこと。",
+"style": "gentle, thoughtful"
+},
+{
+"text": "二人が完全に重なって、緊張がほどけると、色気も消えてしまう。",
+"style": "slowing, the last words cold and small"
+},
+{
+"text": "ある女子学生の実験でも、似たことが起きました。",
+"style": "plain, a little curious"
+},
+{
+"text": "好きだと分かる相手より、分からない相手に、惹かれたのです。",
+"style": "a soft reveal"
+},
+{
+"text": "分からないから、何度も、考えてしまう。",
+"style": "intimate, lingering"
+},
+{
+"text": "つまり色気は、見せる量ではなく、残した距離、かもしれません。",
+"style": "tender, conclusive, steady"
+},
+{
+"text": "最後の一歩は、まだ、あなたの中に。",
+"style": "soft, hopeful, unresolved"
+}
+]
+}
+]
+}
