@@ -110,6 +110,8 @@
 
 - 2026-12-28 12:00 JST（Claude Code 担当）、フック B　「B専は、本当にいるのか？」（`works/bsen`、P01-A）。冒頭は「整形もせず、顔がよくなっていく」事件（起こるはずのない出来事）で、答えを伏せて引っ張る仮説。同じ顔の下の星だけが増える。37.5 秒、60 fps、qa 合格（-14.5 LUFS、-2.0 dBTP）、全場面を目視。聞き取り検査 2 回で読み間違いなし（その後、曲を下げて末尾を弱めた版は聞かせていない）。[動画 U39ii6hO3Ro](https://www.youtube.com/shorts/U39ii6hO3Ro) を 12:00 の予約にし、12:11 JST に YouTube API で公開（privacy=public）を確認した（[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52215001892)）。**2026-12-28 からの分担での 12:00 担当（Claude Code）の初回**。
 
+- 2026-12-28 17:00 JST（Codex 担当）、フック A　「忘れられる失恋と、忘れられない失恋の違いは？」（`works/breakup-self`、P02-A）。テーマは失恋後の自己概念。冒頭で「別れたら、自分が迷子」と言い切り、1.23 秒で写真から自分が消える。この意外な結論を先に置くと理由への関心が持続する、という仮説。33.00 秒、60 fps。採用型 QA・静止・ループ・全文字幕と、0〜32.98 秒の目視に合格。[制作・検査記録](../../promos/studio/styles/works/breakup-self/REVIEW.md)。17時枠YouTube照合前。未了：人の耳での試聴と公開後の視聴指標。
+
 ### 完成品の保管と公開枠
 
 完成品は `promos/studio/styles/works/<slug>/final/`（`video.mp4`・`meta.json`）に保管できる。日次枠には、担当者が検査済みの 1 本だけを `publish_at` 付きでキューに入れ、手順 5〜7 で予約する。完成品の保管場所や投稿の有無は最新の PLAN・queue・state を照合する。別セッションが予約した同じ完成品は、既存の動画 ID で公開を確認する。
