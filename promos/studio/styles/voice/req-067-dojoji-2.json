@@ -1,0 +1,227 @@
+{
+"mode": "speak",
+"request_id": "dojoji-2",
+"format": "flac",
+"clips": [
+{
+"id": "a",
+"voice": "algenib",
+"style": "Japanese film actor, full-blooded performance. You ARE a Noh actor trapped alone in pitch-black darkness inside a fallen temple bell, seconds left to change your costume, living it now. Rough gritty chest voice. Low restraint in tense moments, then real reflexive outbursts from the belly. No posed growling, no stray breath before words. Words stay intelligible. Fully voiced, never whispered.",
+"est": 20,
+"lines": [
+{
+"text": "こわがるな……、跳べえっ！",
+"style": "first half: a fierce low order to your own trembling body, very clear consonants on kowagaruna; second half: an all-out battle cry from the belly as you leap"
+},
+{
+"text": "急げっ！ 鐘が上がるまでに、おにになるんだっ！",
+"style": "slapping your own body awake; short sharp 急げ, then the mission shouted clearly, strongest on おにになるんだ"
+},
+{
+"text": "間に合わなきゃ、すがおを、客に、さらすぞっ！",
+"style": "pushing fear back with a roar; すがおを crystal clear"
+},
+{
+"text": "ひとつめ、女のめんっ！",
+"style": "commanding your own body, fast and thick"
+},
+{
+"text": "ひもが……、汗で、すべるっ！",
+"style": "breath catches as the fingers slip on ひもが; furious frustration on すべる"
+},
+{
+"text": "はずれたっ！",
+"style": "the instant the face is free, the word bursts out with the breath"
+},
+{
+"text": "ふたつめ、着物っ！",
+"style": "driving yourself on to the next task"
+}
+]
+},
+{
+"id": "b",
+"voice": "algenib",
+"style": "Japanese film actor, full-blooded performance. You ARE a Noh actor trapped alone in pitch-black darkness inside a fallen temple bell, seconds left to change your costume, living it now. Rough gritty chest voice. Low restraint in tense moments, then real reflexive outbursts from the belly. No posed growling, no stray breath before words. Words stay intelligible. Fully voiced, never whispered.",
+"est": 27,
+"lines": [
+{
+"text": "ぬげたっ！",
+"style": "one hard burst"
+},
+{
+"text": "あと、ひとつっ！",
+"style": "fierce, counting down"
+},
+{
+"text": "話が、終わった……。",
+"style": "low, rigid, listening; fully voiced; realising what it means"
+},
+{
+"text": "まだ、すがおのままだっ！",
+"style": "horror at your own bare face, shouted"
+},
+{
+"text": "おにのめんは……、どこだっ！",
+"style": "groping in the dark, roaring the last word"
+},
+{
+"text": "あった……、つのだっ！",
+"style": "tsuno da, a horn: your fingertips have found it; breath stops, then fierce joy"
+},
+{
+"text": "かぶれえっ！",
+"style": "one all-out order"
+},
+{
+"text": "しまれ……、しまれえっ！",
+"style": "pulling a cord with your last strength"
+},
+{
+"text": "できたっ……。上がれえええっ！",
+"style": "one beat of wonder on できた, then fear flips into triumph: a rising, soaring roar"
+},
+{
+"text": "見ろっ！ おれが、おにだあっ！",
+"style": "total command of a full theatre, exultant, the loudest line of all, from the belly"
+},
+{
+"text": "……間に合った。",
+"style": "breath gone, a small laugh of relief inside it; voiced, close"
+}
+]
+},
+{
+"id": "n",
+"voice": "ja-jp-commercial-4",
+"style": "Japanese professional narrator of a prestigious TV history programme: composed, authoritative, polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+"est": 32,
+"lines": [
+{
+"text": "能に、どうじょうじ、という舞台がある。",
+"style": "the temperature drops: calm answer to the viewer's question; make どうじょうじ very clear as a title"
+},
+{
+"text": "鐘に飛びこんだ女が、おにになって、出てくる。",
+"style": "only 女が and おにに stand out; the last word lands quietly"
+},
+{
+"text": "演じるのは、あなただ。",
+"style": "pointing straight at the viewer"
+},
+{
+"text": "鐘の中で、たったひとり、早変わりをする。",
+"style": "a step lower on たったひとり; crisp on 早変わり"
+},
+{
+"text": "やることは、みっつ。",
+"style": "as if holding up three fingers"
+},
+{
+"text": "女のめんを、はずす。",
+"style": "item one; the three items share the same height and speed"
+},
+{
+"text": "着物を、ぬぐ。",
+"style": "item two"
+},
+{
+"text": "おにのめんを、つける。",
+"style": "item three, おにの slightly heavier"
+},
+{
+"text": "残り時間は、外で僧侶が昔話をする、あいだだけ。",
+"style": "handing over the one rule, exact and clear"
+},
+{
+"text": "話が終われば、鐘は、上がってしまう。",
+"style": "しまう carries the threat, still composed"
+},
+{
+"text": "外で、昔話が始まった。",
+"style": "the clock starts"
+},
+{
+"text": "あの女が、なぜおにになったのかを、語る話だ。",
+"style": "weight on あの: the very woman who leapt into the bell"
+}
+]
+},
+{
+"id": "m",
+"voice": "ja-jp-commercial-4",
+"style": "Japanese professional narrator of a prestigious TV history programme: composed, authoritative, polished, immaculate articulation, brisk confident pace with short pauses, elegant emphasis on key words, subtle intrigue. Full resonant voice. No fear, no theatrics, no whisper.",
+"est": 54,
+"lines": [
+{
+"text": "女がまだ、娘だったころ。父が、旅の男をさして、言った。",
+"style": "opening an old tale without changing manner; running straight into the father's words"
+},
+{
+"text": "あれが、お前のむこだ。",
+"style": "a touch of a father's light teasing"
+},
+{
+"text": "ほんの冗談を、娘は、本気にした。",
+"style": "quiet; the chill begins on 本気に"
+},
+{
+"text": "嫁にして、とせまる娘から、男は、逃げた。",
+"style": "plain fact, no sympathy; cut 逃げた short"
+},
+{
+"text": "娘は、男を追った。だが、川に、はばまれた。",
+"style": "running momentum that stops dead on 川に"
+},
+{
+"text": "それでも追って、娘は、だいじゃになった。",
+"style": "force on それでも; a trace of pity at the end"
+},
+{
+"text": "着物の下から現れたのは、へびの、うろこの模様。",
+"style": "placed softly into silence, a reveal"
+},
+{
+"text": "男は、寺の鐘に隠れた。",
+"style": "the quiet of thinking he escaped"
+},
+{
+"text": "だいじゃは、その鐘に、ななえに巻きつき、男ごと、溶かした。",
+"style": "the peak of the tale, broad not fast; cut the last sound"
+},
+{
+"text": "恨みで、だいじゃになった娘。その顔が、この、おにのめんだ。",
+"style": "everything connects here: slow down slightly, weight on この"
+},
+{
+"text": "外が見えるのは、小さな穴、ふたつだけ。",
+"style": "closing in, shut on ふたつだけ"
+},
+{
+"text": "はいったのは、女。出てきたのは、おに。",
+"style": "the line of the film: quiet, grand, a pause before おに"
+},
+{
+"text": "鐘の中で、何があったのか。客席は、誰も知らない。",
+"style": "warm, almost confiding"
+},
+{
+"text": "知っているのは、あなた、ひとりだ。",
+"style": "the last word placed gently on the viewer's shoulder"
+}
+]
+},
+{
+"id": "g",
+"voice": "ja-jp-storyteller-10",
+"style": "Japanese film actress. A gentle, innocent village girl of long ago, hopelessly in love. Clear, light, soft young voice, close and natural. Never scary, never shouting, never whispering, no cartoon cuteness. The tenderness itself is what makes it chilling.",
+"est": 5,
+"lines": [
+{
+"text": "待って……、行かないで！",
+"style": "calling after a back that is getting far away; clear young voice holding back tears, not whispered"
+}
+]
+}
+]
+}
