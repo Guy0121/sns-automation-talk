@@ -110,4 +110,5 @@ gh api -X POST $R -f ref=main -f 'inputs[dry_run]=false' -f 'inputs[max_items]=1
 | 曲が鳴らない・音源が無い | `bash formats/setup.sh` |
 | push が断られた | `git pull --no-rebase` してもう一度。上書きの push はしない |
 | 書き出しが ffmpeg で失敗 | 同じ作品の書き出しが 2 つ走っていないかを見る（コマが消される）。1 つにして走らせ直す |
+| 聞き取り検査で「息の音・吸気音」 | その作品の `work.py` に `GATE = True`（合間だけ下げる） |
 | 投稿が 403 | 1 日の割り当て超過。17:00 JST を過ぎてから出し直す |
