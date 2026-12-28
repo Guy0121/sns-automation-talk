@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1228-breakup-self-listen",
+ "items": {
+  "breakup-self": {
+   "files": [
+    "promos/studio/styles/voice/codex-1228-breakup-self-listen/in/breakup-self.mp3"
+   ],
+   "text": "{\"kana\": \"わかれたらじぶんがまいごそのひととであってえいがをみるわたしよるにでかけるわたしがふえましたわかれたとたんえいがかんのまえでとまるあれわたしなにをみたいんだっけあるけんきゅうではこいでじぶんのせかいがひろがったひとほどわかれたあとにじぶんのいちぶをうしなったとこたえましたべつのけんきゅうでもじぶんがどんなひとかわからないほどわかれはつらかったつまりあのひとといっしょにいたわたしもこいといっしょにいなくなることがあるわすれられないよるさがしていたのはあのころのわたしかもしれませんおとしものですあなたのえいがずきまだここにありますよ\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 6, \"sfx\": 5, \"mix\": 7, \"worst\": \"声質と曲調が全体に明るく軽快すぎ、切ないテーマや最後の落とし物係への視点転換が伝わりにくい。文末に間と場面転換の効果音を足し、語りの緩急を強めたい。\"}",
+   "usage": {
+    "total_tokens": 6663,
+    "total_input_tokens": 1482,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 491
+     },
+     {
+      "modality": "audio",
+      "tokens": 991
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 241,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 241
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4940,
+    "initial_input_tokens": 1482
+   }
+  }
+ }
+}

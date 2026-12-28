@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 3063.4,
+ "seconds": 3096.4,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -391,6 +391,11 @@
   {
    "id": "claude-check2-1228--bsen",
    "seconds": 36.9,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "codex-1228-breakup-self-listen--breakup-self",
+   "seconds": 33.0,
    "model": "gemini-helium"
   }
  ]
