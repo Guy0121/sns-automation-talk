@@ -41,7 +41,7 @@
 
 ## 3. いまの状態（2026-12-27）
 
-**日次の担当（2026-12-28〜）**　実装した：Claude Code が 12:00、Codex が 17:00（日本時間）を各 1 本担当し、[日次手順](../runbooks/daily-vox.md#担当と公開枠2026-12-28) と [Claude Code の入口](../../CLAUDE.md) を揃えた。検査した：12月28日の既存案を昼と夕方に割り当て、公開時刻を 12:00／17:00 のままにした。Codex の既存チャットの定期実行は制作が毎日 14:00、公開確認が毎日 17:00 の各 1 回。Claude Code の定期実行は 07:07 制作・予約、10:07 予備、12:07 公開確認に変えた（2026-12-27）。連携の決まりは `formats/README.md`。12/28 の昼枠（Claude Code、`works/bsen`、U39ii6hO3Ro）は公開を確認した。未了：Codex 側の初回の確認。
+**日次の担当（2026-12-28〜）**　実装した：Claude Code が 12:00、Codex が 17:00（日本時間）を各 1 本担当し、[日次手順](../runbooks/daily-vox.md#担当と公開枠2026-12-28) と [Claude Code の入口](../../CLAUDE.md) を揃えた。検査した：12月28日の既存案を昼と夕方に割り当て、公開時刻を 12:00／17:00 のままにした。Codex の既存チャットの定期実行は制作が毎日 14:00、公開確認が毎日 17:00 の各 1 回。Claude Code の定期実行は 07:07 制作・予約、10:07 予備、12:07 公開確認に変えた（2026-12-27）。連携の決まりは `formats/README.md`。12/28 の昼枠（Claude Code、`works/bsen`、U39ii6hO3Ro）は公開を確認した。17:00 担当の初回（Codex、`works/breakup-self`、wsw53Blgfk0）は予約を確認した。未了：17:00 の公開確認。
 
 ### 12月24日 夕方の検索履歴
 
@@ -121,7 +121,7 @@
 
 **12/27 17:00 JST、フック B の検証**　「給料は同じなのに、なぜ損した気がする？」。実装した：同僚の給料との比較を、P01-A の救急の寸劇と調査の図にした（31.15 秒）。扱う仮説は、担架にいる給与明細が視聴を引くこと。冒頭 1.10 秒で明細がしぼむ。検査した：採用型の QA、全文字幕、静止とループ、目視。[検査記録](../../promos/studio/styles/works/pay-slip/REVIEW.md)。14:36:06 JST に YouTube API で [動画 JI1s-_B_irE](https://www.youtube.com/shorts/JI1s-_B_irE) の 17:00 JST 予約（privacy=private、publishAt=2026-12-27T08:00:00Z）を確認。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52063512421)。17:04:13 JST に同じ動画IDの公開（privacy=public）を YouTube API で確認。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52078710449)。未了：耳での試聴と公開後の視聴指標。
 
-**12/28 17:00 JST、Codex・フック A**　「忘れられる失恋と、忘れられない失恋の違いは？」（P02-A、33.00 秒）。失恋により自分も見失うという結論を冒頭 2 秒で示す。1.23 秒で自分の切り抜きが消える。仮説は、その意外さが理由への関心をつなぐこと。採用型 QA・静止・ループ・目視を確認。[検査記録](../../promos/studio/styles/works/breakup-self/REVIEW.md)。17時枠YouTube照合前。未了：公開後の視聴指標、人の耳での試聴。
+**12/28 17:00 JST、Codex・フック A**　「忘れられる失恋と、忘れられない失恋の違いは？」（P02-A、33.00 秒）。失恋により自分も見失うという結論を冒頭 2 秒で示す。1.23 秒で自分の切り抜きが消える。仮説は、その意外さが理由への関心をつなぐこと。採用型 QA・静止・ループ・目視を確認。[検査記録](../../promos/studio/styles/works/breakup-self/REVIEW.md)。14:21:36 JST に YouTube API で [動画 wsw53Blgfk0](https://www.youtube.com/shorts/wsw53Blgfk0) の 17:00 予約を確認（privacy=private、publishAt=2026-12-28T08:00:00Z）。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52230720312)。未了：公開後の視聴指標、人の耳での試聴。
 
 **映像スタイルの声と音（2026-12-25）**：オーナー依頼で 3 種を削除し、残り 13 種に声・演技・曲・効果音の 3 パターン（39 本）を付けた。つないだ動画を非公開で投稿済み、オーナーの選択待ち。入口は `promos/studio/styles/README.md` の「声と音の 3 パターン」。Gemini の声は 1 日 100 回まで（`docs/runbooks/gemini-narration.md`）。
 
