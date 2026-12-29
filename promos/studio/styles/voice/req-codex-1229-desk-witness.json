@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "codex-1229-desk-witness",
+"format": "flac",
+"clips": [
+{
+"id": "desk-witness",
+"voice": "ja-jp-techagent-6",
+"style": "flat, factual crime report, cold; fast-paced, no long pauses",
+"est": 43,
+"lines": [
+{
+"text": "机が、証言した。",
+"style": "flat, quick, no lead-in"
+},
+{
+"text": "会議室。あいつ、すぐ机をたたくんです。さっきまで静かだった男が訴えた。言い終えると、自分も机をたたいた。",
+"style": "factual, a brief pause after the quoted speech"
+},
+{
+"text": "ある実験で、参加者に、怒りをため込む傾向が強いか弱いかを伝えた。",
+"style": "plain and brisk"
+},
+{
+"text": "そのあと、手がかりの少ない、よく知らない人を評価してもらった。",
+"style": "neutral and connected"
+},
+{
+"text": "強いと言われた人は、弱いと言われた人より、相手を怒りっぽいと見た。",
+"style": "stress the comparison without extra pauses"
+},
+{
+"text": "自分で認めたくないくせが、人の中では目につくことがある。これがとうえいだ。",
+"style": "quiet factual conclusion, clear articulation"
+},
+{
+"text": "では確認する。最初の映像で、机をたたいたのは、誰だ。",
+"style": "interrogation, no drawn-out pauses"
+},
+{
+"text": "二人ともだ。机は覚えていた。",
+"style": "very dry, final"
+}
+]
+}
+]
+}

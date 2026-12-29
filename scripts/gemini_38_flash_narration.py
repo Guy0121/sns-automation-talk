@@ -39,7 +39,8 @@ LIMIT = 3000
 #     if the month runs short again, raise it by the amount needed (this month only), and quote this line in the commit.
 # 2026-12-28: 月内予約 7192 秒 + 17 時枠 1 件 44 秒。上記オーナー承認の範囲で不足分 36 秒を追加。
 # 2026-12-29: 月内予約 7231 秒 + Claude Code の 12:00 枠 1 件 37 秒。同じオーナー承認（「上げていいよ。今後は聞かないで。勝手に上げて」）の範囲で不足分だけ追加。
-MONTHLY_LIMITS = {"2026-12": 7268}
+# 12/29 JST、17時枠は台帳の既存 7273 秒と新規予約 43 秒に合わせて 48 秒だけ追加（12/17のオーナー承認）。
+MONTHLY_LIMITS = {"2026-12": 7316}
 JST = timezone(timedelta(hours=9))
 
 
