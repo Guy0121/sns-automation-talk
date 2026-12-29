@@ -1,7 +1,7 @@
 """P01-A 人間研究ラジオ：冷笑するほど、失うもの（2026-12-30 12:00、Claude Code）"""
 STYLE, FILM, VAR = "P01", "P01-queue", "A"
 TITLE = "冷笑するほど、失うもの"
-CONF = dict(pace=6.8, tail=1.4)
+CONF = dict(pace=6.4, tail=1.4)
 # (id, 文, 一文ごとの演技, 新しい場面か)
 LINES = [
  ("a", "鼻で笑うたびに、財布がやせる。そんな事件が起きました。", "urgent newsflash, straight-faced surprise, stress the first eight words", True),

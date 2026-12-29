@@ -66,7 +66,7 @@
   // 8 答え：二人で運ぶと、硬貨の箱。ひとりの側には点線だけ
   function s8(g, t, up) { R.sheet(g, up, zoom(t, 7), () => { const pa = one('pair'), lo = one('lost'), an = one('answer'); base(g); R.vtitle(g, '答え', t, X[7] + .1);
       R.folk(g, 160, GY, 390, { id: 0, tilt: .14 }); tag(g, 'ひとり', 160, 1478, 1, RUST);
-      R.walkIn(g, 3, 520, GY, 390, t, pa - .7, pa, { arm: 'point' }); R.walkIn(g, 5, 800, GY, 390, t, pa - .6, pa + .1, { arm: 'point', flip: 1 });
+      const w = seg(step(t, 18), X[7] + .05, pa, E.out2), mv = w > 0 && w < 1; [[3, 520, 0], [5, 800, 1]].forEach(([id, x, f]) => R.folk(g, mix(x + 640, x, w), GY, 390, { id, flip: mv ? 1 : f, walk: step(t, 18) * 11 + id, amp: mv ? .8 : 0, arm: 'point' }));
       const k = pop(t, pa + .1, .24); if (k > 0) { crate(g, 660, 1262, 250, k); const n = 3 + Math.floor(seg(t, lo - .2, lo + .6) * 4); for (let i = 0; i < n; i++) coin(g, 570 + (i % 4) * 60 + (i > 3 ? 30 : 0), 1162 - Math.floor(i / 4) * 50, 34 * k); }
       tag(g, '組んだ二人', 660, 1478, seg(t, pa + .2, pa + .4));
       fade(g, seg(t, lo, lo + .25), () => { g.setLineDash([14, 12]); g.lineWidth = 7; g.strokeStyle = RUST; [[0, 0], [1, 0], [2, 0], [.5, 1], [1.5, 1]].forEach(([a, b]) => { g.beginPath(); g.arc(180 + a * 66, 830 - b * 56, 30, 0, 7); g.stroke(); }); g.setLineDash([]); g.beginPath(); g.moveTo(560, 920); g.quadraticCurveTo(440, 760, 362, 800); g.stroke(); g.beginPath(); g.moveTo(362, 800); g.lineTo(398, 770); g.moveTo(362, 800); g.lineTo(404, 820); g.stroke(); });
