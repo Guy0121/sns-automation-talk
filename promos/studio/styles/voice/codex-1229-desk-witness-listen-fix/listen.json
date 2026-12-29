@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1229-desk-witness-listen-fix",
+ "items": {
+  "desk-witness": {
+   "files": [
+    "promos/studio/styles/voice/codex-1229-desk-witness-listen-fix/in/desk-witness.mp3"
+   ],
+   "text": "{\"kana\": \"つくえがしょうげんした。かいぎしつ。あいつ、すぐつくえをたたくんです。さっきまでしずかだったおとこがうったえた。いいおえると、じぶんもつくえをたたいた。あるじっけんで、さんかしゃに、いかりをためこむけいこうがつよいかよわいかをつたえた。そのあと、てがかりのすくない、よくしらないひとをひょうかしてもらった。つよいといわれたひとは、よわいといわれたひとより、あいてをいかりっぽいとみた。じぶんでみとめたくないくせが、ひとのなかではめにつくことがある。これがとうえいだ。ではかくにんする。さいしょのえいぞうで、つくえをたたいたのは、だれだ。ふたりともだ。つくえはおぼえていた。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 6, \"mix\": 8, \"worst\": \"「会議室。」直後の間が短く台詞への切り替わりが急で、また「机をたたく」効果音がBGMのビートに埋もれがちで印象が弱い。\"}",
+   "usage": {
+    "total_tokens": 5221,
+    "total_input_tokens": 1546,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 482
+     },
+     {
+      "modality": "audio",
+      "tokens": 1064
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 276,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 276
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3399,
+    "initial_input_tokens": 1546
+   }
+  }
+ }
+}
