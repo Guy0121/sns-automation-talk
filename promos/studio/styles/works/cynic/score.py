@@ -32,12 +32,10 @@ def main(m):
     [hole(m, r.band, ev(k) - .3 * m.beat, ev(k), -14, .03) for k in ("low", "answer")]; hole(m, r.band, ev("hate") - .08, ev("hate") + .4, -9, .05)      # 「はて」が曲に埋もれた指摘
     # 手の音：判、紙、足音、札。笑いと硬貨は木の打音で目立たせる
     [strike(m, "desk", "p01_woodhit", t, -18 if i == 0 else -10, .15, 1.3 - .12 * i) for i, t in enumerate(p)]
-    [strike(m, "desk", "p01_click4", t, -8, -.2 + .1 * i, 1.0 + .06 * i) for i, t in enumerate(evs("coins"))]
     [strike(m, "desk", "p01_woodhit", t, -10, -.3 + .3 * i, .9 + .08 * i) for i, t in enumerate(evs("judges"))]
-    [strike(m, "desk", "p01_click4", t, -7, -.1 + .1 * i, .85 + .05 * i) for i, t in enumerate(evs("years"))]
-    [strike(m, "desk", "p01_woodhit", t, -8, .1 * i, .7 + .05 * i) for i, t in enumerate(evs("wall"))]
-    r.seal(ev("low"), -1); r.seal(ev("flat"), -5, .2); r.seal(bo, -2, .1); r.seal(ev("busy"), -4); r.seal(ev("shrink"), -6); r.seal(ev("answer"), 1); r.seal(ev("partner"), -6, -.1)
+    r.seal(ev("low"), -5); r.seal(bo, -6, .1); r.seal(ev("answer"), -2)
     [r.page(a + (z - a) * .55, -6 if abs(a + (z - a) * .55 - ev("hate")) < .5 else 0) for a, z in evs("page") + evs("curl")]
     [m.foley("feet", LOAF[(i * 3) % 8], z - .06, -4 + even(LOAF[(i * 3) % 8], LOAF), -.3 + .15 * i, .9) for i, (a, z) in enumerate(evs("walk")) if i % 2 == 0]
     r.page(ev("sheets") - .08, -1); pf = ev("puff"); strike(m, "desk", "p01_woodhit", pf, -8, -.15, 1.3); strike(m, "desk", "p01_woodhit", ev("quest"), -7, .1, .75)
-    [strike(m, "desk", "p01_deskthud", t, -11, -.4 + .2 * i, 1.2 - .05 * i) for i, t in enumerate(evs("hands"))]; strike(m, "desk", "p01_click4", ev("motto"), -8, -.2, .75); strike(m, "desk", "p01_click4", ev("lost"), -9, -.2, 1.1)
+    [strike(m, "desk", "p01_deskthud", t, -16, -.4 + .2 * i, 1.2 - .05 * i) for i, t in enumerate(evs("hands")[::2])]; strike(m, "desk", "p01_click4", ev("motto"), -8, -.2, .75); strike(m, "desk", "p01_click4", ev("lost"), -9, -.2, 1.1)
+    for b in ("desk", "paper"): m.ride(b, [(0, -3), (m.D, -3)])      # 「効果音の主張が強く忙しない」の指摘：打音を減らし、全体も下げる
