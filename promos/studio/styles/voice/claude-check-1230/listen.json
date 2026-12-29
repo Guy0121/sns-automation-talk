@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check-1230",
+ "items": {
+  "cynic": {
+   "files": [
+    "promos/studio/styles/voice/claude-check-1230/in/cynic.mp3"
+   ],
+   "text": "{\"kana\": \"はなでわらうたびにさいふがやせるそんなじけんがおきましたひがいしゃのくちぐせはどうせひとはじぶんのとくでしかうごかないかしこそうですがやくにじゅうまんにんのしらべではのうりょくてすとはひくめついせきちょうさではなんねんごかのしゅうにゅうものびにくいはてうたがえばそんはしないはずではみたてではひとにまかせられずまもりでいっぱいになるただしゆだんならないくにではしゅうにゅうのさはちぢみますつまりうしなうのはくんでえるはずだったぶんあなたがはなでわらったあのひとあいぼうかもしれません\", \"misread\": [\"00:21 付近「守りで手一杯になる」の「て」が抜けて「まもりでいっぱいになる」になっている\", \"00:16 付近「はて」の抑揚がやや低く平坦\"], \"glitch\": [], \"masked\": [\"00:00 冒頭のBGM・効果音の立ち上がりと重なり「鼻で」がやや聞き取りにくい\", \"00:16 付近「はて」がBGM・効果音と重なりやや埋もれ気味\"], \"voice\": 7, \"music\": 8, \"sfx\": 7, \"mix\": 6, \"worst\": \"00:21付近で「守りで手一杯になる」の「て」が抜けて「いっぱい」と読まれている点の修正と、BGMに対する語りの抜けの改善。\"}",
+   "usage": {
+    "total_tokens": 5692,
+    "total_input_tokens": 1533,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 473
+     },
+     {
+      "modality": "audio",
+      "tokens": 1060
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 332,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 332
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3827,
+    "initial_input_tokens": 1533
+   }
+  }
+ }
+}
