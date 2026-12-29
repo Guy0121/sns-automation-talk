@@ -37,7 +37,7 @@
   function s4(g, t, up) { R.sheet(g, up, zoom(t, 3), () => { const y = V.years, n = y.filter(z => z <= t).length, f = one('flat'); base(g); R.vtitle(g, '追跡', t, X[3] + .1);
       const hi = 4 + y.reduce((a, z) => a + seg(t, z, z + .2, E.out3), 0) * 3.4, lw = 4 + y.reduce((a, z) => a + seg(t, z, z + .2, E.out3), 0) * .7;
       pile(g, 390, GY, hi); pile(g, 790, GY, lw); R.walkIn(g, 3, 210, GY, 330, t, X[3] + .05, X[3] + .5); R.walkIn(g, 0, 610, GY, 330, t, X[3] + .12, X[3] + .6);
-      tag(g, '信じる人', 290, 1478); tag(g, '疑う人', 700, 1478, 1, RUST);
+      const tg = seg(t, X[3] + .28, X[3] + .4); tag(g, '信じる人', 290, 1478, tg); tag(g, '疑う人', 700, 1478, tg, RUST);
       at(g, 480, 660, 0, pop(t, X[3] + .25), () => { g.fillStyle = SEP; g.fillRect(-140, -74, 280, 148); g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(-140, -74, 280, 148); g.fillStyle = RUST; g.fillRect(-140, -74, 280, 30); text(g, n > 2 ? '9年後' : n ? '2年後' : 'はじめ', 0, 20, { f: KF, w: 400, size: 66, fill: INK, align: 'center', k: 'lab' }); });
       fade(g, seg(t, f, f + .2), () => { g.strokeStyle = RUST; g.lineWidth = 8; g.setLineDash([16, 12]); g.beginPath(); g.moveTo(320, GY - 26 * hi); g.lineTo(880, GY - 26 * hi); g.stroke(); g.setLineDash([]); R.up(g, 790, GY - 26 * lw - 20, 26 * (hi - lw) - 30, seg(t, f, f + .3), 'rgba(125,53,39,.35)', 24); });
       R.slam(g, '何年後も、', '伸び悩み', t, f, 400, 420); fade(g, seg(t, X[3] + .5, X[3] + .7), () => R.small(g, SRC + '(2016)　図は模式図', 84, 1510, 24)); }); }
@@ -56,7 +56,7 @@
       const walkA = seg(step(t, 18), co - .5, co + .2, E.out2), back = seg(step(t, 18), tu + .1, tu + 1.0, E.in2), dx = mix(mix(1180, 640, walkA), 1180, back), mv = (walkA < 1 && walkA > 0) || (back > 0 && back < 1), fl = back <= 0 ? 1 : 0;
       if (walkA > 0) { [0, 1].forEach(i => R.folk(g, dx + i * 190, GY, 340, { id: 3 + i * 2, flip: fl, walk: step(t, 18) * 11 + i, amp: mv ? .8 : 0, arm: 'point' })); crate(g, dx + 95, 1190, 200); }
       bubble(g, '手を貸そうか', 650, 790, pop(t, co, .24) * (1 - seg(t, tu - .05, tu + .15)), 46, -1); bubble(g, '結構です', 290, 790, pop(t, tu, .24), 50, -1);
-      R.slam(g, '守るだけで、', '手一杯', t, bu); R.small(g, '※理由は研究者の見立て。図はたとえ', 84, 1482, 30); }); }
+      R.slam(g, '守るだけで、', '手一杯', t, bu); fade(g, seg(t, X[5] + .28, X[5] + .4), () => R.small(g, '※理由は研究者の見立て。図はたとえ', 84, 1482, 30)); }); }
   // 7 ただし：周りが本当に油断ならない国では、二つの山の差が縮む
   function s7(g, t, up) { R.sheet(g, up, zoom(t, 6), () => { const ha = one('hands'), sh = one('shrink'), q = seg(t, sh - .25, sh + .35, E.io3); base(g); R.vtitle(g, 'ただし', t, X[6] + .1);
       const hi = mix(15, 7, q), lw = mix(5, 6, q); pile(g, 390, GY, hi); pile(g, 790, GY, lw); R.folk(g, 210, GY, 330, { id: 3 }); R.folk(g, 610, GY, 330, { id: 0 }); tag(g, '信じる人', 290, 1478); tag(g, '疑う人', 700, 1478, 1, RUST);
@@ -65,7 +65,7 @@
       R.slam(g, '危ない国では、', '差が縮む', t, sh); R.small(g, SRC + '(2016)　41か国の比較。図は模式図', 84, 1510, 24); }); }
   // 8 答え：二人で運ぶと、硬貨の箱。ひとりの側には点線だけ
   function s8(g, t, up) { R.sheet(g, up, zoom(t, 7), () => { const pa = one('pair'), lo = one('lost'), an = one('answer'); base(g); R.vtitle(g, '答え', t, X[7] + .1);
-      R.folk(g, 160, GY, 390, { id: 0, tilt: .14 }); tag(g, 'ひとり', 160, 1478, 1, RUST);
+      R.folk(g, 160, GY, 390, { id: 0, tilt: .14 }); tag(g, 'ひとり', 160, 1478, seg(t, X[7] + .28, X[7] + .4), RUST);
       const w = seg(step(t, 18), X[7] + .05, pa, E.out2), mv = w > 0 && w < 1; [[3, 520, 0], [5, 800, 1]].forEach(([id, x, f]) => R.folk(g, mix(x + 640, x, w), GY, 390, { id, flip: mv ? 1 : f, walk: step(t, 18) * 11 + id, amp: mv ? .8 : 0, arm: 'point' }));
       const k = pop(t, pa + .1, .24); if (k > 0) { crate(g, 660, 1262, 250, k); const n = 3 + Math.floor(seg(t, lo - .2, lo + .6) * 4); for (let i = 0; i < n; i++) coin(g, 570 + (i % 4) * 60 + (i > 3 ? 30 : 0), 1162 - Math.floor(i / 4) * 50, 34 * k); }
       tag(g, '組んだ二人', 660, 1478, seg(t, pa + .2, pa + .4));
