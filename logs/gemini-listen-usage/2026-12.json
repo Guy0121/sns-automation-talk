@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 3317.2,
+ "seconds": 3352.4,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -425,6 +425,11 @@
   },
   {
    "id": "claude-check-1230--cynic",
+   "seconds": 35.2,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "claude-check2-1230--cynic",
    "seconds": 35.2,
    "model": "gemini-helium"
   }

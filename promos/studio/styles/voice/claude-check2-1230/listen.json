@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check2-1230",
+ "items": {
+  "cynic": {
+   "files": [
+    "promos/studio/styles/voice/claude-check2-1230/in/cynic.mp3"
+   ],
+   "text": "{\"kana\": \"はなでわらうたびに、さいふがやせる。そんなじけんがおきました。ひがいしゃのくちぐせは、どうせひとは、じぶんのとくでしかうごかない。かしこそうですが、やくにじゅうまんにんのしらべでは、のうりょくてすとはひくめ。ついせきちょうさでは、なんねんごかのしゅうにゅうも、のびにくい。はて。うたがえば、そんはしないはずでは。みたてでは、ひとにまかせられず、まもりでいっぱいになる。ただし、ゆだんならないくにでは、しゅうにゅうのさはちぢみます。つまりうしなうのは、くんでえるはずだったぶん。あなたがはなでわらったあのひと、あいぼうかもしれません。\", \"misread\": [\"0:16 「はて」の抑揚がやや平坦で機械的に聞こえる\"], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 6, \"mix\": 7, \"worst\": \"文ごとに入る効果音がやや単調で主張が強く、少し忙しない。音数を減らし控えめな音色と音量にすると全体に馴染む。\"}",
+   "usage": {
+    "total_tokens": 4707,
+    "total_input_tokens": 1532,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 472
+     },
+     {
+      "modality": "audio",
+      "tokens": 1060
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 270,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 270
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2905,
+    "initial_input_tokens": 1532
+   }
+  }
+ }
+}
