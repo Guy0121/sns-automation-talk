@@ -11,7 +11,7 @@
 - **投稿は `queue/<id>/video.mp4` ＋ `meta.json` 経由**（`docs/runbooks/saru-youtube.md`）。2026-12-20 から心理学ショートは毎日 JST 12:00・17:00 各 1 本、オーナー承認で自動公開（`--privacy public --slot 12:00` または `--privacy public --slot 17:00`）。`docs/runbooks/daily-vox.md` を参照。それ以外は非公開が既定で、依頼された作品だけ queue に入れる。
 - 3Dショートは、動画をYouTubeへ直接送る `Saru private 3D Short` を使う。毎日の3Dショートはオーナー承認により日本時間17:00を目標に公開で投稿する。手順は `docs/runbooks/saru-youtube.md`。
 - **このリポジトリは public。**秘密・個人情報（メールアドレス等）・未公開にしたい物をコミットしない。`SARU_YOUTUBE_*`、`GEMINI_API_KEY` は GitHub Secrets のみ。
-- 予算の上限（音声は `MONTHLY_LIMITS`、画像は `scripts/gemini_image_generate.py` の `MONTHLY_LIMITS`。2026-12 は音声 7,316 秒、画像 420 枚・15 ドル）は、足りなくなったときに必要な分だけ上げてよい（オーナー 2026-12-17「今後は聞かないで。勝手に上げて」）。引用をコメントに書き、報告する。
+- 予算の上限（音声は `MONTHLY_LIMITS`、画像は `scripts/gemini_image_generate.py` の `MONTHLY_LIMITS`。2026-12 は音声 7,353 秒、画像 420 枚・15 ドル）は、足りなくなったときに必要な分だけ上げてよい（オーナー 2026-12-17「今後は聞かないで。勝手に上げて」）。引用をコメントに書き、報告する。
 - main に push する前に実行：
   - `git grep -n '^<<<<<<<'`（衝突の印が無いこと）
   - `python3 -c "import ast; ast.parse(open('scripts/gemini_38_flash_narration.py').read())"`

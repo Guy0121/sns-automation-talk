@@ -1,0 +1,51 @@
+{
+"mode": "speak",
+"request_id": "claude-1230",
+"format": "flac",
+"clips": [
+{
+"id": "cynic",
+"voice": "ja-jp-concierge-6",
+"style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
+"est": 40,
+"lines": [
+{
+"text": "鼻で笑うたびに、財布がやせる。そんな事件が起きました。",
+"style": "urgent newsflash, straight-faced surprise, stress the first eight words"
+},
+{
+"text": "被害者の口ぐせは、どうせ人は、自分の得でしか動かない。",
+"style": "reporting a case, the quoted part in a dry scornful mumble"
+},
+{
+"text": "賢そうですが、約二十万人の調べでは、能力テストは低め。",
+"style": "starts impressed, then a crisp turn to the data"
+},
+{
+"text": "追跡調査では、何年後かの収入も、伸びにくい。",
+"style": "reporting calmly, adding weight"
+},
+{
+"text": "はて。疑えば、損はしないはずでは。",
+"style": "puzzled, comic doubt"
+},
+{
+"text": "見立てでは、人に任せられず、守りでていっぱいになる。",
+"style": "explaining, leaning in"
+},
+{
+"text": "ただし、油断ならない国では、収入の差は縮みます。",
+"style": "honest aside, lighter"
+},
+{
+"text": "つまり失うのは、組んで得るはずだった分。",
+"style": "clear, conclusive, warm"
+},
+{
+"text": "あなたが鼻で笑ったあの人、相棒かもしれません。",
+"style": "gentle irony, a smile in the voice"
+}
+]
+}
+]
+}
