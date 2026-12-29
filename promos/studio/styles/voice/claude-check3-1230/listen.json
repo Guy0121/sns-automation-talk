@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check3-1230",
+ "items": {
+  "cynic": {
+   "files": [
+    "promos/studio/styles/voice/claude-check3-1230/in/cynic.mp3"
+   ],
+   "text": "{\"kana\": \"はなでわらうたびに、さいふがやせる。そんなじけんがおきました。ひがいしゃのくちぐせは、どうせひとは、じぶんのとくでしかうごかない。かしこそうですが、やくにじゅうまんにんのしらべでは、のうりょくてすとはひくめ。ついせきちょうさでは、なんねんごかのしゅうにゅうも、のびにくい。はて。うたがえば、そんはしないはずでは。みたてでは、ひとにまかせられず、まもりでいっぱいになる。ただし、ゆだんならないくにでは、しゅうにゅうのさはちぢみます。つまりうしなうのは、くんでえるはずだったぶん。あなたがはなでわらったあのひと、あいぼうかもしれません。\", \"misread\": [], \"glitch\": [\"00:00 冒頭の余白がなく、語りと曲が同時に急に始まる\"], \"masked\": [], \"voice\": 9, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"語りの裏で曲の音量と帯域がやや強く前に出ている点。曲を少し下げ、冒頭にもわずかな余白を入れると聞きやすくなる。\"}",
+   "usage": {
+    "total_tokens": 7525,
+    "total_input_tokens": 1532,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 472
+     },
+     {
+      "modality": "audio",
+      "tokens": 1060
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 271,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 271
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 5722,
+    "initial_input_tokens": 1532
+   }
+  }
+ }
+}
