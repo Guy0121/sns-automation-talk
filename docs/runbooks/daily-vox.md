@@ -112,7 +112,7 @@
 
 - 2026-12-28 17:00 JST（Codex 担当）、フック A　「忘れられる失恋と、忘れられない失恋の違いは？」（`works/breakup-self`、P02-A）。テーマは失恋後の自己概念。冒頭で「別れたら、自分が迷子」と言い切り、1.23 秒で写真から自分が消える。この意外な結論を先に置くと理由への関心が持続する、という仮説。33.00 秒、60 fps。採用型 QA・静止・ループ・全文字幕と、0〜32.98 秒の目視に合格。[制作・検査記録](../../promos/studio/styles/works/breakup-self/REVIEW.md)。14:21:36 JST に YouTube API で [動画 wsw53Blgfk0](https://www.youtube.com/shorts/wsw53Blgfk0) の 17:00 予約を確認（privacy=private、publishAt=2026-12-28T08:00:00Z）。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52230720312)。17:03:48 JST に YouTube API で同じ動画IDの公開（privacy=public）を確認。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52252841378)。未了：人の耳での試聴と公開後の視聴指標。
 
-- 2026-12-29 12:00 JST（Claude Code 担当）、フック A　「色気とは、なにか？」（`works/iroke`、R03-A）。冒頭で「色気の正体は、体ではなく、距離」と言い切り、指先のすき間の灯りで見せる。九鬼周造の原文（青空文庫）と 2011 年の実験を根拠にした。39.0 秒、60 fps、qa 合格（-15.5 LUFS、-2.0 dBTP）、全場面を目視。聞き取り検査 3 回で読み間違いなし（最後に指摘の 1 か所を直した版は聞かせていない）。[動画 fnpnnRTvz2Q](https://www.youtube.com/shorts/fnpnnRTvz2Q) を 12:00 の予約にした。公開の確認は 12:07 の回。
+- 2026-12-29 12:00 JST（Claude Code 担当）、フック A　「色気とは、なにか？」（`works/iroke`、R03-A）。冒頭で「色気の正体は、体ではなく、距離」と言い切り、指先のすき間の灯りで見せる。九鬼周造の原文（青空文庫）と 2011 年の実験を根拠にした。39.0 秒、60 fps、qa 合格（-15.5 LUFS、-2.0 dBTP）、全場面を目視。聞き取り検査 3 回で読み間違いなし（最後に指摘の 1 か所を直した版は聞かせていない）。[動画 fnpnnRTvz2Q](https://www.youtube.com/shorts/fnpnnRTvz2Q) を 12:00 の予約にし、12:11 に public を確認した（12:00 担当、Claude Code）。
 
 ### 完成品の保管と公開枠
 
