@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1229-desk-witness-listen",
+ "items": {
+  "desk-witness": {
+   "files": [
+    "promos/studio/styles/voice/codex-1229-desk-witness-listen/in/desk-witness.mp3"
+   ],
+   "text": "{\"kana\": \"つくえがしょうげんした。かいぎしつ。あいつ、すぐつくえをたたくんです。さっきまでしずかだったおとこがうったえた。いいおえると、じぶんもつくえをたたいた。あるじっけんで、さんかしゃに、いかりをためこむけいこうがつよいかよわいかをつたえた。そのあと、てがかりのすくない、よくしらないひとをひょうかしてもらった。つよいといわれたひとは、よわいといわれたひとより、あいてをいかりっぽいとみた。じぶんでみとめたくないくせが、ひとのなかではめにつくことがある。これがとうえいだ。ではかくにんする。さいしょのえいぞうで、つくえをたたいたのは、だれだ。ふたりともだ。つくえはおぼえていた。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:08 机をたたく効果音が「たたいた」の語尾に軽く重なる\"], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 8, \"worst\": \"全体がやや早口で間が短く、「誰だ」「二人ともだ」や結びの「机は覚えていた」に余韻が足りない。要点や問いかけの前後に間を置くと説得力が増す。\"}",
+   "usage": {
+    "total_tokens": 4898,
+    "total_input_tokens": 1480,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 478
+     },
+     {
+      "modality": "audio",
+      "tokens": 1002
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 306,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 306
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3112,
+    "initial_input_tokens": 1480
+   }
+  }
+ }
+}
