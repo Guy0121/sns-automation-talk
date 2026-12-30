@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1230-relationship-baggage-listen",
+ "items": {
+  "relationship-baggage": {
+   "files": [
+    "promos/studio/styles/voice/codex-1230-relationship-baggage-listen/in/relationship-baggage.mp3"
+   ],
+   "text": "{\"kana\": \"うわきは、つぎもおきやすい。こいのひっこしびんです。しんきょにとどいたはこに、なぜか、まえのこいとかいてある。あるけんきゅうは、ふたつのこうさいをおい、ぱあとなあいがいとせいてきなかんけいをもったか、ほんにんにききました。まえにもしたひとで、つぎもしたとこたえたのは、よんじゅうごぱあせんと。まえにはしなかったひとで、つぎにしたとこたえたのは、じゅうはちぱあせんと。ただし、まえにしたひとでも、はんぶんいじょうは、つぎではしなかったとこたえています。まえのこうどうはてがかり。つぎのこいのけっかまで、きめるふだではありません。おとどけのはこです。うけとりきょひも、できます。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:01-00:02 語尾「おきやすい」と曲の立ち上がりのビートが重なる\", \"00:06 語尾「かいてある」にドラムフィル・キメ音が重なり少し聞き取りにくい\", \"00:12 語尾「ききました」にドラムフィルが重なる\", \"00:20 語尾「じゅうはちぱあせんと」にドラムフィルが重なる\", \"00:25 語尾「こたえています」にドラムフィルが重なる\", \"00:29-00:30 語尾「ありません」にドラムフィル・キメ音が強く重なり少し聞き取りにくい\"], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"各文末と曲のドラムフィル・キメ音が重なり（00:06、00:12、00:20、00:29付近）、語尾が少し聞き取りにくいので、間を空けるか音量を下げたい。\"}",
+   "usage": {
+    "total_tokens": 6511,
+    "total_input_tokens": 1495,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 475
+     },
+     {
+      "modality": "audio",
+      "tokens": 1020
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 448,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 448
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4568,
+    "initial_input_tokens": 1495
+   }
+  }
+ }
+}
