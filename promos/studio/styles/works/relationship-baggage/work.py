@@ -2,7 +2,6 @@
 
 STYLE, FILM, VAR = "P02", "P02-queue", "A"
 TITLE = "浮気した人は、また浮気するのか？"
-GATE = True
 CONF = {"pace": 7.0}
 
 LINES = [

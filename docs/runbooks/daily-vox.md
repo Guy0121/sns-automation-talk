@@ -116,6 +116,8 @@
 
 - 2026-12-30 12:00 JST（Claude Code 担当）、フック B　「冷笑するほど、失うもの」（`works/cynic`、P01-A）。冒頭は「鼻で笑うたびに、財布がやせる」事件（起こるはずのない出来事）で、理由を伏せて引っ張る仮説。Stavrova & Ehlebracht (2016)(2019) を根拠にした（論文ページは開けず、要旨は検索結果の引用）。35.2 秒、60 fps、qa 合格（-14.5 LUFS、-2.1 dBTP）、全場面を目視。聞き取り検査 3 回、最後は読み間違いなし（声 9・曲 8・効果音 7・まとまり 7）。[動画 0_nRybMYcFM](https://www.youtube.com/shorts/0_nRybMYcFM) を 12:00 の予約にし、12:11 に public を確認した（12:00 担当、Claude Code）。
 
+- 2026-12-30 17:00 JST（Codex）、フック A　「浮気した人は、また浮気するのか？」（P02-A、`works/relationship-baggage`）。テーマは浮気後の次の交際。「浮気は、次も起きやすい」を先に言い、0.56 秒の「次も」で前の恋の箱を新居側に落とすと、割合の差と箱の行方が気になって視聴が続くという仮説。34.00 秒、60 fps。採用型QA・静止・ループ・全文字幕、0〜33.98 秒の目視を確認。[制作・検査記録](../../promos/studio/styles/works/relationship-baggage/REVIEW.md)。17:00 枠の YouTube 予約は照合前。未了：人の耳での試聴、公開後の視聴指標。
+
 ### 完成品の保管と公開枠
 
 完成品は `promos/studio/styles/works/<slug>/final/`（`video.mp4`・`meta.json`）に保管できる。日次枠には、担当者が検査済みの 1 本だけを `publish_at` 付きでキューに入れ、手順 5〜7 で予約する。完成品の保管場所や投稿の有無は最新の PLAN・queue・state を照合する。別セッションが予約した同じ完成品は、既存の動画 ID で公開を確認する。
