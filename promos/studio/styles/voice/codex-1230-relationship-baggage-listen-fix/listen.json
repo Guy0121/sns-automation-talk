@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1230-relationship-baggage-listen-fix",
+ "items": {
+  "relationship-baggage": {
+   "files": [
+    "promos/studio/styles/voice/codex-1230-relationship-baggage-listen-fix/in/relationship-baggage.mp3"
+   ],
+   "text": "{\"kana\": \"うわきは、つぎもおきやすい。こいのひっこしびんです。しんきょにとどいたはこに、なぜか、まえのこいとかいてある。あるけんきゅうは、ふたつのこうさいをおい、ぱーとなーいがいとせいてきなかんけいをもったか、ほんにんにききました。まえにもしたひとで、つぎもしたとこたえたのは、よんじゅうごぱーせんと。まえにはしなかったひとで、つぎにしたとこたえたのは、じゅうはちぱーせんと。ただし、まえにしたひとでも、はんぶんいじょうは、つぎではしなかったとこたえています。まえのこうどうはてがかり。つぎのこいのけっかまで、きめるふだではありません。おとどけのはこです。うけとりきょひも、できます。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:20 「ただし」付近（転換の効果音・低音が重なりやや聞き取りにくい）\", \"00:29 「お届け」付近（転換の効果音・ドラムが重なる）\"], \"voice\": 8, \"music\": 8, \"sfx\": 6, \"mix\": 7, \"worst\": \"各段落の頭に鳴る転換の効果音がやや大きく、次の文頭（00:20や00:29など）と重なって語りが聞き取りにくい。音量を少し下げるか間を空けると良い。\"}",
+   "usage": {
+    "total_tokens": 5464,
+    "total_input_tokens": 1495,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 475
+     },
+     {
+      "modality": "audio",
+      "tokens": 1020
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 328,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 328
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3641,
+    "initial_input_tokens": 1495
+   }
+  }
+ }
+}
