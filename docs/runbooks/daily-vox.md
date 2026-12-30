@@ -116,7 +116,7 @@
 
 - 2026-12-30 12:00 JST（Claude Code 担当）、フック B　「冷笑するほど、失うもの」（`works/cynic`、P01-A）。冒頭は「鼻で笑うたびに、財布がやせる」事件（起こるはずのない出来事）で、理由を伏せて引っ張る仮説。Stavrova & Ehlebracht (2016)(2019) を根拠にした（論文ページは開けず、要旨は検索結果の引用）。35.2 秒、60 fps、qa 合格（-14.5 LUFS、-2.1 dBTP）、全場面を目視。聞き取り検査 3 回、最後は読み間違いなし（声 9・曲 8・効果音 7・まとまり 7）。[動画 0_nRybMYcFM](https://www.youtube.com/shorts/0_nRybMYcFM) を 12:00 の予約にし、12:11 に public を確認した（12:00 担当、Claude Code）。
 
-- 2026-12-30 17:00 JST（Codex）、フック A　「浮気した人は、また浮気するのか？」（P02-A、`works/relationship-baggage`）。テーマは浮気後の次の交際。「浮気は、次も起きやすい」を先に言い、0.56 秒の「次も」で前の恋の箱を新居側に落とすと、割合の差と箱の行方が気になって視聴が続くという仮説。34.00 秒、60 fps。採用型QA・静止・ループ・全文字幕、0〜33.98 秒の目視を確認。[制作・検査記録](../../promos/studio/styles/works/relationship-baggage/REVIEW.md)。17:00 枠の YouTube 予約は照合前。未了：人の耳での試聴、公開後の視聴指標。
+- 2026-12-30 17:00 JST（Codex）、フック A　「浮気した人は、また浮気するのか？」（P02-A、`works/relationship-baggage`）。テーマは浮気後の次の交際。「浮気は、次も起きやすい」を先に言い、0.56 秒の「次も」で前の恋の箱を新居側に落とすと、割合の差と箱の行方が気になって視聴が続くという仮説。34.00 秒、60 fps。採用型QA・静止・ループ・全文字幕、0〜33.98 秒の目視を確認。[制作・検査記録](../../promos/studio/styles/works/relationship-baggage/REVIEW.md)。14:39:12 JST に YouTube API で [動画 gtE7AiQ41c4](https://www.youtube.com/shorts/gtE7AiQ41c4) の 17:00 予約を確認（privacy=private、publishAt=2026-12-30T08:00:00Z）。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52688231507)。未了：人の耳での試聴、公開後の視聴指標。
 
 ### 完成品の保管と公開枠
 
