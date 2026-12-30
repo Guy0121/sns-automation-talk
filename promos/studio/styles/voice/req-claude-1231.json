@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "claude-1231",
+"format": "flac",
+"clips": [
+{
+"id": "platonic",
+"voice": "ja-jp-commercial-3",
+"style": "tender poetry reading, slow and warm; fast-paced, no long pauses",
+"est": 35,
+"lines": [
+{
+"text": "プラトニックラブの元の話は、美しい体への恋から、始まります。",
+"style": "warm, close, stating a quiet surprise, stress the words beautiful body"
+},
+{
+"text": "それは、一段ずつ上る、はしごの話。",
+"style": "gentle, inviting"
+},
+{
+"text": "一段目は、たった一人の、美しい体に恋をすること。",
+"style": "intimate, slow"
+},
+{
+"text": "やがて、どの体も美しいと気づき、次は、心に惹かれる。",
+"style": "gently rising, a little wonder"
+},
+{
+"text": "さらに上ると、人の営み、学び、そして、美しさそのもの。",
+"style": "building, each item a step higher, open on the last"
+},
+{
+"text": "上るほど、一人の体への熱は、小さく思えてきます。",
+"style": "softly, looking back"
+},
+{
+"text": "つまり、体で止まる恋ではなく、体から、その先へ行く恋。",
+"style": "tender, conclusive, steady"
+},
+{
+"text": "あなたの恋は、いま、何段目でしょう。",
+"style": "soft, hopeful, unresolved"
+}
+]
+}
+]
+}
