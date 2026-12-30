@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1230-relationship-baggage-listen-clear",
+ "items": {
+  "relationship-baggage": {
+   "files": [
+    "promos/studio/styles/voice/codex-1230-relationship-baggage-listen-clear/in/relationship-baggage.mp3"
+   ],
+   "text": "{\"kana\": \"うわきは、つぎもおきやすい。こいのひっこしびんです。しんきょにとどいたはこに、なぜか、まえのこいとかいてある。あるけんきゅうは、ふたつのこうさいをおい、ぱあとなあいがいとせいてきなかんけいをもったか、ほんにんにききました。まえにもしたひとで、つぎもしたとこたえたのは、よんじゅうごぱあせんと。まえにはしなかったひとで、つぎにしたとこたえたのは、じゅうはちぱあせんと。ただし、まえにしたひとでも、はんぶんいじょうは、つぎではしなかったとこたえています。まえのこうどうはてがかり。つぎのこいのけっかまで、きめるふだではありません。おとどけのはこです。うけとりきょひも、できます。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 9, \"music\": 8, \"sfx\": 7, \"mix\": 8, \"worst\": \"全体的に完成度は高いが、数字や語尾に重なる効果音（00:15・00:29等）がわずかに主張するため、タイミング調整か微細な音量低減をするとより自然。\"}",
+   "usage": {
+    "total_tokens": 4883,
+    "total_input_tokens": 1495,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 475
+     },
+     {
+      "modality": "audio",
+      "tokens": 1020
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 279,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 279
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3109,
+    "initial_input_tokens": 1495
+   }
+  }
+ }
+}
