@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check2-1231",
+ "items": {
+  "platonic": {
+   "files": [
+    "promos/studio/styles/voice/claude-check2-1231/in/platonic.mp3"
+   ],
+   "text": "{\"kana\": \"ぷらとにっくらぶのもとのはなしは、うつくしいからだへのこいからはじまります。それは、いちだんずつのぼる、はしごのはなし。いちだんめは、たったひとりの、うつくしいからだにこいをすること。やがて、どのからだもうつくしいときづき、つぎは、こころにひかれる。さらにのぼると、ひとのいとなみ、まなび、そして、うつくしさそのもの。のぼるほど、ひとりのからだへのねつは、ちいさくおもえてきます。つまり、からだでとまるこいではなく、からだから、そのさきへいくこい。あなたのこいは、いま、なんだんめでしょう。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"0:19〜0:27でBGMがやや大きく語りとの差が縮まる点と、0:28「つまり」や0:33「あなたの恋は」前の間が短く余韻が足りない点。\"}",
+   "usage": {
+    "total_tokens": 5731,
+    "total_input_tokens": 1587,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 467
+     },
+     {
+      "modality": "audio",
+      "tokens": 1120
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 249,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 249
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3895,
+    "initial_input_tokens": 1587
+   }
+  }
+ }
+}
