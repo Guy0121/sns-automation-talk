@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "codex-1230-relationship-baggage",
+"format": "flac",
+"clips": [
+{
+"id": "relationship-baggage",
+"voice": "ja-jp-concierge-1",
+"style": "brisk, sharp news-magazine narration with punch on key words; fast-paced, no long pauses",
+"est": 43,
+"lines": [
+{
+"text": "浮気は、次も起きやすい。",
+"style": "brisk and matter-of-fact, without a long opening pause"
+},
+{
+"text": "恋の引っ越し便です。新居に届いた箱に、なぜか、前の恋と書いてある。",
+"style": "dry, as if introducing a short reenactment"
+},
+{
+"text": "ある研究は、二つの交際を追い、パートナー以外と性的な関係を持ったか、本人に聞きました。",
+"style": "clear, flowing, report the method simply"
+},
+{
+"text": "まえにもしたひとで、つぎもしたとこたえたのは、よんじゅうごパーセント。",
+"style": "clear and firm, little emphasis on the exact percentage"
+},
+{
+"text": "まえにはしなかったひとで、つぎにしたとこたえたのは、じゅうはちパーセント。",
+"style": "match the previous delivery, crisp and distinct"
+},
+{
+"text": "ただし、前にした人でも、半分以上は、次ではしなかったと答えています。",
+"style": "turn to the other side of the comparison, brighten slightly"
+},
+{
+"text": "前の行動は手がかり。次の恋の結果まで、決める札ではありません。",
+"style": "calm and even"
+},
+{
+"text": "おとどけのはこです。うけとりきょひも、できます。",
+"style": "dry newsroom tag, small smile only"
+}
+]
+}
+]
+}
