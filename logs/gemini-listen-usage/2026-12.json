@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 3455.6,
+ "seconds": 3489.6,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -445,6 +445,11 @@
   },
   {
    "id": "codex-1230-relationship-baggage-listen-fix--relationship-baggage",
+   "seconds": 34.0,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "codex-1230-relationship-baggage-listen-final--relationship-baggage",
    "seconds": 34.0,
    "model": "gemini-helium"
   }

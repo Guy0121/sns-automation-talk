@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-1230-relationship-baggage-listen-final",
+ "items": {
+  "relationship-baggage": {
+   "files": [
+    "promos/studio/styles/voice/codex-1230-relationship-baggage-listen-final/in/relationship-baggage.mp3"
+   ],
+   "text": "{\"kana\": \"うわきは、つぎもおきやすい。こいのひっこしびんです。しんきょにとどいたはこに、なぜか、まえのこいとかいてある。あるけんきゅうは、ふたつのこうさいをおい、ぱあとなあいがいとせいてきなかんけいをもったか、ほんにんにききました。まえにもしたひとで、つぎもしたとこたえたのは、よんじゅうごぱあせんと。まえにはしなかったひとで、つぎにしたとこたえたのは、じゅうはちぱあせんと。ただし、まえにしたひとでも、はんぶんいじょうは、つぎではしなかったとこたえています。まえのこうどうはてがかり。つぎのこいのけっかまで、きめるふだではありません。おとどけのはこです。うけとりきょひも、できます。\", \"misread\": [\"00:05-00:06 「書いてある」の語尾「る」が小さく呑み込まれ、やや途切れたように聞こえる\"], \"glitch\": [], \"masked\": [\"00:21-00:25 曲のメロディとリズムが厚くなり、語りと帯域がやや被って聞き取りにくい\", \"00:30-00:32 終盤の曲の盛り上がりと「お届けの箱です。受取拒否もできます」がやや重なる\"], \"voice\": 8, \"music\": 8, \"sfx\": 5, \"mix\": 7, \"worst\": \"BGMの中高域が声と被り中盤以降でやや聞き取りにくい点。語り中はBGMを少し下げて整理し、効果音ももう少し明確に聞かせると良くなる。\"}",
+   "usage": {
+    "total_tokens": 4536,
+    "total_input_tokens": 1495,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 475
+     },
+     {
+      "modality": "audio",
+      "tokens": 1020
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 380,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 380
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2661,
+    "initial_input_tokens": 1495
+   }
+  }
+ }
+}
