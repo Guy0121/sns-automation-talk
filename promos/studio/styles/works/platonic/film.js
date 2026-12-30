@@ -44,8 +44,8 @@
   }
   const SC_HEAD = [['もとは、', '美しい体から。'], ['一段ずつ上る、', 'はしご。'], ['一段目は、', 'ひとりの体。'], ['体から、', '心へ。'], ['その先の、', '美しさ。'], ['最初の熱は、', '小さく。'], ['体で止まらず、', 'その先へ。'], ['あなたは、', 'いま何段目？']];
   const HEAD_AT = [[-1, -.9], [S.t.b - .05, kw('b', 'はしご') - .1], [S.t.c - .05, kw('c', '美しい') - .2], [S.t.d - .05, kw('d', '心') - .05], [S.t.e - .05, UP[5] - .05], [S.t.f - .05, one('small') - .05], [one('stop') - .1, one('go') - .05], [S.t.h - .05, one('ask') - .05]];
-  // いまの意味（体なしの恋）の札に、線が引かれる
-  function assume(g, t) { const o = 1 - seg(t, X[1] - .35, X[1] - .1); if (o <= 0) return; fade(g, o, () => { const y = 590, k = seg(t, cross - .05, cross + .3, E.out3); g.fillStyle = rgb(CR, .96); C.rr(g, 190, y - 82, 620, 164, 22); g.fill(); text(g, 'いまの意味', 500, y - 40, { f: L.F, w: 600, size: 34, fill: rgb(mc(WI, IN, .2)), align: 'center', k: 'lab' }); text(g, '体の関係がない仲', 500, y + 28, { f: L.F, w: 600, size: 62, fill: rgb(IN), align: 'center', k: 'lab' }); if (k > 0) { g.strokeStyle = 'rgb(176,52,62)'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(230, y + 40); g.lineTo(mix(230, 770, k), y + 14); g.stroke(); } }); }
+  // いまの意味の札が、返って「元の話」になる（いまの意味を間違いとは言わない）
+  function assume(g, t) { const o = 1 - seg(t, X[1] - .35, X[1] - .1); if (o <= 0) return; const k = seg(t, cross - .14, cross + .14, E.io2), back = k >= .5, sx = Math.max(.02, Math.abs(1 - 2 * k)); fade(g, o, () => { const y = 590; g.save(); g.translate(500, y); g.scale(sx, 1); g.fillStyle = back ? rgb([236, 190, 188]) : rgb(CR, .96); C.rr(g, -310, -82, 620, 164, 22); g.fill(); text(g, back ? '元の話' : 'いまの意味', 0, -40, { f: L.F, w: 600, size: 34, fill: rgb(mc(WI, IN, .2)), align: 'center', k: 'lab' }); text(g, back ? '美しい体への恋から' : '体の関係がない仲', 0, 28, { f: L.F, w: 600, size: back ? 58 : 62, fill: rgb(IN), align: 'center', k: 'lab' }); g.restore(); }); }
   function frame(g, t) {
     const c = cold(t), ink = rgb(mc(IN, CR, c)), ac = rgb(mc(WI, [238, 176, 172], c)), bg = mc(CR, IN, c * .97); g.fillStyle = rgb(bg); g.fillRect(0, 0, W, H); night(g, t, c);
     const { P_, s } = world(g, t, c);

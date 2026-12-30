@@ -2,7 +2,7 @@
 STYLE, FILM, VAR = "R03", "R03-queue", "A"
 TITLE = "プラトニックラブとは、なにか？"
 GATE = True      # 言葉の合間の息の音を下げる
-CONF = dict(pace=5.6, gap=.3, maxpause=.36, tail=1.4)
+CONF = dict(pace=5.3, gap=.3, maxpause=.36, tail=1.4)
 # (id, 文, 一文ごとの演技, 新しい場面か)
 LINES = [
  ("a", "プラトニックラブの元の話は、美しい体への恋から、始まります。", "warm, close, stating a quiet surprise, stress the words beautiful body", True),
