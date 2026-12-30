@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
- "hard_limit_audio_seconds": 7353,
- "reserved_audio_seconds": 7353.0,
+ "hard_limit_audio_seconds": 7396,
+ "reserved_audio_seconds": 7396.0,
  "requests": [
   {
    "request_id": "vox-sky-v1",
@@ -4081,6 +4081,19 @@
    "status": "completed",
    "generated_at_jst": "2026-12-30T07:18:43+09:00",
    "generated_audio_seconds": 39.25
+  },
+  {
+   "request_id": "codex-1230-relationship-baggage--relationship-baggage",
+   "run_key": "voicelab:codex-1230-relationship-baggage",
+   "request_sha256": "9e7756cdcdae87081567005d4ee6b858cc024276d544c93c0163545974e33b27",
+   "reserved_audio_seconds": 43,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-concierge-1"
+   },
+   "status": "completed",
+   "generated_at_jst": "2026-12-30T14:06:07+09:00",
+   "generated_audio_seconds": 42.11
   }
  ]
 }
