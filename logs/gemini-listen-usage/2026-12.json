@@ -1,7 +1,7 @@
 {
  "month": "2026-12",
  "limit_seconds": 20000,
- "seconds": 3523.6,
+ "seconds": 3560.7,
  "requests": [
   {
    "id": "audition-listen--g01",
@@ -456,6 +456,11 @@
   {
    "id": "codex-1230-relationship-baggage-listen-clear--relationship-baggage",
    "seconds": 34.0,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "claude-check-1231--platonic",
+   "seconds": 37.1,
    "model": "gemini-helium"
   }
  ]
