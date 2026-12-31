@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check-0101",
+ "items": {
+  "jiman": {
+   "files": [
+    "promos/studio/styles/voice/claude-check-0101/in/jiman.mp3"
+   ],
+   "text": "{\"kana\": \"じまんをかくしたのに、どうどうとじまんするよりきらわれた。ちんじけんです。てぐちはこうです。ねてないのに、またひょうしょうされちゃって、つらい。ほんにんは、じまんもどうじょうも、りょうどりのつもりでございます。ところが、じっけんでは、すかれにくく、ゆうのうそうにもみえない。ぐちにみせたじまんは、ただのぐちより、ふひょうでした。はて。えんりょしていったのに、なぜでしょう。つまりこたえは、ほんねじゃないと、ばれているから。どうせじまんするなら、そのままいうほうが、まだましです。あなたの、いやあ、ぜんぜん、も、きかれておりますよ。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 7, \"worst\": \"伴奏の打楽器やブラスが全体的に少し前に出ており、語りの間や引用の切り替わりがやや窮屈。BGMを少し下げて効果音やオチを際立たせるとさらに聞きやすい。\"}",
+   "usage": {
+    "total_tokens": 4854,
+    "total_input_tokens": 1612,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 484
+     },
+     {
+      "modality": "audio",
+      "tokens": 1128
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 256,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 256
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2986,
+    "initial_input_tokens": 1612
+   }
+  }
+ }
+}

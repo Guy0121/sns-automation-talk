@@ -1,0 +1,12 @@
+{
+ "month": "2027-01",
+ "limit_seconds": 20000,
+ "seconds": 37.5,
+ "requests": [
+  {
+   "id": "claude-check-0101--jiman",
+   "seconds": 37.5,
+   "model": "gemini-helium"
+  }
+ ]
+}
