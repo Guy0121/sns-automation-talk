@@ -1,0 +1,47 @@
+{
+"mode": "speak",
+"request_id": "codex-1231-empty-chair-date",
+"format": "flac",
+"clips": [
+{
+"id": "empty-chair-date",
+"voice": "ja-jp-techagent-6",
+"style": "flat, factual crime report, cold; fast-paced, no long pauses",
+"est": 43,
+"lines": [
+{
+"text": "くうせきが、デートにきた。",
+"style": "flat, brisk surveillance report"
+},
+{
+"text": "目の前の相手は、こちらに興味がなさそうだ。隣では、空席が、ずるずる近づいてくる。",
+"style": "quiet and factual, give the chair one beat"
+},
+{
+"text": "心理学の実験で、まず、恋人がいないことへの不安を質問した。",
+"style": "plain and clear"
+},
+{
+"text": "次に、架空の相手を見せて、どれくらい興味を持ったかを聞いた。",
+"style": "clinical but flowing"
+},
+{
+"text": "ひとりが怖い人ほど、自分を気にかけなさそうな相手にも、興味を示した。",
+"style": "highlight the two parts very lightly"
+},
+{
+"text": "相手が気になる気持ちと、ひとりを避けたい気持ちが、同じ席に座ることがある。",
+"style": "matter-of-fact, no added emotion"
+},
+{
+"text": "調べたのは、相手への興味。付き合ったかどうかは、追っていない。",
+"style": "state the limit without slowing down sharply"
+},
+{
+"text": "おかいけいです。くうせきさまのぶんも、あなたに。",
+"style": "dry as a cashier, short final phrase"
+}
+]
+}
+]
+}
