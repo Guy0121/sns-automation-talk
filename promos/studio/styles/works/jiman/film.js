@@ -22,7 +22,7 @@
       R.folk(g, 210, GY, 420, { id: 0, tilt: .2 + .1 * seg(t, hr, hr + .2) }); R.walkIn(g, 3, 780, GY, 390, t, X[1] + .1, X[1] + .7, { flip: 1 });
       bubble(g, '寝てないのに、\nまた表彰されて、\nつらい', 440, 780, pop(t, sy, .26), 54);
       const k = pop(t, pr, .3); if (k > 0) { g.save(); g.fillStyle = 'rgba(231,219,195,.0)'; g.restore(); at(g, 500, 1060, .06, k, () => { g.lineWidth = 8; g.strokeStyle = RUST; g.beginPath(); g.ellipse(0, 0, 130, 130, 0, 0, 7); g.fillStyle = SEP; g.fill(); g.stroke(); trophy(g, 0, 0, 180); }); g.strokeStyle = RUST; g.lineWidth = 7; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(500, 930); g.lineTo(500, 900); g.stroke(); g.setLineDash([]); }
-      R.slam(g, '中身は、', '自慢', t, pr); R.small(g, '※せりふは例', 84, 1516, 26); }); }
+      R.slam(g, '中身は、', '自慢', t, pr); fade(g, seg(t, X[1] + .28, X[1] + .4), () => R.small(g, '※せりふは例', 84, 1516, 26)); }); }
   // 3 本人の作戦：自慢の得と同情の得を、両方もらうつもり
   function s3(g, t, up) { R.sheet(g, up, zoom(t, 2), () => { const a = one('want1'), b = one('want2'), bo = one('both'); base(g); R.vtitle(g, '作戦', t, X[2] + .12);
       R.folk(g, 480, GY, 430, { id: 0, tilt: -.1 });
