@@ -1,0 +1,48 @@
+{
+ "request_id": "claude-0101",
+ "clips": {
+  "jiman": {
+   "voice": "ja-jp-concierge-6",
+   "style": "1940s radio announcer: formal, crisp, projecting, slightly theatrical; fast-paced, no long pauses",
+   "seconds": 38.31,
+   "lines": [
+    {
+     "text": "自慢を隠したのに、堂々と自慢するより嫌われた。珍事件です。",
+     "style": "urgent newsflash, straight-faced surprise"
+    },
+    {
+     "text": "手口はこうです。寝てないのに、また表彰されちゃって、つらい。",
+     "style": "reporting, then the quoted part in a fake weary voice"
+    },
+    {
+     "text": "本人は、自慢も同情も、両取りのつもりでございます。",
+     "style": "amused, leaning in"
+    },
+    {
+     "text": "ところが実験では、好かれにくく、有能そうにも見えない。",
+     "style": "crisp turn to the data"
+    },
+    {
+     "text": "愚痴に見せた自慢は、ただの愚痴より、不評でした。",
+     "style": "reporting calmly, adding weight"
+    },
+    {
+     "text": "はて。遠慮して言ったのに、なぜでしょう。",
+     "style": "puzzled, comic doubt"
+    },
+    {
+     "text": "つまり答えは、本音じゃないと、バレているから。",
+     "style": "clear, conclusive"
+    },
+    {
+     "text": "どうせ自慢するなら、そのまま言うほうが、まだましです。",
+     "style": "warm, practical"
+    },
+    {
+     "text": "あなたの「いやあ、全然」も、聞かれておりますよ。",
+     "style": "gentle irony, a smile in the voice"
+    }
+   ]
+  }
+ }
+}

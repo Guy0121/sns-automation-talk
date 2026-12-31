@@ -1,0 +1,20 @@
+{
+ "month": "2027-01",
+ "hard_limit_audio_seconds": 3000,
+ "reserved_audio_seconds": 39,
+ "requests": [
+  {
+   "request_id": "claude-0101--jiman",
+   "run_key": "voicelab:claude-0101",
+   "request_sha256": "9f022eabf5271dc7dc75207109fea79d622368e12bfb76e5116826eb4e250874",
+   "reserved_audio_seconds": 39,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-concierge-6"
+   },
+   "status": "completed",
+   "generated_at_jst": "2027-01-01T07:16:45+09:00",
+   "generated_audio_seconds": 38.31
+  }
+ ]
+}
