@@ -57,7 +57,7 @@
       R.slam(g, '聞き手には、', 'バレてる', t, se); }); }
   // 8 対策：布を外して、そのまま言う
   function s8(g, t, up) { R.sheet(g, up, zoom(t, 7), () => { const st = one('straight'), be = one('better'), off = seg(t, st - .1, st + .4, E.in2); base(g); R.vtitle(g, '手当て', t, X[7] + .1);
-      R.folk(g, 290, GY, 440, { id: 0, arm: 'point', tilt: -.06 }); trophy(g, 440, 930, 230); if (off < 1) at(g, -off * 420, -off * 380, -off * .8, 1, () => cloth(g, 440, 930, 240, 1));
+      R.folk(g, 290, GY, 440, { id: 0, arm: 'point', tilt: -.06 }); trophy(g, 440, 930, 230); if (off < 1) at(g, -off * 620, off * 90, 0, 1, () => fade(g, 1 - off, () => cloth(g, 440, 930, 240, 1)));
       [0, 1].forEach(i => R.walkIn(g, 3 + i * 2, 690 + i * 160, GY, 360, t, X[7] + .1 + i * .1, X[7] + .7 + i * .1, { flip: 1 }));
       bubble(g, '表彰された！', 400, 700, pop(t, st, .24), 58); const k = pop(t, be, .24); if (k > 0) heart(g, 770, 900, 100 * k);
       R.slam(g, '言うなら、', 'まっすぐ', t, st); fade(g, seg(t, X[7] + .5, X[7] + .7), () => R.small(g, '自虐風より、堂々の自慢のほうが評価は上。図はたとえ', 84, 1516, 26)); }); }
