@@ -2,7 +2,7 @@
 
 STYLE, FILM, VAR = "P02", "P02-queue", "A"
 TITLE = "褒めたら、気まずいのは誰？"
-CONF = {"pace": 7.0}
+CONF = {"pace": 7.35}
 SAY = {"a": "ほめるとめいわく、とおもいすぎ。"}
 
 LINES = [
@@ -21,10 +21,12 @@ def events(T):
     return dict(
         alarm=T.kw("a", "迷惑"),
         hat=T.kw("b", "帽子"),
+        siren=T.b1 + .16,
         dial=T.kw("c", "予想"),
         answer=T.kw("d", "実際"),
         split=T.kw("e", "うれしさ"),
         third=T.kw("f", "第三者"),
         quiet=T.kw("g", "頭の中"),
+        news=T.cut(6) - .035,
         end=T.kw("h", "無事"),
     )
