@@ -1,0 +1,44 @@
+{
+ "request_id": "claude-0102",
+ "clips": {
+  "shitto": {
+   "voice": "ja-jp-commercial-3",
+   "style": "tender poetry reading, slow and warm; fast-paced, no long pauses",
+   "seconds": 35.24,
+   "lines": [
+    {
+     "text": "疑う嫉妬の正体は、愛より、不安かもしれません。",
+     "style": "warm, close, stating a quiet truth, stress the word anxiety"
+    },
+    {
+     "text": "ある研究は、嫉妬を、二つに分けました。",
+     "style": "gentle, thoughtful"
+    },
+    {
+     "text": "ひとつは、何かが起きたときの嫉妬。",
+     "style": "plain, steady"
+    },
+    {
+     "text": "こちらは、相手への信頼と、結びついていました。",
+     "style": "soft, reassuring"
+    },
+    {
+     "text": "もうひとつは、何もないのに、疑う嫉妬。",
+     "style": "slowing, the last words cold and small"
+    },
+    {
+     "text": "結びつくのは、自信のなさと、置いていかれる不安。",
+     "style": "quiet, intimate, naming each one"
+    },
+    {
+     "text": "壁の怪物は、自分の手の影、かもしれません。",
+     "style": "a soft reveal, tender"
+    },
+    {
+     "text": "疑う前に、灯りを、自分に向けてみて。",
+     "style": "soft, hopeful, unresolved"
+    }
+   ]
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
  "month": "2027-01",
  "hard_limit_audio_seconds": 3000,
- "reserved_audio_seconds": 79,
+ "reserved_audio_seconds": 115,
  "requests": [
   {
    "request_id": "claude-0101--jiman",
@@ -28,6 +28,19 @@
    "status": "completed",
    "generated_at_jst": "2027-01-01T14:02:25+09:00",
    "generated_audio_seconds": 39.68
+  },
+  {
+   "request_id": "claude-0102--shitto",
+   "run_key": "voicelab:claude-0102",
+   "request_sha256": "d39bacc176c47a25dad0b0cd31d4d3b09dea83775d7260ab1366112b0ff5e0cb",
+   "reserved_audio_seconds": 36,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-commercial-3"
+   },
+   "status": "completed",
+   "generated_at_jst": "2027-01-02T07:16:04+09:00",
+   "generated_audio_seconds": 35.24
   }
  ]
 }
