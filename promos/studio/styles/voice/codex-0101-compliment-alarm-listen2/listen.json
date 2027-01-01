@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-0101-compliment-alarm-listen2",
+ "items": {
+  "compliment-alarm": {
+   "files": [
+    "promos/studio/styles/voice/codex-0101-compliment-alarm-listen2/in/compliment-alarm.mp3"
+   ],
+   "text": "{\"kana\": \"ほめるとめいわく、とおもいすぎ。そのぼうし、いいですね。そういうだけで、あたまのなかでは、きまずさけいほうがなりひびきます。じっけんでは、ほめことばをつたえるまえに、あいてがどうかんじるかをよそうしてもらいました。つたえたあと、いわれたがわにも、じっさいにどうかんじたかをききました。いうがわは、あいてのうれしさをちいさく、きまずさをおおきくみつもっていました。このずれは、いうほんにんのふあんとかんけいしていました。だいさんしゃのよそうは、せいかくでした。けいほうがなっていたのは、いおうとするひとのあたまのなかでした。そくほうです。ぼうしは、ぶじでした。\", \"misread\": [], \"glitch\": [], \"masked\": [\"00:29 効果音が「速報です」の出だしに少し重なる\"], \"voice\": 8, \"music\": 8, \"sfx\": 6, \"mix\": 8, \"worst\": \"00:05の警報音の存在感が弱く、00:29の効果音は「速報です」の出だしと重なりやや聞き取りにくい点。冒頭や文間の間も少し詰めすぎ。\"}",
+   "usage": {
+    "total_tokens": 5864,
+    "total_input_tokens": 1439,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 460
+     },
+     {
+      "modality": "audio",
+      "tokens": 979
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 285,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 285
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4140,
+    "initial_input_tokens": 1439
+   }
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
  "month": "2027-01",
  "limit_seconds": 20000,
- "seconds": 70.0,
+ "seconds": 102.5,
  "requests": [
   {
    "id": "claude-check-0101--jiman",
@@ -10,6 +10,11 @@
   },
   {
    "id": "codex-0101-compliment-alarm-listen--compliment-alarm",
+   "seconds": 32.5,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "codex-0101-compliment-alarm-listen2--compliment-alarm",
    "seconds": 32.5,
    "model": "gemini-helium"
   }
