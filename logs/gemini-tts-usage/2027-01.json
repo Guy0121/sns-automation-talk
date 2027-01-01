@@ -1,7 +1,7 @@
 {
  "month": "2027-01",
  "hard_limit_audio_seconds": 3000,
- "reserved_audio_seconds": 39,
+ "reserved_audio_seconds": 79,
  "requests": [
   {
    "request_id": "claude-0101--jiman",
@@ -15,6 +15,19 @@
    "status": "completed",
    "generated_at_jst": "2027-01-01T07:16:45+09:00",
    "generated_audio_seconds": 38.31
+  },
+  {
+   "request_id": "codex-0101-compliment-alarm--compliment-alarm",
+   "run_key": "voicelab:codex-0101-compliment-alarm",
+   "request_sha256": "cd6c93188000f6d38ee17ca56933a69622e63c53cbcd13a963a39af81fb7717d",
+   "reserved_audio_seconds": 40,
+   "model": "gemini-3.8-flash-tts",
+   "voice": {
+    "NARRATOR": "ja-jp-concierge-1"
+   },
+   "status": "completed",
+   "generated_at_jst": "2027-01-01T14:02:25+09:00",
+   "generated_audio_seconds": 39.68
   }
  ]
 }
