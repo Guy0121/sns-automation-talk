@@ -1,0 +1,36 @@
+{
+ "request_id": "codex-0101-compliment-alarm-listen4",
+ "items": {
+  "compliment-alarm": {
+   "files": [
+    "promos/studio/styles/voice/codex-0101-compliment-alarm-listen4/in/compliment-alarm.mp3"
+   ],
+   "text": "{\"kana\": \"ほめるとめいわく、とおもいすぎ。そのぼうし、いいですね。そういうだけで、あたまのなかでは、きまずさけいほうがなりひびきます。じっけんでは、ほめことばをつたえるまえに、あいてがどうかんじるかをよそうしてもらいました。つたえたあと、いわれたがわにも、じっさいにどうかんじたかをききました。いうがわは、あいてのうれしさをちいさく、きまずさをおおきくみつもっていました。このずれは、いうほんにんのふあんとかんけいしていました。だいさんしゃのよそうは、せいかくでした。けいほうがなっていたのは、いおうとするひとのあたまのなかでした。そくほうです。ぼうしは、ぶじでした。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 8, \"music\": 8, \"sfx\": 7, \"mix\": 8, \"worst\": \"00:15「聞きました。」から「言う側は」への間が短く少し急ぎ足に聞こえる。もう少し間を取り、00:07の警報音もやや明確にするとより引き締まる。\"}",
+   "usage": {
+    "total_tokens": 6026,
+    "total_input_tokens": 1439,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 460
+     },
+     {
+      "modality": "audio",
+      "tokens": 979
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 265,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 265
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4322,
+    "initial_input_tokens": 1439
+   }
+  }
+ }
+}
