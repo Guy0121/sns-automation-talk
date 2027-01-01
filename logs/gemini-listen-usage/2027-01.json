@@ -1,7 +1,7 @@
 {
  "month": "2027-01",
  "limit_seconds": 20000,
- "seconds": 200.8,
+ "seconds": 234.1,
  "requests": [
   {
    "id": "claude-check-0101--jiman",
@@ -30,6 +30,11 @@
   },
   {
    "id": "claude-check-0102--shitto",
+   "seconds": 33.3,
+   "model": "gemini-helium"
+  },
+  {
+   "id": "claude-check2-0102--shitto",
    "seconds": 33.3,
    "model": "gemini-helium"
   }

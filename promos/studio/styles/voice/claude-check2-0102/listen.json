@@ -1,0 +1,36 @@
+{
+ "request_id": "claude-check2-0102",
+ "items": {
+  "shitto": {
+   "files": [
+    "promos/studio/styles/voice/claude-check2-0102/in/shitto.mp3"
+   ],
+   "text": "{\"kana\": \"うたがうしっとのしょうたいは、あいより、ふあんかもしれません。あるけんきゅうは、しっとを、ふたつにわけました。ひとつは、なにかがおきたときのしっと。こちらは、あいてへのしんらいと、むすびついていました。もうひとつは、なにもないのに、うたがうしっと。むすびつくのは、じしんのなさと、おいていかれるふあん。かべのかいぶつは、じぶんのてのかげ、かもしれません。うたがうまえに、あかりを、じぶんにむけてみて。\", \"misread\": [], \"glitch\": [], \"masked\": [], \"voice\": 9, \"music\": 8, \"sfx\": 6, \"mix\": 8, \"worst\": \"効果音がほとんど聞こえず場面転換のメリハリが弱め。また後半（0:20以降）の伴奏が少し厚めなので、わずかに抑えると語りの余韻がより際立ちます。\"}",
+   "usage": {
+    "total_tokens": 4667,
+    "total_input_tokens": 1439,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 435
+     },
+     {
+      "modality": "audio",
+      "tokens": 1004
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 220,
+    "output_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 220
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3008,
+    "initial_input_tokens": 1439
+   }
+  }
+ }
+}
