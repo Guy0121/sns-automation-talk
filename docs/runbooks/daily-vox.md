@@ -122,7 +122,7 @@
 
 - 2026-12-30 17:00 JST（Codex）、フック A　「浮気した人は、また浮気するのか？」（P02-A、`works/relationship-baggage`）。テーマは浮気後の次の交際。「浮気は、次も起きやすい」を先に言い、0.56 秒の「次も」で前の恋の箱を新居側に落とすと、割合の差と箱の行方が気になって視聴が続くという仮説。34.00 秒、60 fps。採用型QA・静止・ループ・全文字幕、0〜33.98 秒の目視を確認。[制作・検査記録](../../promos/studio/styles/works/relationship-baggage/REVIEW.md)。14:39:12 JST に YouTube API で [動画 gtE7AiQ41c4](https://www.youtube.com/shorts/gtE7AiQ41c4) の 17:00 予約を確認（privacy=private、publishAt=2026-12-30T08:00:00Z）。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52688231507)。17:01:23 JST に同じ動画IDの公開（privacy=public）を YouTube API で確認。[照合ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/52707684498)。未了：人の耳での試聴、公開後の視聴指標。
 
-- 2027-01-01 17:00 JST（Codex）、フック A　「褒めたら、気まずいのは誰？」（P02-A、32.50 秒）。テーマは褒め言葉を伝えるときの不安。最初のコマから帽子と赤い警報器を出し、0.57 秒の「迷惑」で警報が弾む。結論を 1.97 秒までに言い切ると、言う側の予想と相手の答えの差が気になって視聴が続くという仮説。採用型 QA・静止・ループ・全文字幕の検査、0〜32.48 秒の目視を確認。[制作・検査記録](../../promos/studio/styles/works/compliment-alarm/REVIEW.md)。公開キューを用意。YouTube の予約は未確認。未了　人の耳での試聴、公開の切り替わり、公開後の視聴指標。
+- 2027-01-01 17:00 JST（Codex）、フック A　「褒めたら、気まずいのは誰？」（P02-A、32.50 秒）。テーマは褒め言葉を伝えるときの不安。最初のコマから帽子と赤い警報器を出し、0.57 秒の「迷惑」で警報が弾む。結論を 1.97 秒までに言い切ると、言う側の予想と相手の答えの差が気になって視聴が続くという仮説。採用型 QA・静止・ループ・全文字幕の検査、0〜32.48 秒の目視を確認。[制作・検査記録](../../promos/studio/styles/works/compliment-alarm/REVIEW.md)。14:30:30 JST に YouTube API で [動画 ujHwltMLPqk](https://www.youtube.com/shorts/ujHwltMLPqk) の 17:00 予約を確認（privacy=private、publishAt=2027-01-01T08:00:00Z）。[予約ログ](https://github.com/Guy0121/sns-automation-talk/actions/runs/53094651271)。未了　人の耳での試聴、公開の切り替わり、公開後の視聴指標。
 
 ### 完成品の保管と公開枠
 

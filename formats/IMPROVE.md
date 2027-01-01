@@ -49,6 +49,7 @@
 | 12/27 | pay-slip 給料の比較 | P01-A | 31.2 秒 | 給与明細が担架で運ばれる寸劇 | 8/8/6/7 | 未 | 未 | JI1s-_B_irE |
 | 12/28 | breakup-self 失恋と自分の輪郭 | P02-A | 33.00 秒 | フック A。別れた直後に自分も迷子になる結論を見せる | 8/6/5/7 | 未 | 未 | wsw53Blgfk0 |
 | 12/30 | relationship-baggage 浮気と次の交際 | P02-A | 34.00 秒 | フック A。結論を先に述べ、前の恋の箱が届く | 9/8/7/8 | 未 | 未 | gtE7AiQ41c4 |
+| 1/1 | compliment-alarm 褒め言葉を伝える不安 | P02-A | 32.50 秒 | フック A。0 秒で帽子と警報、0.57 秒の「迷惑」で警報が弾む。予想と回答の差を待つという仮説 | 8/8/7/8 | 未 | 未 | ujHwltMLPqk |
 
 比べるため（いまは休みの型）：yotei `NH7DfBNjYLI`、clap `TCxwRNt4i8M`、iji `CjwX3kyoSMU`、mikka `loest-0CO7U`。
 
