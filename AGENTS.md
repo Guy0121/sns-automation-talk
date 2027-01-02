@@ -5,7 +5,7 @@
 - **1 本公開するたび、`formats/IMPROVE.md` と、その型の README の「改善の記録」を更新する**（オーナー 2026-12-27「今後アップデートあったら更新してってね」。どこに何を書くかは `formats/README.md` の「更新の決まり」）。
 - **台本の推敲（2026-12-20）**　構成を複数試し、初稿で話が飛ぶ箇所と直し方、改稿版を残す。音声を頼む前に [手順](docs/studio-kit/STORY.md) と [検査例・未確認事項](docs/runbooks/daily-vox.md#台本の見直し) を確認する。
 - **動画の改善（2026-12-24 オーナー指示）**：冒頭 2 秒で結論・意外な事実を言い切る／尺は 30〜40 秒（8 行・230〜270 字）。詳細は `docs/runbooks/daily-vox.md` 1.34。
-- **毎日の動画のテーマと型（2026-12-27 オーナー指示「今後はテーマを絞ろう」）**：恋・欲・自分の嫌なところなど、自分の顔が浮かぶ問いで考え方が変わる解説を（同日夜のオーナー「全然面白くない。例えば…B専は本当にいるのか？」。教科書や自己啓発ふうの題材は選ばない）、`promos/studio/styles/ADOPTED.md` の 4 つの型（P01-A・P02-A・R03-A・P03-C）で作る。題名は端的な問い。声・曲・効果音も型のもの。作る前に `promos/studio/styles/README.md` と `audio/GUIDE.md`。ほかの型と C・D・E の型は使わない。
+- **毎日の動画のテーマと型（2027-01-02 オーナー指示「人間関係だけをテーマに絞ろう、好かれる、モテる、恋愛、結婚、離婚、コネクション作り、心理学、哲学、これらをテーマに気になる問いを端的に解決する動画にして」）**：12:00・17:00 の両枠とも、題材は人間関係だけ。1 本で 1 つの問いを、冒頭 2 秒の答え → 理由 → 今日から使える一言で解決する。決まりと題材は `promos/studio/styles/ADOPTED.md`。型はこれまでどおり 4 つ（P01-A・P02-A・R03-A・P03-C）で、声・曲・効果音も型のもの。教科書や自己啓発ふうの題材は選ばない（2026-12-27「全然面白くない」）。作る前に `promos/studio/styles/README.md` と `audio/GUIDE.md`。ほかの型と C・D・E の型は使わない。
 - **有料の生成は GitHub Actions だけ**。依頼ファイル（`promos/<slug>/image-request*.json`、`narration-request*.json`）を main に push して起動する。**1 回の push に 1 依頼**。`make.py` は無料の処理だけ。
 - **日次の担当（2026-12-28〜）**：Claude Code は 12:00、Codex は 17:00（日本時間）。担当ごとに毎日 1 本を制作・予約・公開確認する。着手前に最新 main の [日次手順](docs/runbooks/daily-vox.md#担当と公開枠2026-12-28) と対象枠の PLAN・queue・state・進行中の Actions を照合する。
 - **投稿は `queue/<id>/video.mp4` ＋ `meta.json` 経由**（`docs/runbooks/saru-youtube.md`）。2026-12-20 から心理学ショートは毎日 JST 12:00・17:00 各 1 本、オーナー承認で自動公開（`--privacy public --slot 12:00` または `--privacy public --slot 17:00`）。`docs/runbooks/daily-vox.md` を参照。それ以外は非公開が既定で、依頼された作品だけ queue に入れる。
