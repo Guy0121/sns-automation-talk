@@ -1,6 +1,5 @@
 {
-  "status": "scheduled",
+  "status": "uploaded",
   "video_id": "d1-y8Fh86ns",
-  "privacy": "private",
-  "publish_at": "2027-01-02T12:00:00+09:00"
+  "privacy": "public"
 }
